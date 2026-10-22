@@ -79,6 +79,9 @@ for (const P of PAGES) {
 
   // --- 키보드 도달성: 탭으로 모든 주요 링크/버튼에 갈 수 있는가 ---
   const kb = await page.evaluate(() => {
+    // 접힌 <details> 안의 요소는 focus() 가 먹지 않아 "표시 없음"으로 오판된다.
+    // 건너뛰지 않고 전부 펼쳐서 실제로 검사한다(2026-10-23 접기 도입 때 발견).
+    document.querySelectorAll("details:not([open])").forEach((d) => (d.open = true));
     const foc = [...document.querySelectorAll("a[href],button,input,select,textarea,[tabindex]")]
       .filter((e) => {
         if (e.hasAttribute("disabled") || e.getAttribute("tabindex") === "-1") return false;

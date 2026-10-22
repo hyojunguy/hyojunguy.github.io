@@ -105,13 +105,19 @@ export const work = [
       "추론 플랫폼, 학습·파인튜닝 플랫폼, 에이전트 자동화 플랫폼으로 역할을 나눴습니다. " +
       "Kubernetes 위에 GPU 스케줄링과 멀티테넌시를 깔고, GitOps로 배포를 고정했습니다.",
     result:
-      "세 제품의 로드맵과 아키텍처를 직접 설계하고 구현까지 관여하고 있습니다. 기획과 코드 사이에 통역이 필요 없습니다.",
+      "세 제품의 로드맵과 아키텍처를 설계하고, 모델 학습과 서빙 설정은 지금도 직접 코드로 구현합니다.",
+    metrics: [
+      { k: "팀", v: "AI 플랫폼 팀 7명 리드" },
+      { k: "공개 모델", v: "Hugging Face 123종 (2026-10-23)" },
+      { k: "논문", v: "arXiv 8편 (2026년 9~10월)" },
+      { k: "오픈소스", v: "vLLM RFC #62145 · PR #62272" }
+    ],
     stack: ["Kubernetes", "vLLM", "Kueue", "ArgoCD", "Go", "React"],
     tags: ["플랫폼", "인프라", "리딩"],
     featured: true
   },
   {
-    id: "thaki-blog",
+    id: "thaki-blog", late: true,
     era: "2024 — 현재",
     org: "ThakiCloud",
     title: "기술 블로그 운영과 다국어 발행 파이프라인",
@@ -136,7 +142,7 @@ export const work = [
     featured: true
   },
   {
-    id: "music-gen-bench",
+    id: "music-gen-bench", fold: true,
     era: "2026",
     org: "ThakiCloud",
     title: "음악 생성 모델 적재부터 서빙까지, 실행 스택으로 12.7배",
@@ -162,7 +168,7 @@ export const work = [
     featured: true
   },
   {
-    id: "hanji",
+    id: "hanji", fold: true,
     era: "2026",
     org: "개인 프로젝트 · 오픈소스",
     title: "파일을 서버에 올리지 않는 문서 변환기 hanji",
@@ -237,7 +243,7 @@ export const work = [
     featured: true
   },
   {
-    id: "toss-tosst",
+    id: "toss-tosst", fold: true,
     era: "2023",
     org: "Toss",
     title: "디자이너용 그래픽 생성 도구 Tosst",
@@ -259,7 +265,7 @@ export const work = [
     featured: true
   },
   {
-    id: "toss-uigen",
+    id: "toss-uigen", fold: true,
     era: "2023",
     org: "Toss",
     title: "UI 코드 생성기와 RAG 검색 시스템",
@@ -330,7 +336,7 @@ export const work = [
     featured: true
   },
   {
-    id: "samsung-vran",
+    id: "samsung-vran", fold: true,
     era: "2019 — 2020",
     org: "삼성전자 네트워크",
     title: "5G vRAN GPU 자동화와 통계 분석",
@@ -586,35 +592,72 @@ export const reels = [
   { n: "00", slug: "00-ainative", cat: "AI 네이티브 · 자비스", palette: "amber", ready: true, dur: "0:50",
     lead: true,
     hook: "말로 시작해서 말로 끝냅니다.",
-    blurb: "말로 시작해서 말로 끝냅니다. 스킬 1,930개를 비서 하나가 골라 씁니다. 지금 이 노트북에서 이미 돌고 있는 방식입니다." },
+    blurb: "말로 시작해서 말로 끝냅니다. 1,500개가 넘는 스킬을 비서 하나가 골라 씁니다. 지금 이 노트북에서 이미 돌고 있는 방식입니다." },
   { n: "01", slug: "01-comms", cat: "통신 · 전 구간", palette: "cyan", ready: true, dur: "0:52",
     blurb: "신호 지문을 전파로 일반화하고, 송신기와 채널과 수신기를 분리해 일반 서버 한 대에서 돌립니다." },
   { n: "02", slug: "02-recsys", cat: "추천 시스템", palette: "amber", ready: true, dur: "1:00",
     blurb: "쿠폰 예산, 배송 물량, 오퍼 랭킹처럼 회사가 실제로 풀고 싶은 문제로 옮겨 놓습니다." },
   { n: "03", slug: "03-agent", cat: "에이전트 플랫폼", palette: "violet", ready: true, dur: "0:53",
-    blurb: "스킬 2,000개를 비서 하나가 운영합니다. 라우팅과 루프와 검증을 코드가 소유합니다." },
-  { n: "04", slug: "04-nphard", cat: "NP-하드 최적화", palette: "emerald", ready: true, dur: "0:43",
+    blurb: "1,500개가 넘는 스킬을 비서 하나가 운영합니다. 라우팅과 루프와 검증을 코드가 소유합니다." },
+  { n: "04", slug: "04-nphard", fold: true, cat: "NP-하드 최적화", palette: "emerald", ready: true, dur: "0:43",
     blurb: "근무표, 콜센터 인력, 리그 일정처럼 딥러닝으로 풀기 어려운 배정 문제를 다룹니다." },
   { n: "05", slug: "05-quant", cat: "LLM 양자화", palette: "indigo", ready: true, dur: "0:48",
     blurb: "같은 모델을 더 싸게 굴립니다. 서빙까지 검증한 것만 셉니다." },
   { n: "06", slug: "06-distill", cat: "소형 모델 증류·이식", palette: "teal", ready: true, dur: "0:31",
     blurb: "반복 워커만 떼어 소형 모델로 옮기고, 판단이 필요한 곳에만 큰 모델을 씁니다." },
   { n: "07", slug: "07-acoustic", cat: "음향", palette: "lime", ready: true, dur: "0:40",
-    blurb: "360만 곡 실시간 인식에서 설비 예지보전까지, 소리로 할 수 있는 일들입니다." },
+    blurb: "300만 곡 실시간 인식에서 설비 예지보전까지, 소리로 할 수 있는 일들입니다." },
   { n: "08", slug: "08-vision", cat: "비전", palette: "crimson", ready: true, dur: "0:55",
-    blurb: "730만 장 사물 검색과 광학 채널. 통신이 없는 환경에서 데이터를 옮기는 방법입니다." },
+    blurb: "700만 장 사물 검색과 광학 채널. 통신이 없는 환경에서 데이터를 옮기는 방법입니다." },
   { n: "09", slug: "09-aiplatform", cat: "AI 플랫폼 · 추론 · 학습 · 에이전트", palette: "azure", ready: true, dur: "1:13",
     blurb: "지금 하는 일. 제품 방향과 기본 아키텍처를 정하고, 에이전트 빌더의 사내 연동과 모델 양자화를 직접 맡습니다." },
-  { n: "10", slug: "10-mediagen", cat: "영상 · 이미지 생성", palette: "violet", ready: true, dur: "0:33",
+  { n: "10", slug: "10-mediagen", fold: true, cat: "영상 · 이미지 생성", palette: "violet", ready: true, dur: "0:33",
     blurb: "소재를 사람 손 없이 반복 생산합니다. 이 영상들도 그 파이프라인으로 만들었습니다." },
-  { n: "11", slug: "11-marketing", cat: "마케팅 자동화", palette: "amber", ready: true, dur: "0:28",
+  { n: "11", slug: "11-marketing", fold: true, cat: "마케팅 자동화", palette: "amber", ready: true, dur: "0:28",
     blurb: "기술 블로그 무인 운영과 경쟁사 인텔. 발행까지 자동으로 갑니다." },
-  { n: "12", slug: "12-storage", cat: "스토리지 내구성", palette: "teal", ready: true, dur: "0:34",
+  { n: "12", slug: "12-storage", fold: true, cat: "스토리지 내구성", palette: "teal", ready: true, dur: "0:34",
     blurb: "결함을 실제로 주입해 세어 본 것만 남깁니다. 공급자 주장을 실측으로 검증합니다." },
-  { n: "13", slug: "13-product", cat: "도메인 제품", palette: "emerald", ready: true, dur: "0:29",
+  { n: "13", slug: "13-product", fold: true, cat: "도메인 제품", palette: "emerald", ready: true, dur: "0:29",
     blurb: "법률, 교육, 의료, 금융. 규제가 있는 곳에서 로컬 우선으로 만듭니다." },
-  { n: "14", slug: "14-devtool", cat: "개발 도구", palette: "azure", ready: true, dur: "0:27",
+  { n: "14", slug: "14-devtool", fold: true, cat: "개발 도구", palette: "azure", ready: true, dur: "0:27",
     blurb: "나머지 전부를 빠르게 만드는 바닥. 템플릿, 검사기, 문서화, 저작 도구." },
-  { n: "15", slug: "15-career", cat: "커리어 아카이브", palette: "crimson", ready: true, dur: "0:53",
+  { n: "15", slug: "15-career", fold: true, cat: "커리어 아카이브", palette: "crimson", ready: true, dur: "0:53",
     blurb: "2i 창업에서 토스, 삼성전자, Daum까지. 20년치 화면을 다시 움직이게 했습니다." }
 ];
+
+/* Now — 최근 2개월 산출물. 수치는 2026-10-23 기준 실측(arXiv API · Hugging Face API).
+   여기 숫자를 바꾸면 날짜도 같이 바꾼다. */
+export const now = {
+  eyebrow: "Now · 2026년 9~10월",
+  h2: "지금 만들고 있는 것",
+  lede: "플랫폼 위에서 모델을 직접 만들고, 논문으로 공개하고, 에이전트로 일하게 합니다. 최근 두 달의 결과물입니다.",
+  papersTitle: "arXiv 논문 8편",
+  papersNote: "2026년 9~10월 제출 · 단독 저자 4편, ThakiCloud 공저 4편 · 날짜는 arXiv v1 제출일(ID 는 공개 월 기준)",
+  papersMore: "나머지 6편 보기",
+  papers: [
+    { id: "2610.27397", date: "10.19", t: "When PTQ Calibration Helps or Hurts", d: "양자화 보정 데이터가 오히려 임베더를 무너뜨리는 지점을 재고, 검증 게이트로 피합니다." },
+    { id: "2610.19343", date: "10.14", t: "Counterfactual Gate-Support Decomposition", d: "학습 데이터 필터의 효과를 '고르는 몫'과 '다시 나누는 몫'으로 분리합니다." },
+    { id: "2610.17643", date: "10.13", lead: true, r: "정답을 공개하지 않은 300문항 벤치에서, 추론을 쓰면 행동 정확도가 17.3점 오릅니다", t: "When Should Enterprise Policy Decisions Be Learned, and When Should They Be Reasoned?", d: "기업 정책 판단을 학습으로 풀지 추론으로 풀지 가르는 기준을 실측으로 세웁니다." },
+    { id: "2610.09227", date: "10.06", t: "Quantize by Drift", d: "라벨 없이 층별 정밀도를 정하는 임베더 혼합 정밀도 양자화입니다." },
+    { id: "2610.00170", date: "09.16", lead: true, r: "3 MiB·p95 20ms 제약 안에서 실제 상품명의 중분류 top-5 정확도가 75.0%입니다(무작위 기준선 18.4%)", t: "On-Device Commercial Intent Retrieval in 3 MiB", d: "크기·지연·프라이버시 제약 아래 3 MiB 온디바이스 의도 검색 시스템입니다." },
+    { id: "2610.00164", date: "09.14", t: "Metric-Construction Coupling Inflates Synthetic Dialect Recovery", d: "합성 방언 복원 점수가 지표 설계 때문에 부풀려지는 현상을 측정합니다." },
+    { id: "2609.16391", date: "09.14", t: "Where Post-Training Quantization Breaks Text Embedders", d: "임베더 네 계열에서 양자화가 깨지는 지점을 지도로 그립니다." },
+    { id: "2609.11291", date: "09.10", t: "Off-Target Effects of Response-Style Alignment in a Korean 27B LM", d: "한국어 27B 모델의 응답 스타일 정렬이 남기는 부작용을 잽니다." }
+  ],
+  modelsTitle: "Hugging Face 공개 모델 123종",
+  modelsNote: "2026-10-23 기준 · 대화형 에이전트에 들어가는 모델을 분야별로 직접 학습했습니다",
+  modelsLink: { label: "ThakiCloud 조직 보기", url: "https://huggingface.co/ThakiCloud" },
+  models: [
+    { name: "Human-KO 챗봇 패밀리", tag: "27B · 한국어 대화", d: "기업 상담(Enterprise), 소상공인 매장 응대(MerchantDesk), 금융, 안전, 5개 지역 방언(Satoori)까지. 답할지·되물을지·도구를 부를지·사람에게 넘길지를 고르는 판단을 학습했습니다.", url: "https://huggingface.co/ThakiCloud/Qwen3.8-27B-Human-KO-MerchantDesk-v0.1" },
+    { name: "RAG-Gate", tag: "4B · 8B · 9B · 27B", d: "검색 뒤·생성 앞에서 근거가 충분한지 보고 답할지, 다시 찾을지, 멈출지 한 토큰으로 정합니다.", url: "https://huggingface.co/ThakiCloud/RAG-Gate-9B" },
+    { name: "FactGuard · ChainCheck-Judge", tag: "4B ~ 27B", d: "주장과 근거를 대조하는 검증 모델, 그리고 추론 사슬이 끊겼는지를 채점하는 RAG 심판 모델입니다.", url: "https://huggingface.co/ThakiCloud/ChainCheck-Judge-Qwen3.8-27B" },
+    { name: "PolicyGate · Decision", tag: "2B · 9B", d: "한국어 규정과 사실을 읽고 에이전트의 다음 행동을 고르는 결정 모델입니다. vLLM 본체에 RFC #62145·PR #62272로 구조를 제안했습니다.", url: "https://huggingface.co/ThakiCloud/Thaki-Decision-2B-v0.2" },
+    { name: "SKILLRET", tag: "22M ~ 8B", d: "요청에 맞는 에이전트 스킬을 찾는 임베딩·리랭커와, 기기에 들어가는 Edge 양자화판입니다.", url: "https://huggingface.co/ThakiCloud/SKILLRET-Embedding-0.6B" },
+    { name: "서빙용 양자화판", tag: "NVFP4 · W4A16", d: "Qwen3.8-27B·Qwen3-Coder-30B를 NVFP4·GPTQ·AWQ로 줄이고 DFlash 추측 디코딩과 함께 서빙까지 검증했습니다.", url: "https://huggingface.co/ThakiCloud/Qwen3.8-27B-NVFP4-GPTQ-txt" }
+  ],
+  foldReels: "나머지 영상 7편 더 보기",
+  foldWork: "이전 작업 더 보기",
+  proof: "arXiv 논문 8편 · Hugging Face 공개 모델 123종 · vLLM RFC·PR",
+  play: "영상 재생",
+  subs: "한국어 자막"
+};

@@ -1175,6 +1175,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--fg-4);
 }
 
+/* 기타 — 작은 실험은 접어 둔다. 요약줄 전체가 버튼이라 44px 이상 확보한다. */
+.dfam--etc { border-top: 1px dashed var(--line); padding-top: 1.2rem; }
+.dfam--etc > summary { cursor: pointer; list-style: none; min-height: 44px; flex-wrap: wrap; color: var(--fg-2); }
+.dfam--etc > summary::-webkit-details-marker { display: none; }
+.dfam--etc > summary::before { content: "＋"; font-family: var(--mono); color: var(--cy); }
+.dfam--etc[open] > summary::before { content: "－"; }
+.dfam--etc > summary:focus-visible { outline: 2px solid var(--cy); outline-offset: 4px; border-radius: 6px; }
+.dfam__hint { font-size: var(--t-xs); font-weight: 400; color: var(--fg-3); letter-spacing: 0; }
+.dnav__chip--etc { border-style: dashed; }
+
 .dgrid {
   display: grid;
   gap: clamp(1.2rem, 1rem + 1.2vw, 2rem);
@@ -1375,3 +1385,85 @@ html.srch-on { overflow: hidden; }
   .nav-search { padding: 0 .45rem; border-color: transparent; }
   .nav-search:hover { border-color: var(--line); }
 }
+
+
+/* ---------- Now: 최근 산출물 ---------- */
+.section--now { padding-top: clamp(3rem, 2rem + 3vw, 5rem); }
+.now-video { margin: clamp(1.5rem, 1rem + 2vw, 2.5rem) 0; border: 1px solid var(--line); border-radius: var(--r-lg, 14px);
+  overflow: hidden; background: var(--panel-solid); }
+.now-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--bg); }
+.now-video figcaption { display: grid; gap: 0.35rem; padding: 1rem 1.2rem 1.2rem; }
+.now-video figcaption b { font-size: clamp(1.05rem, 0.98rem + 0.45vw, 1.3rem); color: var(--fg); letter-spacing: -0.02em; }
+.now-video figcaption > span { color: var(--fg-3); font-size: var(--t-sm); }
+.now-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-top: 0.3rem; }
+.now-links a, .now-more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cy); font-size: var(--t-sm);
+  transition: color var(--dur) var(--ease); }
+.now-links a:hover, .now-more a:hover { color: var(--fg); }
+.now-cols { display: grid; gap: clamp(1.5rem, 1rem + 2vw, 3rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+.now-block h3 { font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem); letter-spacing: -0.02em; color: var(--fg); }
+.now-note { margin: 0.3rem 0 1rem; font-size: var(--t-xs); color: var(--fg-3); }
+.now-papers, .now-models { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.now-papers a, .now-models a { display: grid; gap: 0.25rem; padding: 0.85rem 1rem; border: 1px solid var(--line-soft);
+  border-radius: 12px; background: var(--panel); color: var(--fg-2);
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease); }
+.now-papers a:hover, .now-models a:hover, .now-papers a:focus-visible, .now-models a:focus-visible {
+  border-color: var(--cy); background: var(--cy-dim); }
+.np-meta { font-family: var(--mono); font-size: var(--t-xs); color: var(--cy); }
+.now-papers b, .nm-top b { color: var(--fg); font-weight: 650; line-height: 1.35; }
+.np-d, .nm-d { font-size: var(--t-sm); color: var(--fg-2); line-height: 1.5; }
+.nm-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.7rem; }
+.nm-top i { font-style: normal; font-family: var(--mono); font-size: var(--t-xs); color: var(--am); }
+.now-more { margin-top: 0.4rem; }
+
+/* ---------- 접기(더 보기) ---------- */
+.morefold { margin-top: clamp(1.2rem, 1rem + 1vw, 2rem); }
+.morefold > summary { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0 1.1rem;
+  border: 1px solid var(--line-bright); border-radius: 999px; cursor: pointer; list-style: none;
+  color: var(--fg-2); font-size: var(--t-sm);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background var(--dur) var(--ease); }
+.morefold > summary::-webkit-details-marker { display: none; }
+.morefold > summary::before { content: "＋"; font-family: var(--mono); color: var(--cy); }
+.morefold[open] > summary::before { content: "－"; }
+.morefold > summary:hover, .morefold > summary:focus-visible { color: var(--fg); border-color: var(--cy); background: var(--cy-dim); }
+.morefold > summary:focus-visible { outline: 2px solid var(--cy); outline-offset: 3px; }
+.morefold[open] > .reelgrid, .morefold[open] > .work-grid { margin-top: clamp(1.2rem, 1rem + 1vw, 2rem); }
+
+/* Now 2차 — 영상과 대표 논문을 한 화면에, 나머지는 접는다 */
+.now-top { display: grid; gap: clamp(1.5rem, 1rem + 2vw, 2.5rem); align-items: start; margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+@media (min-width: 1024px) { .now-top { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
+.now-top .now-video { margin: 0; }
+.now-frame { position: relative; }
+.now-play { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%;
+  border: 1px solid oklch(100% 0 0 / 0.5); background: oklch(13% 0.022 265 / 0.62); color: var(--fg);
+  font-size: 1.6rem; cursor: pointer; backdrop-filter: blur(6px);
+  transition: transform var(--dur) var(--ease), background var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.now-play:hover { transform: scale(1.06); background: var(--cy-dim); border-color: var(--cy); }
+.now-play:focus-visible { outline: 2px solid var(--cy); outline-offset: 4px; }
+.now-play[hidden] { display: none; }
+.now-btn { padding: 0 0.95rem; border: 1px solid var(--line-bright); border-radius: 999px; }
+.now-btn:hover, .now-btn:focus-visible { border-color: var(--cy); background: var(--cy-dim); }
+.now-papers li.is-lead a { border-color: var(--cy-deep); }
+.np-r { font-size: var(--t-sm); color: var(--ok); line-height: 1.45; }
+.now-modelsec { margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
+.now-models { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0.8rem; }
+.morefold--papers > summary { margin-top: 0.2rem; }
+.morefold--papers[open] > .now-papers { margin-top: 0.8rem; }
+.hero-proof { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 44px; margin-top: 1.2rem;
+  padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--panel);
+  color: var(--fg-2); font-size: var(--t-sm);
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.hero-proof span { font-family: var(--mono); font-size: var(--t-2xs); color: var(--cy); letter-spacing: 0.12em; }
+.hero-proof:hover, .hero-proof:focus-visible { border-color: var(--cy); color: var(--fg); }
+/* 기타 데모는 좁은 화면에서 캡처를 빼고 한 줄 카드로 — 28장이 한 화면씩 차지하지 않게 */
+@media (max-width: 640px) {
+  .dfam--etc .dcard__shot { display: none; }
+  .dfam--etc .dcard__tech { display: none; }
+}
+.now-top--novideo { grid-template-columns: 1fr; }
+.now-top--novideo .now-papers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+/* Round 3: 영상 없는 Now 를 촘촘하게, 카드 높이 정렬, 앵커 점프 여백 */
+#now { scroll-margin-top: 96px; }
+.section--now { padding-bottom: clamp(3rem, 2rem + 3vw, 5rem); }
+.now-top--novideo { margin-top: clamp(0.8rem, 0.5rem + 1vw, 1.4rem); }
+.now-papers li { display: flex; }
+.now-papers li > a { flex: 1; }

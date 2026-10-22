@@ -88,25 +88,38 @@ async function load() {
     return;
   }
 
-  const used = GROUPS.filter((g) => demos.some((d) => d.group === g.id));
+  /* 코드량으로 나눈 두 층(tools/demo_tiers.py 가 tier·code_kb 를 쓴다). 주력은 분류별로
+     코드가 많은 순서대로, 작은 실험은 맨 아래 "기타" 한 곳에 접어 둔다. 지우지는 않는다 —
+     접힌 카드도 전역 검색 해시로 열리면 펼쳐서 보여 준다. */
+  const main = demos.filter((d) => d.tier !== "etc").sort((a, b) => (b.code_kb || 0) - (a.code_kb || 0));
+  const etc = demos.filter((d) => d.tier === "etc").sort((a, b) => (b.code_kb || 0) - (a.code_kb || 0));
+  // 분류 순서도 코드량 합계 순 — 가장 무거운 분류가 첫 화면에 온다.
+  const mass = (g) => main.filter((d) => d.group === g.id).reduce((n, d) => n + (d.code_kb || 0), 0);
+  const used = GROUPS.filter((g) => main.some((d) => d.group === g.id)).sort((a, b) => mass(b) - mass(a));
+  const etcLabel = isEn ? "Smaller experiments" : "기타 · 작은 실험";
 
   famnav.innerHTML = used
     .map((g) => {
-      const n = demos.filter((d) => d.group === g.id).length;
+      const n = main.filter((d) => d.group === g.id).length;
       return `<a class="dnav__chip" href="#fam-${g.id}">${esc(isEn ? g.en : g.ko)}<b>${n}</b></a>`;
     })
-    .join("");
+    .join("") + (etc.length ? `<a class="dnav__chip dnav__chip--etc" href="#fam-etc">${esc(etcLabel)}<b>${etc.length}</b></a>` : "");
 
   board.innerHTML = used
     .map((g) => {
-      const items = demos.filter((d) => d.group === g.id);
+      const items = main.filter((d) => d.group === g.id);
       return `
       <section class="dfam" id="fam-${g.id}">
         <h2 class="dfam__h">${esc(isEn ? g.en : g.ko)}<b>${items.length}</b></h2>
         <div class="dgrid">${items.map(card).join("")}</div>
       </section>`;
     })
-    .join("");
+    .join("") + (etc.length ? `
+      <details class="dfam dfam--etc" id="fam-etc">
+        <summary class="dfam__h">${esc(etcLabel)}<b>${etc.length}</b>
+          <span class="dfam__hint">${isEn ? "single-file prototypes and templates — tap to expand" : "한 파일짜리 시제품·템플릿 — 눌러서 펼치기"}</span></summary>
+        <div class="dgrid">${etc.map(card).join("")}</div>
+      </details>` : "");
 
   const total = document.getElementById("demototal");
   if (total) total.textContent = demos.length.toLocaleString(isEn ? "en-US" : "ko-KR");
@@ -123,9 +136,24 @@ load();
 
 /* 카드는 fetch 뒤에 그려지므로 브라우저의 기본 해시 점프는 빈 화면에서 일어난다.
    렌더가 끝난 뒤 한 번 더 맞춰 준다 — 전역 검색이 demos.html#slug 로 보낸다. */
-addEventListener("load", () => {
+/* 해시가 접힌 '기타' 안을 가리키면(칩 클릭·전역 검색) 펼친 뒤 보여 준다. */
+function revealHash() {
   const id = decodeURIComponent(location.hash.slice(1));
   if (!id) return;
   const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ block: "center" });
+  if (!el) return;
+  const fold = el.closest("details");
+  if (fold) fold.open = true;
+  const go = () => el.scrollIntoView({ block: id === "fam-etc" ? "start" : "center" });
+  go();
+  // 펼친 직후 위쪽 지연 이미지가 들어오며 레이아웃이 밀린다. 안착할 때까지 두 번만 다시 맞춘다.
+  if (fold) { setTimeout(go, 450); setTimeout(go, 1300); }
+}
+addEventListener("load", revealHash);
+addEventListener("hashchange", revealHash);
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href="#fam-etc"]');
+  if (!a) return;
+  const f = document.getElementById("fam-etc");
+  if (f) f.open = true;
 });

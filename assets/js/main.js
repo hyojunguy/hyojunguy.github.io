@@ -10,11 +10,11 @@ const $ = (s, r = document) => r.querySelector(s);
 const el = (id) => document.getElementById(id);
 
 /* 콘텐츠는 언어별 파일 하나씩. 한국어가 기본이라 영문은 필요할 때만 내려받는다. */
-let profile, stats, layers, work, timeline, strategy, research, stack, contact, reels;
+let profile, stats, layers, work, timeline, strategy, research, stack, contact, reels, now;
 
 async function loadData() {
   const m = isEn ? await import("./data.en.js") : await import("./data.js");
-  ({ profile, stats, layers, work, timeline, strategy, research, stack, contact, reels } = m);
+  ({ profile, stats, layers, work, timeline, strategy, research, stack, contact, reels, now } = m);
 }
 
 /* ---------- 렌더 ---------- */
@@ -40,6 +40,7 @@ function renderHero() {
         <a class="btn btn-primary" href="#work" data-magnet>${t("hero.workBtn")}</a>
         <a class="btn btn-ghost" href="#contact" data-magnet>${t("hero.contactBtn")}</a>
       </div>
+      ${now?.proof ? `<a class="hero-proof rv in rv-d4" href="#now"><span>NOW</span>${now.proof} →</a>` : ""}
       </div>
       <figure class="hero-photo rv in rv-d2">
         <picture>
@@ -85,10 +86,12 @@ function renderLayers() {
 
 const chev = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
 
-function renderWork() {
-  el("work-grid").innerHTML = work
-    .map(
-      (w) => `
+/* 접기: 지우지 않고 아래로 접는다. <details> 라 스크립트 없이도 열리고 키보드로도 열린다. */
+const fold = (label, inner, cls) =>
+  inner ? `<details class="morefold ${cls}"><summary><span>${label}</span></summary>${inner}</details>` : "";
+
+function workCard(w) {
+  return `
     <article class="card rv${w.featured ? " wide" : ""}" data-spot data-magnet>
       <div class="card-top"><b>${w.org}</b><span>${w.era}</span></div>
       <h3>${w.title}</h3>
@@ -120,9 +123,16 @@ function renderWork() {
       <button class="card-toggle" type="button" aria-expanded="false">
         <span>${t("work.more")}</span>${chev}
       </button>
-    </article>`
-    )
-    .join("");
+    </article>`;
+}
+
+function renderWork() {
+  const keep = work.filter((w) => !w.fold);
+  const main = [...keep.filter((w) => !w.late), ...keep.filter((w) => w.late)].map(workCard).join("");
+  const rest = work.filter((w) => w.fold).map(workCard).join("");
+  el("work-grid").innerHTML = main;
+  el("work-grid").insertAdjacentHTML("afterend",
+    fold(now?.foldWork || "More", rest ? `<div class="work-grid">${rest}</div>` : "", "morefold--work"));
 }
 
 function renderTimeline() {
@@ -308,14 +318,14 @@ function wireNav() {
   const mark = () => {
     if (!pairs.length) return;
     const line = scrollY + innerHeight * 0.35;
-    let active = pairs[0];
+    let active = null;
     for (const p of pairs) if (top(p.s) <= line) active = p;
     // 마지막 섹션이 짧으면 기준선에 닿지 못한다. 문서 끝에서는 강제로 마지막을 잡는다.
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) {
       active = pairs[pairs.length - 1];
     }
     pairs.forEach(({ a }) => {
-      const on = a === active.a;
+      const on = !!active && a === active.a;
       a.classList.toggle("on", on);
       if (on) a.setAttribute("aria-current", "true");
       else a.removeAttribute("aria-current");
@@ -342,6 +352,11 @@ function wireNav() {
 async function wireScene() {
   const canvas = el("scene");
   if (!canvas) return;
+  // 장식용 3D 는 three.js 만 2MB 다. 휴대폰·데이터 절약 모드에서는 받지 않고 CSS 폴백을 쓴다.
+  if (matchMedia("(max-width: 768px)").matches || navigator.connection?.saveData) {
+    console.info("3D 씬을 건너뜁니다: 작은 화면 또는 데이터 절약 모드");
+    return;
+  }
   let ctl = null;
   try {
     const mod = await import("./scene.js");
@@ -398,14 +413,12 @@ function renderReels() {
   // 크게 건 의미가 없어진다.
   const lead = renderLeadReel(el("reel-lead"), reels);
 
-  host.innerHTML = reels
-    .filter((r) => r !== lead)
-    .map((r) => {
+  const reelHtml = (r) => {
       if (r.ready) {
         return `
     <figure class="reel rv" data-pal="${r.palette}">
       <video class="reel-v" controls preload="none" playsinline
-             poster="assets/video/${r.slug}.jpg" aria-describedby="cap-${r.n}">
+             data-poster="assets/video/${r.slug}.jpg" aria-describedby="cap-${r.n}">
         <source src="assets/video/${r.slug}.mp4" type="video/mp4">
         ${t("reels.noVideo")}
         <a href="assets/video/${r.slug}.mp4">${t("reels.download")}</a>
@@ -424,8 +437,71 @@ function renderReels() {
         <span>${r.blurb}</span>
       </figcaption>
     </figure>`;
-    })
-    .join("");
+  };
+  const rest = reels.filter((r) => r !== lead);
+  host.innerHTML = rest.filter((r) => !r.fold).map(reelHtml).join("");
+  const folded = rest.filter((r) => r.fold).map(reelHtml).join("");
+  host.insertAdjacentHTML("afterend",
+    fold(now?.foldReels || "More", folded ? `<div class="reelgrid">${folded}</div>` : "", "morefold--reels"));
+  // 포스터는 img 가 아니라 loading=lazy 가 없다. 화면 근처에 올 때만 붙인다(접힌 편은 펼칠 때).
+  const vids = [...document.querySelectorAll("video[data-poster]")];
+  const setPoster = (v) => { if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; } };
+  if (!("IntersectionObserver" in window)) { vids.forEach(setPoster); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { setPoster(e.target); io.unobserve(e.target); }
+  }), { rootMargin: "600px 0px" });
+  vids.forEach((v) => io.observe(v));
+}
+
+/* Now: 최근 산출물 — 영상 하나, 논문, 모델. 링크는 전부 바깥 원본으로 간다. */
+function renderNow() {
+  const host = el("now-in");
+  if (!host || !now) return;
+  const v = now.video || {};
+  const paper = (p) => `
+          <li${p.lead ? ' class="is-lead"' : ""}><a href="https://arxiv.org/abs/${p.id}" target="_blank" rel="noopener">
+            <span class="np-meta">v1 ${p.date} · arXiv ${p.id}</span>
+            <b>${p.t}</b>${p.r ? `<span class="np-r">${p.r}</span>` : ""}<span class="np-d">${p.d}</span></a></li>`;
+  const leads = now.papers.filter((p) => p.lead), others = now.papers.filter((p) => !p.lead);
+  host.innerHTML = `
+    <div class="head veil">
+      <p class="eyebrow rv">${now.eyebrow}</p>
+      <h2 class="h2 rv rv-d1">${now.h2}</h2>
+      <p class="lede rv rv-d2">${now.lede}</p>
+    </div>
+    <div class="now-top${now.videoPublic ? "" : " now-top--novideo"}">
+      ${now.videoPublic ? `<figure class="now-video rv">
+        <div class="now-frame">
+          <video preload="none" playsinline poster="${v.poster}" aria-describedby="now-vcap">
+            <source src="${v.src}" type="video/mp4">
+            <track kind="subtitles" srclang="${isEn ? "en" : "ko"}" label="${now.subs}" src="${v.vtt}.${isEn ? "en" : "ko"}.vtt" default>
+          </video>
+          <button class="now-play" type="button" aria-label="${now.play}"><span aria-hidden="true">▶</span></button>
+        </div>
+        <figcaption id="now-vcap"><b>${v.title}</b><span>${v.sub}</span>
+          <span class="now-links">${v.more.map((m) => `<a class="now-btn" href="${m.url}" target="_blank" rel="noopener">${m.label} ↗</a>`).join("")}</span>
+        </figcaption>
+      </figure>` : ""}
+      <section class="now-block now-leads rv" aria-labelledby="now-papers">
+        <h3 id="now-papers">${now.papersTitle}</h3><p class="now-note">${now.papersNote}</p>
+        <ol class="now-papers">${leads.map(paper).join("")}</ol>
+        ${fold(now.papersMore, `<ol class="now-papers">${others.map(paper).join("")}</ol>`, "morefold--papers")}
+      </section>
+    </div>
+    <section class="now-block now-modelsec rv" aria-labelledby="now-models">
+      <h3 id="now-models">${now.modelsTitle}</h3><p class="now-note">${now.modelsNote}</p>
+      <ul class="now-models">${now.models.map((m) => `
+        <li><a href="${m.url}" target="_blank" rel="noopener">
+          <span class="nm-top"><b>${m.name}</b><i>${m.tag}</i></span><span class="nm-d">${m.d}</span></a></li>`).join("")}</ul>
+      <p class="now-more"><a href="${now.modelsLink.url}" target="_blank" rel="noopener">${now.modelsLink.label} ↗</a></p>
+    </section>`;
+  // 재생 전에는 커스텀 버튼 하나만 — 네이티브 막대와 이중으로 보이지 않게 controls 는 재생 때 켠다.
+  const vid = host.querySelector("video"), play = host.querySelector(".now-play");
+  if (vid && play) {
+    const start = () => { play.hidden = true; vid.controls = true; };
+    play.addEventListener("click", () => { start(); vid.play(); vid.focus(); });
+    vid.addEventListener("play", start);
+  }
 }
 
 /* ---------- 부팅 ---------- */
@@ -436,6 +512,7 @@ async function boot() {
 
   renderHero();
   renderStats();
+  renderNow();
   renderLayers();
   renderWork();
   renderTimeline();

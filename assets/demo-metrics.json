@@ -1,0 +1,405 @@
+{
+ "share_etc": 0.35,
+ "rows": [
+  {
+   "slug": "19-nurse-roster",
+   "bytes": 51188,
+   "how": "page"
+  },
+  {
+   "slug": "20-contact-staffing",
+   "bytes": 50604,
+   "how": "page"
+  },
+  {
+   "slug": "21-league-fixture",
+   "bytes": 43213,
+   "how": "page"
+  },
+  {
+   "slug": "22-room-assign",
+   "bytes": 49527,
+   "how": "page"
+  },
+  {
+   "slug": "25-crew-pairing",
+   "bytes": 53034,
+   "how": "page"
+  },
+  {
+   "slug": "26-timetable",
+   "bytes": 49836,
+   "how": "page"
+  },
+  {
+   "slug": "live-dispatch",
+   "bytes": 24487,
+   "how": "page"
+  },
+  {
+   "slug": "27-axis-coverage",
+   "bytes": 20983,
+   "how": "page"
+  },
+  {
+   "slug": "llm-selfhost-calculator",
+   "bytes": 312732,
+   "how": "repo"
+  },
+  {
+   "slug": "finetune-method-picker",
+   "bytes": 95870,
+   "how": "repo"
+  },
+  {
+   "slug": "agent-cost-sim",
+   "bytes": 77766,
+   "how": "repo"
+  },
+  {
+   "slug": "voice-latency-budget",
+   "bytes": 150889,
+   "how": "repo"
+  },
+  {
+   "slug": "15-edge-vlm-quant",
+   "bytes": 31473,
+   "how": "page"
+  },
+  {
+   "slug": "11-agent-orchestrator",
+   "bytes": 31313,
+   "how": "page"
+  },
+  {
+   "slug": "decision-os",
+   "bytes": 60051,
+   "how": "page"
+  },
+  {
+   "slug": "harness-quality-checker",
+   "bytes": 63067,
+   "how": "repo"
+  },
+  {
+   "slug": "skill-quality-checker",
+   "bytes": 61143,
+   "how": "repo"
+  },
+  {
+   "slug": "agent-webtool-template",
+   "bytes": 16756,
+   "how": "repo"
+  },
+  {
+   "slug": "03-vision-defect",
+   "bytes": 19303,
+   "how": "page"
+  },
+  {
+   "slug": "06-sigprint-rf",
+   "bytes": 14983,
+   "how": "page"
+  },
+  {
+   "slug": "13-medimg-loop",
+   "bytes": 292265,
+   "how": "page"
+  },
+  {
+   "slug": "30-acoustic-count",
+   "bytes": 33675,
+   "how": "page"
+  },
+  {
+   "slug": "31-acoustic-link",
+   "bytes": 29530,
+   "how": "page"
+  },
+  {
+   "slug": "23-airgap-diode",
+   "bytes": 22606,
+   "how": "page"
+  },
+  {
+   "slug": "01-data-dashboard",
+   "bytes": 19977,
+   "how": "page"
+  },
+  {
+   "slug": "04-demand-forecast",
+   "bytes": 15723,
+   "how": "page"
+  },
+  {
+   "slug": "08-sales-signal",
+   "bytes": 16544,
+   "how": "page"
+  },
+  {
+   "slug": "28-popularity-gate",
+   "bytes": 30411,
+   "how": "page"
+  },
+  {
+   "slug": "29-geo-semantic-id",
+   "bytes": 46718,
+   "how": "page"
+  },
+  {
+   "slug": "02-doc-automation",
+   "bytes": 18525,
+   "how": "page"
+  },
+  {
+   "slug": "05-support-chatbot",
+   "bytes": 17138,
+   "how": "page"
+  },
+  {
+   "slug": "07-knowledge-rag",
+   "bytes": 16955,
+   "how": "page"
+  },
+  {
+   "slug": "daily-paper-digest",
+   "bytes": 15667,
+   "how": "repo"
+  },
+  {
+   "slug": "16-storage-durability",
+   "bytes": 44729,
+   "how": "page"
+  },
+  {
+   "slug": "17-storage-proofkit",
+   "bytes": 42133,
+   "how": "page"
+  },
+  {
+   "slug": "18-storage-cost-model",
+   "bytes": 67583,
+   "how": "page"
+  },
+  {
+   "slug": "09-promo-video",
+   "bytes": 12709,
+   "how": "page"
+  },
+  {
+   "slug": "10-web-marketing",
+   "bytes": 17390,
+   "how": "page"
+  },
+  {
+   "slug": "12-cad-blockout",
+   "bytes": 86952,
+   "how": "page"
+  },
+  {
+   "slug": "14-hospital-ops",
+   "bytes": 166066,
+   "how": "page"
+  },
+  {
+   "slug": "cinematic-web-forge",
+   "bytes": 283597,
+   "how": "repo"
+  },
+  {
+   "slug": "family-trip-planner",
+   "bytes": 372921,
+   "how": "repo"
+  },
+  {
+   "slug": "nunchi-map-landing",
+   "bytes": 15931,
+   "how": "repo"
+  },
+  {
+   "slug": "motion-gfx-bench",
+   "bytes": 680282,
+   "how": "repo"
+  },
+  {
+   "slug": "ref2va-lora",
+   "bytes": 680282,
+   "how": "repo"
+  },
+  {
+   "slug": "hanji-download",
+   "bytes": 254720,
+   "how": "repo"
+  },
+  {
+   "slug": "gichul-seoan",
+   "bytes": 351894,
+   "how": "repo"
+  },
+  {
+   "slug": "gamrisa-seoan",
+   "bytes": 839808,
+   "how": "repo"
+  },
+  {
+   "slug": "mft-lens",
+   "bytes": 45861,
+   "how": "repo"
+  },
+  {
+   "slug": "model-arch-lens",
+   "bytes": 43039,
+   "how": "repo"
+  },
+  {
+   "slug": "srt-sketch-cast",
+   "bytes": 43258,
+   "how": "repo"
+  },
+  {
+   "slug": "pronounce-forge",
+   "bytes": 48189,
+   "how": "repo"
+  },
+  {
+   "slug": "algorithms-polyglot",
+   "bytes": 2012651,
+   "how": "repo"
+  },
+  {
+   "slug": "rooms",
+   "bytes": 819728,
+   "how": "repo"
+  },
+  {
+   "slug": "listening-room",
+   "bytes": 93623,
+   "how": "repo"
+  },
+  {
+   "slug": "zine-poster",
+   "bytes": 680282,
+   "how": "repo"
+  },
+  {
+   "slug": "music3",
+   "bytes": 680282,
+   "how": "repo"
+  },
+  {
+   "slug": "comms",
+   "bytes": 23188,
+   "how": "page"
+  },
+  {
+   "slug": "flagship",
+   "bytes": 24084,
+   "how": "page"
+  },
+  {
+   "slug": "moe-ep-visualizer",
+   "bytes": 53510,
+   "how": "repo"
+  },
+  {
+   "slug": "propforge-3d",
+   "bytes": 79001,
+   "how": "repo"
+  },
+  {
+   "slug": "loot-curve-lab",
+   "bytes": 31118,
+   "how": "repo"
+  },
+  {
+   "slug": "pagegrid",
+   "bytes": 37224,
+   "how": "repo"
+  },
+  {
+   "slug": "jamkit",
+   "bytes": 39822,
+   "how": "repo"
+  },
+  {
+   "slug": "readme-og-forge",
+   "bytes": 35078,
+   "how": "repo"
+  },
+  {
+   "slug": "release-thread",
+   "bytes": 35481,
+   "how": "repo"
+  },
+  {
+   "slug": "paper-promo-kit",
+   "bytes": 56201,
+   "how": "repo"
+  },
+  {
+   "slug": "snippet-commons",
+   "bytes": 31831,
+   "how": "repo"
+  },
+  {
+   "slug": "agent-org-explorer",
+   "bytes": 97236,
+   "how": "repo"
+  },
+  {
+   "slug": "mailbox-cast",
+   "bytes": 57549,
+   "how": "repo"
+  },
+  {
+   "slug": "care-visit-notes",
+   "bytes": 30088,
+   "how": "repo"
+  },
+  {
+   "slug": "daily-scrum-timer",
+   "bytes": 83481,
+   "how": "repo"
+  },
+  {
+   "slug": "shotcraft-atlas",
+   "bytes": 29688,
+   "how": "repo"
+  },
+  {
+   "slug": "mdmotion",
+   "bytes": 59076,
+   "how": "repo"
+  },
+  {
+   "slug": "lectureclip",
+   "bytes": 51637,
+   "how": "repo"
+  },
+  {
+   "slug": "cineprompt-studio",
+   "bytes": 274570,
+   "how": "repo"
+  },
+  {
+   "slug": "daily-english-lab",
+   "bytes": 279467,
+   "how": "repo"
+  },
+  {
+   "slug": "gate-vs-data",
+   "bytes": 2077,
+   "how": "page"
+  },
+  {
+   "slug": "quant-ladder-cards",
+   "bytes": 34165,
+   "how": "repo"
+  },
+  {
+   "slug": "embedding-model-compass",
+   "bytes": 79307,
+   "how": "repo"
+  }
+ ]
+}

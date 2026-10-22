@@ -1496,6 +1496,16 @@
         "#Next.js",
         "#TypeScript"
       ]
+    },
+    "PTQ 캘리브레이션은 언제 돕고 언제 망치나 — 임베더 양자화의 dose 붕괴와 검증 게이트": {
+      "t": "When PTQ Calibration Helps or Hurts: Dose-Driven Collapse and a Validation Gate for Quantized Embedders",
+      "e": "Measures, over three embedders and 161 runs, how the same procedure of training the quantizer on retrieval labels swings between gains and collapse when a text embedder is quantized to 4 bits. The deciding axis is the dose of the update (how far the quantized model moves from its starting point); on one model the same learning-rate grid ranged from +1.5 to −71.5 points. Calibration is therefore treated as an optional intervention, accepted only when a paired confidence interval on label-free validation queries clears the uncalibrated baseline. Across 6 slates and 30 decisions the preregistered rule caught every collapse but missed 3 of 11 gains, and that safety-versus-opportunity trade-off is reported as is. Two follow-up methods were falsified by the preregistered gate and kept as negative results.",
+      "g": [
+        "#PTQ",
+        "#EmbeddingQuantization",
+        "#SelectiveCalibration",
+        "#NegativeResult"
+      ]
     }
   },
   "fams": {

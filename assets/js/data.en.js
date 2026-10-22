@@ -105,14 +105,19 @@ export const work = [
       "I split the roles into an inference platform, a training and fine-tuning platform, and an agent " +
       "automation platform. GPU scheduling and multi-tenancy sit on Kubernetes, and GitOps pins deployment.",
     result:
-      "I designed the roadmap and architecture for all three and stay involved through implementation. " +
-      "Nothing has to be translated between the plan and the code.",
+      "I designed the roadmap and architecture for all three, and I still implement model training and serving configuration in code myself.",
+    metrics: [
+      { k: "Team", v: "Leads the 7-person AI platform team" },
+      { k: "Public models", v: "123 on Hugging Face (2026-10-23)" },
+      { k: "Papers", v: "8 on arXiv (Sep–Oct 2026)" },
+      { k: "Open source", v: "vLLM RFC #62145 · PR #62272" }
+    ],
     stack: ["Kubernetes", "vLLM", "Kueue", "ArgoCD", "Go", "React"],
     tags: ["Platform", "Infrastructure", "Leadership"],
     featured: true
   },
   {
-    id: "thaki-blog",
+    id: "thaki-blog", late: true,
     era: "2024 — present",
     org: "ThakiCloud",
     title: "Tech blog operation and a multilingual publishing pipeline",
@@ -139,7 +144,7 @@ export const work = [
     featured: true
   },
   {
-    id: "music-gen-bench",
+    id: "music-gen-bench", fold: true,
     era: "2026",
     org: "ThakiCloud",
     title: "A music model from ingest to serving: 12.7x from the execution stack alone",
@@ -165,7 +170,7 @@ export const work = [
     featured: true
   },
   {
-    id: "hanji",
+    id: "hanji", fold: true,
     era: "2026",
     org: "Personal project · Open source",
     title: "hanji, a document converter that never uploads your files",
@@ -241,7 +246,7 @@ export const work = [
     featured: true
   },
   {
-    id: "toss-tosst",
+    id: "toss-tosst", fold: true,
     era: "2023",
     org: "Toss",
     title: "Tosst, a graphics generation tool for designers",
@@ -263,7 +268,7 @@ export const work = [
     featured: true
   },
   {
-    id: "toss-uigen",
+    id: "toss-uigen", fold: true,
     era: "2023",
     org: "Toss",
     title: "UI code generator and RAG search",
@@ -334,7 +339,7 @@ export const work = [
     featured: true
   },
   {
-    id: "samsung-vran",
+    id: "samsung-vran", fold: true,
     era: "2019 — 2020",
     org: "Samsung Electronics Networks",
     title: "5G vRAN GPU automation and statistical analysis",
@@ -585,35 +590,71 @@ export const reels = [
   { n: "00", slug: "00-ainative", cat: "AI native · Jarvis", palette: "amber", ready: true, dur: "0:50",
     lead: true,
     hook: "It starts with speech and ends with speech.",
-    blurb: "It starts with speech and ends with speech. One assistant picks from 1,930 skills. This is already running on this laptop." },
+    blurb: "It starts with speech and ends with speech. One assistant picks from more than 1,500 skills. This is already running on this laptop." },
   { n: "01", slug: "01-comms", cat: "Communications, end to end", palette: "cyan", ready: true, dur: "0:52",
     blurb: "Signal fingerprinting generalized to radio, with transmitter, channel and receiver split apart to run on a single ordinary server." },
   { n: "02", slug: "02-recsys", cat: "Recommender systems", palette: "amber", ready: true, dur: "1:00",
     blurb: "Moved onto the problems companies actually want solved: coupon budgets, delivery volume, offer ranking." },
   { n: "03", slug: "03-agent", cat: "Agent platform", palette: "violet", ready: true, dur: "0:53",
-    blurb: "One assistant operating 2,000 skills. Routing, loops and verification are owned by code." },
-  { n: "04", slug: "04-nphard", cat: "NP-hard optimization", palette: "emerald", ready: true, dur: "0:43",
+    blurb: "One assistant operating more than 1,500 skills. Routing, loops and verification are owned by code." },
+  { n: "04", slug: "04-nphard", fold: true, cat: "NP-hard optimization", palette: "emerald", ready: true, dur: "0:43",
     blurb: "Assignment problems deep learning handles badly: shift rosters, contact center staffing, league schedules." },
   { n: "05", slug: "05-quant", cat: "LLM quantization", palette: "indigo", ready: true, dur: "0:48",
     blurb: "The same model, cheaper to run. Only the ones verified through serving are counted." },
   { n: "06", slug: "06-distill", cat: "Small model distillation", palette: "teal", ready: true, dur: "0:31",
     blurb: "Repetitive workers move to a small model, and the large one is kept for the places that need judgment." },
   { n: "07", slug: "07-acoustic", cat: "Acoustics", palette: "lime", ready: true, dur: "0:40",
-    blurb: "From recognizing 3.6 million songs in real time to predictive maintenance. What sound can do." },
+    blurb: "From recognizing 3 million songs in real time to predictive maintenance. What sound can do." },
   { n: "08", slug: "08-vision", cat: "Vision", palette: "crimson", ready: true, dur: "0:55",
-    blurb: "Object search across 7.3 million images, and optical channels. Moving data where there is no network." },
+    blurb: "Object search across 7 million images, and optical channels. Moving data where there is no network." },
   { n: "09", slug: "09-aiplatform", cat: "AI Platform · Inference · Training · Agents", palette: "azure", ready: true, dur: "1:13",
     blurb: "The current work. Setting product direction and base architecture, and personally handling agent builder integration and model quantization." },
-  { n: "10", slug: "10-mediagen", cat: "Video · image generation", palette: "violet", ready: true, dur: "0:33",
+  { n: "10", slug: "10-mediagen", fold: true, cat: "Video · image generation", palette: "violet", ready: true, dur: "0:33",
     blurb: "Assets produced repeatedly without hands. These reels came out of that pipeline." },
-  { n: "11", slug: "11-marketing", cat: "Marketing automation", palette: "amber", ready: true, dur: "0:28",
+  { n: "11", slug: "11-marketing", fold: true, cat: "Marketing automation", palette: "amber", ready: true, dur: "0:28",
     blurb: "Unattended tech blog operation and competitor intel, automated through to publication." },
-  { n: "12", slug: "12-storage", cat: "Storage durability", palette: "teal", ready: true, dur: "0:34",
+  { n: "12", slug: "12-storage", fold: true, cat: "Storage durability", palette: "teal", ready: true, dur: "0:34",
     blurb: "Only what was counted after injecting real faults. Vendor claims verified by measurement." },
-  { n: "13", slug: "13-product", cat: "Domain products", palette: "emerald", ready: true, dur: "0:29",
+  { n: "13", slug: "13-product", fold: true, cat: "Domain products", palette: "emerald", ready: true, dur: "0:29",
     blurb: "Legal, education, healthcare, finance. Built local-first where regulation applies." },
-  { n: "14", slug: "14-devtool", cat: "Developer tooling", palette: "azure", ready: true, dur: "0:27",
+  { n: "14", slug: "14-devtool", fold: true, cat: "Developer tooling", palette: "azure", ready: true, dur: "0:27",
     blurb: "The floor that makes everything else fast. Templates, checkers, documentation, authoring tools." },
-  { n: "15", slug: "15-career", cat: "Career archive", palette: "crimson", ready: true, dur: "0:53",
+  { n: "15", slug: "15-career", fold: true, cat: "Career archive", palette: "crimson", ready: true, dur: "0:53",
     blurb: "From founding 2i back through Toss, Samsung Electronics and Daum. Twenty years of screens moving again." }
 ];
+
+/* Now — output of the last two months. Figures measured 2026-10-23 (arXiv API, Hugging Face API). */
+export const now = {
+  eyebrow: "Now · Sep–Oct 2026",
+  h2: "What I am building now",
+  lede: "I build models on top of the platform, publish them as papers, and put them to work as agents. Here is what the last two months produced.",
+  papersTitle: "8 arXiv papers",
+  papersNote: "Submitted Sep–Oct 2026 · 4 single-author, 4 with ThakiCloud co-authors · dates are arXiv v1 submission (IDs follow the listing month)",
+  papersMore: "Show the other 6",
+  papers: [
+    { id: "2610.27397", date: "10.19", t: "When PTQ Calibration Helps or Hurts", d: "Measures where calibration data collapses a quantized embedder, and gates around it." },
+    { id: "2610.19343", date: "10.14", t: "Counterfactual Gate-Support Decomposition", d: "Splits a data filter's effect into selection and redistribution." },
+    { id: "2610.17643", date: "10.13", lead: true, r: "On a 300-item benchmark with hidden answers, reasoning raises action accuracy by 17.3 points", t: "When Should Enterprise Policy Decisions Be Learned, and When Should They Be Reasoned?", d: "An empirical rule for learning versus reasoning enterprise policy decisions." },
+    { id: "2610.09227", date: "10.06", t: "Quantize by Drift", d: "Label-free mixed-precision post-training quantization for text embedders." },
+    { id: "2610.00170", date: "09.16", lead: true, r: "Within 3 MiB and 20 ms p95: 75.0% mid-category top-5 on real product names (18.4% permutation baseline)", t: "On-Device Commercial Intent Retrieval in 3 MiB", d: "A 3 MiB on-device intent retrieval system under size, latency and privacy limits." },
+    { id: "2610.00164", date: "09.14", t: "Metric-Construction Coupling Inflates Synthetic Dialect Recovery", d: "Shows how metric design inflates synthetic dialect recovery scores." },
+    { id: "2609.16391", date: "09.14", t: "Where Post-Training Quantization Breaks Text Embedders", d: "A measured map of where PTQ breaks four embedder families." },
+    { id: "2609.11291", date: "09.10", t: "Off-Target Effects of Response-Style Alignment in a Korean 27B LM", d: "Measures the side effects of style alignment on a Korean 27B model." }
+  ],
+  modelsTitle: "123 public models on Hugging Face",
+  modelsNote: "As of 2026-10-23 · domain models I trained for conversational agents",
+  modelsLink: { label: "See the ThakiCloud org", url: "https://huggingface.co/ThakiCloud" },
+  models: [
+    { name: "Human-KO chatbot family", tag: "27B · Korean dialogue", d: "Enterprise support, small-merchant front desk, finance, safety and five regional dialects. Each learns when to answer, ask back, call a tool or hand off to a human.", url: "https://huggingface.co/ThakiCloud/Qwen3.8-27B-Human-KO-MerchantDesk-v0.1" },
+    { name: "RAG-Gate", tag: "4B · 8B · 9B · 27B", d: "Sits after retrieval and before generation and decides in one token: answer, retrieve again, or stop.", url: "https://huggingface.co/ThakiCloud/RAG-Gate-9B" },
+    { name: "FactGuard · ChainCheck-Judge", tag: "4B – 27B", d: "A claim–evidence verifier, and a RAG judge that scores whether the reasoning chain is intact.", url: "https://huggingface.co/ThakiCloud/ChainCheck-Judge-Qwen3.8-27B" },
+    { name: "PolicyGate · Decision", tag: "2B · 9B", d: "Decision models that read a Korean policy and facts and pick the agent's next action. The design is proposed to vLLM as RFC #62145 and PR #62272.", url: "https://huggingface.co/ThakiCloud/Thaki-Decision-2B-v0.2" },
+    { name: "SKILLRET", tag: "22M – 8B", d: "Embedders and a reranker that find the right agent skill for a request, plus quantized Edge builds for devices.", url: "https://huggingface.co/ThakiCloud/SKILLRET-Embedding-0.6B" },
+    { name: "Serving-grade quantized builds", tag: "NVFP4 · W4A16", d: "Qwen3.8-27B and Qwen3-Coder-30B shrunk with NVFP4, GPTQ and AWQ, verified through serving with DFlash speculative decoding.", url: "https://huggingface.co/ThakiCloud/Qwen3.8-27B-NVFP4-GPTQ-txt" }
+  ],
+  foldReels: "Show 7 more reels",
+  foldWork: "Show earlier work",
+  proof: "8 arXiv papers · 123 public models on Hugging Face · vLLM RFC and PR",
+  play: "Play video",
+  subs: "English subtitles"
+};

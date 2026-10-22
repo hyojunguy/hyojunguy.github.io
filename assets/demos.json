@@ -17,7 +17,9 @@
    "Constraint optimization",
    "CP-SAT",
    "Labor rules"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 50
  },
  {
   "slug": "20-contact-staffing",
@@ -35,7 +37,9 @@
   "tech_en": [
    "Queueing",
    "Shift optimization"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 49
  },
  {
   "slug": "21-league-fixture",
@@ -53,7 +57,9 @@
   "tech_en": [
    "Combinatorial optimization",
    "Round robin"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 42
  },
  {
   "slug": "22-room-assign",
@@ -71,7 +77,9 @@
   "tech_en": [
    "Local search",
    "Theoretical bound"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 48
  },
  {
   "slug": "25-crew-pairing",
@@ -89,7 +97,9 @@
   "tech_en": [
    "Set partitioning",
    "CP-SAT"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 52
  },
  {
   "slug": "26-timetable",
@@ -107,7 +117,9 @@
   "tech_en": [
    "Constraint optimization",
    "Scheduling"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 49
  },
  {
   "slug": "live-dispatch",
@@ -125,7 +137,9 @@
   "tech_en": [
    "Real-time re-optimization",
    "Routing"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 24
  },
  {
   "slug": "27-axis-coverage",
@@ -143,7 +157,9 @@
   "tech_en": [
    "Combinatorial coverage",
    "Fault injection"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 20
  },
  {
   "slug": "llm-selfhost-calculator",
@@ -164,7 +180,9 @@
    "VRAM sizing",
    "TCO",
    "vLLM"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 305
  },
  {
   "slug": "finetune-method-picker",
@@ -183,7 +201,9 @@
   "tech_en": [
    "LoRA · QLoRA",
    "Memory sizing"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 94
  },
  {
   "slug": "agent-cost-sim",
@@ -202,7 +222,9 @@
   "tech_en": [
    "Model routing",
    "Cost model"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 76
  },
  {
   "slug": "voice-latency-budget",
@@ -221,7 +243,9 @@
   "tech_en": [
    "ASR · TTS",
    "Latency budget"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 147
  },
  {
   "slug": "15-edge-vlm-quant",
@@ -239,7 +263,9 @@
   "tech_en": [
    "Quantization",
    "Concurrency"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 31
  },
  {
   "slug": "11-agent-orchestrator",
@@ -257,7 +283,9 @@
   "tech_en": [
    "Tool orchestration",
    "Approval gate"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 31
  },
  {
   "slug": "decision-os",
@@ -275,7 +303,9 @@
   "tech_en": [
    "Multi-objective",
    "Trade-off"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 59
  },
  {
   "slug": "harness-quality-checker",
@@ -294,7 +324,9 @@
   "tech_en": [
    "Static analysis",
    "5-axis rubric"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 62
  },
  {
   "slug": "skill-quality-checker",
@@ -313,7 +345,9 @@
   "tech_en": [
    "Linter",
    "EN · KO"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 60
  },
  {
   "slug": "agent-webtool-template",
@@ -334,7 +368,9 @@
    "Zero deps",
    "CI",
    "Template"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 16
  },
  {
   "slug": "03-vision-defect",
@@ -352,7 +388,9 @@
   "tech_en": [
    "Computer vision",
    "Threshold tuning"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 19
  },
  {
   "slug": "06-sigprint-rf",
@@ -370,7 +408,9 @@
   "tech_en": [
    "Signal processing",
    "Fingerprinting"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 15
  },
  {
   "slug": "13-medimg-loop",
@@ -388,7 +428,9 @@
   "tech_en": [
    "Closed loop",
    "Human review"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 285
  },
  {
   "slug": "30-acoustic-count",
@@ -406,7 +448,9 @@
   "tech_en": [
    "Acoustic counting",
    "Site calibration"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 33
  },
  {
   "slug": "31-acoustic-link",
@@ -424,7 +468,9 @@
   "tech_en": [
    "Near-ultrasound",
    "M-FSK"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 29
  },
  {
   "slug": "23-airgap-diode",
@@ -442,7 +488,9 @@
   "tech_en": [
    "LT fountain code",
    "One-way transfer"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 22
  },
  {
   "slug": "01-data-dashboard",
@@ -460,7 +508,9 @@
   "tech_en": [
    "Aggregation",
    "Metric definition"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 20
  },
  {
   "slug": "04-demand-forecast",
@@ -478,7 +528,9 @@
   "tech_en": [
    "Time series",
    "Inventory policy"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 15
  },
  {
   "slug": "08-sales-signal",
@@ -496,7 +548,9 @@
   "tech_en": [
    "Scoring",
    "Signal fusion"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 16
  },
  {
   "slug": "28-popularity-gate",
@@ -514,7 +568,9 @@
   "tech_en": [
    "Baseline design",
    "Recall@K"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 30
  },
  {
   "slug": "29-geo-semantic-id",
@@ -532,7 +588,9 @@
   "tech_en": [
    "RQ-VAE",
    "POI"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 46
  },
  {
   "slug": "02-doc-automation",
@@ -550,7 +608,9 @@
   "tech_en": [
    "Document parsing",
    "Exception routing"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 18
  },
  {
   "slug": "05-support-chatbot",
@@ -568,7 +628,9 @@
   "tech_en": [
    "Intent classification",
    "Escalation"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 17
  },
  {
   "slug": "07-knowledge-rag",
@@ -586,7 +648,9 @@
   "tech_en": [
    "RAG",
    "Grounded citation"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 17
  },
  {
   "slug": "daily-paper-digest",
@@ -605,7 +669,9 @@
   "tech_en": [
    "Summarization pipeline",
    "Local first"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 15
  },
  {
   "slug": "16-storage-durability",
@@ -623,7 +689,9 @@
   "tech_en": [
    "Durability model",
    "Fault injection"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 44
  },
  {
   "slug": "17-storage-proofkit",
@@ -641,7 +709,9 @@
   "tech_en": [
    "Coverage mapping",
    "Harness"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 41
  },
  {
   "slug": "18-storage-cost-model",
@@ -659,7 +729,9 @@
   "tech_en": [
    "TCO",
    "Tiering policy"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 66
  },
  {
   "slug": "09-promo-video",
@@ -677,7 +749,9 @@
   "tech_en": [
    "Asset generation",
    "Pipeline"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 12
  },
  {
   "slug": "10-web-marketing",
@@ -695,7 +769,9 @@
   "tech_en": [
    "SEO audit",
    "Prioritization"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 17
  },
  {
   "slug": "12-cad-blockout",
@@ -713,7 +789,9 @@
   "tech_en": [
    "Generative design",
    "Closed loop"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 85
  },
  {
   "slug": "14-hospital-ops",
@@ -731,7 +809,9 @@
   "tech_en": [
    "Operations simulation",
    "Bottleneck shift"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 162
  },
  {
   "slug": "cinematic-web-forge",
@@ -752,7 +832,9 @@
    "Motion",
    "Template",
    "TypeScript"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 277
  },
  {
   "slug": "family-trip-planner",
@@ -771,7 +853,9 @@
   "tech_en": [
    "Map routing",
    "Feasibility"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 364
  },
  {
   "slug": "nunchi-map-landing",
@@ -790,7 +874,9 @@
   "tech_en": [
    "Demand validation",
    "Landing"
-  ]
+  ],
+  "tier": "etc",
+  "code_kb": 16
  },
  {
   "slug": "motion-gfx-bench",
@@ -811,7 +897,9 @@
    "Wan2.2 A14B",
    "LTX-2.3",
    "6×B200"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 664
  },
  {
   "slug": "ref2va-lora",
@@ -832,7 +920,9 @@
    "Wan2.2 A14B LoRA",
    "ArcFace/CLIP-T gates",
    "B200"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 664
  },
  {
   "slug": "hanji-download",
@@ -855,7 +945,9 @@
    "Tauri",
    "WASM",
    "On-device"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 249
  },
  {
   "slug": "gichul-seoan",
@@ -879,7 +971,9 @@
   ],
   "repo": "https://github.com/hyojunguy/korean-history-exam-lab",
   "note": "저작권 있는 기출 원문이 번들에 실려 있어 배포판을 공개하지 않습니다",
-  "note_en": "The bundle carries copyrighted exam text, so the build is not distributed"
+  "note_en": "The bundle carries copyrighted exam text, so the build is not distributed",
+  "tier": "main",
+  "code_kb": 344
  },
  {
   "slug": "gamrisa-seoan",
@@ -905,7 +999,9 @@
   ],
   "repo": "https://github.com/hyojunguy/is-auditor-exam-lab",
   "note": "저작권 있는 기출 원문이 번들에 실려 있어 배포판을 공개하지 않습니다",
-  "note_en": "The bundle carries copyrighted exam text, so the build is not distributed"
+  "note_en": "The bundle carries copyrighted exam text, so the build is not distributed",
+  "tier": "main",
+  "code_kb": 820
  },
  {
   "slug": "mft-lens",
@@ -929,7 +1025,9 @@
   ],
   "repo": "https://github.com/hyojunguy/mft-lens",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 45
  },
  {
   "slug": "model-arch-lens",
@@ -953,7 +1051,9 @@
   ],
   "repo": "https://github.com/hyojunguy/model-arch-lens",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 42
  },
  {
   "slug": "srt-sketch-cast",
@@ -977,7 +1077,9 @@
   ],
   "repo": "https://github.com/hyojunguy/srt-sketch-cast",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 42
  },
  {
   "slug": "pronounce-forge",
@@ -1001,7 +1103,9 @@
   ],
   "repo": "https://github.com/hyojunguy/pronounce-forge",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 47
  },
  {
   "slug": "algorithms-polyglot",
@@ -1024,7 +1128,9 @@
    "6 languages",
    "Cross-validation",
    "232 golden vectors"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 1965
  },
  {
   "slug": "rooms",
@@ -1053,7 +1159,9 @@
   "enter": {
    "click": "#room-tabs button",
    "wait": 6000
-  }
+  },
+  "tier": "main",
+  "code_kb": 801
  },
  {
   "slug": "listening-room",
@@ -1080,7 +1188,9 @@
   "enter": {
    "click": "#begin",
    "wait": 5200
-  }
+  },
+  "tier": "main",
+  "code_kb": 91
  },
  {
   "slug": "zine-poster",
@@ -1101,7 +1211,9 @@
    "gpt-image-2",
    "zine poster system",
    "WebP"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 664
  },
  {
   "slug": "music3",
@@ -1126,7 +1238,9 @@
    "NVIDIA H200 · B200",
    "numpy DSP",
    "PIL + ffmpeg"
-  ]
+  ],
+  "tier": "main",
+  "code_kb": 664
  },
  {
   "slug": "comms",
@@ -1150,7 +1264,10 @@
    "LightGBM",
    "Synthetic RF bench",
    "Zero dependencies"
-  ]
+  ],
+  "tier": "main",
+  "tier_pin": "main",
+  "code_kb": 23
  },
  {
   "slug": "flagship",
@@ -1176,7 +1293,10 @@
    "Local LLM",
    "In-house GPU measurement",
    "WebGL2 · zero deps"
-  ]
+  ],
+  "tier": "main",
+  "tier_pin": "main",
+  "code_kb": 24
  },
  {
   "slug": "moe-ep-visualizer",
@@ -1200,7 +1320,9 @@
   ],
   "repo": "https://github.com/hyojunguy/moe-ep-visualizer",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 52
  },
  {
   "slug": "propforge-3d",
@@ -1224,7 +1346,9 @@
   ],
   "repo": "https://github.com/hyojunguy/propforge-3d",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 77
  },
  {
   "slug": "loot-curve-lab",
@@ -1248,7 +1372,9 @@
   ],
   "repo": "https://github.com/hyojunguy/loot-curve-lab",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "etc",
+  "code_kb": 30
  },
  {
   "slug": "pagegrid",
@@ -1272,7 +1398,9 @@
   ],
   "repo": "https://github.com/hyojunguy/pagegrid",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 36
  },
  {
   "slug": "jamkit",
@@ -1296,7 +1424,9 @@
   ],
   "repo": "https://github.com/hyojunguy/jamkit",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 39
  },
  {
   "slug": "readme-og-forge",
@@ -1320,7 +1450,9 @@
   ],
   "repo": "https://github.com/hyojunguy/readme-og-forge",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "etc",
+  "code_kb": 34
  },
  {
   "slug": "release-thread",
@@ -1344,7 +1476,9 @@
   ],
   "repo": "https://github.com/hyojunguy/release-thread",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 35
  },
  {
   "slug": "paper-promo-kit",
@@ -1368,7 +1502,9 @@
   ],
   "repo": "https://github.com/hyojunguy/paper-promo-kit",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 55
  },
  {
   "slug": "snippet-commons",
@@ -1392,7 +1528,9 @@
   ],
   "repo": "https://github.com/hyojunguy/snippet-commons",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "etc",
+  "code_kb": 31
  },
  {
   "slug": "agent-org-explorer",
@@ -1416,7 +1554,9 @@
   ],
   "repo": "https://github.com/hyojunguy/agent-org-explorer",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 95
  },
  {
   "slug": "mailbox-cast",
@@ -1440,7 +1580,9 @@
   ],
   "repo": "https://github.com/hyojunguy/mailbox-cast",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 56
  },
  {
   "slug": "care-visit-notes",
@@ -1464,7 +1606,9 @@
   ],
   "repo": "https://github.com/hyojunguy/care-visit-notes",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "etc",
+  "code_kb": 29
  },
  {
   "slug": "daily-scrum-timer",
@@ -1488,7 +1632,9 @@
   ],
   "repo": "https://github.com/hyojunguy/daily-scrum-timer",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 82
  },
  {
   "slug": "shotcraft-atlas",
@@ -1512,7 +1658,9 @@
   ],
   "repo": "https://github.com/hyojunguy/shotcraft-atlas",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "etc",
+  "code_kb": 29
  },
  {
   "slug": "mdmotion",
@@ -1536,7 +1684,9 @@
   ],
   "repo": "https://github.com/hyojunguy/mdmotion",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 58
  },
  {
   "slug": "lectureclip",
@@ -1560,7 +1710,9 @@
   ],
   "repo": "https://github.com/hyojunguy/lectureclip",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 50
  },
  {
   "slug": "cineprompt-studio",
@@ -1584,7 +1736,9 @@
   ],
   "repo": "https://github.com/hyojunguy/cineprompt-studio",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 268
  },
  {
   "slug": "daily-english-lab",
@@ -1608,7 +1762,9 @@
   ],
   "repo": "https://github.com/hyojunguy/daily-english-lab",
   "note": "소스를 공개하지 않아 화면만 싣습니다",
-  "note_en": "The source stays private, so only the screens are shown"
+  "note_en": "The source stays private, so only the screens are shown",
+  "tier": "main",
+  "code_kb": 273
  },
  {
   "slug": "gate-vs-data",
@@ -1625,7 +1781,9 @@
   "title_en": "Filtering the data did not make the student better",
   "blurb_en": "704 real cells: gated vs ungated training data across 5 seeds, graded by actual SQLite execution.",
   "url": "https://hyojunguy.github.io/demos/gate-vs-data/",
-  "repo": null
+  "repo": null,
+  "tier": "etc",
+  "code_kb": 2
  },
  {
   "slug": "quant-ladder-cards",
@@ -1645,26 +1803,30 @@
    "Canvas render",
    "Quantization comparison"
   ],
-  "repo": "https://github.com/hyojunguy/quant-ladder-cards"
+  "repo": "https://github.com/hyojunguy/quant-ladder-cards",
+  "tier": "etc",
+  "code_kb": 33
  },
  {
   "slug": "embedding-model-compass",
   "group": "serve",
   "src": "private",
   "title": "임베딩 모델 나침반",
-  "blurb": "RAG용 검색 임베딩 모델을 벤치마크 점수·파라미터 크기·라이선스·언어 지원으로 비교하는 중립 대시보드다. 언어·라이선스·GPU·우선순위 네 가지만 고르면 후보를 좁혀 추천한다. 수집·집계 로직은 전부 공개해 누구나 검증할 수 있다.",
+  "blurb": "RAG용 검색 임베딩 모델을 벤치마크 점수·파라미터 크기·라이선스·언어 지원으로 비교하는 중립 대시보드입니다. 언어·라이선스·GPU·우선순위 네 가지만 고르면 후보를 좁혀 추천합니다. 점수는 매일 공개 리더보드에서 다시 모읍니다.",
   "tech": [
    "정적 사이트",
    "일일 갱신",
    "MTEB"
   ],
   "title_en": "Embedding Model Compass",
-  "blurb_en": "A neutral dashboard comparing retrieval embedding models for RAG by benchmark score, parameter size, license, and language support. Pick language, license, GPU budget, and priority and it narrows the field — all collection and aggregation logic is open to verify.",
+  "blurb_en": "A neutral dashboard comparing retrieval embedding models for RAG by benchmark score, parameter size, license, and language support. Pick language, license, GPU budget, and priority and it narrows the field. Scores are re-collected from public leaderboards every day.",
   "tech_en": [
    "Static site",
    "Daily refresh",
    "MTEB"
   ],
-  "repo": "https://github.com/hyojunguy/embedding-model-compass"
+  "repo": "https://github.com/hyojunguy/embedding-model-compass",
+  "tier": "main",
+  "code_kb": 77
  }
 ]
