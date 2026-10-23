@@ -26,7 +26,7 @@ export const profile = {
 
 export const stats = [
   { value: "19", unit: "yrs", label: "Building since 2007, no gaps" },
-  { value: "1,328", unit: "posts", label: "Published across a Korean and English tech blog" },
+  { value: "1,704", unit: "posts", label: "Published across a Korean and English tech blog" },
   { value: "174", unit: "repos", label: "Built and maintained personally" },
   { value: "42", unit: "systems", label: "Finished builds with measured results" }
 ];
@@ -108,7 +108,7 @@ export const work = [
       "I designed the roadmap and architecture for all three, and I still implement model training and serving configuration in code myself.",
     metrics: [
       { k: "Team", v: "Leads the 7-person AI platform team" },
-      { k: "Public models", v: "123 on Hugging Face (2026-10-23)" },
+      { k: "Public models", v: "124 on Hugging Face (2026-10-23)" },
       { k: "Papers", v: "8 on arXiv (Sep–Oct 2026)" },
       { k: "Open source", v: "vLLM RFC #62145 · PR #62272" }
     ],
@@ -122,7 +122,7 @@ export const work = [
     org: "ThakiCloud",
     title: "Tech blog operation and a multilingual publishing pipeline",
     summary:
-      "I launched and run tech blogs in Korean and English. 2,260 posts written so far, 1,328 published.",
+      "I launched and run tech blogs in Korean and English. 2,636 posts written so far, 1,704 published.",
     problem:
       "Platform products sell on technical trust. Written entirely by hand, a technical blog tops out at one or " +
       "two posts a week, so neither search traffic nor brand ever compounds.",
@@ -131,10 +131,10 @@ export const work = [
       "pipeline. Content is split across 11 categories such as LLMOps, agent operations, research reviews and " +
       "tutorials, with quality gates enforced in code rather than by reminders.",
     result:
-      "2,260 posts written since May 2024, 1,328 currently published: 664 in Korean and 664 in English. " +
+      "2,636 posts written since May 2024, 1,704 currently published: 852 in Korean and 852 in English. " +
       "A URL ratchet in CI keeps published addresses alive, and both languages are held to the same quality bar.",
     metrics: [
-      { k: "Written · published", v: "2,260 · 1,328 live" },
+      { k: "Written · published", v: "2,636 · 1,704 live" },
       { k: "Languages", v: "Korean · English" },
       { k: "Categories", v: "11" }
     ],
@@ -641,7 +641,7 @@ export const now = {
     { id: "2609.16391", date: "09.14", t: "Where Post-Training Quantization Breaks Text Embedders", d: "A measured map of where PTQ breaks four embedder families." },
     { id: "2609.11291", date: "09.10", t: "Off-Target Effects of Response-Style Alignment in a Korean 27B LM", d: "Measures the side effects of style alignment on a Korean 27B model." }
   ],
-  modelsTitle: "123 public models on Hugging Face",
+  modelsTitle: "124 public models on Hugging Face",
   modelsNote: "As of 2026-10-23 · domain models I trained for conversational agents",
   modelsLink: { label: "See the ThakiCloud org", url: "https://huggingface.co/ThakiCloud" },
   models: [
@@ -654,7 +654,7 @@ export const now = {
   ],
   foldReels: "Show 7 more reels",
   foldWork: "Show earlier work",
-  proof: "8 arXiv papers · 123 public models on Hugging Face · vLLM RFC and PR",
+  proof: "8 arXiv papers · 124 public models on Hugging Face · vLLM RFC and PR",
   play: "Play video",
   subs: "English subtitles"
 };

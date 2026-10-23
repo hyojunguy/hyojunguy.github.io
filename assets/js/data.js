@@ -25,7 +25,7 @@ export const profile = {
 
 export const stats = [
   { value: "19", unit: "년", label: "2007년부터 공백 없이" },
-  { value: "1,328", unit: "편", label: "공개 운영 중인 한국어 · 영어 기술 블로그" },
+  { value: "1,704", unit: "편", label: "공개 운영 중인 한국어 · 영어 기술 블로그" },
   { value: "174", unit: "개", label: "직접 만들어 굴리는 저장소" },
   { value: "42", unit: "건", label: "측정값이 붙은 완성 구현" }
 ];
@@ -108,7 +108,7 @@ export const work = [
       "세 제품의 로드맵과 아키텍처를 설계하고, 모델 학습과 서빙 설정은 지금도 직접 코드로 구현합니다.",
     metrics: [
       { k: "팀", v: "AI 플랫폼 팀 7명 리드" },
-      { k: "공개 모델", v: "Hugging Face 123종 (2026-10-23)" },
+      { k: "공개 모델", v: "Hugging Face 124종 (2026-10-23)" },
       { k: "논문", v: "arXiv 8편 (2026년 9~10월)" },
       { k: "오픈소스", v: "vLLM RFC #62145 · PR #62272" }
     ],
@@ -121,7 +121,7 @@ export const work = [
     era: "2024 — 현재",
     org: "ThakiCloud",
     title: "기술 블로그 운영과 다국어 발행 파이프라인",
-    summary: "한국어와 영어 기술 블로그를 세우고 직접 운영합니다. 지금까지 2,260편을 쓰고 1,328편을 공개했습니다.",
+    summary: "한국어와 영어 기술 블로그를 세우고 직접 운영합니다. 지금까지 2,636편을 쓰고 1,704편을 공개했습니다.",
     problem:
       "플랫폼 제품은 기술적 신뢰가 쌓여야 팔립니다. 그런데 기술 글을 사람 손으로만 쓰면 주 한두 편이 한계라 " +
       "검색 유입도 브랜드도 좀처럼 쌓이지 않습니다.",
@@ -129,10 +129,10 @@ export const work = [
       "Jekyll 기반 블로그를 세우고 초안 생성부터 사실 검증, 번역, 도식화, 배포까지 파이프라인으로 묶었습니다. " +
       "LLMOps, 에이전트 운영, 연구 리뷰, 튜토리얼 등 11개 카테고리로 나누고 품질 게이트를 코드로 강제했습니다.",
     result:
-      "2024년 5월부터 2,260편을 썼고 현재 1,328편이 공개돼 있습니다. 한국어 664편, 영어 664편입니다. " +
+      "2024년 5월부터 2,636편을 썼고 현재 1,704편이 공개돼 있습니다. 한국어 852편, 영어 852편입니다. " +
       "한 번 게시한 주소가 죽지 않도록 URL 래칫을 CI에 걸어 두 언어를 같은 품질 기준으로 유지합니다.",
     metrics: [
-      { k: "누적 작성", v: "2,260편 · 공개 1,328편" },
+      { k: "누적 작성", v: "2,636편 · 공개 1,704편" },
       { k: "언어", v: "한국어 · 영어" },
       { k: "카테고리", v: "11개" }
     ],
@@ -644,7 +644,7 @@ export const now = {
     { id: "2609.16391", date: "09.14", t: "Where Post-Training Quantization Breaks Text Embedders", d: "임베더 네 계열에서 양자화가 깨지는 지점을 지도로 그립니다." },
     { id: "2609.11291", date: "09.10", t: "Off-Target Effects of Response-Style Alignment in a Korean 27B LM", d: "한국어 27B 모델의 응답 스타일 정렬이 남기는 부작용을 잽니다." }
   ],
-  modelsTitle: "Hugging Face 공개 모델 123종",
+  modelsTitle: "Hugging Face 공개 모델 124종",
   modelsNote: "2026-10-23 기준 · 대화형 에이전트에 들어가는 모델을 분야별로 직접 학습했습니다",
   modelsLink: { label: "ThakiCloud 조직 보기", url: "https://huggingface.co/ThakiCloud" },
   models: [
@@ -657,7 +657,7 @@ export const now = {
   ],
   foldReels: "나머지 영상 7편 더 보기",
   foldWork: "이전 작업 더 보기",
-  proof: "arXiv 논문 8편 · Hugging Face 공개 모델 123종 · vLLM RFC·PR",
+  proof: "arXiv 논문 8편 · Hugging Face 공개 모델 124종 · vLLM RFC·PR",
   play: "영상 재생",
   subs: "한국어 자막"
 };
