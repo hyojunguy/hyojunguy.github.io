@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한효정 · 이력서 요청</title>
+<meta name="description" content="한효정 (Hyojung Han) 이력서는 이메일로 요청하시면 보내드립니다.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/resume.html">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/resume.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/resume.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="theme-color" content="#232a36">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1119'/%3E%3Cg stroke='%237fd8e8' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M7 10h18M7 16h18M7 22h18' opacity='.55'/%3E%3Cpath d='M16 5v22' stroke='%23c08ef0'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{--bg:#f6f4ef;--ink:#1d232d;--ink2:#4a5361;--line:#d9d4c8;--accent:#0f6d84}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--ink);
+       font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  main{width:min(560px,100%);background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px}
+  h1{font-size:22px;margin:0 0 12px;letter-spacing:-.01em}
+  p{font-size:15px;line-height:1.7;color:var(--ink2);margin:0 0 14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .btn{flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;
+       border-radius:10px;font-weight:650;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:#fff}
+  .btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .mail{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+  .lang{margin-top:18px;font-size:13px}
+  .lang a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="t">이력서는 이메일로 보내드립니다</h1>
+  <p id="b1">이력서와 경력기술서는 공개하지 않고, 요청해 주신 분께 직접 보내드립니다.</p>
+  <p id="b2">성함 · 소속 · 요청 목적을 적어 <span class="mail">hyojunguy@gmail.com</span> 으로 메일을 보내 주시면 확인 후 PDF로 회신드립니다.</p>
+  <div class="row">
+    <a class="btn btn--primary" id="req" href="mailto:hyojunguy@gmail.com">이력서 요청 메일 쓰기</a>
+    <a class="btn" id="home" href="index.html">포트폴리오로 돌아가기</a>
+  </div>
+  <p class="lang"><a id="sw" href="resume.html?lang=en">English</a></p>
+</main>
+<script>
+(() => {
+  const en = new URLSearchParams(location.search).get("lang") === "en";
+  const M = en ? {
+    lang: "en", title: "Hyojung Han · Request résumé",
+    t: "My résumé is shared by email",
+    b1: "I don't publish my résumé. I send it directly to people who ask.",
+    b2: 'Email <span class="mail">hyojunguy@gmail.com</span> with your name, company and purpose, and I will reply with the PDF.',
+    req: "Write a request email", home: "Back to portfolio", sw: "한국어", swHref: "resume.html",
+    homeHref: "index.html?lang=en",
+    subject: "Résumé request",
+    body: "Name:\nCompany / title:\nPurpose:\nPreferred language (Korean / English):\n"
+  } : {
+    lang: "ko", title: "한효정 · 이력서 요청",
+    req: "이력서 요청 메일 쓰기", home: "포트폴리오로 돌아가기", sw: "English", swHref: "resume.html?lang=en",
+    homeHref: "index.html",
+    subject: "이력서 요청",
+    body: "성함:\n소속 · 직함:\n요청 목적:\n원하는 언어 (국문 / 영문):\n"
+  };
+  if (en) {
+    document.documentElement.lang = "en"; document.title = M.title;
+    document.getElementById("t").textContent = M.t;
+    document.getElementById("b1").textContent = M.b1;
+    document.getElementById("b2").innerHTML = M.b2;
+  }
+  document.getElementById("req").textContent = M.req;
+  document.getElementById("home").textContent = M.home;
+  document.getElementById("home").href = M.homeHref;
+  const sw = document.getElementById("sw"); sw.textContent = M.sw; sw.href = M.swHref;
+  document.getElementById("req").href = "mailto:hyojunguy@gmail.com?subject=" + encodeURIComponent(M.subject) + "&body=" + encodeURIComponent(M.body);
+})();
+</script>
+</body>
+</html>
