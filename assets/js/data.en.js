@@ -576,11 +576,9 @@ export const contact = {
   ],
   resume: {
     title: "Resume",
-    note: "Read it on the web or download the PDF.",
+    note: "My résumé is not public. Request it by email and I will send the PDF.",
     items: [
-      { label: "Resume (web)", sub: "English", url: "resume.html?lang=en" },
-      { label: "Hyojung_Han_Resume_EN.pdf", sub: "English · 2 pages", url: "Hyojung_Han_Resume_EN.pdf", download: true },
-      { label: "한효정_이력서.pdf", sub: "Korean · 3 pages", url: "한효정_이력서.pdf", download: true }
+      { label: "Request résumé", sub: "Email", url: "resume.html?lang=en" }
     ]
   }
 };

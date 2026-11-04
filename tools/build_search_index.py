@@ -160,35 +160,10 @@ def portfolio_docs():
     return out
 
 
-def resume_docs():
-    try:
-        rd = node_json("assets/js/resume-data.js", "m.resume ?? m.default ?? m")
-    except Exception as exc:
-        print(f"  ⚠ resume 건너뜀: {exc}", file=sys.stderr)
-        return []
-    out = []
-    for lang in ("ko", "en"):
-        blk = rd.get(lang) if isinstance(rd, dict) else None
-        if not isinstance(blk, dict):
-            continue
-        for key, val in blk.items():
-            flat = json.dumps(val, ensure_ascii=False)
-            text = strip_tags(re.sub(r'[\[\]{}",]', " ", flat))
-            if len(text) < 20:
-                continue
-            if lang == "ko":
-                out.append(doc("resume", "resume.html?lang=ko", f"이력서 · {key}", f"Resume · {key}", text, ""))
-            else:
-                out[-1]["be"] = text[:BODY_CAP] if out else ""
-                if out:
-                    out[-1]["ce"] = compact(f"resume {key} {text}")
-    return out
-
-
 def main():
     docs, counts = [], {}
     for name, fn in (("catalog", catalog_docs), ("demo", demo_docs),
-                     ("portfolio", portfolio_docs), ("resume", resume_docs)):
+                     ("portfolio", portfolio_docs)):  # 이력서는 2026-11-04 공개면에서 내림(요청 시 메일 회신)
         try:
             got = fn()
         except Exception as exc:

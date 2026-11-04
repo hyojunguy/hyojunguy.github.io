@@ -574,11 +574,9 @@ export const contact = {
   ],
   resume: {
     title: "이력서",
-    note: "웹에서 바로 보거나 PDF로 받을 수 있습니다.",
+    note: "이력서는 공개하지 않습니다. 이메일로 요청해 주시면 PDF로 보내드립니다.",
     items: [
-      { label: "이력서 · 경력기술서", sub: "웹", url: "resume.html" },
-      { label: "한효정_이력서.pdf", sub: "국문 · 3장", url: "한효정_이력서.pdf", download: true },
-      { label: "Hyojung_Han_Resume_EN.pdf", sub: "영문 · 2장", url: "Hyojung_Han_Resume_EN.pdf", download: true }
+      { label: "이력서 요청하기", sub: "이메일", url: "resume.html" }
     ]
   }
 };
