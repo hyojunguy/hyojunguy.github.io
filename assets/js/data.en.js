@@ -552,22 +552,15 @@ export const stack = [
 export const contact = {
   title: "What I want to do next",
   body:
-    "I want to lead a company-wide AI transformation. That is a scope no single team reaches, " +
-    "so I would like to talk with someone who can discuss that authority directly.",
-  /* Written so the reader can rule themselves out. The goal is selection, not persuasion,
-     which is why the mismatch is stated before anything else. */
+    "Building on my experience in AI research and development, I want to contribute to company-wide AI transformation, beyond any single technology or product.",
+  /* An offer to work on a larger problem together, not a request for authority. Written so current colleagues can read it too; the work on this site carries the confidence. */
   stance: [
-    "If you run a small or mid-sized company and are weighing an AI transformation, I think I have " +
-      "answers worth your time. To be straightforward, though, the distance between where your company " +
-      "stands today and how I work may be wide enough that we are not a fit. A short conversation makes " +
-      "that clear quickly.",
-    "One thing holds regardless of that distance. If the goal is for your software to outclass your " +
-      "competitors', that is something I can help with readily. Rather than arranging a session to prove " +
-      "the methods, it is faster to look at what is already collected on this site. This is the answer.",
-    "I also think timing matters right now. The same decision made a year from now costs something " +
-      "different. A company-wide transformation moves organization, budget and priorities together, so a " +
-      "team-lead role has a clear ceiling. I am waiting to hear from a founder, CEO or someone with " +
-      "equivalent authority who can own that scope."
+    "Working across the whole path, from researching and building models to standing up infrastructure, running services and shipping them in real products, taught me one thing. Connecting a technology to real value for the organization and the business matters as much as building it well.",
+    "Every company has a different environment and different problems to solve. I don't believe I have the answer to every one of them. I do think the trial and error I've been through, and the technical approach I've built from it, can be of some help to a company working through its own AI transformation.",
+    "This site collects what I have thought through, tested and built. It includes the attempts that fell short alongside the ones that worked. It is also a record of which problems I care about and how I approach and solve them.",
+    "Next, I want to take on a role where I can think through technology, business and organizational direction together. AI transformation is hard to complete through one team or one person; it goes further when leadership and many teams move toward the same goal.",
+    "If you want to open up new possibilities with AI, I would be glad to talk, whatever your title or the size of your company.",
+    "<strong>In the end, what I enjoy most is researching new technology, building it myself, and seeing the moment it creates real value.</strong>"
   ],
   links: [
     { label: "hyojunguy@gmail.com", url: "mailto:hyojunguy@gmail.com", kind: "mail" },
