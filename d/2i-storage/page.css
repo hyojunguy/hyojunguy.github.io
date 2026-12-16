@@ -1,0 +1,239 @@
+/* 2i Storage: 산업 정밀 기계. 흑연 표면, 상태 LED 앰버, 강철 청색, 모노 대문자 제목.
+   지면 문법: 랙 유닛 눈금(1U 가로선), 명판(serial plate), 사양서 표. 색은 토큰, 움직임은 transform/opacity 만. */
+body.co[data-division="2i-storage"] {
+  --co-accent: oklch(80% 0.15 66);
+  --co-accent-2: oklch(79% 0.06 240);
+  --co-hue: 70;
+  --st-u: 22px;                         /* 1U 눈금 간격 */
+  --st-rule: color-mix(in oklch, var(--line) 55%, transparent);
+  --st-plate: oklch(21% 0.012 var(--co-hue));
+  --st-ok: oklch(80% 0.13 150);
+}
+
+/* ---------- 히어로: 랙 눈금 위의 명판 ---------- */
+body.co[data-division="2i-storage"] .st-hero {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 calc(var(--st-u) - 1px), var(--st-rule) calc(var(--st-u) - 1px) var(--st-u)),
+    var(--bg);
+}
+body.co[data-division="2i-storage"] .dv-tag { color: var(--co-accent); letter-spacing: 0.02em; }
+.st-rack-fb { width: 70%; height: 70%; }
+
+/* ---------- 세 기둥: 명판 세 장, 가운데가 내려앉는 비대칭 ---------- */
+.st-pillars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  counter-reset: none;
+}
+.st-pillar {
+  position: relative;
+  padding: 1.1rem 1.2rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--st-plate);
+}
+.st-pillar::after {           /* 나사 구멍 네 개 */
+  content: "";
+  position: absolute;
+  inset: 0.5rem;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, var(--line-bright) 2px, transparent 2.5px) 0 0 / 100% 100% no-repeat,
+    radial-gradient(circle at 100% 0, var(--line-bright) 2px, transparent 2.5px),
+    radial-gradient(circle at 0 100%, var(--line-bright) 2px, transparent 2.5px),
+    radial-gradient(circle at 100% 100%, var(--line-bright) 2px, transparent 2.5px);
+  background-size: 5px 5px, auto, auto, auto;
+  opacity: 0.8;
+}
+.st-pillar__no { font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.14em; color: var(--co-accent); }
+.st-pillar__t {
+  margin: 0.35rem 0 0.5rem;
+  font-family: var(--mono);
+  font-size: var(--t-h3);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.st-pillar__d { margin: 0; color: var(--fg-2); font-size: var(--t-sm); line-height: 1.6; }
+@media (min-width: 820px) {
+  .st-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .st-pillar:nth-child(2) { transform: translateY(1.5rem); border-color: var(--co-accent-line); }
+}
+
+/* ---------- 제품: 플래그십에 드라이브 베이 그릴 ---------- */
+body.co[data-division="2i-storage"] .co-product[data-co-tier="flagship"] {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, var(--st-rule) 14px 15px) right top / 34% 100% no-repeat,
+    var(--bg-2);
+}
+
+/* ---------- 수식 한 줄 ---------- */
+.st-eq {
+  margin: 0.9rem 0;
+  padding: 0.6rem 0.8rem;
+  border-left: 2px solid var(--co-accent);
+  background: var(--co-accent-dim);
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 체험관 ---------- */
+body.co[data-division="2i-storage"] .co-xp__stage {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 calc(var(--st-u) - 1px), var(--st-rule) calc(var(--st-u) - 1px) var(--st-u)),
+    radial-gradient(60% 70% at 50% 40%, var(--co-accent-dim), transparent 70%),
+    var(--bg-2);
+}
+/* 3D 가 없어도 계산기는 돈다: 슬라이더와 선택은 살리고, 3D 전용 버튼만 잠근다 */
+body.co[data-division="2i-storage"] .co-xp[data-xp="fallback"] .co-xp__panel { opacity: 1; }
+body.co[data-division="2i-storage"] .co-xp[data-xp="fallback"] [data-co-control] { pointer-events: auto; }
+body.co[data-division="2i-storage"] .co-xp[data-xp="fallback"] .st-actions { opacity: 0.55; }
+.st-actions .dv-btn { flex: 1 1 calc(50% - 0.5rem); justify-content: center; min-height: 44px; }
+.st-btn--fail { border-color: color-mix(in oklch, var(--co-danger) 55%, var(--line)); }
+.st-btn--fail:hover, .st-btn--fail:focus-visible { border-color: var(--co-danger); color: var(--fg); }
+.st-health {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.st-health__k { font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); }
+.st-health output { font-family: var(--mono); font-size: var(--t-xs); line-height: 1.5; color: var(--fg); }
+
+/* ---------- 용량 계산: 사양서 ---------- */
+.st-calc {
+  margin-top: 1.5rem;
+  padding: clamp(1.1rem, 0.8rem + 1.4vw, 2rem);
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius-lg);
+  background: var(--st-plate);
+}
+.st-calc__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 1.2rem; }
+.st-calc__t { margin: 0; font-family: var(--mono); font-size: var(--t-2xs); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--co-accent); }
+.st-calc__f { margin: 0; font-family: var(--mono); font-size: var(--t-sm); color: var(--fg-2); }
+.st-calc__f code { color: var(--fg); }
+.st-calc__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 1.1rem 0 0;
+  border-top: 1px solid var(--line);
+}
+.st-calc__cell { padding: 0.8rem 0.2rem 0.9rem; border-bottom: 1px solid var(--line); min-width: 0; }
+.st-calc__cell dt { font-size: var(--t-xs); color: var(--fg-3); }
+.st-calc__cell dd { margin: 0.25rem 0 0; }
+.st-calc__cell output { font-family: var(--mono); font-size: var(--t-h3); font-weight: 600; color: var(--fg); overflow-wrap: anywhere; }
+.st-calc__cell[data-k="raw"], .st-calc__cell[data-k="usable"] { grid-column: span 1; }
+.st-calc__cell[data-k="usable"] output { color: var(--co-accent); }
+@media (min-width: 760px) {
+  .st-calc__grid { grid-template-columns: 1.4fr 1.4fr 1fr 1fr 1fr; }
+  .st-calc__cell + .st-calc__cell { padding-left: 1rem; border-left: 1px solid var(--line); }
+  .st-calc__cell[data-k="raw"] output, .st-calc__cell[data-k="usable"] output { font-size: clamp(1.4rem, 0.6rem + 1.9vw, 2.4rem); white-space: nowrap; }
+}
+/* 원시 대비 사용 가능: 막대는 scaleX 로만 움직인다 */
+.st-calc__bar {
+  position: relative;
+  height: 10px;
+  margin-top: 1rem;
+  border: 1px solid var(--line-bright);
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, var(--bg-3) 0 6px, var(--bg-2) 6px 8px);
+  overflow: hidden;
+}
+.st-calc__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--co-accent);
+  transform-origin: left center;
+  transform: scaleX(var(--calc-eff, 0.333));
+  transition: transform var(--dur-slow) var(--ease);
+}
+.st-calc__warn {
+  margin: 0.9rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid color-mix(in oklch, var(--co-danger) 60%, var(--line));
+  border-radius: var(--radius);
+  color: var(--fg);
+  font-size: var(--t-sm);
+}
+.st-calc__note { margin-top: 0.9rem; }
+.st-calc__real { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.15rem; }
+.st-calc__real li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.st-calc__real a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); text-decoration: underline; text-decoration-color: var(--co-accent-line); text-underline-offset: 0.25em; }
+.st-calc__real a:hover, .st-calc__real a:focus-visible { text-decoration-color: var(--co-accent); }
+.st-calc__tag {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--st-ok);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--st-ok);
+}
+
+/* ---------- 한계: 원장식 목록 ---------- */
+.st-limits {
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 2px solid var(--line-bright);
+}
+.st-limits__t { margin: 0; font-family: var(--mono); font-size: var(--t-h3); font-weight: 600; text-transform: uppercase; letter-spacing: -0.01em; color: var(--fg); }
+.st-limits__lede { margin: 0.5rem 0 1rem; max-width: 60ch; color: var(--fg-2); }
+.st-limits__list { list-style: none; margin: 0; padding: 0; }
+.st-limits__list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.3rem 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.st-lim__k { font-weight: 640; color: var(--fg); }
+.st-lim__s {
+  align-self: start;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--line-bright);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.st-lim__s[data-s="no"] { border-color: color-mix(in oklch, var(--co-danger) 60%, var(--line)); color: var(--co-danger); }
+.st-lim__s[data-s="partial"] { border-color: var(--co-accent-line); color: var(--co-accent); }
+.st-lim__d { grid-column: 1 / -1; color: var(--fg-2); font-size: var(--t-sm); line-height: 1.6; }
+@media (min-width: 900px) {
+  .st-limits__list li { grid-template-columns: 15rem 7.5rem minmax(0, 1fr); align-items: baseline; }
+  .st-lim__d { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-calc__fill { transition: none; }
+}
+
+body.co[data-division="2i-storage"] .co-paper__links a { min-width: 44px; }
+/* 측정 결과 값이 길다("위반 0 / 쓰기 180"): 좁은 화면에서는 줄바꿈 허용, 출처 링크는 44px 폭 */
+body.co[data-division="2i-storage"] .co-bench__src a { min-width: 44px; }
+@media (max-width: 1100px) {
+  body.co[data-division="2i-storage"] .co-bench__v { white-space: normal; font-size: 1rem; }
+}
+
+/* 세 기둥은 사명 문장과 상태 막대 아래 한 줄 전체를 쓴다 */
+@media (min-width: 1000px) {
+  .co-glance__mission { grid-row: 1; }
+  .co-glance .co-mix { grid-row: 1; }
+  .co-glance .st-pillars { grid-column: 1 / -1; grid-row: 2; margin-block: 2.2rem 3.2rem; align-self: start; }
+}
+@media (max-width: 999px) {
+  .co-glance .st-pillars { margin-block: 1.6rem; }
+}

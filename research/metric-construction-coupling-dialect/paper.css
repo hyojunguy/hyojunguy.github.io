@@ -1,0 +1,66 @@
+/* 페이지 레이어: metric-construction-coupling-dialect
+   방향: 교정(calibration) 대장. 같은 측정 대상을 두 눈금으로 읽는 지면.
+   의미 색 두 개만 쓴다: 결합된(마커) 지표 = 따뜻한 주황, 파이프라인 독립 지표 = 차가운 잉크.
+   토큰만 쓰고, 움직임은 transform / opacity 만. */
+
+body[data-paper="metric-construction-coupling-dialect"] {
+  --mc-coupled:      oklch(79% 0.13 52);
+  --mc-coupled-dim:  oklch(79% 0.13 52 / 0.18);
+  --mc-indep:        var(--rl-ink);
+  --mc-indep-dim:    oklch(80% 0.06 235 / 0.16);
+  --mc-gap:          clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+}
+
+/* ---------- 표제부 인포 스트립 ---------- */
+.mc-strip {
+  margin-top: clamp(1.8rem, 1.2rem + 2vw, 2.8rem);
+  border-top: 3px double var(--rl-rule-strong);
+  border-bottom: 1px solid var(--rl-rule);
+  padding-block: var(--mc-gap);
+  display: grid;
+  gap: var(--mc-gap);
+}
+.mc-strip__cap { font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-3); letter-spacing: 0.02em; }
+.mc-strip__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--mc-gap); }
+.mc-strip__col { padding: 0.9rem 1rem; border-left: 3px solid; display: grid; gap: 0.35rem; }
+.mc-strip__col--coupled { border-color: var(--mc-coupled); background: var(--mc-coupled-dim); }
+.mc-strip__col--indep   { border-color: var(--mc-indep);   background: var(--mc-indep-dim); }
+.mc-strip__k { font-size: var(--t-sm); color: var(--fg-2); }
+.mc-strip__v { font-family: var(--mono); font-size: clamp(1.25rem, 1rem + 1.4vw, 1.9rem); color: var(--fg); line-height: 1.15; }
+.mc-strip__v span.num { color: var(--fg-2); }
+.mc-strip__col--coupled .mc-strip__v b { color: var(--mc-coupled); font-weight: 600; }
+.mc-strip__col--indep .mc-strip__v b   { color: var(--mc-indep);   font-weight: 600; }
+.mc-strip__arrow { color: var(--fg-3); }
+.mc-strip__src { font-size: var(--t-xs); color: var(--fg-3); }
+
+/* ---------- 그림 A: 포함 관계 ---------- */
+.mc-contain { margin-top: 1.6rem; display: grid; gap: 0.6rem; }
+.mc-contain__scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.mc-contain svg { display: block; width: 100%; min-width: 34rem; height: auto; font-family: var(--mono); }
+.mc-contain__name { fill: var(--fg-2); font-size: 13px; }
+.mc-contain__num  { fill: var(--fg-3); font-size: 12px; }
+.mc-contain__emit  { fill: var(--mc-indep-dim); stroke: var(--mc-indep); stroke-width: 1; }
+.mc-contain__score { fill: var(--mc-coupled); }
+.mc-contain figcaption { font-size: var(--t-sm); color: var(--fg-2); }
+.mc-key { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: var(--t-xs); color: var(--fg-3); }
+.mc-key li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.mc-key__sw { display: inline-block; width: 1.4rem; height: 0.7rem; }
+.mc-key__sw--emit  { background: var(--mc-indep-dim); outline: 1px solid var(--mc-indep); }
+.mc-key__sw--score { background: var(--mc-coupled); }
+
+/* ---------- 알고리즘 주석 ---------- */
+.mc-cmt { color: var(--fg-3); }
+
+/* ---------- 결과 표: 의미 색 ---------- */
+.mc-table .mc-row--coupled th { box-shadow: inset 3px 0 0 var(--mc-coupled); }
+.mc-table .mc-row--primary { background: var(--mc-coupled-dim); }
+.mc-table th.mc-th--coupled { color: var(--mc-coupled); }
+.mc-table th.mc-th--indep   { color: var(--mc-indep); }
+.rl-results-wrap + .rl-results-wrap { margin-top: 1.6rem; }
+
+/* ---------- 아티팩트 로드맵 ---------- */
+.mc-roadmap { margin-top: 1rem; }
+.mc-badge {
+  display: inline-block; font-family: var(--mono); font-size: var(--t-xs);
+  padding: 0.1rem 0.5rem; border: 1px solid var(--fg-3); color: var(--fg-2); margin-right: 0.35rem;
+}

@@ -1,0 +1,731 @@
+<!doctype html>
+<!--
+  Privacy AdTech: 회사형 디비전 페이지 (company-kit).
+  근거 원칙: 숫자마다 1차 출처(논문 arXiv:2610.00170 · 공개 증거 저장소 ondevice-intent-evidence @155b6d9)와
+  날짜 · 지표 정의를 붙인다. 서로 다른 지표를 한 헤드라인으로 합치지 않는다. 광고 매출 성과가 아니다.
+  체험관은 시뮬레이션이다. 연합학습은 합성 클라이언트 연구 단계다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy AdTech · 한효정</title>
+<meta name="description" content="구매 의도는 기기 안에서 계산하고, 식별자 없는 최소 신호만 광고 요청으로 내보내는 3 MiB 이하 온디바이스 광고 엔진. 연구 평가 결과와 출처를 함께 공개합니다.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#120d1a">
+<link rel="canonical" href="https://hyojunguy.github.io/d/privacy-adtech/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/d/privacy-adtech/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/d/privacy-adtech/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/d/privacy-adtech/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Privacy AdTech · Predict Purchase Intent. Without Exposing the User.">
+<meta property="og:description" content="기기 안에서 구매 의도를 계산하고 식별자 없는 신호만 내보내는 온디바이스 광고 엔진. 연구 평가 결과와 출처.">
+<meta property="og:url" content="https://hyojunguy.github.io/d/privacy-adtech/">
+<meta property="og:image" content="https://hyojunguy.github.io/d/privacy-adtech/media/ondevice-ad-flow-poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23120d1a'/%3E%3Crect x='10' y='5' width='12' height='22' rx='3' fill='none' stroke='%23f2a0c8' stroke-width='1.6'/%3E%3Cpath d='M22 16h6' stroke='%23c6ef7a' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23f2a0c8'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/d/privacy-adtech/page.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body class="dv co" data-division="privacy-adtech" data-co-type="grotesk">
+<a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
+
+<header class="dv-head"></header>
+<nav class="co-nav" aria-label="회사 섹션" data-i18n-attr="aria-label:nav.aria"></nav>
+
+<main id="main">
+
+  <!-- 01 개요 -->
+  <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
+    <div class="dv-hero adt-hero">
+      <div class="dv-stage" aria-hidden="true">
+        <div class="dv-fallback adt-hero-fb">
+          <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
+            <rect x="215" y="120" width="170" height="340" rx="26" class="adt-fb-phone"/>
+            <rect x="170" y="80" width="260" height="420" rx="60" class="adt-fb-bound"/>
+            <g class="adt-fb-data"><circle cx="260" cy="210" r="4"/><circle cx="330" cy="250" r="3"/><circle cx="290" cy="320" r="5"/><circle cx="250" cy="380" r="3"/><circle cx="345" cy="400" r="4"/><circle cx="300" cy="180" r="3"/></g>
+            <circle cx="300" cy="300" r="16" class="adt-fb-core"/>
+            <path d="M430 300H560" class="adt-fb-signal"/><circle cx="560" cy="300" r="6" class="adt-fb-out"/>
+          </svg>
+        </div>
+        <canvas class="dv-canvas"></canvas>
+      </div>
+      <div class="dv-hero__copy">
+        <p class="dv-kicker">
+          <span class="dv-kicker__idx" data-dv="index"></span>
+          <span data-dv="group">BUSINESS INTELLIGENCE</span>
+          <span data-dv="groupKr">매출과 기업 가치를 만드는 AI</span>
+        </p>
+        <p class="adt-eyebrow" lang="en">PRIVATE AUDIENCE ENGINE</p>
+        <h1 class="dv-title adt-title" id="dv-title"><span lang="en">Predict Purchase Intent.</span> <span class="adt-title__b" lang="en">Without Exposing the User.</span></h1>
+        <p class="adt-sub" lang="en">Big intelligence. Tiny footprint.</p>
+        <p class="lede" data-i18n="hero.lede">사용자가 보는 화면과 행동은 스마트폰 안에서만 해석합니다. 기기 밖으로는 식별자 없는 중분류 카테고리 신호만 광고 요청에 실려 나갑니다. 이 페이지의 수치는 모두 연구 평가 결과이고, 상용 광고 성과는 아직 없습니다.</p>
+        <div class="dv-hero__actions">
+          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">경계 안을 들여다보기</a>
+          <a class="dv-btn" href="#benchmarks" data-i18n="hero.cta2">측정 원장 보기</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="adt-stats" role="group" aria-labelledby="stats-h">
+      <h2 class="adt-stats__h" id="stats-h" data-i18n="stats.h">연구 기록에서 확인한 세 수치 · 서로 다른 평가 항목</h2>
+      <dl class="adt-stats__list">
+        <div class="adt-stat">
+          <dt data-i18n="stats.k1">초소형 엔진 · 배포 페이로드 상한</dt>
+          <dd><span class="adt-stat__n">3<small> MiB</small></span>
+            <span class="adt-stat__fn" data-i18n="stats.f1">상한 3,145,728 B 이하. 가장 큰 타깃(Android) 실측 2,942,652 B(93.5%), 데이터와 링크된 코드 합계 · 2026-09-15 · 크기 게이트</span>
+            <a class="adt-stat__src" href="#bm-size" data-i18n="stats.s">원장 행</a></dd>
+        </div>
+        <div class="adt-stat">
+          <dt data-i18n="stats.k2">상품 카테고리</dt>
+          <dd><span class="adt-stat__n">6,020</span>
+            <span class="adt-stat__fn" data-i18n="stats.f2">공개 커머스 분류 트리에서 모은 말단 카테고리 수(중분류 256 · 대분류 28). 학습 감독 신호는 대부분 합성 발화 · arXiv:2610.00170 표 9</span>
+            <a class="adt-stat__src" href="#bm-tax" data-i18n="stats.s">원장 행</a></dd>
+        </div>
+        <div class="adt-stat">
+          <dt data-i18n="stats.k3">3일 재구매 예측 · ROC-AUC</dt>
+          <dd><span class="adt-stat__n">0.7425</span>
+            <span class="adt-stat__fn" data-i18n="stats.f3">공개 REES46 이커머스 로그, 같은 카테고리 3일 내 재구매 여부, n=87,802 쌍 · 2026-09-05 · 132개 REES46 카테고리 기준</span>
+            <a class="adt-stat__src" href="#bm-p3" data-i18n="stats.s">원장 행</a></dd>
+        </div>
+      </dl>
+      <p class="adt-stats__note" data-i18n="stats.note">세 값은 각각 다른 데이터와 정의로 잰 별개의 연구 평가 항목입니다. 하나로 합친 성능 주장이 아니며, 실제 광고 매출 상승이나 상용 운영 성과를 뜻하지 않습니다.</p>
+    </div>
+
+    <div class="co-glance">
+      <p class="co-glance__mission" data-i18n-html="ov.mission">광고가 사람을 쫓는 대신 <em>지금 이 순간의 의도</em>를 사게 만드는 회사. 판단은 기기 안에서, 기기 밖에는 최소한의 신호만.</p>
+      <div data-co-statusmix></div>
+      <dl class="co-facts">
+        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">온디바이스 상업 의도 · 구매 확률 · 식별자 없는 광고 요청</dd></div>
+        <div><dt data-i18n="ov.k2">고객</dt><dd data-i18n="ov.v2">앱 매체사 · 커머스 앱 · 광고 거래소 운영사</dd></div>
+        <div><dt data-i18n="ov.k3">배포 형태</dt><dd data-i18n="ov.v3">모바일 SDK(iOS · Android) · WASM · 거래소 게이트웨이</dd></div>
+        <div><dt data-i18n="ov.k4">단계</dt><dd data-i18n="ov.v4">연구 프로토타입 · 실기기 3대 측정 · 상용 배포 전</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 02 제품 -->
+  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">제품 모듈 일곱 개</h2>
+        <p class="dv-sec__lede" data-i18n="prod.lede">단순한 3 MiB 상품 검색 모델이 아닙니다. 의도 검색에서 광고 요청까지 일곱 모듈로 나뉘고, 모듈마다 지금 어디까지 왔는지 상태를 붙였습니다.</p>
+      </header>
+      <div data-co-lineup>
+        <ul class="co-lineup__list">
+          <li class="co-product" id="p-intent" data-status="prototype" data-co-tier="flagship">
+            <p class="co-product__k">Commercial Intent Engine</p>
+            <h3 class="co-product__name" data-i18n="prod.n1">온디바이스 상업 의도 검색</h3>
+            <p class="co-product__what" data-i18n="prod.p1">검색어나 보고 있는 문장을 기기 안에서 토큰화하고 128차원 의도 벡터로 바꾼 뒤, 6,020개 말단 카테고리와 광고 카탈로그에서 가장 가까운 것을 찾습니다. 모델 · 분류 체계 · 카탈로그 · 링크된 코드까지 합쳐 3 MiB 상한 안에 들어갑니다.</p>
+            <ul class="co-product__specs">
+              <li data-i18n="prod.p1s1">Tier-0 p95 3.670 ~ 5.080 ms (실기기 3대, 예산 20 ms)</li>
+              <li data-i18n="prod.p1s2">4비트 센트로이드 · 카탈로그 벡터, 행별 스케일</li>
+              <li data-i18n="prod.p1s3">iOS · Android C ABI, 브라우저 WASM</li>
+            </ul>
+          </li>
+          <li class="co-product" id="p-propensity" data-status="prototype">
+            <span class="co-product__no">P2</span>
+            <div><p class="co-product__k">Purchase Propensity</p><h3 class="co-product__name" data-i18n="prod.n2">구매 · 재구매 확률</h3></div>
+            <p class="co-product__what" data-i18n="prod.p2">기기에 이미 있는 카테고리별 구매 기록만으로 앞으로 w일 안에 다시 살 확률을 닫힌 식으로 계산합니다. 공개 REES46 로그에서 3일 AUC 0.7425, 7일 0.6915. 연구 평가입니다.</p>
+          </li>
+          <li class="co-product" id="p-context" data-status="prototype">
+            <span class="co-product__no">P3</span>
+            <div><p class="co-product__k">Contextual Advertising</p><h3 class="co-product__name" data-i18n="prod.n3">검색어 없는 문맥 광고</h3></div>
+            <p class="co-product__what" data-i18n="prod.p3">읽고 있는 기사 임베딩과 기기 안 프로필로 카테고리를 고르고, 검색 경로와 같은 광고 요청을 만듭니다. 구현과 E2E 테스트는 있지만 정확도 지표는 아직 없습니다. 데모 수준입니다.</p>
+          </li>
+          <li class="co-product" id="p-audience" data-status="prototype">
+            <span class="co-product__no">P4</span>
+            <div><p class="co-product__k">Private Audience</p><h3 class="co-product__name" data-i18n="prod.n4">식별자 없는 광고 요청</h3></div>
+            <p class="co-product__what" data-i18n="prod.p4">요청의 user 에는 data 와 ext 만 허용되고, user.id 를 끼우면 계약 위반으로 400 이 납니다. 전송 게이트가 나가는 바이트에서 미끼 식별자 7개를 찾아 0개 검출(2026-09-15).</p>
+          </li>
+          <li class="co-product" id="p-ranking" data-status="dev">
+            <span class="co-product__no">P5</span>
+            <div><p class="co-product__k">Intelligent Ad Ranking</p><h3 class="co-product__name" data-i18n="prod.n5">검색 · 구매확률 결합 랭킹</h3></div>
+            <p class="co-product__what" data-i18n="prod.p5">검색 점수에 구매확률 편차를 λ_p 만큼 더합니다. 오프라인 연구 스윕에서 Top-1 +1.73%p. 배포 기본값은 아직 꺼짐(λ_p=0)입니다.</p>
+          </li>
+          <li class="co-product" id="p-exchange" data-status="prototype">
+            <span class="co-product__no">P6</span>
+            <div><p class="co-product__k">Ad Exchange Gateway</p><h3 class="co-product__name" data-i18n="prod.n6">OpenRTB 거래소 연동</h3></div>
+            <p class="co-product__what" data-i18n="prod.p6">기기 안 추론 결과로 OpenRTB 2.6 입찰 요청을 만들어 모의 거래소와 E2E 로 주고받습니다. 실제 거래소와 연결한 적은 없습니다.</p>
+          </li>
+          <li class="co-product" id="p-federated" data-status="dev">
+            <span class="co-product__no">P7</span>
+            <div><p class="co-product__k">Federated Intelligence</p><h3 class="co-product__name" data-i18n="prod.n7">연합학습</h3></div>
+            <p class="co-product__what" data-i18n="prod.p7">작은 결합기만 기기에서 연합으로 보정하는 설계를 합성 페르소나로 검증하는 연구 단계입니다. 실사용자 대상 연합학습은 하지 않았습니다.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 솔루션 -->
+  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">누구의 문제를 푸는가</h2>
+        <p class="dv-sec__lede" data-i18n="sol.lede">목표 결과는 아직 측정 전인 제품 목표입니다.</p>
+      </header>
+      <div class="co-solutions" data-co-switcher>
+        <section class="co-sol" data-co-industry="commerce" data-co-default>
+          <h3 class="co-sol__name" data-i18n="sol.a">커머스 · 리테일 미디어</h3>
+          <p class="co-sol__problem" data-i18n="sol.ap">자사 앱 안의 검색과 구매 이력이 가장 강한 광고 신호인데, 그 기록을 서버에 모을수록 개인정보 부담이 커집니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">이력을 모으지 않고도 재구매 시점을 맞히는 것</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">의도 엔진 + 구매확률 + 결합 랭킹</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">구매 이력이 기기를 떠나지 않는 앱 내 광고</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-intent">Intent Engine</a></li><li><a href="#p-propensity">Propensity</a></li><li><a href="#p-ranking">Ranking</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="publisher">
+          <h3 class="co-sol__name" data-i18n="sol.b">콘텐츠 매체사</h3>
+          <p class="co-sol__problem" data-i18n="sol.bp">검색창이 없는 뉴스 · 콘텐츠 지면은 사용자를 식별하지 않으면 무엇을 보여 줄지 알기 어렵습니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">검색어 없이 지금 읽는 글로 광고를 고르는 것</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">문맥 광고 + 식별자 없는 요청</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">기기 ID 없이 채워지는 지면</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-context">Contextual</a></li><li><a href="#p-audience">Private Audience</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="exchange">
+          <h3 class="co-sol__name" data-i18n="sol.c">광고 거래소 · 네트워크</h3>
+          <p class="co-sol__problem" data-i18n="sol.cp">식별자가 사라지는 요청에서도 입찰자가 쓸 수 있는 신호가 표준 형식으로 와야 합니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">기존 OpenRTB 파이프라인을 바꾸지 않고 받는 것</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">OpenRTB 2.6 user.data 세그먼트 + 게이트웨이</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">스키마가 식별자를 거부하는 요청 계약</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-exchange">Exchange Gateway</a></li><li><a href="#p-audience">Private Audience</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 기술 -->
+  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">기술</h2>
+        <p class="dv-sec__lede" data-i18n-html="tech.lede">네 블록 모두 논문과 공개 증거 저장소의 코드 · 원장에서 옮겼습니다. 전체 설명은 <a href="../../research/ondevice-intent-3mib/">논문 페이지</a>에 있습니다.</p>
+      </header>
+
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T1 · Retrieval under 3 MiB</p>
+          <h3 class="co-tech__t" data-i18n="tech.t1">크기 상한을 먼저 정하고 모델을 맞췄다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t1p">어휘 31,497개 × 64차원 임베딩 표를 접어 128차원 의도 벡터를 만들고, 6,020개 말단 카테고리 센트로이드와 내적해 가장 가까운 것을 고릅니다. 2026-09-14 에 상한을 5 MiB 에서 3 MiB 로 내리자 당시 측정이 실패했고, 센트로이드와 카탈로그 벡터를 8비트에서 행별 스케일 4비트로 내려 통과시켰습니다.</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t1a">입력 512자를 토큰화하고 임베딩을 평균 · 사영한다</li>
+            <li data-i18n="tech.t1b">4비트 리프 센트로이드와 내적해 상위 카테고리를 뽑는다</li>
+            <li data-i18n="tech.t1c">같은 공간의 4비트 광고 카탈로그 벡터에서 후보를 찾는다</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>대가도 적는다.</b> 4비트 양자화의 비용은 제품 표면 −0.02%p, 광고 소재→리프 Top-1 −1.00%p 였습니다(증거 저장소 quant4_surface).</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">intent.rs · simplified</figcaption>
+<pre><code><span class="tk-c">// all of it lives inside the 3 MiB payload</span>
+<span class="tk-k">fn</span> intent(text: &amp;str) -&gt; [Leaf; <span class="tk-s">5</span>] {
+  <span class="tk-k">let</span> ids = tokenize(text, <span class="tk-s">512</span>);
+  <span class="tk-k">let</span> v = project(mean(table.rows(ids))); <span class="tk-c">// 128-d</span>
+  <span class="tk-c">// 6,020 leaves, 4-bit rows, per-row scale</span>
+  leaves.top_k(|c| dot4(v, c), <span class="tk-s">5</span>)
+}</code></pre>
+        </figure>
+      </article>
+
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T2 · Purchase propensity</p>
+          <h3 class="co-tech__t" data-i18n="tech.t2">기기에 이미 있는 세 숫자로 재구매 확률</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t2p">카테고리마다 구매 횟수 k, 첫 구매 이후 경과 T 만 있으면 됩니다. 새로 모으는 상태가 없고, 학습한 매개변수도 없는 닫힌 식이라 훈련/평가 분할 없이 전체 행에서 채점했습니다.</p>
+          <div class="adt-eq" role="math" aria-label="p buy equals one minus the quantity beta plus T over beta plus T plus w, raised to alpha plus k">
+            <span>p<sub>buy</sub>(w) = 1 − ( (β + T) / (β + T + w) )<sup>α + k</sup></span>
+          </div>
+          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>정보가 한계다.</b> 같은 특징으로 학습한 LightGBM 이 0.7316 / 0.6996 으로 사실상 같았습니다. 모델 용량이 아니라 기기에 있는 정보가 상한이라는 뜻입니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">eval_real_v2.py · m_mpg</figcaption>
+<pre><code><span class="tk-k">def</span> m_mpg(r, w_s):
+    <span class="tk-c"># only (k, t_first) per leaf, already on device</span>
+    bt = BETA + r[<span class="tk-s">"T"</span>]
+    <span class="tk-k">return</span> <span class="tk-s">1.0</span> - (bt / (bt + w_s)) ** (ALPHA + r[<span class="tk-s">"k"</span>])</code></pre>
+        </figure>
+      </article>
+
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T3 · Combined ranking</p>
+          <h3 class="co-tech__t" data-i18n="tech.t3">검색 점수에 구매확률 편차를 얹는다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t3p">구매 이력이 있는 리프만 기준선 p₀ 위아래로 움직입니다. 편차는 [−1, 1] 로 정규화하고 상위 32개 점수 폭에 맞춰, λ_p 의 의미가 리프 수에 흔들리지 않게 했습니다. 방금 산 카테고리는 밀지 않습니다.</p>
+          <div class="adt-eq" role="math" aria-label="s prime equals s plus lambda p times spread times normalized deviation">
+            <span>s′(leaf) = s(leaf) + λ<sub>p</sub> · spread<sub>32</sub> · d̂(leaf),&ensp; d = p<sub>buy</sub> − p<sub>0</sub></span>
+          </div>
+          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>기본은 꺼짐.</b> λ_p=1.0 에서 Top-1 +1.73%p 였지만 λ_p=2.0 은 −1.55%p [−1.83, −1.26] 로 더 나빴습니다(arXiv:2610.00170). 쿼리는 LLM 이 만든 한국어 대리 문구라, 배포 기본값은 λ_p=0 으로 둡니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">purchase.rs · add_purchase_boost</figcaption>
+<pre><code><span class="tk-k">if</span> lambda_p == <span class="tk-s">0.0</span> { <span class="tk-k">return false</span>; } <span class="tk-c">// shipped default</span>
+<span class="tk-k">for</span> (leaf, d) <span class="tk-k">in</span> observed_leaves() {
+  <span class="tk-k">if</span> suppressed(leaf) { <span class="tk-k">continue</span>; } <span class="tk-c">// just bought</span>
+  scores[leaf] += lambda_p * spread32 * norm(d);
+}</code></pre>
+        </figure>
+      </article>
+
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T4 · Typed egress boundary</p>
+          <h3 class="co-tech__t" data-i18n="tech.t4">나가는 것의 모양을 스키마가 정한다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t4p">원문, 의도 벡터, 이벤트, 프로필은 기기를 떠나지 않습니다. 광고 요청에는 식별자가 없습니다. user 에는 data 와 ext 만 실리고, 그 안에 상위 5개 중분류와 확신도, 선택적 말단 ID(민감 카테고리에서는 제외)가 들어갑니다. device 는 다섯 필드(lmt=1)뿐입니다. 규칙은 관례가 아니라 타입입니다. 허용 목록 밖 필드는 거래소 쪽 스키마가 거부합니다.</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t4a">허용된 최상위 키 6개만 직렬화한다</li>
+            <li data-i18n="tech.t4b">나가는 바이트에서 미끼 식별자를 찾는 전송 게이트를 돌린다</li>
+            <li data-i18n="tech.t4c">user.id 같은 미허용 필드는 400 으로 거부한다</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t4w"><b>아직 빨간 게이트.</b> 귀속(attribution) 예산 게이트는 FAIL 입니다. 선언한 28칸 축과 배포된 60클래스 헤드가 어긋났고, 논문은 이를 그대로 보고합니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">bid request · user (captured)</figcaption>
+<pre><code><span class="tk-s">"device"</span>: { devicetype, os, osv, language, <span class="tk-s">"lmt"</span>: <span class="tk-s">1</span> },
+<span class="tk-s">"user"</span>: {
+  <span class="tk-s">"data"</span>: [{ <span class="tk-s">"segment"</span>: <span class="tk-c">/* top-5 L2 + confidence */</span> }],
+  <span class="tk-s">"ext"</span>: { <span class="tk-c">/* optional leaf_id, dropped for sensitive categories */</span> }
+}
+<span class="tk-c">// no user.id · no device.ifa · no raw text</span></code></pre>
+        </figure>
+      </article>
+      <p class="adt-links">
+        <a class="dv-btn" href="../../research/ondevice-intent-3mib/" data-i18n="tech.paper">논문 페이지 (arXiv:2610.00170)</a>
+        <a class="dv-btn" href="https://github.com/hyojunguy/ondevice-intent-evidence" rel="noopener" data-i18n="tech.repo">공개 증거 저장소</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 05 아키텍처 -->
+  <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">아키텍처</h2>
+        <p class="dv-sec__lede" data-i18n="arch.lede">점선 상자가 휴대폰 경계입니다. 경계를 넘는 화살표는 하나뿐입니다. 연합학습 서버는 연구 단계라 흐리게 그렸습니다.</p>
+      </header>
+      <div class="co-arch dv-sec__body">
+        <figure class="dv-arch">
+          <div class="dv-arch__canvas">
+            <svg viewBox="0 0 760 330" role="img" aria-labelledby="arch-svg-t">
+              <title id="arch-svg-t">Inside the phone boundary: content, intent engine, propensity and ranker feed a typed request builder. One arrow crosses the boundary to an OpenRTB exchange, which returns an ad. A federated server is drawn as research.</title>
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
+              <rect x="10" y="14" width="450" height="302" rx="22" class="arch-zone adt-arch-bound"/>
+              <text x="30" y="40" class="arch-zone-label">ON DEVICE · BOUNDARY</text>
+              <rect x="30" y="64" width="120" height="66" rx="6" class="arch-box"/>
+              <text x="44" y="92" class="arch-label">Content</text><text x="44" y="113" class="arch-sub">query · article</text>
+              <rect x="180" y="56" width="140" height="82" rx="6" class="arch-box arch-box--accent"/>
+              <text x="194" y="84" class="arch-label">Intent engine</text><text x="194" y="105" class="arch-sub">128-d · 6,020 leaves</text><text x="194" y="123" class="arch-sub">&lt; 3 MiB</text>
+              <rect x="30" y="170" width="120" height="66" rx="6" class="arch-box"/>
+              <text x="44" y="198" class="arch-label">History</text><text x="44" y="219" class="arch-sub">k · T per leaf</text>
+              <rect x="180" y="164" width="140" height="78" rx="6" class="arch-box arch-box--accent"/>
+              <text x="194" y="192" class="arch-label">Propensity</text><text x="194" y="213" class="arch-sub">p_buy(w)</text>
+              <rect x="340" y="110" width="104" height="80" rx="6" class="arch-box arch-box--accent"/>
+              <text x="352" y="140" class="arch-label">Ranker</text><text x="352" y="161" class="arch-sub">λ_p = 0 default</text>
+              <rect x="340" y="226" width="104" height="70" rx="6" class="arch-box"/>
+              <text x="352" y="254" class="arch-label">Request</text><text x="352" y="275" class="arch-sub">typed egress</text>
+              <rect x="520" y="200" width="220" height="96" rx="6" class="arch-box"/>
+              <text x="536" y="230" class="arch-label">OpenRTB 2.6 exchange</text><text x="536" y="252" class="arch-sub">mock · bid → win → bill</text><text x="536" y="272" class="arch-sub">rejects user.id (400)</text>
+              <rect x="520" y="40" width="220" height="86" rx="6" class="arch-box arch-box--muted"/>
+              <text x="536" y="70" class="arch-label">Federated server</text><text x="536" y="92" class="arch-sub">research · synthetic clients</text>
+              <path d="M150 97H178" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M150 203H178" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M320 97L338 130" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M320 203L338 175" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M392 190V224" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M444 262H518" class="arch-edge adt-arch-cross" marker-end="url(#arr)"/>
+              <path d="M520 284H470" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M460 80H518" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+            </svg>
+          </div>
+          <figcaption data-i18n="arch.cap">의도 · 구매확률 · 랭킹은 모두 경계 안에서 끝나고, 형식이 정해진 요청 하나만 거래소로 나갑니다. 광고 소재는 같은 경로로 돌아옵니다.</figcaption>
+        </figure>
+        <ul class="co-legend">
+          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">자체 기술</span><span class="co-legend__d" data-i18n="arch.l1d">의도 엔진 · 구매확률 · 랭커</span></li>
+          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">표준 인터페이스</span><span class="co-legend__d" data-i18n="arch.l2d">OpenRTB 2.6 · IAB Content Taxonomy 3.0</span></li>
+          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">연구 단계</span><span class="co-legend__d" data-i18n="arch.l3d">연합학습, 합성 클라이언트로만 검증</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 체험관 -->
+  <section class="dv-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">체험관 · 휴대폰 경계 안쪽</h2>
+        <p class="dv-sec__lede" data-i18n="xp.lede">브라우징 상황을 고르면 휴대폰 안에서 의도와 구매확률이 계산되고, 식별자 없는 신호 하나만 경계를 넘어 거래소로 갑니다. 분홍 입자는 기기를 떠나지 않는 원본 데이터, 연두 조각은 나가는 신호입니다.</p>
+      </header>
+      <div class="co-xp adt-xp" data-co-xp>
+        <div class="co-xp__stage">
+          <span class="co-xp__badge" data-i18n="xp.badge">Simulation</span>
+          <div class="co-xp__fallback" aria-hidden="true">
+            <svg viewBox="0 0 400 300">
+              <rect x="40" y="40" width="120" height="220" rx="30" class="adt-fb-bound"/>
+              <rect x="62" y="62" width="76" height="176" rx="12" class="adt-fb-phone"/>
+              <circle cx="100" cy="190" r="12" class="adt-fb-core"/>
+              <g class="adt-fb-data"><circle cx="80" cy="100" r="3"/><circle cx="118" cy="120" r="3"/><circle cx="90" cy="150" r="3"/><circle cx="125" cy="215" r="3"/></g>
+              <path d="M160 150H270" class="adt-fb-signal"/>
+              <circle cx="300" cy="150" r="26" class="arch-box"/>
+              <g class="arch-box--accent"><rect x="270" y="210" width="14" height="40"/><rect x="293" y="196" width="14" height="54"/><rect x="316" y="222" width="14" height="28"/></g>
+            </svg>
+          </div>
+          <canvas class="co-xp__canvas" role="img" data-i18n-attr="aria-label:xp.aria" aria-label="휴대폰 경계 안에서 의도를 계산하고 식별자 없는 신호 하나만 거래소로 보내 광고가 돌아오는 과정을 보여 주는 3D 시뮬레이션"></canvas>
+        </div>
+        <form class="co-xp__panel" aria-labelledby="xp-panel-t">
+          <h3 id="xp-panel-t" data-i18n="xp.panel">브라우징 상황</h3>
+          <fieldset class="co-ctl">
+            <legend data-i18n="xp.scene">무엇을 보고 있나</legend>
+            <div class="co-seg adt-seg">
+              <label><input type="radio" name="xp-scene" value="kitchen" data-co-control="scene" checked><span data-i18n="xp.s1">김치냉장고 검색</span></label>
+              <label><input type="radio" name="xp-scene" value="skin" data-co-control="scene"><span data-i18n="xp.s2">수분크림 검색</span></label>
+              <label><input type="radio" name="xp-scene" value="run" data-co-control="scene"><span data-i18n="xp.s3">러닝화 검색</span></label>
+              <label><input type="radio" name="xp-scene" value="article" data-co-control="scene"><span data-i18n="xp.s4">캠핑 기사 읽기</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="co-ctl">
+            <legend data-i18n="xp.lam">구매확률 결합 (λ_p)</legend>
+            <div class="co-seg">
+              <label><input type="radio" name="xp-lam" value="0" data-co-control="lam" checked><span data-i18n="xp.lam0">끔 · 배포 기본</span></label>
+              <label><input type="radio" name="xp-lam" value="1" data-co-control="lam"><span data-i18n="xp.lam1">1.0 · 연구 설정</span></label>
+            </div>
+          </fieldset>
+          <label class="adt-check"><input type="checkbox" data-co-control="bound" checked><span data-i18n="xp.bound">휴대폰 경계 표시</span></label>
+          <dl class="adt-read">
+            <div><dt data-i18n="xp.r1">기기 안 의도 1위</dt><dd><output data-co-readout="intent">—</output></dd></div>
+            <div><dt data-i18n="xp.r2">경계를 넘는 것</dt><dd><output data-co-readout="egress">—</output></dd></div>
+            <div><dt data-i18n="xp.r3">기기에 남는 것</dt><dd><output data-co-readout="held">—</output></dd></div>
+            <div><dt data-i18n="xp.r4">낙찰 광고</dt><dd><output data-co-readout="winner">—</output></dd></div>
+          </dl>
+          <p class="adt-phase"><output data-co-readout="phase" aria-live="polite">—</output></p>
+          <div class="co-xp__actions">
+            <button type="button" class="dv-btn dv-btn--accent" data-co-action="run" data-i18n="xp.run">다시 실행</button>
+            <button type="button" class="dv-btn" data-co-action="reset" data-i18n="xp.reset">초기화</button>
+          </div>
+          <p class="adt-xp__real" data-i18n-html="xp.real">화면의 카테고리 · 점수 · 광고는 연출용 예시입니다(김치냉장고 상황의 상위 5개만 실제 데모 요청에서 옮김). 실제로 잰 값은 <a href="#gallery">갤러리</a>와 <a href="#benchmarks">벤치마크</a>에 있습니다.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 갤러리 -->
+  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실제 화면</h2>
+        <p class="dv-sec__lede" data-i18n="gal.lede">2026-12-15 로컬에서 프로젝트 자체 서버와 데모를 띄워 찍었습니다. 브라우저 안에서는 컴파일된 WASM 코어가 돌았고 목업이 아닙니다. 제3자 지면 상품명은 가렸고, 광고 소재 문구와 브랜드는 합성입니다.</p>
+      </header>
+      <ul class="co-gallery">
+        <li class="co-shot" data-co-size="lead">
+          <figure>
+            <div class="co-shot__frame"><video src="/d/privacy-adtech/media/ondevice-ad-flow.mp4" poster="/d/privacy-adtech/media/ondevice-ad-flow-poster.webp" width="1280" height="800" controls muted playsinline preload="none" aria-label="데모에서 문장 입력부터 광고 표시까지 이어지는 화면 녹화" data-i18n-attr="aria-label:gal.a1"></video></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c1">문장에서 광고까지 · 데모 녹화 19초</span>
+              <span class="co-shot__proves" data-i18n="gal.p1">입력, 기기 안 추론, 입찰 요청, 응답, 광고 표시가 한 흐름으로 이어진다는 것. 화면 상단의 바이트 수는 압축 전 데모 웹 번들이며 SDK 페이로드 측정값이 아닙니다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/privacy-adtech/media/ondevice-pipeline-mobile.webp" width="780" height="1688" loading="lazy" decoding="async" alt="폰 너비 브라우저에서 토큰화, 벡터화, 분류 단계와 상위 중분류 5개가 보이는 화면" data-i18n-attr="alt:gal.a2"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c2">폰 너비(390px) 브라우저</span>
+              <span class="co-shot__proves" data-i18n="gal.p2">같은 파이프라인이 좁은 화면에서도 상위 5개 중분류와 확신도를 낸다는 것. 실제 휴대폰이 아니라 폰 너비 브라우저입니다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/privacy-adtech/media/egress-canary.webp" width="702" height="176" loading="lazy" decoding="async" alt="나가는 바이트에서 기기 프로필 식별자 8개를 찾아 0개 검출된 데모 화면" data-i18n-attr="alt:gal.a3"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c3">데모의 유출 검사</span>
+              <span class="co-shot__proves" data-i18n="gal.p3">데모가 나가는 바이트에서 프로필 식별자 8개를 찾아 0개를 검출했다는 것. 논문 게이트의 미끼 7개와는 다른 검사입니다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" data-co-size="wide">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/privacy-adtech/media/ad-request-flow.webp" width="1200" height="1198" loading="lazy" decoding="async" alt="기기 안 추론 결과로 OpenRTB 2.6 요청을 보내고 입찰 3건과 통지 응답을 받은 데모 화면" data-i18n-attr="alt:gal.a4"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c4">OpenRTB 2.6 왕복 · 모의 거래소</span>
+              <span class="co-shot__proves" data-i18n="gal.p4">POST /openrtb2/bid 1,722 B, user 키는 data 와 ext 뿐. 모의 거래소가 HTTP 200 으로 입찰 3건을 돌려주고 nurl · burl 통지는 204 였다는 것. 소재 문구 · 브랜드 · 매칭은 합성입니다.</span>
+              <span class="adt-credit" data-i18n="gal.credit">사진: "Kitchen with Refrigerator" by Shoshanah, CC BY 2.0, Flickr</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/privacy-adtech/media/ondevice-pipeline-desktop.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="브라우저 안 WASM 코어가 한국어 쇼핑 문장을 토큰화하고 128차원 의도 벡터로 바꾸는 데모 화면" data-i18n-attr="alt:gal.a5"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c5">브라우저 안 추론 · 0 bytes</span>
+              <span class="co-shot__proves" data-i18n="gal.p5">토큰화와 128차원 벡터화가 페이지 안에서 끝나고 이 단계의 네트워크 전송이 0 bytes 였다는 것. 표시된 ms 는 브라우저 WASM 지연이며 휴대폰 p95 가 아닙니다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/privacy-adtech/media/mock-exchange-log.webp" width="1200" height="1230" loading="lazy" decoding="async" alt="모의 거래소 응답 기록: 의도 목록이 비면 204, user.id 를 넣으면 400 으로 거부" data-i18n-attr="alt:gal.a6"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c6">요청 계약이 식별자를 거부한다</span>
+              <span class="co-shot__proves" data-i18n="gal.p6">의도 목록을 비우면 204(입찰 없음), user.id 를 끼우면 400 "BidRequest 계약 위반". 식별자 없는 요청이 관례가 아니라 계약으로 강제된다는 것. 실제 응답을 모아 그린 그림입니다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/privacy-adtech/media/ranking-lambda-sweep.webp" width="1200" height="691" loading="lazy" decoding="async" alt="구매확률 가중치 λ_p 에 따른 Top-1 정확도 곡선, λ_p=1.0 에서 +1.73%p" data-i18n-attr="alt:gal.a7"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c7">결합 랭킹 λ_p 스윕</span>
+              <span class="co-shot__proves" data-i18n="gal.p7">λ_p=1.0 근처가 정점이고 더 키우면 다시 떨어진다는 것. 오프라인 연구 스윕이며 광고 매출 상승이 아닙니다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" data-co-size="wide">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/privacy-adtech/media/evidence-gates.webp" width="1200" height="510" loading="lazy" decoding="async" alt="공개 증거 저장소에 기록된 게이트 결과 표: 전송, 페이로드, 지연 게이트 PASS" data-i18n-attr="alt:gal.a8"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c8">기록된 게이트 결과 · 증거 저장소 155b6d9</span>
+              <span class="co-shot__proves" data-i18n="gal.p8">전송 · 페이로드 · 지연 게이트가 날짜와 함께 PASS 로 기록돼 있다는 것. 번들만 다시 읽으면 원본이 없어 UNMEASURED 로 나오는 것이 설계입니다.</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 08 벤치마크 -->
+  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">측정 원장</h2>
+        <p class="dv-sec__lede" data-i18n="bm.lede">행마다 지표 정의, 데이터, 날짜, 출처가 다릅니다. 행끼리 더하거나 비교하지 않습니다. 모두 연구 평가이고 상용 광고 성과가 아닙니다.</p>
+      </header>
+      <div class="co-bench">
+        <table class="co-bench__table">
+          <caption data-i18n="bm.cap">연구 평가 원장 · 출처: arXiv:2610.00170 v1 (2026-09-16), 증거 저장소 HEAD 155b6d9</caption>
+          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">정의 · 조건</th><th scope="col" data-i18n="bm.c4">출처 · 날짜</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
+          <tbody>
+            <tr data-co-tag="measured" id="bm-size">
+              <th scope="row" data-i18n="bm.r1">배포 페이로드</th>
+              <td class="co-bench__v">2,942,652 B</td>
+              <td class="co-bench__cond" data-i18n="bm.r1c">상한 3,145,728 B(3 MiB)의 93.5%. 데이터 + 링크된 코드, 가장 큰 타깃 Android. iOS 2,926,428 B</td>
+              <td class="co-bench__src"><a href="https://github.com/hyojunguy/ondevice-intent-evidence" rel="noopener">code-size.json · budgets.json (cap set 2026-09-14)</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured" id="bm-tax">
+              <th scope="row" data-i18n="bm.r2">분류 체계 규모</th>
+              <td class="co-bench__v" data-i18n="bm.r2v">6,020 말단</td>
+              <td class="co-bench__cond" data-i18n="bm.r2c">중분류 256 · 대분류 28. 공개 커머스 분류 트리에서 수집. 분류 체계와 6,020개 광고 카탈로그, 학습 발화는 합성</td>
+              <td class="co-bench__src"><a href="../../research/ondevice-intent-3mib/">arXiv:2610.00170 Table 9</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r3">Tier-0 지연 p95</th>
+              <td class="co-bench__v">3.670 / 4.431 / 5.080 ms</td>
+              <td class="co-bench__cond" data-i18n="bm.r3c">A16 iPhone / A14 iPhone / 보급형 Android 태블릿(Snapdragon 695). 예산 20 ms, 512자 입력, 200회, 9회 반복의 중앙값</td>
+              <td class="co-bench__src"><a href="https://github.com/hyojunguy/ondevice-intent-evidence" rel="noopener">ios-suite · android-suite · 2026-09-15/16</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured" id="bm-p3">
+              <th scope="row" data-i18n="bm.r4">3일 재구매 예측</th>
+              <td class="co-bench__v">ROC-AUC 0.7425</td>
+              <td class="co-bench__cond" data-i18n="bm.r4c">과거 1회 이상 산 (사용자, 카테고리) 쌍이 기준 시점 뒤 3일 안에 같은 카테고리를 다시 사는가. REES46 공개 로그 21일 관측, 132 카테고리, n=87,802(양성 4.24%). 닫힌 식, 학습 매개변수 없음</td>
+              <td class="co-bench__src"><a href="https://github.com/hyojunguy/ondevice-intent-evidence" rel="noopener">real-v2-ablation · 2026-09-05</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r5">7일 재구매 예측</th>
+              <td class="co-bench__v">ROC-AUC 0.6915</td>
+              <td class="co-bench__cond" data-i18n="bm.r5c">같은 정의, 7일 창. n=57,222(양성 8.40%). 같은 특징의 LightGBM 은 0.7316 / 0.6996 으로 사실상 동률</td>
+              <td class="co-bench__src"><a href="https://github.com/hyojunguy/ondevice-intent-evidence" rel="noopener">real-v2-ablation · 2026-09-05</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r6">결합 랭킹 Top-1</th>
+              <td class="co-bench__v" data-i18n="bm.r6v">+1.73%p [1.57, 1.90]</td>
+              <td class="co-bench__cond" data-i18n="bm.r6c">λ_p=1.0 대 0, 카테고리 경쟁 설정. REES46 같은 카테고리 2회 이상 재구매자 n=26,194 행, 쌍체 부트스트랩 5,000회 95% CI. 쿼리는 LLM 이 만든 한국어 대리 문구. 배포 기본값 λ_p=0</td>
+              <td class="co-bench__src"><a href="https://github.com/hyojunguy/ondevice-intent-evidence" rel="noopener">lambda_p_bootstrap-cross-fine · 2026-09-05</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r7">실제 한국어 커머스 문장</th>
+              <td class="co-bench__v" data-i18n="bm.r7v">중분류 Top-5 75.0%</td>
+              <td class="co-bench__cond" data-i18n="bm.r7c">공공 말뭉치의 실제 리뷰 22,900건. 순열 기준선 18.4%. 원문은 공개하지 않고 집계만 보고</td>
+              <td class="co-bench__src"><a href="../../research/ondevice-intent-3mib/">arXiv:2610.00170 · 2026-09-16</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r8">전송 게이트</th>
+              <td class="co-bench__v" data-i18n="bm.r8v">미끼 0/7 유출</td>
+              <td class="co-bench__cond" data-i18n="bm.r8c">나가는 바이트에서 미끼 식별자 7개 탐색. OpenRTB 요청 1,721 B, 최상위 키 6개. 연합 라운드 페이로드 79,968 / 307,200 B</td>
+              <td class="co-bench__src"><a href="https://github.com/hyojunguy/ondevice-intent-evidence" rel="noopener">egress_facts.json · 2026-09-15</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r9">모의 거래소 E2E</th>
+              <td class="co-bench__v" data-i18n="bm.r9v">200 · 204 · 400</td>
+              <td class="co-bench__cond" data-i18n="bm.r9c">로컬 재현. 입찰 요청 200(입찰 3건), 빈 의도 204, user.id 삽입 400. 실제 거래소가 아닌 프로젝트 자체 모의 거래소</td>
+              <td class="co-bench__src"><a href="#gallery" data-i18n="bm.r9s">갤러리 캡처 · 2026-12-15</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="simulated">
+              <th scope="row" data-i18n="bm.r10">연합 라운드 프라이버시 회계</th>
+              <td class="co-bench__v">ε 1.54</td>
+              <td class="co-bench__cond" data-i18n="bm.r10c">계산값이며 실사용자 측정이 아님. 목표 2.0, δ=10⁻¹⁰, 50라운드, 모집단 10,000, 표본률 0.1 가정</td>
+              <td class="co-bench__src"><a href="https://github.com/hyojunguy/ondevice-intent-evidence" rel="noopener">c8-dp-budget · 2026-09-15</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="adt-bench__note" data-i18n="bm.note">빼 둔 것: 초기 v1 하네스의 AUC 0.53~0.59 는 다른(퇴화된) 과제라 0.74 로의 개선으로 읽지 않습니다. 합성 페르소나에서 나온 별도의 +1.73%p(연합 결합기)는 랭킹 결과와 이름만 같은 다른 숫자라 원장에 싣지 않았습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 연구 -->
+  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">연구</h2>
+        <p class="dv-sec__lede" data-i18n="res.lede">논문이 숫자를 주장하고, 증거 저장소의 게이트가 그 숫자를 판정합니다.</p>
+      </header>
+      <ol class="co-research dv-sec__body">
+        <li class="co-paper" data-status="shipped">
+          <p class="co-paper__meta"><time datetime="2026-09-16">2026-09-16</time><span>arXiv:2610.00170 v1 · CC BY-NC-ND 4.0</span></p>
+          <h3 class="co-paper__t" lang="en">On-Device Commercial Intent Retrieval Under Size, Latency, and Privacy Constraints: A 3 MiB Retrieval System with Typed Egress Boundaries</h3>
+          <p class="co-paper__d" data-i18n="res.d1">3 MiB 페이로드, 20 ms p95, 원본 전송 0 이라는 세 제약을 먼저 정하고 그 안에서 설계한 검색 시스템. 실패한 측정과 빨간 게이트도 함께 보고합니다.</p>
+          <p class="co-paper__links"><a href="../../research/ondevice-intent-3mib/" data-i18n="res.l1">논문 페이지</a> <a href="https://arxiv.org/abs/2610.00170" rel="noopener">arXiv</a></p>
+        </li>
+        <li class="co-paper" data-status="shipped">
+          <p class="co-paper__meta"><time datetime="2026-09-16">2026-09-16</time><span>Evidence bundle · PolyForm Noncommercial</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t2">공개 증거 저장소 · ondevice-intent-evidence</h3>
+          <p class="co-paper__d" data-i18n="res.d2">게이트 스크립트, 예산 파일, 측정 원장, MANIFEST sha256. 데이터셋과 모델 가중치는 넣지 않았습니다. 원본 없이 다시 돌리면 UNMEASURED 를 보고하도록 만들었습니다.</p>
+          <p class="co-paper__links"><a href="https://github.com/hyojunguy/ondevice-intent-evidence" rel="noopener" data-i18n="res.l2">저장소 열기</a></p>
+        </li>
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><time datetime="2026-09-05">2026-09-05</time><span data-i18n="res.k3">측정 실수 기록</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t3">구매확률 평가를 처음에 잘못 쟀다</h3>
+          <p class="co-paper__d" data-i18n="res.d3">첫 하네스는 평가 행의 62.6% 가 구매 1회뿐이고 양성률이 90.4% 인 퇴화된 과제였습니다. 두 번째 하네스로 실제 배포 질문(산 사람이 w일 안에 다시 사는가)을 다시 쟀습니다.</p>
+        </li>
+        <li class="co-paper" data-status="dev">
+          <p class="co-paper__meta"><time datetime="2026-09">2026-09</time><span data-i18n="res.k4">진행 중</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t4">연합 결합기는 실제로 값을 하는가</h3>
+          <p class="co-paper__d" data-i18n="res.d4">큰 가중치는 동의 패널로 학습해 배포하고 작은 결합기만 연합으로 보정하는 설계를 합성 페르소나 위에서 쟀습니다. 실사용자 패널 데이터가 생기기 전까지 결론이 아니라 질문입니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 10 비즈니스 -->
+  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">비즈니스 모델</h2>
+        <p class="dv-sec__lede" data-i18n="biz.lede">대형 광고 플랫폼을 대체한다고 주장하지 않습니다. 사용자 기기에서 직접 구매 확률을 계산하는 초경량 프라이버시 광고 기술이라는 독립된 방향입니다. 가격과 채널은 계획입니다.</p>
+      </header>
+      <div class="co-biz">
+        <ol class="co-biz__flow">
+          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">앱 매체사 · 커머스 앱</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f2k">제공</span><span class="co-biz__v" data-i18n="biz.f2">3 MiB SDK + 요청 계약</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.f3">계획 · SDK 라이선스 또는 노출 기반</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">크기 · 지연 · 전송 게이트로 검증된 제약</span></li>
+        </ol>
+        <dl class="co-biz__canvas">
+          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원 (계획)</dt><dd data-i18n="biz.v1">매체사 앱에 들어가는 SDK 라이선스와, 식별자 없는 의도 세그먼트를 붙인 요청이 낙찰될 때의 거래 수수료. 아직 매출은 없습니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k2">가격 구조</dt><dd data-i18n="biz.v2">미정. 앱 크기와 지연을 늘리지 않는다는 점을 가격의 근거로 삼을 계획</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k3">채널</dt><dd data-i18n="biz.v3">OpenRTB 2.6 user.data 세그먼트라 기존 거래소 파이프라인에 그대로 실림</dd></div>
+          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">리스크와 대응</dt><dd data-i18n="biz.v4">식별자 없는 신호가 입찰가를 낮출 수 있습니다. 그래서 효과 주장은 실제 거래소 A/B 전까지 하지 않고, 지금은 정확도 · 크기 · 전송 같은 검증 가능한 축만 공개합니다. 증거 저장소는 비상업 라이선스라 상업 이용은 별도 계약이 필요합니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k5">단위 경제성</dt><dd data-i18n="biz.v5">추론이 사용자 기기에서 돌아 서버 추론 비용이 거의 없다는 구조적 장점. 수치는 아직 없음</dd></div>
+        </dl>
+        <aside class="dv-bench" aria-labelledby="ref-title">
+          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.ref">참고 기준점 (맥락용)</h3>
+          <ul class="dv-bench__list">
+            <li><span class="dv-bench__name">Google Privacy Sandbox · Topics API</span><span class="dv-bench__why" data-i18n="biz.r1">브라우저가 관심 주제를 기기에서 고르는 설계의 기준점</span></li>
+            <li><span class="dv-bench__name">Apple SKAdNetwork</span><span class="dv-bench__why" data-i18n="biz.r2">식별자 없이 성과를 귀속하는 방식의 기준점</span></li>
+            <li><span class="dv-bench__name">Retail media networks</span><span class="dv-bench__why" data-i18n="biz.r3">구매 데이터를 가진 쪽이 광고 지면을 파는 시장 구조</span></li>
+            <li><span class="dv-bench__name">IAB OpenRTB 2.6</span><span class="dv-bench__why" data-i18n="biz.r4">요청 형식의 표준. 새 프로토콜을 만들지 않는 이유</span></li>
+          </ul>
+          <p class="dv-bench__caveat"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 로드맵 -->
+  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">로드맵</h2>
+        <p class="dv-sec__lede" data-i18n="road.lede">지금 표식 위는 이미 한 일, 아래는 계획입니다.</p>
+      </header>
+      <ol class="co-roadmap dv-sec__body">
+        <li class="co-mile" data-status="shipped"><time class="co-mile__when">2026-09-02</time><h3 class="co-mile__t" data-i18n="road.t1">문맥 광고 · WASM 경로</h3><p class="co-mile__d" data-i18n="road.d1">검색어 없는 기사 문맥에서 같은 광고 요청을 만든다.</p></li>
+        <li class="co-mile" data-status="shipped"><time class="co-mile__when">2026-09-05</time><h3 class="co-mile__t" data-i18n="road.t2">구매확률 재평가 · λ_p 스윕</h3><p class="co-mile__d" data-i18n="road.d2">REES46 3일 AUC 0.7425, 결합 랭킹 +1.73%p(연구).</p></li>
+        <li class="co-mile" data-status="shipped"><time class="co-mile__when">2026-09-16</time><h3 class="co-mile__t" data-i18n="road.t3">실기기 3대 측정 · arXiv v1 · 증거 공개</h3><p class="co-mile__d" data-i18n="road.d3">3 MiB 이하 페이로드와 20 ms 예산 안의 p95.</p></li>
+        <li class="co-mile" data-status="prototype" data-co-now><time class="co-mile__when">2026-12</time><h3 class="co-mile__t" data-i18n="road.t4">귀속 게이트 녹색 만들기</h3><p class="co-mile__d" data-i18n="road.d4">28칸 귀속 축과 60클래스 헤드의 불일치를 해소한다.</p></li>
+        <li class="co-mile" data-status="vision"><time class="co-mile__when">2027 H1</time><h3 class="co-mile__t" data-i18n="road.t5">실제 거래소 파일럿</h3><p class="co-mile__d" data-i18n="road.d5">식별자 없는 요청이 입찰가와 전환에 주는 영향을 A/B 로 처음 잰다. 그 전에는 효과를 주장하지 않는다.</p></li>
+        <li class="co-mile" data-status="vision"><time class="co-mile__when">2027+</time><h3 class="co-mile__t" data-i18n="road.t6">동의 패널 기반 연합학습</h3><p class="co-mile__d" data-i18n="road.d6">합성 페르소나 대신 실제 동의 패널로 결합기 보정을 검증한다. 날짜는 방향이지 약속이 아니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dv-foot"></footer>
+
+<script type="module">
+  import { initCompany } from "/assets/js/company-kit.js";
+  import STRINGS from "/d/privacy-adtech/strings.js";
+
+  initCompany({
+    slug: "privacy-adtech",
+    strings: STRINGS,
+    division: { name: "Privacy AdTech", tag: "Predict Purchase Intent. Without Exposing the User.", kr: "프라이버시 광고 기술 · 온디바이스 구매 의도 · 식별자 없는 광고 요청", group: "business" },
+    mountScene: () => import("/d/privacy-adtech/hero-scene.js"),
+    experience: () => import("/d/privacy-adtech/experience.js")
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Communication Systems · 한효정</title>
+<meta name="description" content="신호를 판단으로: 단계마다 측정점이 있는 수신 체인, GPU 복호 커널, RF 판단 헤드를 실제로 도달한 상태 그대로 공개합니다.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0b1416">
+<link rel="canonical" href="https://hyojunguy.github.io/d/communication-systems/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/d/communication-systems/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/d/communication-systems/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/d/communication-systems/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Communication Systems · 한효정">
+<meta property="og:description" content="Signals Into Intelligence. 측정 가능한 수신 체인과 그 위의 RF 판단.">
+<meta property="og:url" content="https://hyojunguy.github.io/d/communication-systems/">
+<meta property="og:image" content="https://hyojunguy.github.io/d/communication-systems/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1416'/%3E%3Cg stroke='%237de8b0' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M7 10h18M7 16h18M7 22h18' opacity='.55'/%3E%3Cpath d='M16 5v22' stroke='%23f0b35a'/%3E%3C/g%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="./page.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body class="dv co" data-division="communication-systems" data-co-type="technical">
+<a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
+
+<header class="dv-head"></header>
+<nav class="co-nav" aria-label="회사 섹션"></nav>
+
+<main id="main">
+
+  <!-- 01 개요: 하나의 RF 필드가 히어로와 신호 경로 이야기 뒤에 고정되어 깔린다 -->
+  <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
+    <div class="cs-world">
+      <div class="dv-stage cs-sky" aria-hidden="true">
+        <div class="dv-fallback">
+          <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" class="cs-fb">
+            <g class="cs-fb__rings">
+              <circle cx="860" cy="300" r="60"/><circle cx="860" cy="300" r="130"/><circle cx="860" cy="300" r="210"/><circle cx="860" cy="300" r="300"/>
+            </g>
+            <path d="M860 300V170M842 300l18-70 18 70" class="cs-fb__mast"/>
+            <path d="M860 170 L1120 470 M860 170 L1010 520" class="cs-fb__beam"/>
+            <path d="M0.0 685.1 L5.0 682.8 L10.0 684.1 L15.0 682.3 L20.0 682.1 L25.0 686.5 L30.0 686.9 L35.0 680.5 L40.0 685.0 L45.0 685.2 L50.0 679.2 L55.0 683.3 L60.0 680.5 L65.0 683.3 L70.0 682.0 L75.0 685.8 L80.0 682.0 L85.0 680.2 L90.0 682.9 L95.0 681.2 L100.0 681.8 L105.0 686.5 L110.0 681.1 L115.0 682.4 L120.0 684.7 L125.0 569.8 L130.0 563.2 L135.0 566.3 L140.0 564.4 L145.0 563.1 L150.0 564.4 L155.0 562.8 L160.0 566.9 L165.0 563.8 L170.0 566.5 L175.0 562.7 L180.0 563.1 L185.0 569.2 L190.0 568.9 L195.0 568.3 L200.0 562.5 L205.0 566.6 L210.0 565.1 L215.0 567.7 L220.0 566.0 L225.0 567.0 L230.0 567.3 L235.0 565.4 L240.0 565.4 L245.0 562.9 L250.0 564.7 L255.0 562.8 L260.0 563.3 L265.0 562.3 L270.0 564.8 L275.0 568.7 L280.0 563.3 L285.0 562.5 L290.0 562.9 L295.0 565.6 L300.0 681.4 L305.0 685.4 L310.0 680.5 L315.0 682.5 L320.0 684.8 L325.0 686.5 L330.0 680.3 L335.0 679.3 L340.0 686.3 L345.0 680.7 L350.0 683.0 L355.0 670.8 L360.0 589.5 L365.0 477.5 L370.0 533.2 L375.0 650.8 L380.0 679.2 L385.0 686.6 L390.0 681.4 L395.0 684.4 L400.0 680.1 L405.0 679.4 L410.0 683.1 L415.0 679.2 L420.0 684.6 L425.0 686.4 L430.0 682.3 L435.0 686.8 L440.0 685.5 L445.0 683.8 L450.0 682.2 L455.0 685.8 L460.0 686.7 L465.0 680.2 L470.0 684.6 L475.0 679.5 L480.0 680.0 L485.0 684.0 L490.0 683.4 L495.0 682.8 L500.0 681.5 L505.0 680.5 L510.0 676.9 L515.0 667.3 L520.0 647.2 L525.0 623.5 L530.0 591.8 L535.0 562.2 L540.0 555.1 L545.0 565.5 L550.0 587.5 L555.0 623.4 L560.0 650.3 L565.0 672.1 L570.0 678.0 L575.0 680.6 L580.0 686.3 L585.0 682.1 L590.0 682.0 L595.0 686.5 L600.0 682.1 L605.0 683.4 L610.0 681.7 L615.0 684.2 L620.0 681.5 L625.0 681.2 L630.0 686.8 L635.0 686.5 L640.0 681.7 L645.0 679.5 L650.0 685.0 L655.0 683.4 L660.0 682.4 L665.0 684.5 L670.0 684.2 L675.0 684.6 L680.0 684.1 L685.0 682.4 L690.0 684.7 L695.0 684.1 L700.0 681.0 L705.0 686.8 L710.0 682.6 L715.0 681.3 L720.0 684.6 L725.0 685.3 L730.0 680.7 L735.0 685.1 L740.0 685.5 L745.0 683.6 L750.0 681.6 L755.0 686.2 L760.0 684.5 L765.0 684.4 L770.0 680.5 L775.0 683.6 L780.0 680.3 L785.0 685.7 L790.0 684.4 L795.0 681.9 L800.0 680.1 L805.0 683.5 L810.0 685.2 L815.0 686.1 L820.0 682.9 L825.0 685.5 L830.0 680.7 L835.0 680.5 L840.0 685.6 L845.0 684.8 L850.0 680.7 L855.0 682.0 L860.0 680.7 L865.0 684.3 L870.0 685.7 L875.0 683.1 L880.0 674.7 L885.0 668.6 L890.0 650.4 L895.0 626.1 L900.0 600.4 L905.0 577.5 L910.0 556.4 L915.0 551.4 L920.0 546.9 L925.0 537.3 L930.0 537.2 L935.0 536.3 L940.0 540.6 L945.0 536.9 L950.0 538.5 L955.0 548.1 L960.0 552.6 L965.0 566.5 L970.0 588.8 L975.0 615.0 L980.0 641.9 L985.0 661.9 L990.0 675.9 L995.0 683.6 L1000.0 681.8 L1005.0 684.7 L1010.0 680.7 L1015.0 686.6 L1020.0 680.0 L1025.0 681.6 L1030.0 679.8 L1035.0 680.0 L1040.0 680.0 L1045.0 682.5 L1050.0 686.9 L1055.0 681.2 L1060.0 685.7 L1065.0 684.7 L1070.0 681.8 L1075.0 682.9 L1080.0 683.8 L1085.0 679.7 L1090.0 682.2 L1095.0 684.3 L1100.0 685.0 L1105.0 680.3 L1110.0 683.3 L1115.0 680.9 L1120.0 684.3 L1125.0 685.5 L1130.0 682.8 L1135.0 680.6 L1140.0 685.7 L1145.0 680.8 L1150.0 679.8 L1155.0 680.7 L1160.0 680.6 L1165.0 686.9 L1170.0 682.1 L1175.0 680.3 L1180.0 686.6 L1185.0 684.9 L1190.0 684.9 L1195.0 682.9 L1200.0 683.7" class="cs-fb__trace"/>
+            <g class="cs-fb__con" transform="translate(1000 120)">
+              <rect x="0" y="0" width="140" height="140"/>
+              <path d="M70 0V140M0 70H140"/>
+            </g>
+          </svg>
+        </div>
+        <canvas class="dv-canvas"></canvas>
+        <canvas class="dv-canvas"></canvas>
+      </div>
+
+      <div class="dv-hero cs-hero">
+        <div class="dv-hero__copy">
+          <p class="dv-kicker">
+            <span class="dv-kicker__idx" data-dv="index"></span>
+            <span data-dv="group">INTELLIGENT INFRASTRUCTURE</span>
+            <span data-dv="groupKr">미래 산업의 핵심 인프라</span>
+          </p>
+          <h1 class="dv-title" id="dv-title" data-dv="name">Communication Systems</h1>
+          <p class="dv-tag" lang="en" data-dv="tag">Signals Into Intelligence.</p>
+          <p class="dv-sub" data-dv="kr">통신 · RF · 신호 처리</p>
+          <p class="lede" data-i18n="hero.lede">단계마다 잴 수 있는 수신기와, 그 위에서 내리는 판단들. 어떤 변조인지, 어떤 재머인지, 어떤 송신기인지. 따로 적지 않은 숫자는 모두 합성 벤치에서 나온 값입니다.</p>
+          <div class="dv-hero__actions">
+            <a class="dv-btn dv-btn--accent" href="#products" data-i18n="hero.cta">제품 보기</a>
+            <a class="dv-btn" href="#experience" data-i18n="hero.cta2">수신기 벤치 돌려 보기</a>
+          </div>
+          <dl class="cs-readout" aria-label="Instrument readout">
+            <div><dt>SPAN</dt><dd>TX → CH → RX → ID</dd></div>
+            <div><dt>PROBES</dt><dd>P0–P7</dd></div>
+            <div><dt>DATA</dt><dd>SYNTHETIC</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="dv-cine cs-cine" id="how">
+        <div class="dv-cine__in">
+          <div class="dv-cine__stage cs-hud" aria-hidden="true">
+            <ol class="cs-hud__steps">
+              <li><span>01</span> TX</li>
+              <li><span>02</span> CHANNEL</li>
+              <li><span>03</span> RX · P0–P7</li>
+              <li><span>04</span> JUDGE</li>
+            </ol>
+            <span class="cs-hud__sweep"></span>
+            <span class="dv-cine__meter"></span>
+          </div>
+          <ol class="dv-cine__steps">
+            <li class="dv-step"><div class="cs-card">
+              <h2 class="cs-card__k" data-i18n="how.no">신호 경로</h2>
+              <h3 class="dv-step__title" data-i18n="how.s1t">송신: 파형이 안테나를 떠난다</h3>
+              <p class="dv-step__body" data-i18n="how.s1b">송신기는 위상 잡음, IQ 불균형, 반송파 오프셋을 일부러 넣습니다. 실제 무선은 깨끗한 적이 없으니 벤치도 깨끗하면 안 됩니다.</p></div></li>
+            <li class="dv-step"><div class="cs-card">
+              <p class="dv-step__no">02</p>
+              <h3 class="dv-step__title" data-i18n="how.s2t">채널: 다중경로와 간섭</h3>
+              <p class="dv-step__body" data-i18n="how.s2b">3GPP TDL 채널 모델과 재머 생성기가 신호를 망가뜨립니다. 바닥의 능선이 주파수마다 다르게 꺼지는 것이 주파수 선택적 페이딩이고, 옆으로 쓸고 지나가는 선이 처프 재머입니다.</p></div></li>
+            <li class="dv-step"><div class="cs-card">
+              <p class="dv-step__no">03</p>
+              <h3 class="dv-step__title" data-i18n="how.s3t">수신: 여덟 개의 측정점, P0부터 P7</h3>
+              <p class="dv-step__body" data-i18n="how.s3b">수신 체인의 단계마다 측정점을 두고, 수집은 모두 SigMF 로 남깁니다. 채널 추정과 LDPC 복호는 GPU 커널로 짰고 CPU 구현과 공개 참조 구현에 대조합니다. 성상도가 제자리를 찾는 순간이 여기입니다.</p></div></li>
+            <li class="dv-step"><div class="cs-card">
+              <p class="dv-step__no">04</p>
+              <h3 class="dv-step__title" data-i18n="how.s4t">판단: 무슨 신호이고, 누가 보냈나</h3>
+              <p class="dv-step__body" data-i18n="how.s4b">변조 종류, 재머 유형, 송신기 지문을 하나의 공유 표현에서 함께 읽습니다. 빔을 다시 단말로 돌리는 것, 즉 무선 제어로 이어지는 폐루프는 아직 개발 중입니다.</p>
+              <p class="cs-step__fine" data-i18n="how.note">3D 장면은 신호 경로를 설명하는 그림입니다. 브라우저에서 그린 것이며 수신기가 구동하지 않습니다.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="co-glance">
+      <p class="co-glance__mission" data-i18n-html="ov.mission">모든 단계를 잴 수 있는 수신기 위에서 <em>무슨 신호이고 누가 보냈는지</em>를 판단합니다. 숫자는 도달한 만큼만 씁니다.</p>
+      <div data-co-statusmix></div>
+      <dl class="co-facts">
+        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">물리계층 · 스펙트럼 인식 · RF 신원</dd></div>
+        <div><dt data-i18n="ov.k2">고객 (계획)</dt><dd data-i18n="ov.v2">사설·산업 네트워크 운영자, 무선 시험 조직</dd></div>
+        <div><dt data-i18n="ov.k3">배포 형태 (계획)</dt><dd data-i18n="ov.v3">수신기 · 사이트 단위 소프트웨어</dd></div>
+        <div><dt data-i18n="ov.k4">기반</dt><dd data-i18n="ov.v4">Rust 수신 체인 · GPU 커널 · 20년 이상의 엔지니어링</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 02 제품 라인업 -->
+  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">제품 라인업</h2>
+        <p class="dv-sec__lede" data-i18n="prod.lede">스택 아래에서 위로 읽습니다. 신호 처리가 바닥이고 나머지가 그 위에 섭니다. 제품마다 도달한 상태가 붙습니다.</p>
+      </header>
+      <div data-co-lineup>
+        <ul class="co-lineup__list">
+          <li class="co-product" id="p-chain" data-status="prototype" data-co-tier="flagship">
+            <p class="co-product__k">M1 · Signal Processing</p>
+            <h3 class="co-product__name">Instrumented Receive Chain</h3>
+            <p class="co-product__what" data-i18n="prod.p1">손상 모델, 3GPP TDL 채널, P0–P7 측정점을 갖춘 Rust 계측형 수신 체인과, 채널 추정·5G NR LDPC 복호 GPU 커널. 체인을 바꾸면 그 변화가 숫자로 나타나게 하는 것이 목적입니다.</p>
+            <ul class="co-product__specs">
+              <li data-i18n="prod.p1s1">liquid-dsp 수신 체인 · 측정점 8곳 · SigMF 기록</li>
+              <li data-i18n="prod.p1s2">GPU 커널을 CPU 오라클과 공개 참조 복호기에 대조</li>
+              <li data-i18n="prod.p1s3">가상 장치 군집 생성기로 합성 벤치 구성</li>
+            </ul>
+          </li>
+          <li class="co-product" id="p-demo" data-status="prototype">
+            <span class="co-product__no">P2</span>
+            <div><p class="co-product__k">Public bench</p><h3 class="co-product__name">Comms Measurement Demo</h3></div>
+            <p class="co-product__what" data-i18n="prod.p2">변조 인식, LDPC 복호, 채널 추정 처리량, 송신기 지문, 재밍 판별. 다섯 갈래의 실측 조회표를 직접 조작해 보는 공개 데모입니다. 코드는 비공개입니다.</p>
+          </li>
+          <li class="co-product" id="p-spectrum" data-status="prototype">
+            <span class="co-product__no">P3</span>
+            <div><p class="co-product__k">M3</p><h3 class="co-product__name">Spectrum Intelligence</h3></div>
+            <p class="co-product__what" data-i18n="prod.p3">변조 분류와 재머 6종 분류가 합성 벤치에서 돌아갑니다. 채널라이저와 스펙트럼 점유 추적은 아직 만드는 중입니다.</p>
+          </li>
+          <li class="co-product" id="p-identity" data-status="dev">
+            <span class="co-product__no">P4</span>
+            <div><p class="co-product__k">M2</p><h3 class="co-product__name">RF Identity</h3></div>
+            <p class="co-product__what" data-i18n="prod.p4">장치의 정체성을 하드웨어 세대와 그것을 들은 수신기에서 떼어 냅니다. 주장하기 전에 신호 안의 정체성 정보량부터 재고, 처음 보는 송신기를 검증합니다(개방형).</p>
+          </li>
+          <li class="co-product" id="p-loop" data-status="dev">
+            <span class="co-product__no">P5</span>
+            <div><p class="co-product__k">M4</p><h3 class="co-product__name">Comms Stack · O-RAN Loop</h3></div>
+            <p class="co-product__what" data-i18n="prod.p5">판단을 O-RAN dApp, xApp, rApp 을 거쳐 무선 제어로 되돌립니다. 구성 요소는 있지만 폐루프 효과는 아직 재지 않았습니다.</p>
+          </li>
+          <li class="co-product" id="p-lab" data-status="vision">
+            <span class="co-product__no">P6</span>
+            <div><p class="co-product__k">Lab</p><h3 class="co-product__name">AI-native 5G/6G Telecom Lab</h3></div>
+            <p class="co-product__what" data-i18n="prod.p6">수신 체인부터 무선 제어까지 한 곳에서 실험하는 풀스택 텔레콤 랩. 지금은 PRD 와 WBS 뿐입니다.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 산업별 솔루션 -->
+  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">산업별 솔루션</h2>
+        <p class="dv-sec__lede" data-i18n="sol.lede">대역 배치표처럼 산업 하나에 채널 하나. 목표 결과는 측정 전이므로 목표라고 씁니다.</p>
+      </header>
+      <div class="co-solutions" data-co-switcher>
+        <section class="co-sol" data-co-industry="private5g" data-co-default>
+          <h3 class="co-sol__name" data-i18n="sol.a">사설 5G · 스마트 팩토리</h3>
+          <p class="co-sol__problem" data-i18n="sol.ap">공장 바닥의 무선은 간섭과 모르는 송신기 때문에 조용히 끊깁니다. 다운타임이 된 뒤에야 원인을 찾습니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">간섭과 낯선 송신기를 다운타임 전에 알아채기</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">계측형 수신 체인 + 스펙트럼 인식</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">현장 스펙트럼을 상시 판독하는 것. 목표이며 현장 배치는 없습니다</dd></div>
+            <div><dt data-i18n="sol.ks">지금 단계</dt><dd data-i18n="sol.as">프로토타입 (합성 벤치)</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-chain">Receive Chain</a></li><li><a href="#p-spectrum">Spectrum Intelligence</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="infra">
+          <h3 class="co-sol__name" data-i18n="sol.b">핵심 인프라 간섭 · 재밍 감시</h3>
+          <p class="co-sol__problem" data-i18n="sol.bp">재머가 있다는 경보만으로는 대응이 정해지지 않습니다. 종류마다 대응이 다릅니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">재머의 존재가 아니라 종류를 가리기</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">재머 6종 분류 헤드</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">실제 수집 신호에서 종류별 판별. 지금은 합성 데이터뿐이고 수집 데이터 검증이 먼저입니다</dd></div>
+            <div><dt data-i18n="sol.ks">지금 단계</dt><dd data-i18n="sol.bs">합성 검증</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-spectrum">Spectrum Intelligence</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="tm">
+          <h3 class="co-sol__name" data-i18n="sol.c">계측 · 시험 랩</h3>
+          <p class="co-sol__problem" data-i18n="sol.cp">수신 체인을 고쳤을 때 무엇이 나아졌는지 재현 가능한 숫자로 말하기 어렵습니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">체인 변경을 회귀 벤치의 숫자로 보이기</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">측정점 P0–P7 + SigMF 기록 + 벤치 원장</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">변경마다 같은 조건의 비교표가 남는 것</dd></div>
+            <div><dt data-i18n="sol.ks">지금 단계</dt><dd data-i18n="sol.cs">프로토타입</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-chain">Receive Chain</a></li><li><a href="#p-demo">Measurement Demo</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="iot">
+          <h3 class="co-sol__name" data-i18n="sol.d">IoT 단말 인증 보조</h3>
+          <p class="co-sol__problem" data-i18n="sol.dp">자격 증명은 복제될 수 있습니다. 무선 하드웨어의 흔적은 다른 축의 신호가 될 수 있습니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.dc">RF 지문을 자격 증명 옆의 신호 하나로 쓰기</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.dd">RF Identity 개방형 검증</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.do">오수락 1% 에서 수락률 90% 이상. 지금은 27% 입니다</dd></div>
+            <div><dt data-i18n="sol.ks">지금 단계</dt><dd data-i18n="sol.ds">연구</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-identity">RF Identity</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="ran">
+          <h3 class="co-sol__name" data-i18n="sol.e">통신 사업자 RAN 최적화</h3>
+          <p class="co-sol__problem" data-i18n="sol.ep">RF 판단이 무선 제어로 이어지지 않으면 보고서로 끝납니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ec">판단을 빔·전력 제어로 되돌리기</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ed">O-RAN dApp · xApp · rApp 루프</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.eo">효과를 잰 폐루프. 재기 전까지는 계획입니다</dd></div>
+            <div><dt data-i18n="sol.ks">지금 단계</dt><dd data-i18n="sol.es">계획</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-loop">O-RAN Loop</a></li><li><a href="#p-lab">Telecom Lab</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 기술 딥다이브 -->
+  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">자체 기술</h2>
+        <p class="dv-sec__lede" data-i18n="tech.lede">문제, 접근, 확인한 방법. 코드 상자는 의사코드이거나 이 페이지에서 실제로 도는 코드의 발췌이며, 어느 쪽인지 상자 위에 적었습니다.</p>
+      </header>
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T1 · Instrumented chain</p>
+          <h3 class="co-tech__t" data-i18n="tech.t1">못 재는 단계는 고칠 수 없다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t1p">수신기가 틀린 답을 내면 보통 끝단의 정확도만 보입니다. 어느 단계에서 신호가 망가졌는지는 보이지 않습니다. 그래서 단계마다 측정점을 박고 같은 조건의 벤치를 반복합니다.</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t1a">송신 손상(위상 잡음, IQ 불균형, 반송파 오프셋)을 일부러 넣는다</li>
+            <li data-i18n="tech.t1b">3GPP TDL 채널과 재머로 신호를 망가뜨린다</li>
+            <li data-i18n="tech.t1c">수신 단계마다 P0–P7 측정점에서 SigMF 로 기록한다</li>
+            <li data-i18n="tech.t1d">체인을 바꾸면 같은 벤치를 다시 돌려 원장에 남긴다</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>왜 중요한가.</b> 판단 헤드를 여럿 올려도 앞단은 하나입니다. 앞단의 변화가 숫자로 보여야 위의 판단을 믿을 수 있습니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">receive chain · pseudocode</figcaption>
+<pre><code><span class="tk-k">for</span> stage <span class="tk-k">in</span> chain {          <span class="tk-c">// sync, cfo, chan-est, eq, demap, decode</span>
+    x = stage.run(x);
+    probe[stage.id].write_sigmf(&amp;x);  <span class="tk-c">// P0..P7</span>
+}
+ledger.append(bench.score(&amp;chain));    <span class="tk-c">// same seed, same channel</span></code></pre>
+        </figure>
+      </article>
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T2 · Modulation recognition</p>
+          <h3 class="co-tech__t" data-i18n="tech.t2">특징은 멀쩡했고 판정 규칙이 문제였다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t2p">딥러닝 없이 고차 누적률 특징 6개로 변조를 가립니다. 신호가 좋아지면 답도 좋아져야 하는데, 기본 판정 규칙인 최근접 중심은 4 dB 에서 0.711 로 정점을 찍고 20 dB 에서 0.403 까지 떨어졌습니다. 같은 특징을 쓰는 그래디언트 부스팅은 16단계 평균 0.729, 20 dB 에서 0.844 로 고 SNR 붕괴가 없었습니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>확인.</b> 오른쪽은 체험관이 실제로 돌리는 계산의 발췌입니다(특징 2개짜리 축소판). 전체 벤치 곡선은 벤치마크 섹션에 있습니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">dsp.js · excerpt, runs on this page</figcaption>
+<pre><code><span class="tk-k">const</span> c40r = m40r - <span class="tk-s">3</span> * (c20r * c20r - c20i * c20i);
+<span class="tk-k">const</span> c40i = m40i - <span class="tk-s">3</span> * (<span class="tk-s">2</span> * c20r * c20i);
+<span class="tk-k">const</span> c42 = m42 - (c20r * c20r + c20i * c20i) - <span class="tk-s">2</span> * c21 * c21;
+<span class="tk-c">// noise has zero 4th-order cumulant: normalise by signal power only</span>
+<span class="tk-k">const</span> ps = Math.max(c21 - n0, <span class="tk-s">0.05</span> * c21);
+<span class="tk-k">const</span> f40 = Math.hypot(c40r, c40i) / (ps * ps);
+<span class="tk-k">const</span> f42 = c42 / (ps * ps);</code></pre>
+        </figure>
+      </article>
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T3 · GPU kernels</p>
+          <h3 class="co-tech__t" data-i18n="tech.t3">커널이 빠르다고 주장하지 않고 대조한다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t3p">직접 작성한 5G NR LDPC 복호 커널은 같은 입력을 공개 참조 복호기 두 개에 통과시켜 비트 단위로 맞춰 봅니다. 채널 추정 커널은 CPU 오라클과 결과를 대조합니다. 커널만 재면 초당 67,084 Mre 이지만 전송을 포함하면 991 Mre 에서 천장을 칩니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>배운 것.</b> 이 지점부터 커널을 더 깎는 일은 아무것도 바꾸지 못합니다. 남은 개선은 전부 데이터를 옮기지 않는 쪽에 있습니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">decoder check · pseudocode</figcaption>
+<pre><code><span class="tk-k">for</span> ebn0 <span class="tk-k">in</span> sweep {
+    llr  = channel(codewords, ebn0)
+    ours = gpu_ldpc_decode(llr)
+    refs = [ref_a(llr), ref_b(llr)]     <span class="tk-c"># two public decoders</span>
+    report(ebn0, bit_match(ours, refs), bler(ours), bler(refs))</code></pre>
+        </figure>
+      </article>
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T4 · RF identity</p>
+          <h3 class="co-tech__t" data-i18n="tech.t4">주장하기 전에 정보량부터 잰다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t4p">RF 지문은 송신기만의 것이 아닙니다. 하드웨어 세대와 그 신호를 들은 수신기의 흔적이 섞여 있습니다. 그래서 신호 안에 정체성 정보가 얼마나 있고, 그중 무엇이 송신기의 것인지부터 비트로 나눕니다.</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t4a">신호에 담긴 정체성 정보를 비트로 추정한다</li>
+            <li data-i18n="tech.t4b">하드웨어 세대가 설명하는 몫을 떼어 낸다</li>
+            <li data-i18n="tech.t4c">수신기를 바꿀 때 잃는 몫을 잰다</li>
+            <li data-i18n="tech.t4d">남은 것으로 처음 보는 송신기를 검증한다(개방형)</li>
+          </ol>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">phase A · synthetic · measured</figcaption>
+<pre><code>identity information        <span class="tk-s">2.430</span> bit
+  from hardware generation  <span class="tk-s">1.193</span> bit
+  lost on receiver change   <span class="tk-s">0.962</span> bit  <span class="tk-c"># 40%</span>
+open-set verification v2    EER <span class="tk-s">0.197</span> · AUROC <span class="tk-s">0.88</span></code></pre>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 아키텍처 -->
+  <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">수신기 하나, 판단 여럿</h2>
+        <p class="dv-sec__lede" data-i18n="arch.lede">신호는 잴 수 있는 수신 체인을 지나 하나의 공유 표현이 됩니다. 판단 헤드는 저마다 앞단을 따로 만들지 않고 그 표현을 읽습니다.</p>
+      </header>
+      <div class="co-arch dv-sec__body">
+        <figure class="dv-arch">
+          <div class="dv-arch__canvas">
+            <svg viewBox="0 0 960 420" role="img" aria-labelledby="arch-svg-t">
+              <title id="arch-svg-t">Signal path from transmitter through channel and an instrumented receive chain into a shared representation read by several judgement heads, with a planned closed loop back to radio control</title>
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
+              <rect x="10" y="22" width="726" height="100" rx="10" class="arch-zone"/>
+              <text x="24" y="40" class="arch-zone-label">Signal path</text>
+              <rect x="22" y="52" width="140" height="58" rx="6" class="arch-box"/>
+              <text x="34" y="78" class="arch-label">Fleet generator</text><text x="34" y="97" class="arch-sub">virtual devices</text>
+              <rect x="186" y="52" width="150" height="58" rx="6" class="arch-box"/>
+              <text x="198" y="78" class="arch-label">TX impairments</text><text x="198" y="97" class="arch-sub">phase · IQ · CFO</text>
+              <rect x="360" y="52" width="150" height="58" rx="6" class="arch-box"/>
+              <text x="372" y="78" class="arch-label">Channel</text><text x="372" y="97" class="arch-sub">3GPP TDL · jammer</text>
+              <rect x="534" y="52" width="190" height="58" rx="6" class="arch-box arch-box--accent"/>
+              <text x="546" y="78" class="arch-label">Receive chain</text><text x="546" y="97" class="arch-sub">liquid-dsp · P0–P7</text>
+              <rect x="770" y="52" width="176" height="58" rx="6" class="arch-box arch-box--accent"/>
+              <text x="782" y="78" class="arch-label">Representation</text><text x="782" y="97" class="arch-sub">one pass · many heads</text>
+
+              <rect x="534" y="140" width="190" height="122" rx="10" class="arch-zone"/>
+              <text x="546" y="158" class="arch-zone-label">GPU kernels</text>
+              <rect x="546" y="168" width="166" height="36" rx="5" class="arch-box"/>
+              <text x="558" y="191" class="arch-label">Channel est.</text>
+              <rect x="546" y="214" width="166" height="36" rx="5" class="arch-box"/>
+              <text x="558" y="237" class="arch-label">LDPC decode</text>
+
+              <rect x="360" y="150" width="150" height="58" rx="6" class="arch-box"/>
+              <text x="372" y="176" class="arch-label">SigMF recorder</text><text x="372" y="195" class="arch-sub">captures per probe</text>
+
+              <rect x="790" y="140" width="156" height="40" rx="5" class="arch-box"/>
+              <text x="802" y="165" class="arch-label">AMC</text>
+              <rect x="790" y="190" width="156" height="40" rx="5" class="arch-box"/>
+              <text x="802" y="215" class="arch-label">Jammer taxonomy</text>
+              <rect x="790" y="240" width="156" height="40" rx="5" class="arch-box"/>
+              <text x="802" y="265" class="arch-label">RF identity</text>
+              <rect x="790" y="290" width="156" height="40" rx="5" class="arch-box arch-box--muted"/>
+              <text x="802" y="315" class="arch-label">Channelizer</text>
+
+              <rect x="534" y="336" width="190" height="58" rx="6" class="arch-box arch-box--muted"/>
+              <text x="546" y="362" class="arch-label">O-RAN loop</text><text x="546" y="381" class="arch-sub">dApp · xApp · rApp</text>
+              <rect x="186" y="336" width="150" height="58" rx="6" class="arch-box arch-box--muted"/>
+              <text x="198" y="362" class="arch-label">Radio control</text><text x="198" y="381" class="arch-sub">beam · power</text>
+
+              <path d="M162 81H184" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M336 81H358" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M510 81H532" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M724 81H768" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M600 110V128H435V148" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M660 110V138" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M858 110V124H770V310" class="arch-edge arch-edge--accent"/>
+              <path d="M770 160H788M770 210H788M770 260H788" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M770 310H788" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+              <path d="M770 310V365H726" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+              <path d="M534 365H338" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+              <path d="M261 336V112" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+            </svg>
+          </div>
+          <figcaption data-i18n="arch.cap">실선 상자는 프로토타입으로 돌아갑니다. 점선 상자는 개발 중이거나 로드맵입니다.</figcaption>
+        </figure>
+        <ul class="co-legend">
+          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">핵심 자체 기술</span><span class="co-legend__d" data-i18n="arch.l1d">수신 체인과 공유 표현</span></li>
+          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">구성 요소</span><span class="co-legend__d" data-i18n="arch.l2d">liquid-dsp · 3GPP TDL · SigMF 위에</span></li>
+          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">개발 중 · 로드맵</span><span class="co-legend__d" data-i18n="arch.l3d">채널라이저 · O-RAN 루프 · 무선 제어</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 체험관: 브라우저에서 실제로 계산하는 축소 수신기 벤치 -->
+  <section class="dv-sec cs-xp-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">변조를 직접 판정해 보세요</h2>
+        <p class="dv-sec__lede" data-i18n="xp.lede">변조를 고르고, 잡음을 정하고, 반송파 오프셋을 넣어 보세요. 브라우저가 심볼을 만들고 고차 누적률 두 개를 계산해 최근접 중심 규칙으로 종류를 맞힙니다. 맨 앞이 지금 창이고, 뒤로 물러나는 층이 지난 창입니다.</p>
+      </header>
+      <div class="co-xp cs-xp" data-co-xp>
+        <div class="co-xp__stage">
+          <span class="co-xp__badge" data-i18n="xp.badge">축소 모형 · 브라우저 계산</span>
+          <div class="co-xp__fallback" aria-hidden="true">
+            <svg viewBox="0 0 400 300" class="cs-xfb">
+              <path d="M60 150H340M200 20V280" class="cs-xfb__ax"/>
+              <g class="cs-xfb__grid"><path d="M95 20V280M130 20V280M165 20V280M235 20V280M270 20V280M305 20V280M60 52H340M60 85H340M60 117H340M60 183H340M60 215H340M60 248H340"/></g>
+              <g class="cs-xfb__pts"><circle cx="150" cy="100" r="22"/><circle cx="250" cy="100" r="22"/><circle cx="150" cy="200" r="22"/><circle cx="250" cy="200" r="22"/></g>
+              <g class="cs-xfb__ref"><circle cx="150" cy="100" r="5"/><circle cx="250" cy="100" r="5"/><circle cx="150" cy="200" r="5"/><circle cx="250" cy="200" r="5"/></g>
+            </svg>
+          </div>
+          <canvas class="co-xp__canvas" role="img" data-i18n-attr="aria-label:xp.aria" aria-label="수신 성상도를 3D 로 쌓아 보여 주는 화면. 맨 앞이 지금 창이고 뒤로 지난 창이 물러난다"></canvas>
+        </div>
+        <form class="co-xp__panel" aria-labelledby="xp-panel-t">
+          <h3 id="xp-panel-t" data-i18n="xp.panel">수신기 조작</h3>
+          <dl class="cs-feat" aria-live="polite">
+            <div class="cs-feat__guess"><dt data-i18n="xp.guess">판정</dt><dd><output data-co-readout="guess">–</output></dd></div>
+            <div><dt>|C40|</dt><dd><output data-co-readout="f40">–</output></dd></div>
+            <div><dt>C42</dt><dd><output data-co-readout="f42">–</output></dd></div>
+            <div><dt>EVM</dt><dd><output data-co-readout="evm">–</output></dd></div>
+          </dl>
+          <p class="cs-tally"><output data-co-readout="tally"></output></p>
+          <fieldset class="co-ctl">
+            <legend data-i18n="xp.mod">변조</legend>
+            <div class="co-seg cs-seg5">
+              <label><input type="radio" name="xp-mod" value="BPSK" data-co-control="mod"><span>BPSK</span></label>
+              <label><input type="radio" name="xp-mod" value="QPSK" data-co-control="mod" checked><span>QPSK</span></label>
+              <label><input type="radio" name="xp-mod" value="8PSK" data-co-control="mod"><span>8PSK</span></label>
+              <label><input type="radio" name="xp-mod" value="16QAM" data-co-control="mod"><span>16QAM</span></label>
+              <label><input type="radio" name="xp-mod" value="64QAM" data-co-control="mod"><span>64QAM</span></label>
+            </div>
+          </fieldset>
+          <div class="co-ctl">
+            <label for="xp-snr" data-i18n="xp.snr">수신 SNR</label>
+            <output for="xp-snr" data-co-readout="snr">10 dB</output>
+            <input id="xp-snr" type="range" min="-10" max="20" step="2" value="10" data-co-control="snr" data-co-unit=" dB">
+          </div>
+          <div class="co-ctl cs-cfo">
+            <label class="cs-check"><input type="checkbox" data-co-control="cfo"><span data-i18n="xp.cfo">반송파 오프셋</span></label>
+            <output data-co-readout="cfo" data-i18n="demo.cfoOff">끔</output>
+          </div>
+          <fieldset class="co-ctl">
+            <legend data-i18n="xp.view">시점</legend>
+            <div class="co-seg">
+              <label><input type="radio" name="xp-view" value="tunnel" data-co-control="view" checked><span data-i18n="xp.tunnel">잔상 터널</span></label>
+              <label><input type="radio" name="xp-view" value="face" data-co-control="view"><span data-i18n="xp.face">정면 성상도</span></label>
+            </div>
+          </fieldset>
+          <div class="co-xp__actions">
+            <button type="button" class="dv-btn dv-btn--accent" data-co-action="batch" data-i18n="xp.batch">50창 연속 판정</button>
+            <button type="button" class="dv-btn" data-co-action="reset" data-i18n="xp.reset">초기화</button>
+          </div>
+          <p class="cs-tally cs-tally--batch"><output data-co-readout="batch"></output></p>
+          <p class="dv-note" data-illustrative data-i18n="xp.note">브라우저에서 실제로 계산하지만 축소 모형입니다. 변조 5종, 누적률 특징 2개, 합성 심볼만 쓰고, 설정한 잡음 전력을 안다고 가정해 보정합니다. Rust 엔진 자체가 아니며, 실제로 수집한 RF 도 아닙니다.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 제품 갤러리: 공개 데모의 실제 화면 -->
+  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">제품 갤러리</h2>
+        <p class="dv-sec__lede" data-i18n="gal.lede">공개 측정 데모의 실제 화면입니다. 화면마다 무엇을 증명하는지 한 줄을 붙였습니다.</p>
+      </header>
+      <ul class="co-gallery">
+        <li class="co-shot" data-co-size="lead">
+          <figure>
+            <div class="co-shot__frame"><img src="./media/demo-amc.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="변조 인식 화면. SNR 별 두 분류기의 정확도 곡선과 SNR 선택 버튼" data-i18n-attr="alt:gal.a1"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c1">변조 인식 · SNR 별 정확도</span>
+              <span class="co-shot__proves" data-i18n="gal.p1">기본 판정 규칙이 신호가 좋아질수록 나빠지는 것을, 같은 특징의 부스팅과 나란히 실측으로 보여 준다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="./media/demo-ldpc.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="LDPC 복호 커널 화면. 채널 품질별 블록 오류율 곡선" data-i18n-attr="alt:gal.a2"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c2">LDPC 복호 커널 · 참조 대조</span>
+              <span class="co-shot__proves" data-i18n="gal.p2">1.0 dB 이상에서는 참조와 같은 답을 내고, 0.5 dB 에서는 더 나쁘다는 것까지 그대로 보인다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="./media/demo-chanest.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="채널 추정 처리량 화면. 배치별 커널 처리량과 전송 포함 처리량 곡선" data-i18n-attr="alt:gal.a3"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c3">채널 추정 · 커널 대 전체 처리량</span>
+              <span class="co-shot__proves" data-i18n="gal.p3">커널 속도와 전송을 포함한 실제 처리량이 같은 표에서 갈라지는 지점을 보여 준다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="./media/demo-rffi.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="송신기 지문 화면. 시드별 다른 수신기 정확도 곡선과 처방 선택" data-i18n-attr="alt:gal.a4"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c4">송신기 지문 · 재현 시도</span>
+              <span class="co-shot__proves" data-i18n="gal.p4">논문이 보고한 개선이 우리 조건에서 재현되지 않은 기록을 숨기지 않고 공개한다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" data-co-size="wide">
+          <figure>
+            <div class="co-shot__frame"><img src="./media/demo-jammer.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="재밍 유형 판별 화면. 재밍 대 신호비별 여섯 종류의 정확도 곡선" data-i18n-attr="alt:gal.a5"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c5">재밍 유형 판별 · 6종</span>
+              <span class="co-shot__proves" data-i18n="gal.p5">여섯 종류가 약한 쪽 끝에서만 갈라진다는 것. 합성 뱅크라 문제가 여기서 쉽다는 뜻이다.</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 08 벤치마크: 전부 실측, 출처 열 필수 -->
+  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">벤치마크</h2>
+        <p class="dv-sec__lede" data-i18n="bm.lede">모두 실행 기록이 있는 실측입니다. 대부분 합성 데이터이고, 조건 열에 그렇게 적었습니다. 다른 제품과의 순위가 아닙니다.</p>
+      </header>
+      <figure class="cs-bench">
+        <figcaption class="cs-bench__title" data-i18n="bm.figT">실측: SNR 별 8종 판정 정확도 (Rust 벤치, 합성)</figcaption>
+        <svg class="cs-bench__svg" viewBox="0 0 360 220" role="img" aria-label="두 분류기의 -10 dB 부터 20 dB 까지 실측 정확도 선 그래프" data-i18n-attr="aria-label:bm.figAria"></svg>
+        <ul class="cs-bench__legend">
+          <li class="cs-leg cs-leg--g" data-i18n="bm.legG">그래디언트 부스팅</li>
+          <li class="cs-leg cs-leg--c" data-i18n="bm.legC">최근접 중심 (기본 판정 규칙)</li>
+          <li class="cs-leg cs-leg--x" data-i18n="bm.legChance">무작위, 8분의 1</li>
+        </ul>
+        <p class="cs-bench__at" aria-live="polite"></p>
+        <p class="cs-bench__read" data-i18n="bm.figRead">세로 점선은 체험관에서 고른 SNR 을 따라갑니다. 신호가 좋아지면 답도 좋아져야 하는데 기본 규칙은 그렇지 않습니다.</p>
+      </figure>
+      <div class="co-bench">
+        <table class="co-bench__table">
+          <caption data-i18n="bm.cap">측정 원장</caption>
+          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
+          <tbody>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r1">변조 인식 · 기본 판정 규칙</th>
+              <td class="co-bench__v">0.711 @ 4 dB → 0.403 @ 20 dB</td>
+              <td class="co-bench__cond" data-i18n="bm.r1c">합성 RRC 벤치 · 변조 8종 × SNR 16단계 · 클래스·SNR 당 300창 · seed 1337</td>
+              <td class="co-bench__src"><a href="/demos/comms/#amc" data-i18n="bm.sDemo">공개 데모</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r2">변조 인식 · 같은 특징의 부스팅</th>
+              <td class="co-bench__v" data-i18n="bm.r2v">평균 0.729 · 20 dB 에서 0.844</td>
+              <td class="co-bench__cond" data-i18n="bm.r2c">위와 같은 벤치 · 누적률 특징 6개</td>
+              <td class="co-bench__src"><a href="/demos/comms/#amc" data-i18n="bm.sDemo">공개 데모</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r3">LDPC GPU 복호 · 비트 일치</th>
+              <td class="co-bench__v" data-i18n="bm.r3v">99~100% · 1.0 dB 이상</td>
+              <td class="co-bench__cond" data-i18n="bm.r3c">5G NR LDPC · 같은 입력을 공개 참조 복호기 2종과 비트 대조</td>
+              <td class="co-bench__src"><a href="/demos/comms/#ldpc" data-i18n="bm.sDemo">공개 데모</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r4">LDPC GPU 복호 · 워터폴 구간</th>
+              <td class="co-bench__v" data-i18n="bm.r4v">BLER 0.420 (정확한 sum-product 0.075) · 0.5 dB</td>
+              <td class="co-bench__cond" data-i18n="bm.r4c">정확성 대조이지 속도나 품질 주장이 아님</td>
+              <td class="co-bench__src"><a href="/demos/comms/#ldpc" data-i18n="bm.sDemo">공개 데모</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r5">채널 추정 · 커널만</th>
+              <td class="co-bench__v" data-i18n="bm.r5v">67,084 Mre/s · 배치 4096</td>
+              <td class="co-bench__cond" data-i18n="bm.r5c">심한 다중경로 · 부반송파 3276 × 14 심볼 · Blackwell 계열 GPU 1장(148 SM) · CPU 오라클 대조</td>
+              <td class="co-bench__src"><a href="/demos/comms/#chanest" data-i18n="bm.sDemo">공개 데모</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r6">채널 추정 · 전송 포함</th>
+              <td class="co-bench__v" data-i18n="bm.r6v">991 Mre/s · 배치 256 에서 천장</td>
+              <td class="co-bench__cond" data-i18n="bm.r6c">위와 같은 GPU · 호스트와 장치 사이 전송 포함</td>
+              <td class="co-bench__src"><a href="/demos/comms/#chanest" data-i18n="bm.sDemo">공개 데모</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r7">재밍 유형 판별 · 6종</th>
+              <td class="co-bench__v" data-i18n="bm.r7v">macro F1 0.9928 · 가장 낮은 칸 0.714</td>
+              <td class="co-bench__cond" data-i18n="bm.r7c">합성 재밍 뱅크 · 특징 24개 · JSR -10~30 dB</td>
+              <td class="co-bench__src"><a href="/demos/comms/#jammer" data-i18n="bm.sDemo">공개 데모</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r8">송신기 지문 · 다른 수신기</th>
+              <td class="co-bench__v" data-i18n="bm.r8v">0.19~0.23 (무작위 0.125) · 개선 +0.38%p 이하</td>
+              <td class="co-bench__cond" data-i18n="bm.r8c">합성 무선 데이터셋 · 송신기 8대 · 시드 5개 · 시드 간 편차 최대 3.3%p</td>
+              <td class="co-bench__src"><a href="/demos/comms/#rffi" data-i18n="bm.sDemo">공개 데모</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r9">개방형 송신기 검증 v2</th>
+              <td class="co-bench__v" data-i18n="bm.r9v">EER 0.197 · AUROC 0.88 · 오수락 1% 에서 수락 27%</td>
+              <td class="co-bench__cond" data-i18n="bm.r9c">공개 무선 수집 데이터 · v1 은 0.363 · 0.68 · 9.3%</td>
+              <td class="co-bench__src"><a href="#r-openset" data-i18n="bm.sRes">실험 기록</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r10">정체성 정보량</th>
+              <td class="co-bench__v" data-i18n="bm.r10v">2.430 bit · 하드웨어 세대 1.193 · 수신기 변경 손실 0.962 (40%)</td>
+              <td class="co-bench__cond" data-i18n="bm.r10c">합성 Phase A</td>
+              <td class="co-bench__src"><a href="#r-budget" data-i18n="bm.sDraft">논문 초안</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 연구 -->
+  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">연구</h2>
+        <p class="dv-sec__lede" data-i18n="res.lede">제품을 받치는 기술 노트, 재현 기록, 논문 초안. 재현되지 않은 결과도 같은 자리에 둡니다.</p>
+      </header>
+      <ol class="co-research dv-sec__body">
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><time datetime="2026-08">2026-08</time><span>Public demo</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t1">통신 스택 측정 다섯 갈래</h3>
+          <p class="co-paper__d" data-i18n="res.d1">변조 인식, LDPC 복호, 채널 추정 처리량, 송신기 지문, 재밍 판별의 실측 조회표를 조작해 볼 수 있게 공개했습니다.</p>
+          <p class="co-paper__links"><a href="/demos/comms/" data-i18n="res.l1">공개 데모 열기</a></p>
+        </li>
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><time datetime="2026-08">2026-08</time><span>Tech note</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t2">신호가 좋아질수록 나빠지는 판정 규칙</h3>
+          <p class="co-paper__d" data-i18n="res.d2">누적률 특징은 그대로 두고 판정 규칙만 바꾸면 고 SNR 붕괴가 사라진다는 것을 같은 벤치에서 보였습니다.</p>
+          <p class="co-paper__links"><a href="#technology" data-i18n="res.l2">관련 기술 블록</a></p>
+        </li>
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><time datetime="2026-07">2026-07</time><span>Reproduction</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t3">프리앰블 나눗셈 RF 지문 재현 시도: 재현되지 않음</h3>
+          <p class="co-paper__d" data-i18n="res.d3">논문은 교차 수신기 정확도 15.5~28.45%p 개선을 보고했습니다. 우리 합성 조건에서 가장 큰 개선은 0.38%p 로 시드 간 편차보다 작았습니다. 원 논문이 틀렸다는 뜻은 아닙니다.</p>
+        </li>
+        <li class="co-paper" id="r-openset" data-status="dev">
+          <p class="co-paper__meta"><span>Experiment log</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t4">공개 무선 수집 데이터에서의 개방형 송신기 검증</h3>
+          <p class="co-paper__d" data-i18n="res.d4">v1 에서 v2 로 EER 0.363 → 0.197, 오수락 1% 에서 수락률 9.3% → 27%. 쓸 수 있으려면 90% 이상이 필요합니다.</p>
+        </li>
+        <li class="co-paper" id="r-budget" data-status="dev">
+          <p class="co-paper__meta"><span>Paper draft</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t5">RF 신호 속 장치 정체성의 정보량</h3>
+          <p class="co-paper__d" data-i18n="res.d5">정체성 정보를 하드웨어 세대와 수신기의 몫으로 나눠 비트로 잽니다. 합성 Phase A 결과가 있고, 판정이 나지 않은 게이트가 여럿 남아 있습니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 10 비즈니스 모델 -->
+  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">비즈니스 모델</h2>
+        <p class="dv-sec__lede" data-i18n="biz.lede">지금 매출은 0 입니다. 연구 프로토타입이고, 아래 모델은 계획입니다.</p>
+      </header>
+      <div class="co-biz">
+        <ol class="co-biz__flow">
+          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">사설·산업 네트워크 운영자, 핵심 인프라 보안 통합사, 무선 장비·단말 제조사의 시험 조직</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f2k">제공</span><span class="co-biz__v" data-i18n="biz.f2">측정점이 박힌 수신 체인과 그 위의 판단 헤드</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.f3">수신기·사이트 단위 라이선스 + 벤치 툴킷 구독</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">정직하게 보고한 벤치 원장과 표현 하나를 공유하는 설계</span></li>
+        </ol>
+        <dl class="co-biz__canvas">
+          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원 (계획)</dt><dd data-i18n="biz.v1">수신기 또는 사이트 단위 소프트웨어 라이선스. 벤치 툴킷은 구독으로 붙입니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k2">초기 진입</dt><dd data-i18n="biz.v2">개념 검증 엔지니어링 계약</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k3">단계</dt><dd data-i18n="biz.v3">합성 데이터 위의 동작 프로토타입. 고객 없음, 현장 배치 없음.</dd></div>
+          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">리스크와 대응</dt><dd data-i18n="biz.v4">가장 큰 리스크는 합성 데이터에서만 검증됐다는 점입니다. 그래서 다음 단계의 첫 항목이 자체 수집 RF 로 수신 체인을 검증하는 일입니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k5">단위 경제성</dt><dd data-i18n="biz.v5">아직 산정하지 않았습니다. 고객이 없어 근거가 없습니다.</dd></div>
+        </dl>
+        <aside class="dv-bench" aria-labelledby="ref-title">
+          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.ref">Benchmark references</h3>
+          <ul class="dv-bench__list">
+            <li><span class="dv-bench__name">Keysight</span><span class="dv-bench__why" data-i18n="biz.r1">측정 추적성과 계측기 UX 의 기준점</span></li>
+            <li><span class="dv-bench__name">Rohde &amp; Schwarz</span><span class="dv-bench__why" data-i18n="biz.r2">스펙트럼 감시 워크플로의 기준점</span></li>
+            <li><span class="dv-bench__name">DeepSig</span><span class="dv-bench__why" data-i18n="biz.r3">AI 네이티브 RF 제품을 정의하고 설명하는 방식의 기준점</span></li>
+          </ul>
+          <p class="dv-bench__caveat"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 로드맵 -->
+  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">로드맵</h2>
+        <p class="dv-sec__lede" data-i18n="road.lede">지금 표식 위는 이미 한 일, 아래는 계획입니다. 날짜가 없는 항목은 약속하지 않습니다.</p>
+      </header>
+      <ol class="co-roadmap dv-sec__body">
+        <li class="co-mile" data-status="prototype"><span class="co-mile__when">2026-07 · 08</span><h3 class="co-mile__t" data-i18n="road.t1">공개 측정 데모 다섯 갈래</h3><p class="co-mile__d" data-i18n="road.d1">실측 조회표를 누구나 조작해 볼 수 있습니다.</p></li>
+        <li class="co-mile" data-status="prototype"><span class="co-mile__when" data-i18n="road.w2">완료</span><h3 class="co-mile__t" data-i18n="road.t2">합성 벤치 위의 수신 체인과 판단 헤드</h3><p class="co-mile__d" data-i18n="road.d2">변조 인식, 재머 분류가 돌아갑니다. GPU 커널은 참조 구현에 대조했습니다.</p></li>
+        <li class="co-mile" data-status="dev" data-co-now><span class="co-mile__when" data-i18n="road.w3">다음</span><h3 class="co-mile__t" data-i18n="road.t3">자체 수집 RF 로 수신 체인 검증</h3><p class="co-mile__d" data-i18n="road.d3">채널라이저와 스펙트럼 점유 추적, 개방형 검증을 27% 에서 쓸 수 있는 수준으로.</p></li>
+        <li class="co-mile" data-status="vision"><span class="co-mile__when" data-i18n="road.w4">그다음</span><h3 class="co-mile__t" data-i18n="road.t4">효과를 잰 O-RAN 폐루프</h3><p class="co-mile__d" data-i18n="road.d4">dApp, xApp, rApp 을 거쳐 판단이 빔과 전력 제어로 돌아가는 것을 재는 일.</p></li>
+        <li class="co-mile" data-status="vision"><span class="co-mile__when" data-i18n="road.w5">그다음</span><h3 class="co-mile__t" data-i18n="road.t5">AI 네이티브 5G/6G 풀스택 텔레콤 랩</h3><p class="co-mile__d" data-i18n="road.d5">지금은 PRD 와 WBS 뿐입니다.</p></li>
+        <li class="co-mile" data-status="vision"><span class="co-mile__when" data-i18n="road.w6">이후</span><h3 class="co-mile__t" data-i18n="road.t6">현장 및 사업자 시험</h3><p class="co-mile__d" data-i18n="road.d6">아직 한 번도 하지 않았습니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dv-foot"></footer>
+
+<script type="module">
+  import { initCompany } from "/assets/js/company-kit.js";
+  import { STRINGS } from "./strings.js";
+  import { mountBench } from "./bench.js";
+
+  const page = initCompany({
+    slug: "communication-systems",
+    strings: STRINGS,
+    mountScene: () => import("./scene.js"),
+    sceneHost: ".cs-sky",
+    experience: () => import("./experience.js")
+  });
+
+  const cine = page.cinematic?.(document.querySelector(".cs-cine"));
+  page.scene?.then((s) => s && cine?.subscribe((p) => s.setProgress(p)));
+
+  try {
+    mountBench(document.querySelector(".cs-bench"), page.t);
+  } catch (e) {
+    console.warn("[communication-systems] bench chart unavailable", e);
+  }
+</script>
+</body>
+</html>

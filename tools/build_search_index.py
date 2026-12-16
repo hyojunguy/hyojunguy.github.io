@@ -124,9 +124,10 @@ def demo_docs():
 
 
 def portfolio_docs():
-    ko = node_json("assets/js/data.js", "{work:m.work,reels:m.reels,layers:m.layers,timeline:m.timeline}")
+    # 2.0 허브 개편으로 layers 가 빠졌다. 없는 키는 빈 배열로 받아 나머지 색인이 통째로 죽지 않게 한다.
+    ko = node_json("assets/js/data.js", "{work:m.work||[],reels:m.reels||[],layers:m.layers||[],timeline:m.timeline||[]}")
     try:
-        en = node_json("assets/js/data.en.js", "{work:m.work,reels:m.reels,layers:m.layers,timeline:m.timeline}")
+        en = node_json("assets/js/data.en.js", "{work:m.work||[],reels:m.reels||[],layers:m.layers||[],timeline:m.timeline||[]}")
     except Exception:
         en = {}
     def pair(key, i):
@@ -160,9 +161,49 @@ def portfolio_docs():
     return out
 
 
+def _meta(html: str, attr: str, name: str) -> str:
+    m = re.search(rf'<meta\s+{attr}="{re.escape(name)}"\s+content="([^"]*)"', html)
+    return m.group(1) if m else ""
+
+
+def _en_string(js: str, key: str) -> str:
+    """content.js 의 STRINGS.en 블록에서 key 값을 읽는다.
+
+    content.js 는 /assets/js/division-kit.js 를 절대경로로 import 하는 페이지가 있어
+    node 로 실행할 수 없다. 그래서 텍스트로 읽는다: 'en' 블록 시작 이후 첫 key 가 영문이다.
+    """
+    m = re.search(r'^\s*"?en"?\s*:\s*\{', js, re.M)
+    if not m:
+        return ""
+    v = re.search(rf'"{re.escape(key)}"\s*:\s*(["`])((?:\\.|(?!\1).)*)\1', js[m.end():], re.S)
+    return strip_tags(v.group(2)) if v else ""
+
+
+def division_docs():
+    """16개 디비전. 정본 레지스트리(divisions.js) + 각 페이지의 정적 메타/소제목."""
+    reg = node_json("assets/js/divisions.js", "{d:m.DIVISIONS,g:m.GROUPS}")
+    groups = {g["key"]: g for g in reg["g"]}
+    out = []
+    for d in reg["d"]:
+        page = ROOT / "d" / d["slug"] / "index.html"
+        if not page.exists():
+            raise RuntimeError(f"디비전 페이지 없음: {page.relative_to(ROOT)}")
+        html = page.read_text(encoding="utf-8")
+        js_path = page.parent / "content.js"
+        js = js_path.read_text(encoding="utf-8") if js_path.exists() else ""
+        g = groups.get(d["group"], {})
+        heads = [strip_tags(h) for h in re.findall(r"<h2[^>]*>([\s\S]*?)</h2>", html)]
+        body_ko = " ".join(filter(None, [d["kr"], _meta(html, "name", "description")]))
+        body_en = " ".join(filter(None, [d["tag"], _en_string(js, "meta.desc")]))
+        out.append(doc("division", f"/d/{d['slug']}/", d["name"], d["name"], body_ko, body_en,
+                       [d["kr"], g.get("title", ""), g.get("kr", "")] + heads[:8],
+                       f"{d['slug']} {d['tag']}"))
+    return out
+
+
 def main():
     docs, counts = [], {}
-    for name, fn in (("catalog", catalog_docs), ("demo", demo_docs),
+    for name, fn in (("division", division_docs), ("catalog", catalog_docs), ("demo", demo_docs),
                      ("portfolio", portfolio_docs)):  # 이력서는 2026-11-04 공개면에서 내림(요청 시 메일 회신)
         try:
             got = fn()

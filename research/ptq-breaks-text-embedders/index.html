@@ -1,0 +1,379 @@
+<!doctype html>
+<!--
+  논문 페이지: Where Post-Training Quantization Breaks Text Embedders (arXiv:2609.16391 v1).
+  메타데이터(제목·저자·arXiv·DOI·상태·BibTeX)는 research/papers.json 이 정본이다.
+  본문 수치는 전부 arXiv v1 의 표에서 옮겼고, 각 수치는 §6 출처 각주(S1~S6)로 표 번호를 단다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PTQ가 텍스트 임베더를 깨는 곳 · Research Lab · 한효정</title>
+<meta name="description" content="LLM에서 나온 가중치 양자화 경험칙이 검색 임베더로 옮겨지는지, 네 계열 다섯 체크포인트에서 비트 폭과 모듈별로 측정한 지도.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0f131c">
+<link rel="canonical" href="https://hyojunguy.github.io/research/ptq-breaks-text-embedders/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/research/ptq-breaks-text-embedders/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/research/ptq-breaks-text-embedders/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/research/ptq-breaks-text-embedders/">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="PTQ가 텍스트 임베더를 깨는 곳 · Research Lab · 한효정">
+<meta property="og:description" content="네 임베더 계열에서 비트 폭과 모듈별로 측정한 사후 양자화 지도. arXiv:2609.16391">
+<meta property="og:url" content="https://hyojunguy.github.io/research/ptq-breaks-text-embedders/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f131c'/%3E%3Cpath d='M8 9h16M8 12h16' stroke='%23e3c88f' stroke-width='1.4'/%3E%3Cpath d='M8 17h11M8 21h14M8 25h9' stroke='%23a9b6cc' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400-italic.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/research/research.css">
+<link rel="stylesheet" href="./paper.css">
+</head>
+
+<body class="dv rl ptq" data-lab="paper" data-paper="ptq-breaks-text-embedders">
+<a class="skip" href="#main" data-i18n="lab.skip">본문으로 건너뛰기</a>
+<header class="rl-head"></header>
+
+<main id="main">
+
+  <section class="rl-paper-head" aria-labelledby="paper-title">
+    <div class="rl-wrap">
+      <p class="rl-kicker"><b>PAPER</b> · <span data-p="topics">Efficiency · Retrieval</span></p>
+      <div class="rl-rule" aria-hidden="true" style="margin-top:0.9rem"></div>
+      <h1 class="rl-paper-head__title" id="paper-title" data-p="title" lang="en">Where Post-Training Quantization Breaks Text Embedders: A Measured Map Across Four Embedder Families</h1>
+      <p class="rl-paper-head__authors" lang="en" data-p="authors">Hyojung Han</p>
+      <div class="rl-paper-head__grid">
+        <div>
+          <p class="rl-paper-head__sum" data-p="summary"></p>
+          <div class="rl-actions" data-p="actions" style="margin-top:1.6rem"></div>
+        </div>
+        <dl class="rl-meta" data-p="meta"></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 표제 아래 한 줄 판정: 세 개의 체제 -->
+  <section class="rl-wrap ptq-regimes" aria-labelledby="regimes-title">
+    <h2 class="ptq-visually-hidden" id="regimes-title" data-i18n="reg.title">세 개의 체제</h2>
+    <ol class="ptq-regimes__list">
+      <li class="ptq-regime" data-regime="safe">
+        <span class="ptq-regime__bits">INT4 / g16</span>
+        <span class="ptq-regime__word" data-i18n="reg.r1w">중립</span>
+        <span class="ptq-regime__txt" data-i18n="reg.r1">NDCG는 그대로입니다. 모듈 하나만 양자화해도 차이가 가장 커야 1점이라 비트를 나눠 줄 여지가 없습니다.</span>
+      </li>
+      <li class="ptq-regime" data-regime="warn">
+        <span class="ptq-regime__bits">INT3</span>
+        <span class="ptq-regime__word" data-i18n="reg.r2w">민감도가 생긴다</span>
+        <span class="ptq-regime__txt" data-i18n="reg.r2">어느 모듈이 비싼지가 계열마다 뒤집히고, 모듈별 비용을 더해도 전체 비용이 나오지 않습니다.</span>
+      </li>
+      <li class="ptq-regime" data-regime="cliff">
+        <span class="ptq-regime__bits">INT2 / g16</span>
+        <span class="ptq-regime__word" data-i18n="reg.r3w">절벽</span>
+        <span class="ptq-regime__txt" data-i18n="reg.r3">재구성 오차는 0.315~0.337로 비슷한데 남은 검색 품질은 1.3%에서 65.9%까지 갈립니다.</span>
+      </li>
+    </ol>
+  </section>
+
+  <div class="rl-wrap rl-body">
+    <nav class="rl-toc" aria-labelledby="toc-title">
+      <p class="rl-toc__title" id="toc-title" data-i18n="toc.title">목차</p>
+      <ol data-toc></ol>
+    </nav>
+
+    <article class="rl-art">
+
+      <!-- ① 연구 질문 -->
+      <section id="question" aria-labelledby="q-title">
+        <p class="rl-sec__no">§1</p>
+        <h2 id="q-title" data-i18n="q.title">연구 질문</h2>
+        <p class="rl-question" data-i18n="q.question">생성형 LLM에서 나온 가중치 사후 양자화(PTQ) 조언, 곧 임베딩 테이블을 보호하고 모듈 민감도에 따라 비트를 나누고 재구성 오차를 대리 지표로 쓰라는 조언이 검색 임베더에도 통하는가?</p>
+        <div class="rl-prose" style="margin-top:1.4rem">
+          <p data-i18n="q.why1">임베더는 압축하기 좋은 대상입니다. 생성 모델보다 작고, 질의마다 문서마다 한 번씩 불리며, 에이전트 시스템에서는 매 턴의 임계 경로에 놓입니다. 가중치만 양자화하는 PTQ는 학습 데이터도 경사 계산도 필요 없어서 가장 먼저 손이 가는 방법입니다.</p>
+          <p data-i18n="q.why2">문제는 성공 기준이 다르다는 점입니다. 생성 모델은 토큰 분포 전체의 평균인 퍼플렉서티로 평가하지만, 임베더는 결정 경계 근처 몇 개 점수의 상대 순서, 곧 상위 k개 문서가 올바른 순서로 돌아오는지로 평가합니다. 처음에는 검색을 의식한 혼합 정밀도 양자화 방법을 만들려 했고, 만들기 전에 그 전제부터 측정했습니다. 측정은 전제를 지지하지 않았고, 이 논문은 그 대신 찾은 것을 보고합니다.</p>
+        </div>
+      </section>
+
+      <!-- ② 선행 연구 -->
+      <section id="prior" aria-labelledby="prior-title">
+        <p class="rl-sec__no">§2</p>
+        <h2 id="prior-title" data-i18n="prior.title">선행 연구</h2>
+        <div class="rl-prose"><p data-i18n="prior.lede">아래 방법들은 모두 "네트워크의 어떤 부분이 더 중요하고, 그 정도를 싼 대리 지표로 재서 비트를 나눌 수 있다"는 전제를 공유합니다. 대부분 생성형 LLM과 퍼플렉서티로 검증됐습니다. 서지는 논문 참고문헌에서 그대로 옮겼습니다.</p></div>
+        <ol class="rl-refs">
+          <li><span><span lang="en"><a href="https://arxiv.org/abs/2210.17323" rel="noopener" target="_blank">GPTQ</a> (Frantar, Ashkboos, Hoefler, Alistarh, ICLR 2023)</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g1">보정 헤시안에 맞춰 층별로 양자화 오차를 보상합니다. 검증 기준은 퍼플렉서티였습니다.</span></span></li>
+          <li><span><span lang="en"><a href="https://arxiv.org/abs/2306.00978" rel="noopener" target="_blank">AWQ</a> (Lin et al., MLSys 2024)</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g2">중요한 채널을 찾아 보호합니다. 순위 기준 평가에서 같은 채널이 중요한지는 다루지 않았습니다.</span></span></li>
+          <li><span><span lang="en"><a href="https://arxiv.org/abs/2308.13137" rel="noopener" target="_blank">OmniQuant</a> (Shao et al., 2023)</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g3">클리핑과 스케일을 최적화합니다. 대상은 생성형 LLM입니다.</span></span></li>
+          <li><span><span lang="en"><a href="https://doi.org/10.18653/v1/2026.findings-acl.373" rel="noopener" target="_blank">CoopQ</a>, <span data-i18n="prior.r4">초기 arXiv판 이름 IMPQ</span> (Zhao et al., Findings of ACL 2026)</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g4">층 사이 상호작용을 비용에 넣어 혼합 정밀도를 할당합니다. 보존할 양이 검색 순서일 때도 같은 신호가 쓸모 있는지는 열려 있었습니다.</span></span></li>
+          <li><span><span lang="en"><a href="https://arxiv.org/abs/1909.05840" rel="noopener" target="_blank">Q-BERT</a> (Shen et al., AAAI 2020)</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g5">인코더에서 헤시안 기반 혼합 정밀도와 그룹 단위 양자화를 2비트까지 밀었습니다. 다만 미세조정이 들어갑니다. 이 논문은 아무것도 학습하지 않고 완성된 체크포인트만 양자화합니다.</span></span></li>
+          <li><span><span lang="en"><a href="https://arxiv.org/abs/2108.00644" rel="noopener" target="_blank">JPQ</a> (Zhan et al., CIKM 2021)</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g6">랭킹 손실로 질의 인코더와 인덱스를 함께 학습합니다. 압축 대상이 가중치가 아니라 출력 벡터라서, 랭킹 기준 목적이 가중치에도 통하는지는 답하지 않습니다.</span></span></li>
+        </ol>
+        <div class="rl-prose" style="margin-top:1.2rem"><p data-i18n="prior.claim">이 논문은 양자화 상호작용 자체가 새로운 관찰이라고 주장하지 않습니다. 묻는 것은 더 좁습니다. 보존할 양이 재구성 오차나 퍼플렉서티가 아니라 검색 순서일 때 이 문헌의 민감도 신호를 여전히 쓸 수 있는지, 그리고 그렇게 얻은 정책이 계열이 다른 임베더에서도 같은지입니다.</p></div>
+      </section>
+
+      <!-- ③ 방법 -->
+      <section id="method" aria-labelledby="method-title">
+        <p class="rl-sec__no">§3</p>
+        <h2 id="method-title" data-i18n="method.title">새로운 방법</h2>
+        <div class="rl-prose">
+          <p data-i18n="method.p1">새로 만든 것은 양자화기가 아니라 측정 설계입니다. 같은 단순한 양자화기를 네 계열에 똑같이 걸고, 무엇을 바꾸는지를 두 축으로 분리해 대리 지표가 어느 축에서 통하고 어느 축에서 깨지는지를 봅니다.</p>
+        </div>
+        <dl class="ptq-spec">
+          <div class="ptq-spec__row"><dt data-i18n="method.k1">모델</dt><dd data-i18n="method.v1">네 계열, 다섯 체크포인트. Qwen3-Embedding-0.6B(인과 디코더, 마지막 토큰 풀링), EmbeddingGemma-300M(양방향 인코더, 평균 풀링), BGE-M3(XLM-R 계열 다국어 인코더), E5-base-v2(BERT 계열, 110M). 다섯 번째인 SkillRet-0.6B는 Qwen3-Embedding-0.6B를 질의-스킬 쌍 127,190개로 미세조정한 짝 대조군이라 계열 수에 넣지 않습니다.</dd></div>
+          <div class="ptq-spec__row"><dt data-i18n="method.k2">말뭉치</dt><dd data-i18n="method.v2">BEIR의 SciFact와 NFCorpus, 공개 SkillRet 테스트 분할(질의 4,392개, 문서 6,006개). 지표는 셋 모두 NDCG@10입니다.</dd></div>
+          <div class="ptq-spec__row"><dt data-i18n="method.k3">양자화</dt><dd data-i18n="method.v3">그룹 단위 비대칭(affine) min-max, 스케일과 영점은 FP16. 가중치만 양자화하고 활성값은 FP32로 둡니다. W8, W4, INT3, INT2를 그룹 크기 16, 32, 128과 함께 훑습니다.</dd></div>
+          <div class="ptq-spec__row"><dt data-i18n="method.k4">두 축</dt><dd data-i18n="method.v4">균일 축은 모델 전체를 얼마나 세게 양자화했는가, 모듈 축은 같은 비트 폭에서 임베딩 테이블, 어텐션, 피드포워드 중 어디를 양자화했는가입니다. 혼합 정밀도 할당기가 실제로 탐색하는 것은 모듈 축입니다.</dd></div>
+          <div class="ptq-spec__row"><dt data-i18n="method.k5">대조</dt><dd data-i18n="method.v5">미세조정 전후 짝 비교, INT2에서 임베딩 테이블만 양자화하는 어휘 대조, 풀링 개입, 질의별 짝 부트스트랩. 상위 10개에서 빠진 문서는 NDCG에서 추론하지 않고 정답 판정(qrels)과 직접 대조해 셉니다.</dd></div>
+        </dl>
+      </section>
+
+      <!-- ④ 알고리즘 -->
+      <section id="algorithm" aria-labelledby="algo-title">
+        <p class="rl-sec__no">§4</p>
+        <h2 id="algo-title" data-i18n="algo.title">알고리즘</h2>
+        <div class="rl-prose"><p data-i18n-html="algo.lede">양자화기는 Jacob et al.의 표준 비대칭 min-max 정의를 그룹 <span class="rl-math">g</span> 단위로 씁니다. 식 (1)은 그 표준 형태입니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\begin{aligned} s_g &= \frac{\max w_g - \min w_g}{2^{b}-1} \\ z_g &= \operatorname{round}\!\left(-\frac{\min w_g}{s_g}\right) \\ r &= \operatorname{round}\!\left(w / s_g\right) \\ q &= \operatorname{clamp}\!\left(r + z_g,\; 0,\; 2^{b}-1\right) \\ \hat{w} &= s_g\,(q - z_g) \end{aligned}</div>
+          <span class="rl-eq__no">(1)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\text{Retained} = \frac{\mathrm{NDCG@10}_{Q}}{\mathrm{NDCG@10}_{\mathrm{FP32}}} \times 100\%</div>
+          <span class="rl-eq__no">(2)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>e = \frac{\sum_{t \in T} n_t \, \lVert W_t - \hat{W}_t \rVert_F \,/\, \lVert W_t \rVert_F}{\sum_{t \in T} n_t}</div>
+          <span class="rl-eq__no">(3)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>I = \Delta_{\text{joint}} - \left(\Delta_{\text{embed}} + \Delta_{\text{attn}} + \Delta_{\text{ffn}}\right)</div>
+          <span class="rl-eq__no">(4)</span>
+        </div>
+        <div class="rl-prose"><p data-i18n-html="algo.notes">식 (3)은 양자화한 텐서 집합 <span class="rl-math">T</span>에 대해 텐서별 상대 프로베니우스 오차를 파라미터 수 <span class="rl-math">n_t</span>로 가중 평균한 값입니다. 균일 실험에서는 모델 전체, 모듈 실험에서는 그 모듈의 오차라서 할당기가 모듈을 비교할 때 쓰는 바로 그 양입니다. 식 (4)의 상호작용 잔차 <span class="rl-math">I</span>가 음수이면 함께 양자화했을 때 부분의 합보다 더 많이 잃는다는 뜻입니다.</p></div>
+        <div class="rl-algo" role="group" aria-labelledby="algo-cap">
+          <p class="rl-algo__cap" id="algo-cap"><b>Algorithm 1</b> <span lang="en">One measurement arm (as described in the protocol)</span></p>
+          <ol lang="en">
+            <li><span class="kw">input</span> checkpoint M, bit width b, group size g, target set T ∈ {all, embed, attn, ffn}</li>
+            <li>load M through its own sentence-transformers config (own prompt, own pooling)</li>
+            <li><span class="kw">for</span> each weight tensor W_t <span class="kw">in</span> T <span class="kw">do</span></li>
+            <li>&nbsp;&nbsp;Ŵ_t ← groupwise affine quantize(W_t, b, g)  ▷ Eq. (1)</li>
+            <li>&nbsp;&nbsp;record ‖W_t − Ŵ_t‖_F / ‖W_t‖_F and n_t</li>
+            <li><span class="kw">end for</span></li>
+            <li>encode corpus and queries in FP32 arithmetic; keep the index at full precision</li>
+            <li>score NDCG@10 per query; compute Retained (Eq. 2) and e (Eq. 3)</li>
+            <li>compare top-10 with the FP32 top-10 against qrels: evictions, relevant-only overlap</li>
+            <li><span class="kw">return</span> per-query scores, Retained, e</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ⑤ 인터랙티브 그림 -->
+      <section id="figure" aria-labelledby="fig-title">
+        <p class="rl-sec__no">§5</p>
+        <h2 id="fig-title" data-i18n="fig.title">인터랙티브 그림</h2>
+        <figure class="rl-figure" data-figure aria-labelledby="fig-cap">
+          <div class="rl-figure__frame">
+            <div class="rl-figure__fallback">
+              <svg viewBox="0 0 520 250" role="img" aria-labelledby="fig-svg-t">
+                <title id="fig-svg-t">Retained NDCG@10 at W2/g16 (arXiv:2609.16391 Table 2): Qwen3-Emb-0.6B 1.3%, SkillRet-0.6B 1.7%, EmbeddingGemma-300M 65.9%, BGE-M3 1.8%, E5-base-v2 44.8%</title>
+                <g class="ptq-fb__axis"><path d="M150 20V220M290 20V220M430 20V220"/></g>
+                <g class="ptq-fb__lbl">
+                  <text x="140" y="49" text-anchor="end">Qwen3-Emb-0.6B</text>
+                  <text x="140" y="89" text-anchor="end">SkillRet-0.6B</text>
+                  <text x="140" y="129" text-anchor="end">EmbeddingGemma-300M</text>
+                  <text x="140" y="169" text-anchor="end">BGE-M3</text>
+                  <text x="140" y="209" text-anchor="end">E5-base-v2</text>
+                </g>
+                <g class="ptq-fb__bar">
+                  <rect x="150" y="36" width="3.6" height="18"/>
+                  <rect x="150" y="76" width="4.8" height="18"/>
+                  <rect x="150" y="116" width="184.5" height="18" class="ptq-fb__bar--ok"/>
+                  <rect x="150" y="156" width="5.0" height="18"/>
+                  <rect x="150" y="196" width="125.4" height="18"/>
+                </g>
+                <g class="ptq-fb__val">
+                  <text x="162" y="49">1.3%</text>
+                  <text x="162" y="89">1.7%</text>
+                  <text x="342" y="129">65.9%</text>
+                  <text x="162" y="169">1.8%</text>
+                  <text x="283" y="209">44.8%</text>
+                </g>
+                <text x="150" y="242" class="ptq-fb__tick">0</text>
+                <text x="290" y="242" class="ptq-fb__tick" text-anchor="middle">50%</text>
+                <text x="430" y="242" class="ptq-fb__tick" text-anchor="middle">100%</text>
+              </svg>
+            </div>
+            <div class="rl-figure__mount"></div>
+          </div>
+          <figcaption id="fig-cap"><b data-i18n="fig.capB">그림 1.</b> <span data-i18n="fig.cap">비트 폭을 옮기면 다섯 체크포인트가 W3에서 갈라지고 W2에서 절벽으로 떨어지는 모습이 보입니다. W2에서는 각 행에 재구성 오차를 함께 적었습니다. 거의 같은 오차가 전혀 다른 결과를 냅니다. 두 번째 보기는 INT2에서 모듈 하나만 양자화했을 때입니다.</span></figcaption>
+          <p class="dv-note ptq-datanote" data-i18n="fig.data">시뮬레이션이 아닙니다. 논문 v1의 표 2(균일), 표 5(재구성 오차), 표 9(INT2 모듈 분리)에 보고된 수치를 그대로 다시 그립니다. 값은 세 말뭉치 평균입니다.</p>
+        </figure>
+      </section>
+
+      <!-- ⑥ 실험 결과 -->
+      <section id="results" aria-labelledby="res-title">
+        <p class="rl-sec__no">§6</p>
+        <h2 id="res-title" data-i18n="res.title">실험 결과</h2>
+        <div class="rl-prose"><p data-i18n="res.lede">모든 수치는 arXiv v1의 표에서 옮겼고 출처 각주를 답니다. 값은 SciFact, NFCorpus, SkillRet 세 말뭉치 평균입니다.</p></div>
+
+        <h3 class="ptq-h3" data-i18n="res.h1">균일 양자화: 세 체제와 절벽</h3>
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap1" tabindex="0">
+          <table class="rl-results ptq-grid">
+            <caption id="res-cap1" data-i18n="res.cap1">표 A. 남은 NDCG@10 (FP32 대비 %). 절반 넘게 잃은 칸은 강조</caption>
+            <thead><tr><th scope="col" data-i18n="res.model">모델</th><th scope="col">W8 g16</th><th scope="col">W4 g16</th><th scope="col">W4 g128</th><th scope="col">W3 g16</th><th scope="col">W3 g32</th><th scope="col">W2 g16</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Qwen3-Emb-0.6B</th><td class="num">99.8</td><td class="num">100.4</td><td class="num">98.7</td><td class="num">89.6</td><td class="num">87.4</td><td class="num ptq-lost">1.3 <a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row">SkillRet-0.6B <span class="ptq-ctl" data-i18n="res.ctl">짝 대조</span></th><td class="num">100.1</td><td class="num">99.8</td><td class="num">96.5</td><td class="num">92.2</td><td class="num">87.2</td><td class="num ptq-lost">1.7</td></tr>
+              <tr><th scope="row">EmbeddingGemma-300M</th><td class="num">100.0</td><td class="num">100.1</td><td class="num">98.0</td><td class="num">97.2</td><td class="num">94.0</td><td class="num">65.9</td></tr>
+              <tr><th scope="row">BGE-M3</th><td class="num">100.1</td><td class="num">98.7</td><td class="num">96.3</td><td class="num">94.0</td><td class="num">86.8</td><td class="num ptq-lost">1.8</td></tr>
+              <tr><th scope="row">E5-base-v2</th><td class="num">99.9</td><td class="num">99.4</td><td class="num">95.0</td><td class="num">97.3</td><td class="num">93.3</td><td class="num ptq-lost">44.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rl-prose"><p data-i18n="res.p1">W8과 W4/g16은 모든 모델에서 사실상 NDCG 중립입니다. 그룹을 128로 넓히기만 해도 E5는 4.4점을 더 잃습니다. 모델들은 W3에서 갈라지고 W2에서 흩어집니다. 대칭 양자화와 3진 실험은 대칭 양자화기 결함이 발견되어 E5를 뺀 네 체크포인트에서 철회됐기 때문에 여기 싣지 않습니다.</p></div>
+
+        <h3 class="ptq-h3" data-i18n="res.h2">모듈 민감도: 순서가 계열을 따라 뒤집힌다</h3>
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap2" tabindex="0">
+          <table class="rl-results ptq-grid">
+            <caption id="res-cap2" data-i18n="res.cap2">표 B. INT3/g16에서 한 모듈만 양자화했을 때 NDCG@10 변화(점). 행마다 가장 비싼 모듈을 강조</caption>
+            <thead><tr><th scope="col" data-i18n="res.model">모델</th><th scope="col" data-i18n="res.emb">임베딩만</th><th scope="col" data-i18n="res.attn">어텐션만</th><th scope="col" data-i18n="res.ffn">FFN만</th><th scope="col" data-i18n="res.all">전체</th><th scope="col"><span class="rl-math">I</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Qwen3-Emb-0.6B</th><td class="num">−0.04</td><td class="num">−1.34</td><td class="num ptq-max">−1.86</td><td class="num">−5.59</td><td class="num">−2.35 <a class="rl-srcref" href="#src-2">S2</a></td></tr>
+              <tr><th scope="row">SkillRet-0.6B</th><td class="num">−0.02</td><td class="num">−1.04</td><td class="num ptq-max">−1.50</td><td class="num">−4.47</td><td class="num">−1.91</td></tr>
+              <tr><th scope="row">EmbeddingGemma-300M</th><td class="num">−0.09</td><td class="num ptq-max">−0.71</td><td class="num">−0.56</td><td class="num">−1.83</td><td class="num">−0.47</td></tr>
+              <tr><th scope="row">BGE-M3</th><td class="num">+0.16</td><td class="num ptq-max">−2.46</td><td class="num">−0.01</td><td class="num">−3.11</td><td class="num">−0.80</td></tr>
+              <tr><th scope="row">E5-base-v2</th><td class="num">−0.32</td><td class="num ptq-max">−0.98</td><td class="num">−0.36</td><td class="num">−1.28</td><td class="num">+0.39</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rl-prose"><p data-i18n="res.p2">INT4/g16에서는 모듈 하나만 양자화한 효과가 평균으로 최대 0.59점, 개별 모델-말뭉치 쌍에서도 1.01점에 그칩니다. INT3에서 민감도가 나타나지만 Qwen 계열은 FFN이, BGE-M3와 E5는 어텐션이 가장 비싸고, EmbeddingGemma는 g16에서 어텐션, g32에서 FFN으로 바뀝니다. 상호작용 잔차는 크기도 부호도 모델마다 다릅니다. 임베딩 테이블은 모든 동작점에서 거의 공짜입니다.</p></div>
+
+        <h3 class="ptq-h3" data-i18n="res.h3">재구성 오차는 한 축만 예측한다</h3>
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap3" tabindex="0">
+          <table class="rl-results ptq-grid">
+            <caption id="res-cap3" data-i18n="res.cap3">표 C. 가중 재구성 오차와 NDCG@10 손실의 피어슨 상관 (절반 넘게 잃은 실험 제외)</caption>
+            <thead><tr><th scope="col" data-i18n="res.axis">축</th><th scope="col" data-i18n="res.scope">범위</th><th scope="col"><span class="rl-math">r</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="res.uni">균일</th><td data-i18n="res.uniScope">모델별, 다섯 체크포인트</td><td class="num">0.804 – 0.920 <a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row" data-i18n="res.mod">모듈</th><td>INT4/g16, n = 15</td><td class="num ptq-lost">−0.043</td></tr>
+              <tr><th scope="row" data-i18n="res.mod">모듈</th><td>INT3/g16, n = 15</td><td class="num">0.350</td></tr>
+              <tr><th scope="row" data-i18n="res.mod">모듈</th><td>INT3/g32, n = 15</td><td class="num">0.415</td></tr>
+              <tr><th scope="row" data-i18n="res.mod">모듈</th><td>INT2/g16, n = 12</td><td class="num">0.412</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rl-prose"><p data-i18n="res.p3">균일 축에서는 쓸 만한 예측자입니다. 할당기가 실제로 묻는 모듈 축에서는 같은 동작점 안에서 0.42를 넘지 못하고 INT4에서는 사실상 0입니다. 그리고 INT2에서 재구성 오차가 0.3146(BGE-M3), 0.3292(Qwen3), 0.3373(EmbeddingGemma)로 붙어 있는데 NDCG 손실은 98.2%, 98.7%, 34.1%입니다.</p></div>
+
+        <h3 class="ptq-h3" data-i18n="res.h4">NDCG 중립은 순위 불변이 아니다</h3>
+        <div class="rl-prose"><p data-i18n-html="res.p4">INT4/g16에서 전체 NDCG가 1점 미만으로 움직일 때도 상위 10개의 13~22%가 바뀝니다. qrels와 대조하면 빠진 문서의 97.8%가 비정답이고, 정답만의 겹침은 모델 평균 0.944~0.970으로 유지됩니다 <a class="rl-srcref" href="#src-4">S4</a>. 절벽 너머에서는 무너지는 쪽이 정답 집합입니다. 무너지는 체크포인트의 정답 겹침은 0.001~0.006으로 떨어지고, INT2에서 살아남는 EmbeddingGemma는 0.620을 유지합니다.</p></div>
+
+        <h3 class="ptq-h3" data-i18n="res.h5">대조군과 실무 결론</h3>
+        <div class="rl-prose"><p data-i18n-html="res.p5">질의-스킬 쌍 127,190개로 미세조정해도 양자화 내성은 두 말뭉치 평균으로 최대 1.0점 움직이고, INT3 하락과 INT2 붕괴는 기반 체크포인트에 이미 있습니다 <a class="rl-srcref" href="#src-5">S5</a>. INT2에서 임베딩 테이블만 양자화하면 모델별 평균으로 97.6~100.5%가 남으므로 어휘 크기와 테이블 취약성만으로는 절벽을 설명할 수 없습니다. 풀링 개입도 가장 그럴듯한 설명의 충분성을 반박했을 뿐이라 절벽의 원인은 미해결로 보고합니다.</p></div>
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap4" tabindex="0">
+          <table class="rl-results ptq-grid">
+            <caption id="res-cap4" data-i18n="res.cap4">표 D. 증류 학생 대 극단 PTQ. SkillRet은 학생을 증류한 도메인이고 SciFact·NFCorpus는 도메인 밖</caption>
+            <thead><tr><th scope="col" data-i18n="res.model">모델</th><th scope="col" data-i18n="res.size">크기 (MB)</th><th scope="col">SkillRet</th><th scope="col">SciFact</th><th scope="col">NFCorpus</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="res.s22">22M 학생, INT3/g16</th><td class="num">14.2</td><td class="num">73.82</td><td class="num">56.78</td><td class="num">16.90</td></tr>
+              <tr><th scope="row" data-i18n="res.s109">109M 학생, INT3/g16</th><td class="num">68.4</td><td class="num ptq-max">78.04</td><td class="num">50.73</td><td class="num ptq-lost">7.79 <a class="rl-srcref" href="#src-6">S6</a></td></tr>
+              <tr><th scope="row" data-i18n="res.tq">0.6B 교사, INT3/g32</th><td class="num">297.9</td><td class="num">64.46</td><td class="num">64.94</td><td class="num">29.10</td></tr>
+              <tr><th scope="row" data-i18n="res.tf">0.6B 교사, BF16 배포본</th><td class="num">1191.6</td><td class="num">78.48</td><td class="num">69.43</td><td class="num">33.86</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rl-prose"><p data-i18n="res.p6">도메인 안에서는 작게 증류한 학생이 크게 짜낸 교사를 크기와 품질 모두에서 앞섭니다. 같은 학생이 도메인 밖 NFCorpus에서는 7.79에 그치므로 이 우위는 학습한 과제 안에서만 성립합니다. 점수는 전부 FP32 연산으로 계산했고 크기는 디스크 위의 실제 파일 크기입니다.</p></div>
+
+        <ol class="rl-src">
+          <li id="src-1"><span lang="en">S1.</span> <span data-i18n="res.s1">arXiv:2609.16391 v1, 표 2 (균일 양자화, 세 말뭉치 평균). 그림 1과 같은 수치.</span></li>
+          <li id="src-2"><span lang="en">S2.</span> <span data-i18n="res.s2">arXiv:2609.16391 v1, 표 3 (모듈 분리, INT4/g16 · INT3/g16 · INT3/g32).</span></li>
+          <li id="src-3"><span lang="en">S3.</span> <span data-i18n="res.s3">arXiv:2609.16391 v1, 표 5 (재구성 오차 상관, 축별 · 동작점별 · INT2 모델별).</span></li>
+          <li id="src-4"><span lang="en">S4.</span> <span data-i18n="res.s4">arXiv:2609.16391 v1, 표 8 (qrels 대조 순위 이동) 및 기여 3항.</span></li>
+          <li id="src-5"><span lang="en">S5.</span> <span data-i18n="res.s5">arXiv:2609.16391 v1, 표 6 (미세조정 짝 대조) · 표 9 (INT2 모듈 분리).</span></li>
+          <li id="src-6"><span lang="en">S6.</span> <span data-i18n="res.s6">arXiv:2609.16391 v1, 표 10 (증류 학생 대 범용 임베더).</span></li>
+        </ol>
+      </section>
+
+      <!-- ⑦ 한계 -->
+      <section id="limitations" aria-labelledby="lim-title">
+        <p class="rl-sec__no">§7</p>
+        <h2 id="lim-title" data-i18n="lim.title">한계와 후속</h2>
+        <ul class="rl-limits">
+          <li data-i18n="lim.l1">검색 말뭉치 세 개만 평가했습니다. MTEB 전체도, 다국어 검색 벤치마크도 아니라서 BGE-M3의 다국어 능력은 쓰이지 않았습니다.</li>
+          <li data-i18n="lim.l2">가중치만 양자화했고 활성값은 양자화하지 않았습니다. 정수 커널 지연시간은 보고하지 않으며, 저비트 저장 절감이 같은 비율의 CPU 속도 향상을 뜻하지도 않습니다.</li>
+          <li data-i18n="lim.l3">혼합 정밀도 할당기는 구현하지도 평가하지도 않았습니다. 결과는 INT4/g16에 할당할 만한 민감도 차이가 없다는 여지에 관한 주장이지, 특정 할당기가 실패한다는 증명이 아닙니다.</li>
+          <li data-i18n="lim.l4">INT2 임베딩 테이블 개입은 토큰화 동작 자체를 재지 않습니다. 말뭉치별 분절, 평가셋이 실제로 쓰는 어휘 비율, 시퀀스 길이 증가는 측정하지 않았습니다.</li>
+          <li data-i18n="lim.l5">계열 간 차이는 체크포인트 다섯이 아니라 계열 넷에 기대고 있습니다. 한 계열에서 잰 정책이 다른 계열을 설명하지 못했다는 것까지이고, 어떤 구조적 성질이 차이를 만드는지는 밝히지 않습니다.</li>
+        </ul>
+        <div class="rl-prose" style="margin-top:1.2rem">
+          <p data-i18n="lim.next">후속으로 남은 질문은 분명합니다. 검색을 의식한 민감도 신호를 만든다면 그 신호는 흔히 시연되는 균일 스윕이 아니라 모듈 축에서 자신을 증명해야 합니다.</p>
+          <p><span data-i18n="lim.follow">보정(calibration) 데이터가 양자화된 텍스트 임베더에 미치는 영향은 후속 논문에서 다룹니다:</span> <a lang="en" href="https://arxiv.org/abs/2610.27397" rel="noopener" target="_blank">When PTQ Calibration Helps or Hurts (arXiv:2610.27397)</a></p>
+        </div>
+      </section>
+
+      <!-- ⑧ 아티팩트 -->
+      <section id="artifacts" aria-labelledby="art-title">
+        <p class="rl-sec__no">§8</p>
+        <h2 id="art-title" data-i18n="art.title">아티팩트</h2>
+        <div data-p="artifacts"></div>
+        <p class="ptq-art-lede" data-i18n="art.upstream">평가에 쓴 공개 상류 체크포인트:</p>
+        <ul class="rl-artifacts">
+          <li><span class="rl-artifacts__k" data-i18n="art.model">모델</span><a class="rl-artifacts__a" href="https://huggingface.co/Qwen/Qwen3-Embedding-0.6B" rel="noopener" target="_blank">Qwen3-Embedding-0.6B</a></li>
+          <li><span class="rl-artifacts__k" data-i18n="art.model">모델</span><a class="rl-artifacts__a" href="https://huggingface.co/google/embeddinggemma-300m" rel="noopener" target="_blank">EmbeddingGemma-300M</a></li>
+          <li><span class="rl-artifacts__k" data-i18n="art.model">모델</span><a class="rl-artifacts__a" href="https://huggingface.co/BAAI/bge-m3" rel="noopener" target="_blank">BGE-M3</a></li>
+          <li><span class="rl-artifacts__k" data-i18n="art.model">모델</span><a class="rl-artifacts__a" href="https://huggingface.co/intfloat/e5-base-v2" rel="noopener" target="_blank">E5-base-v2</a></li>
+        </ul>
+      </section>
+
+      <!-- ⑨ 게재 -->
+      <section id="publication" aria-labelledby="pub-title">
+        <p class="rl-sec__no">§9</p>
+        <h2 id="pub-title" data-i18n="pub.title">게재</h2>
+        <p style="margin-top:1rem" data-p="status"></p>
+        <ol class="rl-ladder" data-p="ladder" aria-label="Publication stage"></ol>
+      </section>
+
+      <!-- ⑩ 인용 -->
+      <section id="cite" aria-labelledby="cite-title">
+        <p class="rl-sec__no">§10</p>
+        <h2 id="cite-title" data-i18n="cite.title">인용</h2>
+        <div class="rl-cite">
+          <p class="rl-cite__plain" lang="en" data-p="cite-plain"></p>
+          <div class="rl-cite__box">
+            <div class="rl-cite__bar">
+              <span class="rl-cite__label">BibTeX</span>
+              <span class="rl-cite__status" data-copy-status aria-live="polite"></span>
+              <button type="button" class="dv-btn rl-btn rl-copy" data-copy="#bibtex" data-i18n="cite.copy">BibTeX 복사</button>
+            </div>
+            <pre id="bibtex" data-p="bibtex" tabindex="0" aria-label="BibTeX"></pre>
+          </div>
+          <p class="rl-cite__note" data-p="cite-note" hidden></p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+</main>
+
+<footer class="rl-foot"></footer>
+
+<script type="module">
+  import { initPaper } from "/research/research.js";
+  import { STRINGS } from "./strings.js";
+
+  initPaper({
+    slug: "ptq-breaks-text-embedders",
+    strings: STRINGS,
+    figure: () => import("./figure.js")
+  });
+</script>
+</body>
+</html>

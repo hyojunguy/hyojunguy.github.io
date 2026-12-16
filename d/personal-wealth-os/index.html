@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personal Wealth OS · 한효정</title>
+<meta name="description" content="개인 자산관리와 의사결정. 상속·증여·승계 엔진은 로컬 작동 프로토타입이고, 숫자는 원문과 대조한 법령 값과 결정론 엔진에서만 나오며, 결정은 사람이 내립니다. 제품, 기술, 아키텍처, 시나리오 체험관, 벤치마크, 로드맵.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0d1119">
+<link rel="canonical" href="https://hyojunguy.github.io/d/personal-wealth-os/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/d/personal-wealth-os/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/d/personal-wealth-os/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/d/personal-wealth-os/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Personal Wealth OS · 한효정">
+<meta property="og:description" content="Every Financial Decision, Reasoned. 개인 자산관리와 의사결정.">
+<meta property="og:url" content="https://hyojunguy.github.io/d/personal-wealth-os/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1119'/%3E%3Cg fill='none' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 22c4-8 7-11 10-11s5 5 8 5 4-3 6-5' stroke='%23d8cf74'/%3E%3Cpath d='M4 26h24' stroke='%23f08a6a' opacity='.8'/%3E%3C/g%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/d/personal-wealth-os/page.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body class="dv co" data-division="personal-wealth-os" data-co-type="grotesk">
+<a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
+
+<header class="dv-head"></header>
+<nav class="co-nav" aria-label="회사 섹션"></nav>
+
+<main id="main">
+
+  <!-- 01 개요: 대차대조표 지형(3D) + 한눈에 띠 -->
+  <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
+    <div class="dv-hero pw-hero">
+      <div class="dv-stage pw-world" aria-hidden="true">
+        <div class="dv-fallback">
+          <svg class="pw-fb" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+            <path class="pw-fb__hz" d="M0 250H1200"/>
+            <circle class="pw-fb__sun" cx="980" cy="250" r="64"/>
+            <g class="pw-fb__inv">
+              <path d="M600 560c0-110 90-190 200-190s190 80 190 180-80 190-190 190-200-70-200-180z"/>
+              <path d="M650 556c0-80 66-140 148-140s140 58 140 132-60 140-140 140-148-52-148-132z"/>
+              <path d="M700 552c0-50 44-90 98-90s92 38 92 86-40 90-92 90-98-36-98-86z"/>
+              <path d="M748 548c0-22 22-42 50-42s46 18 46 40-20 42-46 42-50-18-50-40z"/>
+            </g>
+            <g class="pw-fb__re">
+              <path d="M930 430c0-50 60-86 130-86s120 36 120 84-50 84-120 84-130-34-130-82z"/>
+              <path d="M970 428c0-32 40-56 90-56s84 24 84 54-34 54-84 54-90-22-90-52z"/>
+            </g>
+            <path class="pw-fb__river" d="M905 800C930 700 870 640 900 560S960 450 930 380 950 300 960 250"/>
+          </svg>
+        </div>
+        <canvas class="dv-canvas"></canvas>
+        <ol class="pw-legend">
+          <li><span class="pw-sw"></span><span data-i18n="leg.assets">금융자산 언덕</span></li>
+          <li><span class="pw-sw pw-sw--re"></span><span data-i18n="leg.re">부동산 고원</span></li>
+          <li><span class="pw-sw pw-sw--flow"></span><span data-i18n="leg.flow">현금 흐름 강</span></li>
+          <li><span class="pw-sw pw-sw--hz"></span><span data-i18n="leg.hz">은퇴 지평선</span></li>
+        </ol>
+      </div>
+      <div class="dv-hero__copy">
+        <p class="dv-kicker">
+          <span class="dv-kicker__idx" data-dv="index"></span>
+          <span data-dv="group">PERSONAL INTELLIGENCE</span>
+          <span data-dv="groupKr">개인 인텔리전스</span>
+        </p>
+        <h1 class="dv-title" id="dv-title" data-dv="name">Personal Wealth OS</h1>
+        <p class="dv-tag" lang="en" data-dv="tag">Every Financial Decision, Reasoned.</p>
+        <p class="pw-coord" aria-hidden="true"><span>N 37.5</span><span>ELEV ±0</span><span>SURVEY · 2026</span></p>
+        <p class="lede" data-i18n="hero.lede">상속과 증여, 집, 현금 흐름, 은퇴. 한 사람의 재무 결정은 서로 얽혀 있는데 도구는 제각각입니다. 자산 전체를 하나의 지형으로 겹쳐 보고, 숫자는 법령 원문과 대조한 값과 결정론 엔진에서만 꺼내고, 결정은 사람이 내립니다.</p>
+        <div class="dv-hero__actions">
+          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">시나리오 지형 움직여 보기</a>
+          <a class="dv-btn" href="#products" data-i18n="hero.cta2">제품 보기</a>
+        </div>
+        <p class="pw-hero__status" data-i18n="hero.status">개인 프로젝트이며 공개 배포 전입니다. 상속·증여·승계 엔진은 로컬에서 돌아가는 작동 프로토타입이고, 나머지 모듈은 개발 중이거나 비전입니다.</p>
+      </div>
+    </div>
+    <div class="co-glance">
+      <p class="co-glance__mission" data-i18n-html="ov.mission">재무 결정마다 <em>근거가 붙은 숫자</em>를 먼저 놓고, 선택은 사람에게 돌려줍니다. 주문도 이체도 하지 않습니다.</p>
+      <div data-co-statusmix></div>
+      <dl class="co-facts">
+        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">상속 · 증여 · 승계, 오너 현금 흐름, 결정 규율</dd></div>
+        <div><dt data-i18n="ov.k2">고객 (가설)</dt><dd data-i18n="ov.v2">상속·증여·은퇴를 앞둔 가구, 자산이 지분에 묶인 창업자와 오너</dd></div>
+        <div><dt data-i18n="ov.k3">배포 형태</dt><dd data-i18n="ov.v3">로컬 프로토타입 · 공개 배포 전</dd></div>
+        <div><dt data-i18n="ov.k4">기반</dt><dd data-i18n-html="ov.v4">골든 테스트 104개로 고정한 결정론 엔진. <a href="/d/founder-engineering/">Founder Engineering</a> 과 같은 엔진을 씁니다</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 02 제품 라인업 -->
+  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">제품 라인업</h2>
+        <p class="dv-sec__lede" data-i18n="prod.lede">코드와 테스트가 있는 것만 작동 프로토타입으로 적었습니다. 코드가 없는 것은 비전입니다. 앞의 두 엔진은 Founder Engineering 과 같은 저장소의 같은 엔진이라 상태 표기도 같습니다.</p>
+      </header>
+      <div data-co-lineup>
+        <ul class="co-lineup__list">
+          <li class="co-product" id="p-family" data-status="prototype" data-co-tier="flagship">
+            <p class="co-product__k">Flagship engine · shared with Founder Engineering</p>
+            <h3 class="co-product__name">Family Wealth Engine</h3>
+            <p class="co-product__what" data-i18n="prod.p1">상속재산 목록, 법정상속분, 분할과 유류분, 상속세와 배우자공제, 증여세, 10년 증여 계획, 상속 대 증여 비교, 채무가 있는 상속, 납부 재원과 기한 달력. 비상장 주식 평가와 가업승계 요건 점검, 부동산 이전 평가까지 한 엔진에서 계산합니다.</p>
+            <ul class="co-product__specs">
+              <li data-i18n="prod.p1s1">엔진 모듈 13개 · 골든 테스트 104개 통과</li>
+              <li data-i18n="prod.p1s2">계산기 등록부 18개 중 17개 구현, 1개 부분 구현</li>
+              <li data-i18n="prod.p1s3">원문 대조가 끝난 법령 값만 계산에 사용</li>
+              <li><a href="/d/founder-engineering/" data-i18n="prod.p1s4">공유 엔진 · Founder Engineering 에서 보기</a></li>
+            </ul>
+          </li>
+          <li class="co-product" id="p-owner" data-status="prototype">
+            <span class="co-product__no">P2</span>
+            <div><p class="co-product__k">Shared engine</p><h3 class="co-product__name" data-i18n="prod.n2">오너 현금 흐름</h3></div>
+            <p class="co-product__what" data-i18n="prod.p2">급여와 배당 조합, 5년 보수 계획, 부업 소득세, 프리랜서 단가, 운전자본 압박, 런웨이. 회사를 운영하는 사람 기준이며 가계부가 아닙니다. Founder Engineering 의 계산 엔진과 같은 코드입니다.</p>
+          </li>
+          <li class="co-product" id="p-decision" data-status="prototype">
+            <span class="co-product__no">P3</span>
+            <div><p class="co-product__k">Private tool</p><h3 class="co-product__name">Wealth Decision</h3></div>
+            <p class="co-product__what" data-i18n="prod.p3">결정 전 점검표, 미리보기에서 멈추는 결정 카드, 다음 날 과정으로 채점하는 결정 원장, 일일 회고. 본인만 쓰는 비공개 도구이며, 카드는 아무것도 실행하지 않습니다.</p>
+          </li>
+          <li class="co-product" id="p-burden" data-status="dev">
+            <span class="co-product__no">P4</span>
+            <div><p class="co-product__k">Engine module</p><h3 class="co-product__name" data-i18n="prod.n4">부담부증여</h3></div>
+            <p class="co-product__what" data-i18n="prod.p4">대출을 함께 넘기는 증여. 증여세 부분은 계산하고, 양도 부분은 근거 대조가 끝나지 않아 계산하지 않고 그 사실을 표시합니다.</p>
+          </li>
+          <li class="co-product" id="p-alloc" data-status="dev">
+            <span class="co-product__no">P5</span>
+            <div><p class="co-product__k">Report</p><h3 class="co-product__name" data-i18n="prod.n5">자산 배분 리포트</h3></div>
+            <p class="co-product__what" data-i18n="prod.p5">위험 성향과 거시 국면으로 비중과 리밸런싱 범위를 제안하는 리포트. 지금은 작업 절차만 있고 코드와 테스트가 없어 개발 중으로 둡니다.</p>
+          </li>
+          <li class="co-product" id="p-networth" data-status="vision">
+            <span class="co-product__no">P6</span>
+            <div><p class="co-product__k">Overview</p><h3 class="co-product__name" data-i18n="prod.n6">순자산 지형</h3></div>
+            <p class="co-product__what" data-i18n="prod.p6">계좌, 집, 대출, 지분을 한 화면의 지형으로 모읍니다. 위의 3D 지형이 그 화면의 방향입니다.</p>
+          </li>
+          <li class="co-product" id="p-household" data-status="vision">
+            <span class="co-product__no">P7</span>
+            <div><p class="co-product__k">Cash flow</p><h3 class="co-product__name" data-i18n="prod.n7">가계 현금 흐름</h3></div>
+            <p class="co-product__what" data-i18n="prod.p7">가계의 소득, 고정비, 변동비 흐름과 예산.</p>
+          </li>
+          <li class="co-product" id="p-realestate" data-status="vision">
+            <span class="co-product__no">P8</span>
+            <div><p class="co-product__k">Real estate</p><h3 class="co-product__name" data-i18n="prod.n8">부동산 분석</h3></div>
+            <p class="co-product__what" data-i18n="prod.p8">수익률, 대출 구조, 매수 대 임차 비교. 지금 있는 부동산 기능은 이전 평가 하나입니다.</p>
+          </li>
+          <li class="co-product" id="p-retire" data-status="vision">
+            <span class="co-product__no">P9</span>
+            <div><p class="co-product__k">Retirement</p><h3 class="co-product__name" data-i18n="prod.n9">은퇴 · 연금 설계</h3></div>
+            <p class="co-product__what" data-i18n="prod.p9">은퇴 시점, 연금 수령, 인출 순서를 시나리오로 비교합니다.</p>
+          </li>
+          <li class="co-product" id="p-scenario" data-status="vision">
+            <span class="co-product__no">P10</span>
+            <div><p class="co-product__k">Integration</p><h3 class="co-product__name" data-i18n="prod.n10">통합 세금 · 재무 시나리오</h3></div>
+            <p class="co-product__what" data-i18n="prod.p10">따로 있는 상속·증여·보수 계산을 한 사람의 시나리오로 묶습니다.</p>
+          </li>
+          <li class="co-product" id="p-agent" data-status="vision">
+            <span class="co-product__no">P11</span>
+            <div><p class="co-product__k">Agent</p><h3 class="co-product__name">Personal CEO Decision Agent</h3></div>
+            <p class="co-product__what" data-i18n="prod.p11">자기 삶을 회사처럼 운영하는 에이전트. 모든 모듈을 읽고 결정 카드를 올리되, 실행은 언제나 사람이 합니다.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 솔루션: 생애선 위의 세 결정 -->
+  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">생애선 위의 세 결정</h2>
+        <p class="dv-sec__lede" data-i18n="sol.lede">재무 결정은 나이마다 모양이 다릅니다. 지금 엔진이 있는 결정만 골랐습니다. 나이는 예시입니다.</p>
+      </header>
+      <div class="co-solutions" data-co-switcher>
+        <section class="co-sol" data-co-industry="founder" data-co-default>
+          <h3 class="co-sol__name" data-i18n="sol.a">창업자 · 오너</h3>
+          <p class="pw-sol__age" aria-hidden="true">38</p>
+          <p class="co-sol__problem" data-i18n="sol.ap">급여로 받을까, 배당으로 받을까. 개인의 세후 수령액과 회사의 현금 사정이 한 결정 안에 묶여 있습니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">개인 세금과 회사 런웨이를 따로 계산하면 둘 중 하나를 놓칩니다</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">급여·배당 조합별 세후 수령액과 5년 계획, 같은 화면의 운전자본 압박과 런웨이</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">조합을 바꿀 때 개인과 회사에 생기는 일을 한 번에 본다 (목표)</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-owner" data-i18n="sol.u1">오너 현금 흐름</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="investor">
+          <h3 class="co-sol__name" data-i18n="sol.b">개인 투자자</h3>
+          <p class="pw-sol__age" aria-hidden="true">52</p>
+          <p class="co-sol__problem" data-i18n="sol.bp">지금 사도 되는가. 확신이 강할수록 규칙을 건너뛰기 쉽고, 돈을 벌면 그 건너뜀이 교훈처럼 남습니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">결과로 채점하면 규칙을 어긴 결정이 좋은 결정처럼 보인다</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">결정 전 점검표, 미리보기에서 멈추는 카드, 다음 날 채점하는 원장</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">규칙을 어긴 결정은 이익이 나도 좋은 결정 통계에서 뺀다</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-decision">Wealth Decision</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="parent">
+          <h3 class="co-sol__name" data-i18n="sol.c">자녀를 둔 부모</h3>
+          <p class="pw-sol__age" aria-hidden="true">67</p>
+          <p class="co-sol__problem" data-i18n="sol.cp">미리 증여할까, 상속으로 남길까. 세율, 공제, 법정상속분, 납부 기한이 얽혀 상담 전에 숫자부터 맞춰야 합니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">10년 단위 증여와 상속 시 세액을 같은 기준으로 비교하기 어렵다</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">10년 증여 계획, 상속 대 증여 비교, 법정상속분, 납부 재원과 기한 달력</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">근거 조문이 붙은 숫자를 들고 세무 상담에 들어간다 (목표)</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-family">Family Wealth Engine</a></li><li><a href="#p-burden" data-i18n="sol.u3">부담부증여</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 기술 -->
+  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">숫자를 믿을 수 있게 만드는 세 가지</h2>
+        <p class="dv-sec__lede" data-i18n="tech.lede">세금 계산에서 틀리는 곳은 대개 공식이 아니라 값의 출처와 반올림입니다. 코드 조각은 실제 엔진에서 줄인 것입니다.</p>
+      </header>
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T1 · Evidence gate</p>
+          <h3 class="co-tech__t" data-i18n="tech.t1">원문과 대조한 값만 계산에 들어간다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t1p">세율과 공제는 규칙 파일에 조문, 시행일, 상태와 함께 적힙니다. 계산이 필요한 규칙을 하나씩 확인해, 대조가 끝나지 않은 값이 하나라도 있으면 그럴듯한 숫자를 내지 않고 근거가 필요하다는 상태를 돌려줍니다.</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t1a">계산에 필요한 규칙 경로를 모은다</li>
+            <li data-i18n="tech.t1b">상태가 VERIFIED 가 아닌 값은 빠진 목록에 넣는다</li>
+            <li data-i18n="tech.t1c">빠진 것이 있으면 계산하지 않고 needs_source 를 돌려준다</li>
+            <li data-i18n="tech.t1d">계산한 결과에는 쓴 조문 목록을 붙인다</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>왜 중요한가.</b> 개정안이나 정부안은 기록만 하고 적용하지 않습니다. 부담부증여의 양도 부분이 지금 개발 중인 이유가 이 게이트입니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">core/rules.js · simplified</figcaption>
+<pre><code><span class="tk-k">for</span> (<span class="tk-k">const</span> p <span class="tk-k">of</span> paths) {
+  <span class="tk-k">const</span> leaf = ruleLeaf(p, rulesets);
+  <span class="tk-k">if</span> (!leaf || leaf.status !== <span class="tk-s">"VERIFIED"</span>) {
+    missing.push({ rule: p, status: leaf?.status ?? <span class="tk-s">"MISSING"</span> });
+    <span class="tk-k">continue</span>;
+  }
+  values[key(p)] = leaf.value;
+  sources.push({ rule: p, article: leaf.source_article });
+}
+<span class="tk-c">// nothing unverified reaches the arithmetic</span>
+<span class="tk-k">return</span> missing.length ? needsSource(engine, missing) : { values, sources };</code></pre>
+        </figure>
+      </article>
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T2 · Exact arithmetic</p>
+          <h3 class="co-tech__t" data-i18n="tech.t2">돈은 정수로, 지분은 분수로</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t2p">금액은 원 단위 BigInt 정수로만 다루고 부동소수를 쓰지 않습니다. 법정상속분은 기약분수로 계산해 배우자와 자녀 둘이면 3/7, 2/7, 2/7 이 정확히 나옵니다. 누진세는 구간별 금액에 세율(만분율)을 곱해 모두 더한 뒤 마지막에 한 번만 원 미만을 버립니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>검증.</b> 대습상속처럼 분모가 49까지 내려가는 경우도 골든 테스트가 분수 그대로 확인합니다. 벤치마크 섹션의 테스트 수가 그 기록입니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">core/money.js · progressive tax</figcaption>
+<pre><code><span class="tk-k">export function</span> progressiveTax(base, brackets) {
+  <span class="tk-k">let</span> prev = 0n, acc = 0n;
+  <span class="tk-k">for</span> (<span class="tk-k">const</span> { upTo, rateBp } <span class="tk-k">of</span> brackets) {
+    <span class="tk-k">const</span> top = upTo == <span class="tk-k">null</span> ? base : minB(base, BigInt(upTo));
+    <span class="tk-k">if</span> (top &gt; prev) acc += (top - prev) * BigInt(rateBp);
+    <span class="tk-k">if</span> (upTo == <span class="tk-k">null</span> || base &lt;= BigInt(upTo)) <span class="tk-k">break</span>;
+    prev = BigInt(upTo);
+  }
+  <span class="tk-k">return</span> acc / 10000n; <span class="tk-c">// floor once, at the end</span>
+}</code></pre>
+        </figure>
+      </article>
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T3 · Pinned behaviour</p>
+          <h3 class="co-tech__t" data-i18n="tech.t3">같은 입력이면 언제나 같은 답</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t3p">엔진은 결정론이고, 언어 모델은 계산 경로에 없습니다. 모델은 결과를 풀어 설명할 뿐 숫자를 만들지 않습니다. 엔진의 동작은 판례와 조문에서 뽑은 사례를 골든 테스트로 고정해, 고칠 때마다 같은 사례가 같은 답을 내는지 확인합니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>경계.</b> 판례 영역이라 몫을 확정할 수 없는 경우(자녀 전원이 상속을 포기한 경우 등)는 계산하지 않고 검토 표시를 남깁니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">tests/golden/family-civil.test.js · excerpt</figcaption>
+<pre><code>it(<span class="tk-s">"spouse + 2 children: 3/7, 2/7, 2/7"</span>, () =&gt; {
+  expect(shares(r)).toEqual({ A: <span class="tk-s">"2/7"</span>, B: <span class="tk-s">"2/7"</span>, W: <span class="tk-s">"3/7"</span> });
+});
+it(<span class="tk-s">"representation: B's 2/7 split 3:2:2"</span>, () =&gt; {
+  expect(shares(r)).toEqual({
+    A: <span class="tk-s">"2/7"</span>, B1: <span class="tk-s">"4/49"</span>, B2: <span class="tk-s">"4/49"</span>, Bw: <span class="tk-s">"6/49"</span>, W: <span class="tk-s">"3/7"</span>
+  });
+});</code></pre>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 아키텍처 -->
+  <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">숫자와 말을 분리한 구조</h2>
+        <p class="dv-sec__lede" data-i18n="arch.lede">계산 경로에는 언어 모델이 없습니다. 모델은 옆에서 결과를 설명하고, 무엇이든 실행되기 전에는 사람의 승인이 있습니다.</p>
+      </header>
+      <div class="co-arch dv-sec__body">
+        <figure class="dv-arch">
+          <div class="dv-arch__canvas">
+            <svg viewBox="0 0 760 400" role="img" aria-labelledby="arch-svg-t arch-svg-d">
+              <title id="arch-svg-t">Personal Wealth OS architecture</title>
+              <desc id="arch-svg-d">Inputs flow into a verified legal-value registry and deterministic engines, then into scenario comparison and a decision card. A person approves; the decision ledger scores process. A language model only explains. An accounts feed and a personal decision agent are vision.</desc>
+              <defs><marker id="pw-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
+
+              <rect x="10" y="14" width="160" height="300" rx="10" class="arch-zone"/>
+              <text x="24" y="36" class="arch-zone-label">INPUTS</text>
+              <rect x="24" y="54" width="132" height="58" rx="6" class="arch-box"/>
+              <text x="36" y="78" class="arch-label">Family &amp; estate</text><text x="36" y="98" class="arch-sub">entered by hand</text>
+              <rect x="24" y="126" width="132" height="58" rx="6" class="arch-box"/>
+              <text x="36" y="150" class="arch-label">Legal values</text><text x="36" y="170" class="arch-sub">checked by article</text>
+              <rect x="24" y="198" width="132" height="58" rx="6" class="arch-box arch-box--muted"/>
+              <text x="36" y="222" class="arch-label">Accounts feed</text><text x="36" y="242" class="arch-sub">vision</text>
+
+              <rect x="200" y="14" width="200" height="300" rx="10" class="arch-zone"/>
+              <text x="214" y="36" class="arch-zone-label">DETERMINISTIC CORE</text>
+              <rect x="214" y="54" width="172" height="58" rx="6" class="arch-box"/>
+              <text x="226" y="78" class="arch-label">Evidence gate</text><text x="226" y="98" class="arch-sub">VERIFIED or needs_source</text>
+              <rect x="214" y="126" width="172" height="86" rx="6" class="arch-box arch-box--accent"/>
+              <text x="226" y="150" class="arch-label">Engines</text><text x="226" y="170" class="arch-sub">inheritance · gift</text><text x="226" y="186" class="arch-sub">succession · owner pay</text><text x="226" y="202" class="arch-sub">cash stress · runway</text>
+              <rect x="214" y="226" width="172" height="58" rx="6" class="arch-box"/>
+              <text x="226" y="250" class="arch-label">Golden tests</text><text x="226" y="270" class="arch-sub">104 passing</text>
+
+              <rect x="430" y="14" width="160" height="300" rx="10" class="arch-zone"/>
+              <text x="444" y="36" class="arch-zone-label">DECISION</text>
+              <rect x="444" y="54" width="132" height="58" rx="6" class="arch-box"/>
+              <text x="456" y="78" class="arch-label">Scenarios</text><text x="456" y="98" class="arch-sub">A vs B compared</text>
+              <rect x="444" y="126" width="132" height="58" rx="6" class="arch-box arch-box--accent"/>
+              <text x="456" y="150" class="arch-label">Decision card</text><text x="456" y="170" class="arch-sub">options + reasons</text>
+              <rect x="444" y="198" width="132" height="58" rx="6" class="arch-box arch-box--muted"/>
+              <text x="456" y="222" class="arch-label">Personal CEO</text><text x="456" y="242" class="arch-sub">agent · vision</text>
+
+              <rect x="618" y="14" width="132" height="300" rx="10" class="arch-zone"/>
+              <text x="632" y="36" class="arch-zone-label">HUMAN</text>
+              <rect x="630" y="126" width="108" height="58" rx="6" class="arch-box arch-box--accent"/>
+              <text x="642" y="150" class="arch-label">Approve</text><text x="642" y="170" class="arch-sub">or walk away</text>
+              <rect x="630" y="226" width="108" height="58" rx="6" class="arch-box"/>
+              <text x="642" y="250" class="arch-label">Ledger</text><text x="642" y="270" class="arch-sub">process score</text>
+
+              <rect x="214" y="336" width="362" height="50" rx="6" class="arch-box arch-box--muted"/>
+              <text x="226" y="358" class="arch-label">Language model</text><text x="226" y="376" class="arch-sub">explains results · never computes numbers</text>
+
+              <path d="M156 83H212" class="arch-edge" marker-end="url(#pw-arr)"/>
+              <path d="M156 155H180V83H212" class="arch-edge" marker-end="url(#pw-arr)"/>
+              <path d="M300 112V124" class="arch-edge arch-edge--accent" marker-end="url(#pw-arr)"/>
+              <path d="M386 169H412V83H442" class="arch-edge arch-edge--accent" marker-end="url(#pw-arr)"/>
+              <path d="M510 112V124" class="arch-edge arch-edge--accent" marker-end="url(#pw-arr)"/>
+              <path d="M576 155H628" class="arch-edge arch-edge--accent" marker-end="url(#pw-arr)"/>
+              <path d="M684 184V224" class="arch-edge" marker-end="url(#pw-arr)"/>
+              <path d="M300 226V214" class="arch-edge arch-edge--flow"/>
+              <path d="M576 361H600V170H578" class="arch-edge arch-edge--flow" marker-end="url(#pw-arr)"/>
+              <path d="M156 227H180" class="arch-edge arch-edge--flow"/>
+            </svg>
+          </div>
+          <figcaption data-i18n="arch.cap">점선 상자는 비전 단계입니다. 언어 모델 상자는 결정 카드에 설명만 보탭니다. 실선 경로에는 모델이 없습니다.</figcaption>
+        </figure>
+        <ul class="co-legend">
+          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">자체 엔진과 결정 카드</span><span class="co-legend__d" data-i18n="arch.l1d">코드와 테스트가 있는 부분</span></li>
+          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">근거와 기록</span><span class="co-legend__d" data-i18n="arch.l2d">규칙 파일, 테스트, 원장</span></li>
+          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">비전과 보조</span><span class="co-legend__d" data-i18n="arch.l3d">계좌 연동, 에이전트, 설명용 모델</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 체험관: 시나리오 지형 -->
+  <section class="dv-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">시나리오 지형</h2>
+        <p class="dv-sec__lede" data-i18n="xp.lede">가상의 40세 가구입니다. 저축액, 수익률 가정, 집값 변화, 은퇴 나이를 움직이면 지형과 순자산 경로가 함께 바뀝니다. 마음에 드는 안을 A로 고정해 두고 비교해 보세요.</p>
+      </header>
+      <div class="co-xp pw-xp" data-co-xp>
+        <div class="co-xp__stage">
+          <span class="co-xp__badge" data-i18n="xp.badge">Simulation</span>
+          <div class="co-xp__fallback" aria-hidden="true">
+            <svg viewBox="0 0 400 300">
+              <path class="pw-fb__hz" d="M0 92H400"/>
+              <circle class="pw-fb__sun" cx="318" cy="92" r="22"/>
+              <g class="pw-fb__inv">
+                <path d="M60 220c0-44 36-76 80-76s76 32 76 72-32 76-76 76-80-28-80-72z"/>
+                <path d="M92 218c0-26 22-46 48-46s46 20 46 44-20 46-46 46-48-18-48-44z"/>
+              </g>
+              <g class="pw-fb__re"><path d="M240 196c0-22 26-38 56-38s52 16 52 36-22 36-52 36-56-14-56-34z"/></g>
+              <path class="pw-fb__river" d="M226 300C236 262 212 238 224 208S248 164 236 136 242 108 246 92"/>
+            </svg>
+          </div>
+          <canvas class="co-xp__canvas" role="img" data-i18n-attr="aria-label:xp.aria" aria-label="저축, 수익률, 집값, 은퇴 나이에 따라 언덕과 고원, 강폭, 은퇴 지평선이 바뀌는 대차대조표 지형"></canvas>
+        </div>
+        <form class="co-xp__panel pw-ctrl" aria-labelledby="xp-panel-t">
+          <h3 id="xp-panel-t" data-i18n="xp.panel">가정</h3>
+          <div class="co-ctl">
+            <label for="pw-save" data-i18n="lab.save">월 저축</label>
+            <output id="pw-save-o" for="pw-save"></output>
+            <input type="range" id="pw-save" min="0" max="400" step="10" value="150" data-co-control="save">
+          </div>
+          <div class="co-ctl">
+            <label for="pw-ret" data-i18n="lab.ret">투자 수익률 가정</label>
+            <output id="pw-ret-o" for="pw-ret"></output>
+            <input type="range" id="pw-ret" min="1" max="8" step="0.5" value="4" data-co-control="ret">
+          </div>
+          <div class="co-ctl">
+            <label for="pw-home" data-i18n="lab.home">집값 변화</label>
+            <output id="pw-home-o" for="pw-home"></output>
+            <input type="range" id="pw-home" min="-3" max="5" step="0.5" value="2" data-co-control="home">
+          </div>
+          <div class="co-ctl">
+            <label for="pw-age" data-i18n="lab.age">은퇴 나이</label>
+            <output id="pw-age-o" for="pw-age"></output>
+            <input type="range" id="pw-age" min="55" max="70" step="1" value="60" data-co-control="age">
+          </div>
+          <div class="co-xp__actions">
+            <button type="button" class="dv-btn dv-btn--accent" data-act="pin" data-i18n="lab.pin">이 안을 A로 고정</button>
+            <button type="button" class="dv-btn" data-act="clear" disabled data-i18n="lab.clear">A 지우기</button>
+            <button type="button" class="dv-btn" data-act="reset" data-co-action="reset" data-i18n="lab.reset">기본값</button>
+          </div>
+        </form>
+
+        <div class="pw-out">
+          <figure class="pw-chart">
+            <svg viewBox="0 0 600 262" role="img" aria-labelledby="pw-chart-t pw-chart-d">
+              <title id="pw-chart-t" data-i18n="lab.chartT">나이별 순자산 경로</title>
+              <desc id="pw-chart-d"></desc>
+              <g data-c="axes"></g>
+              <path data-c="eq" class="pw-c-eq"/>
+              <path data-c="fin" class="pw-c-fin"/>
+              <path data-c="total" class="pw-c-total"/>
+              <path data-c="pinA" class="pw-c-a"/>
+              <g data-c="retire"><line x1="0" x2="0" y1="14" y2="228" class="pw-c-retire"/><text data-c="retireLabel" x="6" y="26" class="pw-c-retireT"></text></g>
+              <g data-c="dep"><circle r="5" class="pw-c-dep"/></g>
+            </svg>
+            <figcaption class="pw-legend2">
+              <span><i class="pw-sw"></i><span data-i18n="lab.lgFin">금융자산</span></span>
+              <span><i class="pw-sw pw-sw--re"></i><span data-i18n="lab.lgEq">집 순자산(집값 − 대출)</span></span>
+              <span><i class="pw-sw pw-sw--hz"></i><span data-i18n="lab.lgDep">금융자산 소진</span></span>
+              <span class="pw-legend__a" hidden><i class="pw-sw pw-sw--a"></i><span data-i18n="lab.lgA">고정한 A</span></span>
+            </figcaption>
+          </figure>
+
+          <div class="pw-side">
+            <dl class="pw-read">
+              <div><dt data-i18n="lab.rTotal">은퇴 시 순자산</dt><dd data-r="total"></dd></div>
+              <div><dt data-i18n="lab.rFin">은퇴 시 금융자산</dt><dd data-r="fin"></dd></div>
+              <div><dt data-i18n="lab.rDep">금융자산이 버티는 나이</dt><dd data-r="dep"></dd></div>
+              <div><dt data-i18n="lab.rShare">은퇴 시 집 비중</dt><dd data-r="share"></dd></div>
+            </dl>
+
+            <article class="pw-card" aria-labelledby="pw-card-t">
+              <header class="pw-card__head">
+                <h3 id="pw-card-t" data-i18n="card.title">결정 카드</h3>
+                <span class="pw-card__tag" data-i18n="card.tag">예시 · 실행 버튼 없음</span>
+              </header>
+              <div aria-live="polite">
+                <p class="pw-card__sit" data-k="situation"></p>
+                <p class="pw-card__k" data-i18n="card.optsK">바꿀 수 있는 손잡이</p>
+                <ul class="pw-card__opts" data-k="options"></ul>
+                <p class="pw-card__vs" data-k="vsA" hidden></p>
+              </div>
+              <p class="pw-card__foot" data-i18n="card.foot">카드는 선택지와 근거만 보여 줍니다. 고른 안과 이유는 결정 원장에 남겨, 나중에 결과가 아니라 과정으로 돌아봅니다.</p>
+            </article>
+          </div>
+        </div>
+
+        <p class="dv-note" data-illustrative data-i18n="lab.note">예시 화면입니다. 가상의 가구와 단순 복리 공식으로 그린 시뮬레이션이며, 실제 세금 엔진을 돌리지 않고 투자 조언도 아닙니다. 수익을 보장하지 않으며 물가, 세금, 연금은 반영하지 않았습니다. 은퇴 후 생활비는 연 6천만 원으로 고정했습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 제품 갤러리: 공개 캡처 없음 -->
+  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">제품 갤러리</h2>
+        <p class="dv-sec__lede" data-i18n="gal.lede">실제 제품 화면만 싣는다는 원칙을 이 페이지에도 그대로 둡니다.</p>
+      </header>
+      <div class="pw-nogal">
+        <p class="pw-nogal__n">0<small data-i18n="gal.k">공개 캡처</small></p>
+        <div>
+          <h3 class="pw-nogal__t" data-i18n="gal.t">공개된 제품 화면이 아직 없습니다</h3>
+          <p class="pw-nogal__d" data-i18n="gal.d">계산기 화면은 로컬에서만 돌고, 결정 도구는 본인만 쓰는 비공개 도구라 캡처를 싣지 않았습니다. 화면을 그려 내거나 지어내지 않습니다. 그 전에 볼 수 있는 것은 아래 세 곳입니다.</p>
+          <ul class="pw-nogal__alt">
+            <li><a href="#experience"><span class="pw-nogal__k" data-i18n="gal.a1k">체험관</span><span data-i18n="gal.a1">시나리오 지형과 결정 카드를 직접 움직여 봅니다</span></a></li>
+            <li><a href="#technology"><span class="pw-nogal__k" data-i18n="gal.a2k">기술</span><span data-i18n="gal.a2">실제 엔진에서 줄인 코드와 골든 테스트</span></a></li>
+            <li><a href="/d/founder-engineering/"><span class="pw-nogal__k">Founder Engineering</span><span data-i18n="gal.a3">같은 엔진을 쓰는 창업가용 계산기 라인업</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 벤치마크 -->
+  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">측정 원장</h2>
+        <p class="dv-sec__lede" data-i18n="bm.lede">지금 잴 수 있는 것은 엔진의 정확성 테스트와 구현 범위입니다. 수익률, 적중률, 사용자 수 같은 수치는 없고 쓰지 않습니다.</p>
+      </header>
+      <div class="co-bench">
+        <table class="co-bench__table">
+          <caption data-i18n="bm.cap">Personal Wealth OS 측정 원장</caption>
+          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
+          <tbody>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r1">가족 자산 골든 테스트</th>
+              <td class="co-bench__v" data-i18n="bm.r1v">104 / 104 통과</td>
+              <td class="co-bench__cond" data-i18n="bm.r1c">테스트 파일 4개, vitest, 2026-12-15 실행</td>
+              <td class="co-bench__src" data-i18n="bm.r1s">비공개 저장소 hyojunguy/founder-engineering · tests/golden/family-*.test.js</td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r2">엔진 모듈</th>
+              <td class="co-bench__v" data-i18n="bm.r2v">13개</td>
+              <td class="co-bench__cond" data-i18n="bm.r2c">엔진 디렉터리의 모듈 수. 성능 수치가 아닙니다</td>
+              <td class="co-bench__src" data-i18n="bm.r2s">같은 저장소 · family-wealth-engine/engines</td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r3">계산기 등록부</th>
+              <td class="co-bench__v" data-i18n="bm.r3v">18개 중 구현 17, 부분 구현 1</td>
+              <td class="co-bench__cond" data-i18n="bm.r3c">등록부의 상태 표시. 부분 구현은 부담부증여</td>
+              <td class="co-bench__src" data-i18n="bm.r3s">같은 저장소 · family-wealth-engine/REGISTER.md</td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="simulated">
+              <th scope="row" data-i18n="bm.r4">체험관 기본 시나리오</th>
+              <td class="co-bench__v" data-i18n="bm.r4v">은퇴 시 순자산 19.7억 · 금융자산 85세까지</td>
+              <td class="co-bench__cond" data-i18n="bm.r4c">가상의 40세 가구, 월 150만원 저축, 연 4%, 집값 연 2%, 60세 은퇴. 세금·물가·연금 제외</td>
+              <td class="co-bench__src"><a href="#experience" data-i18n="bm.r4s">체험관 시뮬레이터</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 연구 · 엔지니어링 기록 -->
+  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">엔지니어링 기록</h2>
+        <p class="dv-sec__lede" data-i18n="res.lede">이 회사에는 아직 논문이 없습니다. 대신 엔진을 받치는 설계 결정과 그것을 확인한 방법을 적습니다. 저장소는 비공개입니다.</p>
+      </header>
+      <ol class="co-research dv-sec__body">
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><time datetime="2026">2026</time><span>Engineering record</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t1">근거 게이트: 대조가 끝난 법령 값만 계산한다</h3>
+          <p class="co-paper__d" data-i18n="res.d1">규칙마다 조문과 시행일, 상태를 적고, VERIFIED 가 아니면 계산 대신 needs_source 를 돌려준다. 개정 논의는 기록만 하고 적용하지 않는다.</p>
+          <p class="co-paper__links"><a href="#technology" data-i18n="res.l1">기술 T1</a></p>
+        </li>
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><time datetime="2026">2026</time><span>Engineering record</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t2">부동소수 없는 상속 계산</h3>
+          <p class="co-paper__d" data-i18n="res.d2">금액은 원 단위 정수, 법정상속분은 기약분수로 다룬다. 대습상속의 4/49, 6/49 같은 몫을 골든 테스트가 분수 그대로 확인한다.</p>
+          <p class="co-paper__links"><a href="#benchmarks" data-i18n="res.l2">측정 원장</a></p>
+        </li>
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><time datetime="2026">2026</time><span>Design record</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t3">결과가 아니라 과정으로 채점하는 결정 원장</h3>
+          <p class="co-paper__d" data-i18n="res.d3">규칙을 어기고 이익이 난 결정은 좋은 결정 통계에서 뺀다. 결정 카드가 아무것도 실행하지 않는다는 사실은 테스트로 지킨다. 수익률과 적중률은 공개하지 않는다.</p>
+        </li>
+        <li class="co-paper" data-status="dev">
+          <p class="co-paper__meta"><time datetime="2026">2026</time><span>Open question</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t4">부담부증여의 양도 부분</h3>
+          <p class="co-paper__d" data-i18n="res.d4">대출과 함께 넘기는 증여에서 양도로 보는 부분의 세금은 근거 대조가 끝나지 않았다. 대조가 끝날 때까지 금액만 나누고 세액은 계산하지 않는다.</p>
+          <p class="co-paper__links"><a href="#p-burden" data-i18n="res.l4">제품 P4</a></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 10 비즈니스 모델 -->
+  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">무료 계산기에서 상담 전 리포트까지</h2>
+        <p class="dv-sec__lede" data-i18n="biz.lede">아래 사업 구조는 설계 가설입니다. 매출과 고객은 아직 없습니다.</p>
+      </header>
+      <div class="co-biz">
+        <ol class="co-biz__flow">
+          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">상속·증여·은퇴를 앞둔 가구, 지분에 자산이 묶인 오너</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f2k">제공</span><span class="co-biz__v" data-i18n="biz.f2">근거 조문이 붙은 계산과 시나리오 비교</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.f3">개인 구독 · 리포트 건별</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">근거 등록부 · 골든 테스트 · 개인 결정 원장</span></li>
+        </ol>
+        <dl class="co-biz__canvas">
+          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원 (계획)</dt><dd data-i18n="biz.v1">검증된 무료 계산기로 들어와, 시나리오를 저장하고 비교하려는 순간 개인 구독으로 넘어갑니다. 세무사나 자산관리사 상담에 들고 갈 근거 리포트는 건별로 받습니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k2">가격 구조</dt><dd data-i18n="biz.v2">구독과 건별 리포트. 가격은 정하지 않았습니다</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k3">채널</dt><dd data-i18n="biz.v3">공개 계산기, 그리고 같은 엔진을 쓰는 Founder Engineering 의 창업가 계산기</dd></div>
+          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">리스크와 대응</dt><dd data-i18n="biz.v4">틀린 세금 숫자와 조언으로 읽히는 표현이 가장 큰 리스크입니다. 원문 대조 게이트, 골든 테스트, 실행 버튼 없는 결정 카드로 막고, 모든 결과에 근거 조문과 면책 문구를 붙입니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k5">단위 경제성</dt><dd data-i18n="biz.v5">계산 경로에 모델 호출이 없어 계산마다 드는 변동비가 작다는 것이 설계 가정입니다. 측정한 값은 없습니다</dd></div>
+        </dl>
+        <aside class="dv-bench" aria-labelledby="ref-title">
+          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.ref">Benchmark references</h3>
+          <ul class="dv-bench__list">
+            <li><span class="dv-bench__name">Wealthfront</span><span class="dv-bench__why" data-i18n="biz.r1">자동화된 장기 재무 계획 경험의 기준점</span></li>
+            <li><span class="dv-bench__name">Monarch Money</span><span class="dv-bench__why" data-i18n="biz.r2">가계 현금 흐름과 예산 화면의 기준점</span></li>
+            <li><span class="dv-bench__name">Kubera</span><span class="dv-bench__why" data-i18n="biz.r3">자산군을 가리지 않는 순자산 추적의 기준점</span></li>
+          </ul>
+          <p class="dv-bench__caveat"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 로드맵: 전경 · 중경 · 지평선 -->
+  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">전경에서 지평선까지</h2>
+        <p class="dv-sec__lede" data-i18n="road.lede">지금 표식 위는 이미 돌아가는 것, 아래는 계획입니다. 멀수록 비전이고, 날짜 대신 거리로 적었습니다.</p>
+      </header>
+      <ol class="co-roadmap dv-sec__body">
+        <li class="co-mile" data-status="prototype"><span class="co-mile__when">2026 · BUILT</span><h3 class="co-mile__t" data-i18n="road.t1">상속 · 증여 · 승계 엔진</h3><p class="co-mile__d" data-i18n="road.d1">엔진 모듈 13개, 골든 테스트 104개, 계산기 등록부 18개 중 17개 구현. 오너 현금 흐름 엔진과 비공개 결정 도구도 이 단계입니다.</p></li>
+        <li class="co-mile" data-status="dev" data-co-now><span class="co-mile__when">FOREGROUND · NOW</span><h3 class="co-mile__t" data-i18n="road.t2">빈칸 메우기와 공개 준비</h3><p class="co-mile__d" data-i18n="road.d2">부담부증여 양도 부분의 근거 대조, 계산기 사이트 공개 배포, 가족이 함께 보는 기한 달력과 상담 준비 서류 목록, 자산 배분 리포트의 코드화.</p></li>
+        <li class="co-mile" data-status="vision"><span class="co-mile__when">MIDGROUND · NEXT</span><h3 class="co-mile__t" data-i18n="road.t3">한 사람의 지형</h3><p class="co-mile__d" data-i18n="road.d3">순자산 지형, 가계 현금 흐름과 예산, 부동산 분석(수익률, 대출, 매수 대 임차).</p></li>
+        <li class="co-mile" data-status="vision"><span class="co-mile__when">HORIZON · LATER</span><h3 class="co-mile__t" data-i18n="road.t4">지평선 앞의 결정</h3><p class="co-mile__d" data-i18n="road.d4">은퇴·연금 설계, 통합 세금·재무 시나리오, Personal CEO Decision Agent. 에이전트도 실행은 사람에게 맡깁니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dv-foot"></footer>
+
+<script type="module" src="/d/personal-wealth-os/content.js"></script>
+</body>
+</html>

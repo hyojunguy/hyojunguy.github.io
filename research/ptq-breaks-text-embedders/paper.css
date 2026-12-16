@@ -1,0 +1,195 @@
+/* ==========================================================================
+   PTQ가 텍스트 임베더를 깨는 곳 — 페이지 레이어 (research.css 다음에 로드)
+   방향: 계측 지형도. 세 체제를 지층처럼 깔고, 절벽은 의미색 하나로만 표시한다.
+   색은 토큰만, 애니메이션은 transform 만.
+   ========================================================================== */
+
+body.ptq {
+  --ptq-safe:  var(--ok);
+  --ptq-warn:  var(--am);
+  --ptq-cliff: oklch(74% 0.16 28);
+  --ptq-m-all:   var(--rl-accent);
+  --ptq-m-embed: var(--cy);
+  --ptq-m-attn:  var(--vi);
+  --ptq-m-ffn:   var(--am);
+  --ptq-head-col: minmax(11rem, 15rem);
+  --ptq-val-col: 6.5ch;
+}
+
+.ptq-visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- 세 체제 띠 ---------- */
+.ptq-regimes { margin-block: clamp(1.6rem, 1rem + 2vw, 2.6rem) 0; }
+.ptq-regimes__list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--rl-rule-strong);
+}
+.ptq-regime {
+  position: relative;
+  display: grid; gap: 0.35rem; align-content: start;
+  padding: clamp(1rem, 0.7rem + 1vw, 1.5rem) clamp(0.9rem, 0.5rem + 1.2vw, 1.6rem);
+  border-inline-start: 1px solid var(--rl-rule);
+}
+.ptq-regime:first-child { border-inline-start: 0; }
+.ptq-regime::before {
+  content: ""; position: absolute; inset: -1px 0 auto 0; height: 3px;
+  background: var(--ptq-c); transform-origin: left; transform: scaleX(0.28);
+}
+.ptq-regime[data-regime="safe"]  { --ptq-c: var(--ptq-safe); }
+.ptq-regime[data-regime="warn"]  { --ptq-c: var(--ptq-warn); }
+.ptq-regime[data-regime="cliff"] { --ptq-c: var(--ptq-cliff); }
+.ptq-regime[data-regime="cliff"]::before { transform: scaleX(1); }
+.ptq-regime__bits { font-family: var(--mono); font-size: var(--t-xs); color: var(--ptq-c); letter-spacing: 0.04em; }
+.ptq-regime__word { font-family: var(--serif); font-size: clamp(1.35rem, 1rem + 1.2vw, 1.9rem); line-height: 1.15; color: var(--fg); }
+.ptq-regime__txt { font-size: var(--t-sm); line-height: 1.6; color: var(--fg-2); }
+
+@media (max-width: 760px) {
+  .ptq-regimes__list { grid-template-columns: minmax(0, 1fr); }
+  .ptq-regime { border-inline-start: 0; border-top: 1px solid var(--rl-rule); }
+  .ptq-regime:first-child { border-top: 0; }
+  .ptq-regime::before { inset: 0 auto 0 -1px; width: 3px; height: auto; transform: none; }
+}
+
+/* ---------- 방법 사양 ---------- */
+.ptq-spec { margin: 1.4rem 0 0; border-top: 1px solid var(--rl-rule); }
+.ptq-spec__row {
+  display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.4rem 1.2rem;
+  padding: 0.85rem 0; border-bottom: 1px solid var(--rl-rule);
+}
+.ptq-spec dt { font-family: var(--mono); font-size: var(--t-xs); color: var(--rl-accent); letter-spacing: 0.04em; padding-top: 0.2rem; }
+.ptq-spec dd { margin: 0; color: var(--fg-2); line-height: 1.7; }
+@media (max-width: 560px) { .ptq-spec__row { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 결과 ---------- */
+.ptq-h3 {
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem); line-height: 1.3;
+  margin: 2.2rem 0 0.8rem; color: var(--fg);
+}
+.ptq-grid td.ptq-lost { color: var(--ptq-cliff); }
+.ptq-grid td.ptq-max { color: var(--rl-accent); font-weight: 600; }
+.ptq-ctl {
+  display: inline-block; margin-inline-start: 0.35rem; padding: 0 0.4rem;
+  font-family: var(--mono); font-size: var(--t-2xs); font-weight: 400;
+  color: var(--fg-3); border: 1px solid var(--rl-rule); border-radius: 999px;
+}
+.ptq-datanote { margin-top: 0.8rem; }
+.ptq-art-lede { margin: 1.4rem 0 0.4rem; color: var(--fg-2); font-size: var(--t-sm); }
+
+/* ---------- 정적 폴백 SVG ---------- */
+.rl-figure__fallback svg { font-family: var(--mono); }
+.ptq-fb__axis path { stroke: var(--rl-rule-strong); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+.ptq-fb__lbl text, .ptq-fb__tick { fill: var(--fg-2); font-size: 11px; }
+.ptq-fb__val text { fill: var(--fg); font-size: 11px; }
+.ptq-fb__bar rect { fill: var(--ptq-cliff); }
+.ptq-fb__bar rect.ptq-fb__bar--ok { fill: var(--rl-accent); }
+
+/* ---------- 라이브 그림 ---------- */
+.ptqfig {
+  display: grid; gap: 1.1rem;
+  padding: clamp(1rem, 0.6rem + 1.5vw, 1.8rem);
+}
+.ptqfig__views { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ptqfig__view {
+  min-height: 44px; padding: 0.5rem 1rem;
+  font: inherit; font-size: var(--t-sm); color: var(--fg-2);
+  background: transparent; border: 1px solid var(--rl-rule-strong); border-radius: 999px;
+  cursor: pointer;
+  transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.ptqfig__view:hover { color: var(--fg); border-color: var(--rl-accent); }
+.ptqfig__view:active { transform: translateY(1px); }
+.ptqfig__view:focus-visible { outline: 2px solid var(--rl-accent); outline-offset: 3px; }
+.ptqfig__view[aria-pressed="true"] { color: var(--rl-paper); background: var(--rl-accent); border-color: var(--rl-accent); }
+
+.ptqfig__ctrl {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 1rem;
+}
+.ptqfig__ctrl[hidden], .ptqfig__legend[hidden] { display: none; }
+.ptqfig__label, .ptqfig__out { font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-2); }
+.ptqfig__out { min-width: 11ch; text-align: right; color: var(--fg); }
+.ptqfig input[type=range] { width: 100%; min-height: 44px; accent-color: var(--rl-accent); }
+.ptqfig__ticks {
+  grid-column: 2; display: flex; justify-content: space-between;
+  font-family: var(--mono); font-size: var(--t-2xs); color: var(--fg-3);
+}
+
+.ptqfig__legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+.ptqfig__key { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-2); }
+.ptqfig__swatch { width: 0.9rem; height: 0.55rem; border-radius: 2px; background: var(--k); }
+.ptqfig__key--all   { --k: var(--ptq-m-all); }
+.ptqfig__key--embed { --k: var(--ptq-m-embed); }
+.ptqfig__key--attn  { --k: var(--ptq-m-attn); }
+.ptqfig__key--ffn   { --k: var(--ptq-m-ffn); }
+
+.ptqfig__plot { display: grid; }
+.ptqfig__row {
+  display: grid;
+  grid-template-columns: var(--ptq-head-col) minmax(0, 1fr);
+  grid-template-areas: "head track" "note track";
+  gap: 0.15rem 1.2rem; align-items: center;
+  padding: 0.7rem 0; border-top: 1px solid var(--rl-rule);
+}
+.ptqfig__head { grid-area: head; display: grid; gap: 0.1rem; min-width: 0; }
+.ptqfig__name { font-family: var(--mono); font-size: var(--t-xs); color: var(--fg); overflow-wrap: anywhere; }
+.ptqfig__fam { font-size: var(--t-2xs); color: var(--fg-3); }
+.ptqfig__note { grid-area: note; font-family: var(--mono); font-size: var(--t-2xs); color: var(--rl-accent); min-height: 1em; }
+.ptqfig__track { grid-area: track; display: grid; gap: 0.3rem; min-width: 0; }
+
+.ptqfig__lane { display: grid; grid-template-columns: minmax(0, 1fr) var(--ptq-val-col); align-items: center; gap: 0.6rem; --m: var(--ptq-m-all); }
+.ptqfig__lane--embed { --m: var(--ptq-m-embed); }
+.ptqfig__lane--attn  { --m: var(--ptq-m-attn); }
+.ptqfig__lane--ffn   { --m: var(--ptq-m-ffn); }
+.ptqfig[data-view="ladder"] .ptqfig__lane:not(.ptqfig__lane--all) { display: none; }
+
+.ptqfig__rail {
+  position: relative; display: block; height: 0.95rem; overflow: hidden;
+  background: var(--rl-paper-2); border-radius: 2px;
+}
+.ptqfig[data-view="mod"] .ptqfig__rail { height: 0.6rem; }
+.ptqfig__rail::after { /* 50% 선 = 50/105 */
+  content: ""; position: absolute; inset: 0 auto 0 47.619%; width: 1px;
+  background: var(--rl-rule-strong);
+}
+.ptqfig__bar {
+  position: absolute; inset: 0;
+  background: var(--m); transform-origin: left center; transform: scaleX(0.004);
+  transition: transform var(--ptqfig-dur) var(--ease);
+}
+.ptqfig[data-view="ladder"] .ptqfig__bar[data-lost="1"] { background: var(--ptq-cliff); }
+.ptqfig__val { font-family: var(--mono); font-size: var(--t-xs); color: var(--fg); text-align: right; }
+.ptqfig__lane:has(.ptqfig__bar[data-lost="1"]) .ptqfig__val { color: var(--ptq-cliff); }
+
+.ptqfig__axis {
+  display: grid; grid-template-columns: var(--ptq-head-col) minmax(0, 1fr); gap: 0 1.2rem;
+  border-top: 1px solid var(--rl-rule); padding-top: 0.35rem;
+}
+.ptqfig__scale { display: grid; grid-template-columns: minmax(0, 1fr) var(--ptq-val-col); gap: 0.6rem; }
+.ptqfig__scale-rail { position: relative; height: 1.2em; font-family: var(--mono); font-size: var(--t-2xs); color: var(--fg-3); }
+.ptqfig__tick { position: absolute; top: 0; white-space: nowrap; }
+.ptqfig__tick--0 { left: 0; }
+.ptqfig__tick--50 { left: 47.619%; transform: translateX(-50%); }
+.ptqfig__tick--100 { left: 95.238%; transform: translateX(-50%); }
+
+.ptqfig__sum { margin: 0; color: var(--fg-2); font-size: var(--t-sm); line-height: 1.6; }
+.ptqfig__src { margin: 0; font-family: var(--mono); font-size: var(--t-2xs); color: var(--fg-3); }
+
+@media (max-width: 600px) {
+  .ptqfig__row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "track" "note"; }
+  .ptqfig__axis { grid-template-columns: minmax(0, 1fr); }
+  .ptqfig__axis-pad { display: none; }
+  .ptqfig__ctrl { grid-template-columns: minmax(0, 1fr) auto; }
+  .ptqfig__ctrl .ptqfig__label { grid-column: 1 / -1; }
+  .ptqfig__ticks { grid-column: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ptqfig__bar, .ptqfig__view { transition: none; }
+}
+
+/* KaTeX 의 숨은 MathML 이 스크롤 칸 밖 기준으로 잡혀 가로 넘침을 만들지 않게 */
+.ptq .rl-math { position: relative; }

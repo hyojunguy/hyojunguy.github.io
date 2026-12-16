@@ -1,7 +1,7 @@
 /* 접근성 · UX 감사. 실제 브라우저로 조작해서 판정한다.
    사용: node tools/audit.mjs [baseURL] */
 
-import { chromium } from "playwright";
+import { launch } from "./pw.mjs";
 
 const BASE = process.argv[2] || "http://127.0.0.1:4173";
 const PAGES = [
@@ -18,7 +18,7 @@ const ok = (m) => console.log("  ✓ " + m);
 const bad = (m) => { fails.push(m); console.log("  ✗ " + m); };
 const warn = (m) => console.log("  ⚠ " + m);
 
-const browser = await chromium.launch();
+const browser = await launch();
 
 for (const P of PAGES) {
   console.log(`\n[${P.name}]`);

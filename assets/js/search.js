@@ -19,8 +19,9 @@
 import { isEn, t } from "./i18n.js";
 
 const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
-const KIND_ORDER = ["catalog", "demo", "case", "reel", "layer", "career", "resume"];
+const KIND_ORDER = ["division", "catalog", "demo", "case", "reel", "layer", "career", "resume"];
 const KIND_LABEL = {
+  division: ["디비전", "Divisions"],
   catalog: ["카탈로그", "Catalog"], demo: ["데모", "Demos"], case: ["작업", "Work"],
   reel: ["영상", "Reels"], layer: ["스택", "Stack"], career: ["이력", "Career"],
   resume: ["이력서", "Resume"],
@@ -204,9 +205,9 @@ export function wireSiteSearch() {
       if (!g) continue;
       html += `<p class="srch__k">${esc(KIND_LABEL[k][isEn ? 1 : 0])}</p>`;
       for (const { d } of g) {
-        const title = isEn ? d.te : d.t;
+        const title = (isEn && d.te) || d.t;
         const body = (isEn ? (d.be || d.b) : d.b) || "";
-        html += `<a class="srch__row" role="option" aria-selected="false" data-i="${i}" href="${esc(d.u)}">
+        html += `<a class="srch__row" role="option" aria-selected="false" data-i="${i}" href="${esc(isEn && d.k === "division" ? d.u + "?lang=en" : d.u)}">
           <span class="srch__rt">${esc(title)}</span>
           <span class="srch__rb">${esc(body.slice(0, 110))}</span></a>`;
         i++;

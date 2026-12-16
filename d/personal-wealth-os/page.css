@@ -1,0 +1,265 @@
+/* Personal Wealth OS — "surveyor's atlas at night", on the company kit.
+   A balance sheet drawn as topography: brass contour lines for financial assets, violet for the
+   real-estate plateau, a cyan cash-flow river, and a coral retirement horizon. Warm olive-dark
+   surfaces, mono survey coordinates, a dashed horizon rule as the recurring motif.
+   Colours only through tokens; motion only on transform/opacity. */
+
+body.co[data-division="personal-wealth-os"] {
+  --co-accent: oklch(85% 0.12 100);
+  --co-accent-2: oklch(76% 0.14 35);
+  --co-hue: 85;
+  --pw-re: var(--vi);
+  --pw-flow: var(--cy);
+  --pw-horizon: var(--co-accent-2);
+  --pw-card: color-mix(in oklch, var(--bg) 88%, transparent);
+  --pw-card-solid: color-mix(in oklch, var(--bg-2) 94%, transparent);
+  --pw-contour: color-mix(in oklch, var(--co-accent) 9%, transparent);
+  --pw-rule: color-mix(in oklch, var(--pw-horizon) 55%, var(--line));
+  --pw-gap: clamp(1rem, 0.7rem + 1.2vw, 1.6rem);
+  --pw-pad: clamp(1.1rem, 0.8rem + 1.4vw, 2rem);
+}
+
+/* section heads carry a dashed horizon rule */
+body.co[data-division="personal-wealth-os"] .dv-sec__head::after {
+  content: "";
+  display: block;
+  width: min(9rem, 40%);
+  margin-top: 1.1rem;
+  border-top: 1px dashed var(--pw-rule);
+}
+
+/* ---------------- hero ---------------- */
+.pw-fb__hz { stroke: var(--pw-horizon); stroke-width: 1.5; stroke-dasharray: 3 7; fill: none; }
+.pw-fb__sun { fill: color-mix(in oklch, var(--pw-horizon) 22%, transparent); stroke: var(--pw-horizon); stroke-width: 1.2; }
+.pw-fb__inv path { fill: none; stroke: color-mix(in oklch, var(--co-accent) 60%, transparent); stroke-width: 1.3; }
+.pw-fb__re path { fill: none; stroke: color-mix(in oklch, var(--pw-re) 70%, transparent); stroke-width: 1.3; }
+.pw-fb__river { fill: none; stroke: var(--pw-flow); stroke-width: 3; stroke-linecap: round; }
+
+/* legend HUD (decorative; the stage is aria-hidden) */
+.pw-legend {
+  position: absolute;
+  top: 0.9rem;
+  right: var(--gutter);
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  display: grid;
+  gap: 0.3rem;
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+  background: var(--pw-card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+}
+.pw-legend li { display: flex; align-items: center; gap: 0.5rem; }
+.pw-sw { display: inline-block; flex: none; width: 0.9rem; height: 0.22rem; border-radius: 2px; background: var(--co-accent); }
+.pw-sw--re { background: var(--pw-re); }
+.pw-sw--flow { background: var(--pw-flow); }
+.pw-sw--hz { background: var(--pw-horizon); }
+.pw-sw--a { background: none; border-top: 2px dashed var(--fg-3); height: 0; }
+@media (max-width: 899px) { .pw-legend { display: none; } }
+
+.pw-coord {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  margin-top: 0.9rem;
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.2em;
+  color: var(--fg-3);
+}
+.pw-coord span:last-child { color: var(--pw-horizon); }
+.pw-hero__status {
+  margin-top: 1.4rem;
+  padding-left: 0.9rem;
+  max-width: 58ch;
+  border-left: 1px dashed var(--pw-rule);
+  color: var(--fg-2);
+  font-size: var(--t-sm);
+}
+
+/* glance strip: faint contour rings behind the mission */
+body.co[data-division="personal-wealth-os"] .co-glance {
+  background:
+    repeating-radial-gradient(ellipse 120% 90% at 88% 120%, transparent 0 22px, var(--pw-contour) 22px 23px),
+    var(--bg);
+}
+
+/* ---------------- products ---------------- */
+body.co[data-division="personal-wealth-os"] .co-product[data-co-tier="flagship"] {
+  background:
+    repeating-radial-gradient(ellipse 80% 70% at 100% 0%, transparent 0 18px, var(--pw-contour) 18px 19px),
+    var(--bg-2);
+}
+.co-product__specs a,
+.co-paper__links a,
+.co-sol__uses a,
+.co-bench__src a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* long values ("18개 중 구현 17, 부분 구현 1") and repo paths must wrap, not widen the table */
+body.co[data-division="personal-wealth-os"] .co-bench__v { white-space: normal; }
+body.co[data-division="personal-wealth-os"] .co-bench__src { overflow-wrap: anywhere; }
+
+/* ---------------- solutions: an age marker on the lifeline ---------------- */
+.pw-sol__age {
+  font-family: var(--mono);
+  font-size: clamp(2.6rem, 1.6rem + 3.4vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--co-accent);
+}
+.co-sol[data-co-industry="investor"] .pw-sol__age { color: var(--pw-flow); }
+.co-sol[data-co-industry="parent"] .pw-sol__age { color: var(--pw-horizon); }
+
+/* ---------------- experience: lab panel + outputs ---------------- */
+.pw-xp [hidden] { display: none; }
+.pw-xp .co-xp__stage { background: radial-gradient(70% 60% at 50% 70%, var(--pw-contour), transparent 70%), var(--bg-2); }
+/* the chart and decision card work without WebGL, so the controls stay live in fallback */
+body.co[data-division="personal-wealth-os"] .co-xp[data-xp="fallback"] [data-co-control],
+body.co[data-division="personal-wealth-os"] .co-xp[data-xp="fallback"] [data-co-action] { pointer-events: auto; }
+body.co[data-division="personal-wealth-os"] .co-xp[data-xp="fallback"] .co-xp__panel { opacity: 1; }
+
+.pw-ctrl input[type="range"] { -webkit-appearance: none; appearance: none; }
+.pw-ctrl input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--co-accent-line), var(--line-bright));
+}
+.pw-ctrl input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line-bright); }
+.pw-ctrl input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px; height: 22px; margin-top: -9px;
+  border-radius: 50%;
+  background: var(--co-accent);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--co-accent);
+  transition: transform var(--dur) var(--ease);
+}
+.pw-ctrl input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--co-accent); border: 3px solid var(--bg); }
+.pw-ctrl input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.12); }
+.pw-ctrl input[type="range"]:active::-webkit-slider-thumb { transform: scale(0.94); }
+.pw-ctrl input[type="range"]:focus-visible { outline: none; }
+.pw-ctrl input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--co-accent); }
+.pw-ctrl .dv-btn { min-height: 44px; padding-inline: 1rem; }
+.pw-ctrl .dv-btn:disabled { color: var(--fg-3); border-style: dashed; cursor: not-allowed; transform: none; }
+
+.pw-out { display: grid; gap: var(--pw-gap); }
+@media (min-width: 1000px) {
+  .pw-out { grid-column: 1 / -1; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+}
+.pw-chart {
+  margin: 0;
+  padding: var(--pw-pad);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-2);
+}
+.pw-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pw-ax { fill: var(--fg-3); font-family: var(--mono); font-size: 11px; }
+.pw-grid { stroke: var(--line-soft); stroke-width: 1; }
+.pw-c-eq { fill: color-mix(in oklch, var(--pw-re) 26%, transparent); stroke: var(--pw-re); stroke-width: 1; }
+.pw-c-fin { fill: color-mix(in oklch, var(--co-accent) 22%, transparent); }
+.pw-c-total { fill: none; stroke: var(--co-accent); stroke-width: 2; }
+.pw-c-a { fill: none; stroke: var(--fg-3); stroke-width: 1.6; stroke-dasharray: 5 5; transition: opacity var(--dur) var(--ease); }
+.pw-c-retire { stroke: var(--pw-horizon); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.pw-c-retireT { fill: var(--pw-horizon); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; }
+.pw-c-dep { fill: var(--pw-horizon); stroke: var(--bg); stroke-width: 2; }
+[data-c="dep"] { transition: opacity var(--dur) var(--ease); }
+.pw-legend2 { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-top: 0.8rem; color: var(--fg-2); font-size: var(--t-xs); }
+.pw-legend2 > span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.pw-legend2 .pw-sw--hz { width: 0.55rem; height: 0.55rem; border-radius: 50%; }
+
+.pw-side { display: grid; gap: var(--pw-gap); }
+.pw-read {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.pw-read > div { background: var(--bg-2); padding: 0.8rem 0.9rem; }
+.pw-read dt { font-size: var(--t-xs); color: var(--fg-2); }
+.pw-read dd { margin: 0.2rem 0 0; font-family: var(--mono); font-size: clamp(1.05rem, 0.9rem + 0.7vw, 1.4rem); letter-spacing: -0.02em; color: var(--fg); }
+
+.pw-card {
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid var(--co-accent-line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--co-accent-dim), transparent 5rem), var(--bg-2);
+}
+.pw-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1rem; }
+.pw-card__head h3 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.015em; }
+.pw-card__tag { font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--pw-horizon); }
+.pw-card__sit { margin-top: 0.7rem; color: var(--fg); }
+.pw-card__k { margin-top: 0.9rem; font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-2); }
+.pw-card__opts { list-style: none; padding: 0; margin-top: 0.4rem; display: grid; gap: 0.35rem; }
+.pw-card__opts li { position: relative; padding-left: 1.1rem; color: var(--fg-2); font-size: 0.96rem; }
+.pw-card__opts li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.5rem; height: 1px; background: var(--co-accent); }
+.pw-card__vs { margin-top: 0.7rem; font-size: var(--t-sm); color: var(--co-accent); }
+.pw-card__foot { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px dashed var(--pw-rule); font-size: var(--t-sm); color: var(--fg-2); }
+.pw-xp > .dv-note { margin-top: 0; }
+@media (min-width: 1000px) { .pw-xp > .dv-note { grid-column: 1 / -1; } }
+
+/* ---------------- gallery: honest empty state ---------------- */
+.pw-nogal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--pw-gap) clamp(1.2rem, 0.6rem + 2.4vw, 3rem);
+  padding: var(--pw-pad);
+  border: 1px dashed var(--pw-rule);
+  border-radius: var(--radius-lg);
+  background:
+    repeating-radial-gradient(ellipse 90% 80% at 0% 100%, transparent 0 20px, var(--pw-contour) 20px 21px),
+    var(--bg-2);
+}
+@media (min-width: 900px) { .pw-nogal { grid-template-columns: 9rem minmax(0, 1fr); } }
+.pw-nogal__n { font-family: var(--mono); font-size: clamp(3.4rem, 2.4rem + 4vw, 6rem); line-height: 1; letter-spacing: -0.05em; color: var(--co-accent); }
+.pw-nogal__n small { display: block; margin-top: 0.5rem; font-size: var(--t-2xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-2); }
+.pw-nogal__t { font-size: var(--t-h3); font-weight: 650; letter-spacing: -0.02em; }
+.pw-nogal__d { margin-top: 0.5rem; color: var(--fg-2); max-width: 62ch; }
+.pw-nogal__alt { list-style: none; padding: 0; margin-top: 1rem; border-top: 1px solid var(--line); }
+.pw-nogal__alt a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.8rem;
+  min-height: 48px;
+  padding: 0.5rem 1.6rem 0.5rem 0;
+  position: relative;
+  border-bottom: 1px dashed var(--line);
+  color: var(--fg);
+  text-decoration: none;
+}
+.pw-nogal__alt a::after {
+  content: "→";
+  position: absolute;
+  right: 0.2rem;
+  top: 50%;
+  color: var(--co-accent);
+  transform: translateY(-50%);
+  transition: transform var(--dur) var(--ease);
+}
+.pw-nogal__alt a:hover { color: var(--co-accent); }
+.pw-nogal__alt a:hover::after { transform: translate(3px, -50%); }
+.pw-nogal__alt a:focus-visible { outline: 2px solid var(--co-accent); outline-offset: 2px; }
+.pw-nogal__k { font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-2); min-width: 8rem; }
+
+/* ---------------- roadmap: the further out, the more the rule dashes toward the horizon ---------------- */
+body.co[data-division="personal-wealth-os"] .co-mile[data-status="vision"] .co-mile__when { color: var(--pw-horizon); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-c-a, [data-c="dep"], .pw-nogal__alt a::after,
+  .pw-ctrl input[type="range"]::-webkit-slider-thumb { transition: none; }
+}

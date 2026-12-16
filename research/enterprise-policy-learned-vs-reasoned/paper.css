@@ -1,0 +1,196 @@
+/* ==========================================================================
+   학습할 결정, 추론할 결정 — 페이지 레이어 (research.css 다음에 로드)
+   방향: 결정 등록부. 일곱 행동을 활자 레지스터처럼 깔고, 두 레버(출력 형식 · 추론)를
+   좌우 대장으로 나눈다. 봉인 벤치마크는 번호 붙은 도장 줄로. 색은 토큰만,
+   애니메이션은 transform / opacity 만.
+   ========================================================================== */
+
+body.epl {
+  --epl-a: var(--cy);
+  --epl-b: var(--rl-accent);
+  --epl-think: var(--vi);
+  --epl-floor: var(--fg-3);
+  --epl-cell: 3.2rem;
+}
+
+/* ---------- 일곱 행동 레지스터 ---------- */
+.epl-vocab { margin: clamp(1.6rem, 1rem + 2vw, 2.4rem) 0 0; }
+.epl-vocab__cap {
+  font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--fg-2); margin: 0 0 0.7rem;
+}
+.epl-vocab__list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-block: 1px solid var(--rl-rule-strong);
+}
+.epl-vocab__item {
+  display: grid; gap: 0.35rem; align-content: start;
+  padding: 0.9rem 0.7rem 1rem;
+  border-inline-start: 1px solid var(--rl-rule);
+}
+.epl-vocab__item:first-child { border-inline-start: 0; }
+.epl-vocab__id { font-family: var(--mono); font-size: var(--t-xs); color: var(--epl-b); }
+.epl-vocab__tok {
+  font-family: var(--mono); font-size: var(--t-xs); color: var(--fg);
+  overflow-wrap: anywhere; letter-spacing: 0;
+}
+.epl-vocab__gloss { font-size: var(--t-sm); line-height: 1.45; color: var(--fg-2); }
+@media (max-width: 900px) {
+  .epl-vocab__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .epl-vocab__item:nth-child(5) { border-inline-start: 0; }
+  .epl-vocab__item:nth-child(n + 5) { border-top: 1px solid var(--rl-rule); }
+}
+@media (max-width: 520px) {
+  .epl-vocab__list { grid-template-columns: minmax(0, 1fr); }
+  .epl-vocab__item { grid-template-columns: 2rem minmax(0, 1fr); border-inline-start: 0; border-top: 1px solid var(--rl-rule); padding: 0.6rem 0; }
+  .epl-vocab__item:first-child { border-top: 0; }
+  .epl-vocab__gloss { grid-column: 2; }
+}
+
+/* ---------- 두 레버 ---------- */
+.epl-levers {
+  margin: 1.8rem 0 0; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--rl-rule-strong);
+}
+.epl-lever { padding: 1.1rem 1.2rem 1.2rem; display: grid; gap: 0.45rem; align-content: start; }
+.epl-lever + .epl-lever { border-inline-start: 1px solid var(--rl-rule); }
+.epl-lever__k { font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--epl-lc); }
+.epl-lever__h { margin: 0; font-family: var(--serif); font-size: clamp(1.25rem, 1rem + 0.9vw, 1.6rem); line-height: 1.2; color: var(--fg); font-weight: 600; }
+.epl-lever__p { margin: 0; font-size: var(--t-sm); line-height: 1.6; color: var(--fg-2); }
+.epl-lever[data-lever="format"] { --epl-lc: var(--epl-a); }
+.epl-lever[data-lever="reason"] { --epl-lc: var(--epl-think); }
+@media (max-width: 640px) {
+  .epl-levers { grid-template-columns: minmax(0, 1fr); }
+  .epl-lever { padding-inline: 0; }
+  .epl-lever + .epl-lever { border-inline-start: 0; border-top: 1px solid var(--rl-rule); }
+}
+
+/* ---------- 인터페이스 사양 ---------- */
+.epl-spec { margin: 1.4rem 0 0; border-top: 1px solid var(--rl-rule); }
+.epl-spec__row {
+  display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.3rem 1.2rem;
+  padding: 0.85rem 0; border-bottom: 1px solid var(--rl-rule);
+}
+.epl-spec__row dt { font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.04em; color: var(--fg); }
+.epl-spec__row dd { margin: 0; font-size: var(--t-sm); line-height: 1.6; color: var(--fg-2); }
+@media (max-width: 640px) { .epl-spec__row { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 봉인 파이프라인 ---------- */
+.epl-seal { list-style: none; margin: 1.6rem 0 0; padding: 0; counter-reset: seal; }
+.epl-seal__step {
+  counter-increment: seal; position: relative;
+  display: grid; grid-template-columns: var(--epl-cell) minmax(0, 1fr); gap: 0 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--rl-rule);
+}
+.epl-seal__step:last-child { border-bottom: 1px solid var(--rl-rule-strong); }
+.epl-seal__step::before {
+  content: counter(seal, decimal-leading-zero);
+  font-family: var(--mono); font-size: var(--t-xs); color: var(--epl-b);
+  padding-top: 0.2rem;
+}
+.epl-seal__h { margin: 0; font-size: var(--t-body); color: var(--fg); font-weight: 600; }
+.epl-seal__p { margin: 0.3rem 0 0; font-size: var(--t-sm); line-height: 1.6; color: var(--fg-2); }
+.epl-seal__tag {
+  display: inline-block; margin-inline-start: 0.4rem; padding: 0.05rem 0.45rem;
+  font-family: var(--mono); font-size: var(--t-2xs); font-weight: 400; letter-spacing: 0.06em;
+  border: 1px solid var(--rl-rule-strong); border-radius: var(--radius); color: var(--fg-2);
+  vertical-align: 0.15em;
+}
+
+/* ---------- 그림 ---------- */
+.epl-fig { display: grid; gap: 1.1rem; padding: clamp(0.9rem, 0.6rem + 1vw, 1.4rem); }
+.epl-fig__controls { display: flex; flex-wrap: wrap; gap: 0.9rem 1.6rem; align-items: end; }
+.epl-fig__view, .epl-fig__metric { display: grid; gap: 0.45rem; }
+.epl-fig__metric[hidden] { display: none; }
+.epl-fig__label { margin: 0; font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-2); }
+.epl-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rl-rule-strong); border-radius: var(--radius); }
+.epl-seg__btn {
+  min-height: 44px; min-width: 44px; padding: 0 0.9rem;
+  font: inherit; font-size: var(--t-sm); color: var(--fg-2);
+  background: transparent; border: 0; border-inline-start: 1px solid var(--rl-rule);
+  cursor: pointer;
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.epl-seg__btn:first-child { border-inline-start: 0; }
+.epl-seg__btn:hover { color: var(--fg); background: var(--rl-paper-2); }
+.epl-seg__btn:active { background: var(--bg-3); }
+.epl-seg__btn:focus-visible { outline: 2px solid var(--epl-b); outline-offset: -2px; }
+.epl-seg__btn[aria-pressed="true"] { color: var(--on-accent, var(--rl-paper)); background: var(--epl-b); }
+
+.epl-fig__stage { display: grid; gap: 0.6rem; }
+.epl-fig__svg { width: 100%; height: auto; display: block; }
+.epl-plot { animation: epl-in var(--dur-slow) var(--ease-soft) both; }
+@keyframes epl-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .epl-plot { animation: none; } }
+body[data-motion="reduced"] .epl-plot { animation: none; }
+
+.epl-grid { stroke: var(--rl-rule); stroke-width: 1; }
+.epl-tick { fill: var(--fg-2); font-family: var(--mono); font-size: 12px; }
+.epl-val { fill: var(--fg); font-family: var(--mono); font-size: 13px; }
+.epl-lab { fill: var(--fg-2); font-size: 13px; }
+.epl-line line { stroke-width: 2.5; }
+.epl-line--a line { stroke: var(--epl-a); }
+.epl-line--b line { stroke: var(--epl-b); stroke-dasharray: 7 5; }
+.epl-line--a circle { fill: var(--epl-a); }
+.epl-line--b circle { fill: var(--epl-b); }
+.epl-bar--single { fill: var(--epl-a); }
+.epl-bar--think { fill: var(--epl-think); }
+.epl-floor { stroke: var(--epl-floor); stroke-width: 1.5; stroke-dasharray: 3 4; }
+
+.epl-fig__legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
+.epl-key { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--t-sm); color: var(--fg-2); }
+.epl-key::before { content: ""; width: 1.6rem; height: 3px; background: var(--k); }
+.epl-key--a { --k: var(--epl-a); }
+.epl-key--b { --k: var(--epl-b); }
+.epl-key--b::before { background: repeating-linear-gradient(90deg, var(--k) 0 7px, transparent 7px 12px); }
+.epl-key--single { --k: var(--epl-a); }
+.epl-key--think { --k: var(--epl-think); }
+.epl-key--single::before, .epl-key--think::before { width: 0.8rem; height: 0.8rem; }
+
+.epl-fig__note { margin: 0; font-size: var(--t-sm); color: var(--fg-2); }
+.epl-fig__note:empty { display: none; }
+.epl-fig__est { display: grid; gap: 0.5rem; }
+.epl-fig__est[hidden] { display: none; }
+.epl-est { margin: 0; border-top: 1px solid var(--rl-rule); }
+.epl-est__row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 1rem;
+  padding: 0.6rem 0; border-bottom: 1px solid var(--rl-rule);
+}
+.epl-est__row dt { font-size: var(--t-sm); color: var(--fg); }
+.epl-est__row dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.7rem; justify-content: end; align-items: baseline; }
+.epl-est__d { font-family: var(--mono); font-size: var(--t-body); color: var(--fg); }
+.epl-est__ci { font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-2); }
+.epl-est__v { flex-basis: 100%; text-align: end; font-size: var(--t-xs); color: var(--fg-2); }
+.epl-est__row[data-verdict="clear"] .epl-est__d,
+.epl-est__row[data-verdict="stable"] .epl-est__d { color: var(--epl-b); }
+.epl-fig__src { margin: 0; font-size: var(--t-xs); color: var(--fg-2); font-family: var(--mono); line-height: 1.6; }
+@media (max-width: 560px) {
+  .epl-est__row { grid-template-columns: minmax(0, 1fr); }
+  .epl-est__row dd { justify-content: start; }
+  .epl-est__v { text-align: start; }
+}
+
+/* ---------- 결과 표 보조 ---------- */
+.epl-verdict { font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-2); white-space: nowrap; }
+.epl-verdict[data-v="yes"] { color: var(--ok); }
+.epl-verdict[data-v="no"] { color: var(--am); }
+.epl-artnote { margin-top: 1rem; font-size: var(--t-sm); color: var(--fg-2); max-width: var(--rl-measure); }
+
+/* ---------- 결과 절 리듬 ---------- */
+body.epl #results .rl-results-wrap + .rl-prose { margin-top: 1.1rem; }
+body.epl #results .rl-prose + .rl-results-wrap,
+body.epl #results .rl-results-wrap + .rl-results-wrap { margin-top: 2.2rem; }
+body.epl .rl-src { list-style: none; padding-inline-start: 0; }
+body.epl #algorithm .rl-eq + .rl-prose { margin-top: 1.2rem; }
+
+/* 표 C 묶음 머리 (사전등록 주종점 / 경계별 보고용) */
+.epl .rl-results .epl-group th {
+  padding-top: 1rem;
+  font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--fg-2); font-weight: 500;
+  white-space: normal;
+}
+.epl .rl-results tbody th[scope="row"] { white-space: normal; min-width: 16ch; }

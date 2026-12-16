@@ -1,0 +1,79 @@
+/* ondevice-intent-3mib: 페이지 전용 레이어. 방향 = "예산 원장" — 고정한 제약을 계기판처럼 읽는다.
+   토큰만 쓴다 (style.css · research.css 의 변수). 움직임은 transform 만. */
+
+body.rl[data-paper="ondevice-intent-3mib"] {
+  --rl-accent: var(--ax-retrieval);
+  --d-accent: var(--ax-retrieval);
+  --oi-budget: var(--ok);
+  --oi-warn: var(--am);
+  --oi-track: var(--rl-paper-2);
+}
+
+[data-paper="ondevice-intent-3mib"] .rl-paper-head__title {
+  font-size: clamp(1.45rem, 0.95rem + 2.5vw, 3.1rem);
+  max-width: 30ch;
+}
+
+/* ---------- 제약 원장 ---------- */
+.oi-ledger {
+  margin-top: 2rem;
+  max-width: 80ch;
+  border-top: 2px solid var(--rl-rule-strong);
+  border-bottom: 1px solid var(--rl-rule);
+}
+.oi-ledger__cap {
+  padding-block: 0.7rem;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--fg-2);
+  border-bottom: 1px solid var(--rl-rule);
+}
+.oi-ledger__row {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: 0.35rem 1.4rem;
+  align-items: baseline;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rl-rule);
+}
+.oi-ledger__row:last-child { border-bottom: 0; }
+.oi-ledger__k { font-family: var(--mono); font-size: var(--t-sm); color: var(--fg); }
+.oi-ledger__v {
+  font-family: var(--mono);
+  font-size: clamp(1.2rem, 1rem + 1vw, 1.7rem);
+  color: var(--fg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.8rem;
+}
+.oi-ledger__pct { font-size: var(--t-sm); color: var(--oi-budget); }
+.oi-ledger__v .rl-srcref { font-size: var(--t-xs); }
+.oi-gauge {
+  grid-column: 2;
+  height: 6px;
+  background: var(--oi-track);
+  border: 1px solid var(--rl-rule);
+  overflow: hidden;
+}
+.oi-gauge__bar {
+  display: block;
+  height: 100%;
+  background: var(--oi-budget);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--f));
+  transition: transform var(--dur-slow) var(--ease);
+}
+body:not([data-motion="reduced"]) .oi-ledger[data-reveal]:not(.is-in) .oi-gauge__bar { transform: scaleX(0); }
+.oi-ledger__row:first-of-type .oi-gauge__bar { background: var(--oi-warn); }
+.oi-gauge--zero { border-style: dashed; }
+.oi-ledger__d { grid-column: 2; font-size: var(--t-sm); color: var(--fg-3); max-width: 60ch; }
+
+@media (max-width: 640px) {
+  .oi-ledger__row { grid-template-columns: minmax(0, 1fr); }
+  .oi-gauge, .oi-ledger__d { grid-column: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oi-gauge__bar { transition: none; }
+}

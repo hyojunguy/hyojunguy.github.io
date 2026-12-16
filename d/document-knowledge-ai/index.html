@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Document &amp; Knowledge AI · 한효정</title>
+<meta name="description" content="스캔한 종이와 HWP, PDF, 오피스 문서를 구조화된 블록으로 풀고, 지식 그래프로 잇고, 근거를 밝혀 답하는 문서·지식 AI 회사. 로컬 우선 문서 앱은 공개 배포 중이고 시험 지식 파이프라인과 법령 데이터 단계는 비공개 프로토타입입니다.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0d1119">
+<link rel="canonical" href="https://hyojunguy.github.io/d/document-knowledge-ai/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/d/document-knowledge-ai/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/d/document-knowledge-ai/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/d/document-knowledge-ai/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Document &amp; Knowledge AI · 한효정">
+<meta property="og:description" content="Every Document Becomes Knowledge. 문서를 블록으로, 블록을 그래프로, 그래프를 근거 있는 답으로.">
+<meta property="og:url" content="https://hyojunguy.github.io/d/document-knowledge-ai/">
+<meta property="og:image" content="https://hyojunguy.github.io/d/document-knowledge-ai/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1119'/%3E%3Cg stroke='%237fd8e8' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M7 10h18M7 16h18M7 22h18' opacity='.55'/%3E%3Cpath d='M16 5v22' stroke='%23c08ef0'/%3E%3C/g%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/d/document-knowledge-ai/page.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body class="dv co" data-division="document-knowledge-ai" data-co-type="editorial">
+<a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
+
+<header class="dv-head"></header>
+<nav class="co-nav" aria-label="회사 섹션"></nav>
+
+<main id="main">
+
+  <!-- 01 개요: 열람실 히어로(3D) + 대출 전표 + 한눈에 -->
+  <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
+    <div class="dv-hero dk-hero">
+      <div class="dv-stage dk-stage" aria-hidden="true">
+        <div class="dv-fallback dk-fb">
+          <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet">
+            <g class="dk-fb__pages">
+              <rect x="470" y="90" width="92" height="122" rx="3" transform="rotate(-9 516 151)"/>
+              <rect x="590" y="140" width="92" height="122" rx="3" transform="rotate(7 636 201)"/>
+              <rect x="520" y="250" width="92" height="122" rx="3" transform="rotate(-3 566 311)"/>
+              <rect x="650" y="300" width="92" height="122" rx="3" transform="rotate(11 696 361)"/>
+            </g>
+            <g class="dk-fb__edges">
+              <path d="M560 470L640 430L720 480L660 540L580 530Z"/>
+              <path d="M560 470L660 540M640 430L580 530"/>
+            </g>
+            <g class="dk-fb__nodes">
+              <circle cx="560" cy="470" r="7"/><circle cx="640" cy="430" r="7"/><circle cx="720" cy="480" r="7"/>
+              <circle cx="660" cy="540" r="7"/><circle cx="580" cy="530" r="7"/>
+            </g>
+          </svg>
+        </div>
+        <canvas class="dv-canvas"></canvas>
+        <ol class="dk-phase" data-dk-phase="-1">
+          <li>SCAN</li><li>PARSE</li><li>LINK</li><li>ASK</li>
+        </ol>
+      </div>
+      <div class="dv-hero__copy">
+        <p class="dv-kicker">
+          <span class="dv-kicker__idx" data-dv="index"></span>
+          <span data-dv="group">AI SCIENCE &amp; ENGINEERING</span>
+          <span data-dv="groupKr">원천 알고리즘 및 산업 기술</span>
+        </p>
+        <h1 class="dv-title" id="dv-title" data-dv="name">Document &amp; Knowledge AI</h1>
+        <p class="dv-tag" lang="en" data-dv="tag">Every Document Becomes Knowledge.</p>
+        <p class="dv-sub" data-dv="kr">OCR · 문서 · 교육 AI</p>
+        <p class="lede" data-i18n="hero.lede">스캔한 종이, HWP, PDF, 오피스 문서를 구조화된 블록으로 풀고, 블록을 지식 그래프로 잇고, 그 위에서 근거를 밝히며 답하는 회사입니다. 문서 앱은 공개 배포 중이고, 시험 지식 파이프라인과 법령 데이터 단계는 비공개 프로토타입입니다.</p>
+        <div class="dv-hero__actions">
+          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">직접 파싱해 보기</a>
+          <a class="dv-btn" href="#products" data-i18n="hero.cta2">제품 보기</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 대출 전표: 이 페이지의 대표 수치 셋, 각각 벤치마크 원장의 행으로 이어진다 -->
+    <div class="dk-slip" role="group" aria-labelledby="slip-h">
+      <h2 class="dk-slip__h" id="slip-h" data-i18n="slip.h">대출 전표 · 측정 원장에서 옮긴 세 수치</h2>
+      <dl class="dk-slip__list">
+        <div class="dk-slip__row">
+          <dt data-i18n="slip.k1">외부 요청</dt>
+          <dd><span class="dk-num">0</span><span class="dk-slip__v" data-i18n="slip.v1">건 · 실제 Chromium에서 40개 항목 점검</span><a class="dk-slip__src" href="#bm-egress" data-i18n="slip.src">원장 행</a></dd>
+        </div>
+        <div class="dk-slip__row">
+          <dt data-i18n="slip.k2">지식 그래프</dt>
+          <dd><span class="dk-num">18,266</span><span class="dk-slip__v" data-i18n="slip.v2">개 엣지 · 노드 963개 · 한국사 시험 파이프라인</span><a class="dk-slip__src" href="#bm-graph" data-i18n="slip.src">원장 행</a></dd>
+        </div>
+        <div class="dk-slip__row">
+          <dt data-i18n="slip.k3">법령 조문</dt>
+          <dd><span class="dk-num">204,322</span><span class="dk-slip__v" data-i18n="slip.v3">개 · 법령 5,562건을 조문 단위로</span><a class="dk-slip__src" href="#bm-statute" data-i18n="slip.src">원장 행</a></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="co-glance">
+      <p class="co-glance__mission" data-i18n-html="ov.mission">쌓아 두기만 하던 문서를 <em>근거로 쓰는 지식</em>으로 바꾸는 회사. 원문은 기기 안에 두고, 답에는 언제나 출처 블록을 붙입니다.</p>
+      <div data-co-statusmix></div>
+      <dl class="co-facts">
+        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">한국어 문서 파싱 · 지식 그래프 · 근거 인용</dd></div>
+        <div><dt data-i18n="ov.k2">고객</dt><dd data-i18n="ov.v2">문서가 많은 기관·기업 · 자격시험 교육 사업자 · 수험생</dd></div>
+        <div><dt data-i18n="ov.k3">배포 형태</dt><dd data-i18n="ov.v3">웹 · 데스크톱 앱(macOS · Windows) · 로컬 설치</dd></div>
+        <div><dt data-i18n="ov.k4">단계</dt><dd data-i18n="ov.v4">문서 앱 공개 배포 · 나머지는 비공개 프로토타입과 개발 중</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 02 제품 라인업 -->
+  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">여덟 개의 서랍</h2>
+        <p class="dv-sec__lede" data-i18n="prod.lede">상태는 실제로 있는 것만큼만 붙였습니다. 공개 배포, 비공개 프로토타입, 개발 중, 비전을 섞지 않습니다. 외부 오픈소스 엔진을 통합한 것은 통합이라고 적습니다.</p>
+      </header>
+      <div data-co-lineup>
+        <ul class="co-lineup__list">
+          <li class="co-product" id="p-hanji" data-status="shipped" data-co-tier="flagship">
+            <p class="co-product__k">DK-01 · Local-first document app</p>
+            <h3 class="co-product__name">hanji</h3>
+            <p class="co-product__what" data-i18n="prod.p1">업로드 없는 한국어 문서 뷰어·변환기. HWP, HWPX, PDF, 이미지, 영상을 열고 바꾸며, 웹과 데스크톱이 같은 번들을 쓰고 데스크톱 셸에는 네트워크 모듈이 없습니다. 파일이 기기를 떠나지 않는다는 주장을 실제 브라우저 테스트로 매번 다시 확인합니다.</p>
+            <ul class="co-product__specs">
+              <li data-i18n="prod.p1s1">외부 요청 0건 · 실제 Chromium E2E 40개 항목</li>
+              <li data-i18n="prod.p1s2">PDF 분할·회전·병합 · GIF 프리셋 · 일괄 zip</li>
+              <li data-i18n="prod.p1s3">HWP 엔진은 업스트림 오픈소스 + 직접 만든 패치</li>
+            </ul>
+            <p class="dk-product__links">
+              <a class="dk-link" href="https://hyojunguy.github.io/hanji-download/" rel="noopener" data-i18n="prod.p1l1">내려받기</a>
+              <a class="dk-link" href="https://github.com/hyojunguy/hanji" rel="noopener">GitHub</a>
+            </p>
+          </li>
+          <li class="co-product" id="p-parse" data-status="prototype">
+            <span class="co-product__no">DK-02</span>
+            <div><p class="co-product__k">OCR · Document parsing</p><h3 class="co-product__name" data-i18n="prod.n2">로컬 문서 파싱</h3></div>
+            <p class="co-product__what" data-i18n="prod.p2">스캔본을 기기 안에서 마크다운과 JSON으로 바꾸고, 오피스 문서를 오프라인으로 마크다운으로 바꿉니다. 두 엔진 모두 외부 오픈소스이며 제 몫은 통합입니다.</p>
+          </li>
+          <li class="co-product" id="p-graph" data-status="prototype">
+            <span class="co-product__no">DK-03</span>
+            <div><p class="co-product__k">Knowledge graph</p><h3 class="co-product__name" data-i18n="prod.n3">지식 그래프</h3></div>
+            <p class="co-product__what" data-i18n="prod.p3">문항과 해설에서 개념, 혼동 짝, 오답 교정을 뽑아 그래프로 잇습니다. 한국사 시험 파이프라인에서 노드 963개, 엣지 18,266개가 쌓였습니다.</p>
+          </li>
+          <li class="co-product" id="p-exam" data-status="prototype">
+            <span class="co-product__no">DK-04</span>
+            <div><p class="co-product__k">Exam prep desktop app</p><h3 class="co-product__name" data-i18n="prod.n4">기출 서안</h3></div>
+            <p class="co-product__what" data-i18n="prod.p4">정답 파싱부터 간격 반복 카드, 오프라인 데스크톱 앱까지. 저작권 있는 시험 지문이 번들에 실려 배포하지 않고 화면과 설계 기록만 공개합니다. 같은 엔진을 IT 감사 자격시험에도 옮겨 붙였습니다.</p>
+          </li>
+          <li class="co-product" id="p-statute" data-status="prototype">
+            <span class="co-product__no">DK-05</span>
+            <div><p class="co-product__k">Statute data stage</p><h3 class="co-product__name" data-i18n="prod.n5">조문 단위 법령 데이터</h3></div>
+            <p class="co-product__what" data-i18n="prod.p5">법령을 조문 단위 블록으로 나누고, 없는 조문 인용을 잡는 게이트와 판례 잔여 개인정보 검사, 오염을 막는 법령 단위 학습·평가 분할을 둡니다.</p>
+          </li>
+          <li class="co-product" id="p-diagnose" data-status="dev">
+            <span class="co-product__no">DK-06</span>
+            <div><p class="co-product__k">Diagnose &amp; prescribe</p><h3 class="co-product__name" data-i18n="prod.n6">진단·처방 시험 엔진</h3></div>
+            <p class="co-product__what" data-i18n="prod.p6">학습자가 개념을 설명해 보게 해서 약점을 찾고, 약점마다 30~45초 영상을 처방합니다. 의사결정 기록과 PRD가 있고 코드는 대부분 아직 계획 단계입니다.</p>
+          </li>
+          <li class="co-product" id="p-rag" data-status="vision">
+            <span class="co-product__no">DK-07</span>
+            <div><p class="co-product__k">Cited RAG</p><h3 class="co-product__name" data-i18n="prod.n7">인용하는 검색</h3></div>
+            <p class="co-product__what" data-i18n="prod.p7">답마다 출처 블록을 붙이는 검색 제품. 조문 데이터와 인용 게이트는 있지만 임베딩 검색과 소형 모델 미세조정, 제품화는 아직 비전입니다.</p>
+          </li>
+          <li class="co-product" id="p-tutor" data-status="vision">
+            <span class="co-product__no">DK-08</span>
+            <div><p class="co-product__k">Adaptive tutor</p><h3 class="co-product__name" data-i18n="prod.n8">적응형 튜터</h3></div>
+            <p class="co-product__what" data-i18n="prod.p8">그래프 위에서 학습자의 다음 질문을 고르는 튜터. 지금은 교수 모드 설계만 있습니다.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 산업별 솔루션 -->
+  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">문서가 쌓인 곳마다</h2>
+        <p class="dv-sec__lede" data-i18n="sol.lede">고객 사례가 아니라 기술이 맞물리는 영역입니다. 목표 결과는 측정한 성과가 아니라 제품이 겨누는 방향입니다.</p>
+      </header>
+      <div class="co-solutions" data-co-switcher>
+        <section class="co-sol" data-co-industry="legal" data-co-default>
+          <h3 class="co-sol__name" data-i18n="sol.a">공공 · 법무</h3>
+          <p class="co-sol__problem" data-i18n="sol.ap">법령과 규정을 근거로 답해야 하는데, 없는 조문을 지어낸 답은 한 번만 나와도 쓸 수 없습니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">답마다 정확한 조문 출처를 붙이는 것</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">조문 단위 블록과 인용 게이트, 그 위의 인용 검색</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">모든 답이 실제 조문 블록까지 거슬러 올라가는 것. 검색 단계는 아직 비전입니다</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-statute">DK-05</a></li><li><a href="#p-rag">DK-07</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="education">
+          <h3 class="co-sol__name" data-i18n="sol.b">교육 · 자격시험</h3>
+          <p class="co-sol__problem" data-i18n="sol.bp">기출은 쌓여 있지만 학습자가 무엇을 헷갈리는지는 보이지 않습니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">오답 선지가 원래 어느 개념의 설명인지 밝히는 것</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">지식 그래프, 오프라인 시험 앱, 진단·처방 엔진</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">혼동 짝을 문항과 간격 반복 카드로 바꾸는 것. 한국사 파이프라인에서 프로토타입으로 동작합니다</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-graph">DK-03</a></li><li><a href="#p-exam">DK-04</a></li><li><a href="#p-diagnose">DK-06</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="archive">
+          <h3 class="co-sol__name" data-i18n="sol.c">기업 문서고</h3>
+          <p class="co-sol__problem" data-i18n="sol.cp">HWP, PDF, 오피스가 뒤섞여 있고, 원문을 외부 서비스로 보낼 수 없습니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">포맷이 제각각이라 검색과 요약의 입력이 되지 못한다</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">로컬 우선 문서 앱과 로컬 문서 파싱</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">모든 포맷을 블록 JSON 하나로 통일하고, 원문은 경계 밖으로 나가지 않게</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-hanji">hanji</a></li><li><a href="#p-parse">DK-02</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="forms">
+          <h3 class="co-sol__name" data-i18n="sol.d">서식 · 표</h3>
+          <p class="co-sol__problem" data-i18n="sol.dp">표가 한 줄 텍스트로 뭉개지면 숫자를 묻는 질문에 근거가 사라집니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.dc">행과 열, 원래 페이지 위치를 살려 두는 것</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.dd">레이아웃 분석과 표 블록을 가진 블록 JSON</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.do">표 블록의 행을 그대로 인용해 답하는 것. 체험관에서 축소판으로 직접 해 볼 수 있습니다</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-parse">DK-02</a></li><li><a href="#experience" data-i18n="sol.xp">체험관</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 기술 -->
+  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">문서가 지식이 되는 세 단계</h2>
+        <p class="dv-sec__lede" data-i18n="tech.lede">앞의 두 블록 코드는 이 페이지 체험관에서 실제로 도는 축소판에서 가져왔습니다. 세 번째는 공개 문서 앱의 검증 방식을 줄인 의사코드입니다.</p>
+      </header>
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T1 · Parse</p>
+          <h3 class="co-tech__t" data-i18n="tech.t1">페이지를 타입이 있는 블록으로</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t1p">문서를 통째로 텍스트로 펴면 표는 뭉개지고 조문 번호는 본문에 묻힙니다. 그래서 제목, 본문, 조문, 표, 목록을 각각 블록으로 나누고, 블록마다 소속 절과 원래 위치를 붙여 둡니다. 실제 파이프라인에서는 OCR과 레이아웃 분석이 이 블록을 만들고, HWP는 업스트림 엔진에 직접 패치를 더해 읽습니다.</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t1a">줄마다 타입을 정한다 (표 · 목록 · 제목 · 조문 · 본문)</li>
+            <li data-i18n="tech.t1b">이어지는 표 행과 목록 항목은 한 블록으로 묶는다</li>
+            <li data-i18n="tech.t1c">두 블록 이상에 나오는 용어를 개념 노드로 올린다</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>왜 중요한가.</b> 표가 행과 열로 살아 있어야 숫자를 묻는 질문에 인용할 근거가 생깁니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">demo.js · parse(), excerpt</figcaption>
+<pre><code><span class="tk-k">const</span> ARTICLE = <span class="tk-s" lang="ko">/^(?:제\s*(\d+)\s*조|article\s+(\d+))/i</span>;
+<span class="tk-k">for</span> (<span class="tk-k">const</span> line <span class="tk-k">of</span> lines) {
+  <span class="tk-k">if</span> (line.startsWith(<span class="tk-s">"|"</span>)) { <span class="tk-c">/* table rows stay one block */</span> }
+  <span class="tk-k">if</span> (<span class="tk-s">/^[-*]\s+/</span>.test(line)) { <span class="tk-c">/* list items stay one block */</span> }
+  <span class="tk-k">const</span> h = line.match(<span class="tk-s">/^(#{1,3})\s+(.*)$/</span>);
+  <span class="tk-k">if</span> (h) { section = h[2]; push({ type: <span class="tk-s">"heading"</span>, text: h[2] }); <span class="tk-k">continue</span>; }
+  <span class="tk-k">const</span> a = line.match(ARTICLE);
+  <span class="tk-k">if</span> (a) { push({ type: <span class="tk-s">"article"</span>, num: Number(a[1] || a[2]), text: line }); <span class="tk-k">continue</span>; }
+  push({ type: <span class="tk-s">"para"</span>, text: line });
+}
+<span class="tk-c">// concepts: terms that appear in two or more blocks</span></code></pre>
+        </figure>
+      </article>
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T2 · Cite</p>
+          <h3 class="co-tech__t" data-i18n="tech.t2">근거가 없으면 답하지 않는 게이트</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t2p">질문이 조문 번호를 부르면 그 조문 블록이 실제로 있어야 하고, 없으면 거부합니다. 그 밖의 질문은 드문 용어가 겹치는 블록에 점수를 주고, 최고점이 문턱을 넘지 못하면 추측으로 채우지 않고 답하지 않습니다. 답은 생성한 문장이 아니라 원문 블록을 그대로 인용합니다.</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t2a">조문 인용: 문서에 그 번호가 없으면 거부</li>
+            <li data-i18n="tech.t2b">드문 용어일수록 높은 점수로 블록을 정렬</li>
+            <li data-i18n="tech.t2c">최고점이 문턱 아래면 답하지 않음</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>검증.</b> 같은 원리의 인용 조작 게이트가 비공개 법령 데이터 단계에 있습니다. 체험관에서 "제12조"처럼 없는 조문을 물어보면 거부되는 것을 직접 볼 수 있습니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">demo.js · ask(), excerpt</figcaption>
+<pre><code><span class="tk-k">const</span> art = q.match(<span class="tk-s" lang="ko">/제\s*(\d+)\s*조|article\s+(\d+)/i</span>);
+<span class="tk-k">if</span> (art) {
+  <span class="tk-k">const</span> hit = doc.blocks.find((b) =&gt; b.type === <span class="tk-s">"article"</span> &amp;&amp; b.num === num);
+  <span class="tk-k">if</span> (!hit) <span class="tk-k">return</span> { kind: <span class="tk-s">"gate"</span>, num };   <span class="tk-c">// no such article: refuse</span>
+}
+<span class="tk-c">// score = sum of log(1 + N / df) over matched terms</span>
+scored.sort((a, b) =&gt; b.score - a.score);
+<span class="tk-c">// gate: the best unit must carry at least one rare term</span>
+<span class="tk-k">if</span> (!best || best.score &lt; floor) <span class="tk-k">return</span> { kind: <span class="tk-s">"none"</span> };</code></pre>
+        </figure>
+      </article>
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T3 · Prove local</p>
+          <h3 class="co-tech__t" data-i18n="tech.t3">원문이 나가지 않는다는 주장을 테스트로</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t3p">로컬 우선이라는 말은 설정이 아니라 측정이어야 합니다. 공개 문서 앱은 웹과 데스크톱이 같은 번들을 쓰고 데스크톱 셸에는 네트워크 모듈이 없습니다. 그래도 매 실행마다 실제 Chromium에서 40개 항목을 점검하는 E2E 테스트가 외부로 나간 요청 수를 세고, 0건이어야 통과합니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>왜 중요한가.</b> 원문을 밖으로 보낼 수 없는 기관에는 "보내지 않는다"는 약속보다 매번 다시 도는 검사가 근거가 됩니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">egress check · pseudocode</figcaption>
+<pre><code><span class="tk-k">const</span> outside = [];
+page.on(<span class="tk-s">"request"</span>, (r) =&gt; {
+  <span class="tk-k">if</span> (!isLocal(r.url())) outside.push(r.url());
+});
+<span class="tk-k">for</span> (<span class="tk-k">const</span> step <span class="tk-k">of</span> checks) <span class="tk-k">await</span> step(page);  <span class="tk-c">// open · convert · split · merge ...</span>
+expect(outside).toHaveLength(<span class="tk-s">0</span>);</code></pre>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 아키텍처 -->
+  <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">로컬 경계 안에서 끝나는 파이프라인</h2>
+        <p class="dv-sec__lede" data-i18n="arch.lede">원문은 경계 밖으로 나가지 않습니다. 각 단계의 출력은 다음 단계가 검사할 수 있는 블록 JSON과 그래프입니다.</p>
+      </header>
+      <div class="co-arch dv-sec__body">
+        <figure class="dv-arch">
+          <div class="dv-arch__canvas">
+            <svg viewBox="0 0 980 470" role="img" aria-labelledby="arch-svg-t">
+              <title id="arch-svg-t">Documents flow through parsing, structuring and a knowledge graph to cited answers, all inside a local boundary</title>
+              <defs><marker id="dk-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
+
+              <rect x="8" y="8" width="964" height="454" rx="12" class="arch-zone"/>
+              <text x="26" y="34" class="arch-zone-label">LOCAL-FIRST BOUNDARY</text>
+
+              <text x="30" y="72" class="arch-zone-label">INGEST</text>
+              <rect x="30" y="86" width="150" height="58" rx="6" class="arch-box"/><text x="44" y="112" class="arch-label">Scan · Image</text><text x="44" y="132" class="arch-sub">jpg · png · video</text>
+              <rect x="30" y="162" width="150" height="58" rx="6" class="arch-box"/><text x="44" y="188" class="arch-label">HWP · HWPX</text><text x="44" y="208" class="arch-sub">Korean office</text>
+              <rect x="30" y="238" width="150" height="58" rx="6" class="arch-box"/><text x="44" y="264" class="arch-label">PDF</text><text x="44" y="284" class="arch-sub">split · merge</text>
+              <rect x="30" y="314" width="150" height="58" rx="6" class="arch-box"/><text x="44" y="340" class="arch-label">Office</text><text x="44" y="360" class="arch-sub">docx · xlsx · pptx</text>
+
+              <text x="236" y="72" class="arch-zone-label">PARSE</text>
+              <rect x="236" y="86" width="186" height="84" rx="6" class="arch-box"/><text x="250" y="114" class="arch-label">OCR + layout</text><text x="250" y="134" class="arch-sub">0.9B VLM, on-device</text><text x="250" y="152" class="arch-sub">third-party engine</text>
+              <rect x="236" y="188" width="186" height="84" rx="6" class="arch-box arch-box--accent"/><text x="250" y="216" class="arch-label">HWP engine</text><text x="250" y="236" class="arch-sub">upstream + own patch</text><text x="250" y="254" class="arch-sub">358 commits bisected</text>
+              <rect x="236" y="290" width="186" height="84" rx="6" class="arch-box"/><text x="250" y="318" class="arch-label">Office → Markdown</text><text x="250" y="338" class="arch-sub">offline converter</text><text x="250" y="356" class="arch-sub">third-party engine</text>
+
+              <text x="478" y="72" class="arch-zone-label">STRUCTURE</text>
+              <rect x="478" y="150" width="170" height="150" rx="6" class="arch-box arch-box--accent"/><text x="494" y="182" class="arch-label">Block JSON</text><text x="494" y="204" class="arch-sub">heading · text</text><text x="494" y="222" class="arch-sub">table · figure</text><text x="494" y="240" class="arch-sub">+ page coordinates</text><text x="494" y="270" class="arch-sub">deterministic gates</text>
+
+              <text x="704" y="72" class="arch-zone-label">KNOWLEDGE</text>
+              <rect x="704" y="86" width="250" height="70" rx="6" class="arch-box"/><text x="720" y="114" class="arch-label">Knowledge graph</text><text x="720" y="136" class="arch-sub">concepts · confusion pairs</text>
+              <rect x="704" y="172" width="250" height="70" rx="6" class="arch-box"/><text x="720" y="200" class="arch-label">Statute index</text><text x="720" y="222" class="arch-sub">article-level chunks · PII gate</text>
+
+              <text x="704" y="282" class="arch-zone-label">SERVE</text>
+              <rect x="704" y="296" width="120" height="70" rx="6" class="arch-box arch-box--accent"/><text x="716" y="324" class="arch-label">Citation</text><text x="716" y="344" class="arch-sub">gate</text>
+              <rect x="834" y="296" width="120" height="70" rx="6" class="arch-box"/><text x="846" y="324" class="arch-label">Exam app</text><text x="846" y="344" class="arch-sub">SRS · desktop</text>
+              <rect x="704" y="380" width="250" height="62" rx="6" class="arch-box arch-box--muted"/><text x="720" y="406" class="arch-label">Tutor · Cited RAG</text><text x="720" y="426" class="arch-sub">vision</text>
+
+              <path d="M180 115H234" class="arch-edge" marker-end="url(#dk-arr)"/>
+              <path d="M180 191H234" class="arch-edge arch-edge--accent" marker-end="url(#dk-arr)"/>
+              <path d="M180 267C210 267 206 128 234 128" class="arch-edge" marker-end="url(#dk-arr)"/>
+              <path d="M180 343H234" class="arch-edge" marker-end="url(#dk-arr)"/>
+              <path d="M422 128C452 128 450 190 476 190" class="arch-edge arch-edge--flow" marker-end="url(#dk-arr)"/>
+              <path d="M422 230H476" class="arch-edge arch-edge--flow" marker-end="url(#dk-arr)"/>
+              <path d="M422 332C452 332 450 270 476 270" class="arch-edge arch-edge--flow" marker-end="url(#dk-arr)"/>
+              <path d="M648 190C676 190 674 121 702 121" class="arch-edge arch-edge--accent" marker-end="url(#dk-arr)"/>
+              <path d="M648 225C676 225 674 207 702 207" class="arch-edge arch-edge--accent" marker-end="url(#dk-arr)"/>
+              <path d="M648 270C676 270 674 331 702 331" class="arch-edge" marker-end="url(#dk-arr)"/>
+              <path d="M954 156C968 200 968 270 908 294" class="arch-edge" marker-end="url(#dk-arr)"/>
+              <path d="M764 366V378" class="arch-edge" marker-end="url(#dk-arr)"/>
+            </svg>
+          </div>
+          <figcaption data-i18n="arch.cap">문서는 네 갈래로 들어와 파싱을 거쳐 블록 JSON 하나가 되고, 그 블록이 그래프와 조문 색인을 만들며, 답은 인용 게이트를 지나야 나갑니다.</figcaption>
+        </figure>
+        <ul class="co-legend">
+          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">직접 만든 부분</span><span class="co-legend__d" data-i18n="arch.l1d">HWP 패치 · 블록 JSON · 인용 게이트</span></li>
+          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">통합한 외부 엔진</span><span class="co-legend__d" data-i18n="arch.l2d">OCR · 레이아웃 · 오피스 변환은 검증된 오픈소스</span></li>
+          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">비전</span><span class="co-legend__d" data-i18n="arch.l3d">튜터와 인용 검색 제품</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 체험관: 브라우저 안에서 실제로 도는 작은 파서·검색기 -->
+  <section class="dv-sec dk-demo" id="experience" data-co-section="experience" aria-labelledby="xp-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="demo.title">문서를 넣고, 근거로 물어보기</h2>
+        <p class="dv-sec__lede" data-i18n="demo.lede">예시 문서를 고르거나 직접 붙여 넣으세요. 블록으로 나누고, 개념으로 잇고, 질문에는 근거 블록을 인용해서만 답합니다. 근거가 없으면 답하지 않습니다.</p>
+      </header>
+
+      <div class="dk-desk" data-dk="desk">
+        <div class="dk-pane dk-pane--src">
+          <div class="dk-pane__head">
+            <h3 class="dk-pane__t"><span class="dk-pane__no">A</span><span data-i18n="demo.srcT">원문</span></h3>
+            <div class="dk-tabs" role="group" aria-label="예시 문서" data-i18n-attr="aria-label:demo.samplesAria" data-dk="samples"></div>
+          </div>
+          <label class="dk-label" for="dk-src" data-i18n="demo.srcLabel">문서 텍스트 (마크다운처럼: # 제목, - 목록, | 표 |)</label>
+          <textarea id="dk-src" class="dk-src" rows="12" spellcheck="false" data-dk="src"></textarea>
+          <button type="button" class="dv-btn dv-btn--accent dk-go" data-dk="parse" data-i18n="demo.parse">블록으로 파싱</button>
+        </div>
+
+        <div class="dk-pane dk-pane--blocks">
+          <div class="dk-pane__head">
+            <h3 class="dk-pane__t"><span class="dk-pane__no">B</span><span data-i18n="demo.blocksT">블록과 개념</span></h3>
+            <p class="dk-stats" data-dk="stats" aria-live="polite"></p>
+          </div>
+          <svg class="dk-graph" data-dk="graph" viewBox="0 0 320 220" role="img" aria-labelledby="dk-graph-t">
+            <title id="dk-graph-t" data-i18n="demo.graphT">블록과 개념을 잇는 그래프</title>
+          </svg>
+          <ol class="dk-blocks" data-dk="blocks"></ol>
+        </div>
+
+        <div class="dk-pane dk-pane--ask">
+          <div class="dk-pane__head">
+            <h3 class="dk-pane__t"><span class="dk-pane__no">C</span><span data-i18n="demo.askT">근거로 묻기</span></h3>
+          </div>
+          <form class="dk-ask" data-dk="form">
+            <label class="dk-label" for="dk-q" data-i18n="demo.qLabel">질문</label>
+            <div class="dk-ask__row">
+              <input id="dk-q" class="dk-q" type="text" autocomplete="off" data-dk="q">
+              <button type="submit" class="dv-btn dk-ask__b" data-i18n="demo.ask">묻기</button>
+            </div>
+          </form>
+          <div class="dk-chips" role="group" aria-label="추천 질문" data-i18n-attr="aria-label:demo.chipsAria" data-dk="chips"></div>
+          <div class="dk-answer" data-dk="answer" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="dv-note" data-illustrative data-i18n="demo.note">이 체험관은 이 페이지를 위해 만든 작은 파서와 검색기를 브라우저 안에서 실제로 돌립니다. 입력한 글은 어디로도 전송되지 않습니다. 답은 생성하지 않고 근거 문장을 그대로 꺼냅니다. OCR 엔진, 시험 파이프라인, 법령 데이터는 여기서 돌지 않으며, 동작 방식을 보여주는 축소판입니다.</p>
+    </div>
+  </section>
+
+  <!-- 07 제품 갤러리: 실제 화면만 -->
+  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">열람실 진열장</h2>
+        <p class="dv-sec__lede" data-i18n="gal.lede">실제 제품 화면만 걸었습니다. 화면마다 무엇을 증명하는지 한 줄을 붙였습니다.</p>
+      </header>
+      <ul class="co-gallery">
+        <li class="co-shot" data-co-size="lead">
+          <figure>
+            <div class="co-shot__frame"><img src="/assets/img/demos/hanji-download.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="hanji 배포 페이지. 문서가 이 기기를 벗어나지 않는다는 문구와 macOS, Windows 내려받기 버튼, 전송 0 표시" data-i18n-attr="alt:gal.a1"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c1">hanji · 공개 배포 페이지</span>
+              <span class="co-shot__proves" data-i18n="gal.p1">문서 앱이 macOS와 Windows 설치 파일로 실제 배포되고 있고, 앱 화면이 보낸 요청 수를 0으로 세어 보여준다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" data-co-size="wide">
+          <figure>
+            <div class="co-shot__frame"><img src="/assets/img/demos/gichul-seoan.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="기출 서안 데스크톱 앱의 복습 카드 화면. 고려라는 개념 카드와 뒤집기, 넘기기 버튼" data-i18n-attr="alt:gal.a2"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c2">기출 서안 · 오프라인 복습 카드</span>
+              <span class="co-shot__proves" data-i18n="gal.p2">기출을 파싱해 만든 개념 카드가 데스크톱 앱 안에서 오늘 복습, 보고 맞히기, 헷갈리는 것 모드로 돈다는 것. 배포판은 공개하지 않고 화면만 싣습니다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/assets/img/demos/daily-english-lab.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="영어 문장 암기 앱 화면. 영어 문장과 한국어 해석, 다시, 어려움, 알겠음 세 단계 버튼" data-i18n-attr="alt:gal.a3"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c3">교육 AI 라인 · 하루 스무 문장 영어 앱</span>
+              <span class="co-shot__proves" data-i18n="gal.p3">매일 생성되는 상황 문장을 세 단계 평가로 다음 복습 간격을 정하는 간격 반복 앱이 키보드만으로 돈다는 것. 소스는 비공개라 화면만 싣습니다.</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 08 벤치마크: 출처 열 + measured 태그 -->
+  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">측정 원장</h2>
+        <p class="dv-sec__lede" data-i18n="bm.lede">수치마다 조건과 출처를 붙였습니다. 모두 실제 실행에서 센 값이고, 경쟁 제품과 견주는 수치는 없습니다. 비공개 저장소는 비공개라고 적습니다.</p>
+      </header>
+      <div class="co-bench">
+        <table class="co-bench__table">
+          <caption data-i18n="bm.cap">측정 원장 · 문서 앱, 문서 파싱, 시험 파이프라인, 법령 데이터 단계</caption>
+          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
+          <tbody>
+            <tr data-co-tag="measured" id="bm-egress">
+              <th scope="row" data-i18n="bm.r1">외부 요청</th>
+              <td class="co-bench__v" data-i18n="bm.r1v">0건</td>
+              <td class="co-bench__cond" data-i18n="bm.r1c">실제 Chromium, E2E 40개 항목, 매 실행</td>
+              <td class="co-bench__src"><a class="dk-link" href="https://github.com/hyojunguy/hanji" rel="noopener" data-i18n="bm.s1">hanji 공개 저장소</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r2">HWP 표 넘침 회귀 원인</th>
+              <td class="co-bench__v" data-i18n="bm.r2v">업스트림 커밋 358개 이분 탐색</td>
+              <td class="co-bench__cond" data-i18n="bm.r2c">표가 오른쪽 단을 넘치는 회귀, 원인 커밋을 찾아 패치</td>
+              <td class="co-bench__src"><a class="dk-link" href="https://github.com/hyojunguy/hanji" rel="noopener" data-i18n="bm.s2">문서 앱 vendor 기록</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r3">오피스 → 마크다운 변환</th>
+              <td class="co-bench__v" data-i18n="bm.r3v">docx 456개 1.64초 · 파일당 3.6ms</td>
+              <td class="co-bench__cond" data-i18n="bm.r3c">Apple Silicon, 오프라인 변환기(외부 오픈소스 엔진 통합)</td>
+              <td class="co-bench__src" data-i18n="bm.s3">로컬 실행 스크립트·측정 기록 (비공개)</td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r4">정답 파싱</th>
+              <td class="co-bench__v" data-i18n="bm.r4v">1,150개 · OCR 없이</td>
+              <td class="co-bench__cond" data-i18n="bm.r4c">결정론적 파서, 게이트 4개</td>
+              <td class="co-bench__src" data-i18n="bm.s4">비공개 저장소 상태표·산출물 해시</td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r5">문항 추출</th>
+              <td class="co-bench__v" data-i18n="bm.r5v">1,000문항 · 20회 중 20회 통과</td>
+              <td class="co-bench__cond" data-i18n="bm.r5c">한국사 자격시험 기출 20개 회차</td>
+              <td class="co-bench__src" data-i18n="bm.s4">비공개 저장소 상태표·산출물 해시</td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured" id="bm-graph">
+              <th scope="row" data-i18n="bm.r6">지식 그래프</th>
+              <td class="co-bench__v" data-i18n="bm.r6v">노드 963 · 엣지 18,266 · 오답 교정 4,001</td>
+              <td class="co-bench__cond" data-i18n="bm.r6c">한국사 시험 파이프라인의 문항과 해설</td>
+              <td class="co-bench__src" data-i18n="bm.s4">비공개 저장소 상태표·산출물 해시</td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r7">혼동 짝 문항 · 간격 반복 카드</th>
+              <td class="co-bench__v" data-i18n="bm.r7v">문항 24개 · 카드 2,098장</td>
+              <td class="co-bench__cond" data-i18n="bm.r7c">삼중 게이트 통과분 · SM-2 간격 반복</td>
+              <td class="co-bench__src" data-i18n="bm.s4">비공개 저장소 상태표·산출물 해시</td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured" id="bm-statute">
+              <th scope="row" data-i18n="bm.r8">조문 분할</th>
+              <td class="co-bench__v" data-i18n="bm.r8v">조문 204,322개</td>
+              <td class="co-bench__cond" data-i18n="bm.r8c">법령 5,562건</td>
+              <td class="co-bench__src" data-i18n="bm.s8">비공개 저장소 파이프라인 코드</td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r9">판례 잔여 개인정보 검사</th>
+              <td class="co-bench__v" data-i18n="bm.r9v">163건 발견</td>
+              <td class="co-bench__cond" data-i18n="bm.r9c">판례 124,338건</td>
+              <td class="co-bench__src" data-i18n="bm.s8">비공개 저장소 파이프라인 코드</td>
+              <td class="co-bench__tag"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 연구 -->
+  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">기술 노트와 설계 기록</h2>
+        <p class="dv-sec__lede" data-i18n="res.lede">출판한 논문은 아직 없습니다. 제품을 받치는 패치 기록, 게이트 설계, 의사결정 기록을 적었습니다. 링크는 공개 저장소에만 겁니다.</p>
+      </header>
+      <ol class="co-research dv-sec__body">
+        <li class="co-paper" data-status="shipped">
+          <p class="co-paper__meta"><span>Patch record · public</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t1">HWP 표 넘침 회귀: 업스트림 커밋 358개를 이분 탐색하다</h3>
+          <p class="co-paper__d" data-i18n="res.d1">표가 오른쪽 단을 넘치는 회귀의 원인 커밋을 찾고 패치했습니다. HWP 엔진은 다른 저자의 오픈소스이고 제 몫은 패치와 통합입니다.</p>
+          <p class="co-paper__links"><a class="dk-link" href="https://github.com/hyojunguy/hanji" rel="noopener">GitHub</a></p>
+        </li>
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><span>Design record · private</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t2">OCR 없이 정답 1,150개를 읽는 결정론 파서와 게이트 4개</h3>
+          <p class="co-paper__d" data-i18n="res.d2">정답표를 모델에 맡기지 않고 결정론적으로 파싱해, 같은 입력이면 같은 출력이 나오고 게이트가 어긋남을 잡게 했습니다.</p>
+          <p class="co-paper__links"><a class="dk-link" href="#benchmarks" data-i18n="res.lb">원장 보기</a></p>
+        </li>
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><span>Design record · private</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t3">혼동 짝 삼중 게이트: 오답 선지를 개념 교정으로</h3>
+          <p class="co-paper__d" data-i18n="res.d3">오답 선지가 원래 어느 개념의 설명인지 찾아 교정 4,001건을 만들고, 세 게이트를 모두 통과한 혼동 짝만 문항 24개로 남겼습니다.</p>
+        </li>
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><span>Pipeline record · private</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t4">없는 조문 인용을 막는 게이트와 법령 단위 학습·평가 분할</h3>
+          <p class="co-paper__d" data-i18n="res.d4">조문 단위 블록으로 인용을 검사하고, 같은 법령의 조문이 학습과 평가에 나뉘어 들어가 오염되지 않도록 법령 단위로 나눴습니다. 판례 잔여 개인정보 검사도 이 단계에 있습니다.</p>
+          <p class="co-paper__links"><a class="dk-link" href="#technology" data-i18n="res.lt">관련 기술 블록</a></p>
+        </li>
+        <li class="co-paper" data-status="dev">
+          <p class="co-paper__meta"><span>PRD · decision record</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t5">설명해 보기로 진단하고 짧은 영상으로 처방한다</h3>
+          <p class="co-paper__d" data-i18n="res.d5">질문: 학습자가 개념을 자기 말로 설명할 때 드러나는 빈틈을 약점 진단의 입력으로 쓸 수 있는가. 아직 결론이 없습니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 10 비즈니스 모델 -->
+  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">설계 중인 사업 구조</h2>
+        <p class="dv-sec__lede" data-i18n="biz.lede">아래는 가설입니다. 시장 규모, 단가, 매출은 측정한 값이 아니어서 적지 않습니다.</p>
+      </header>
+      <div class="co-biz">
+        <ol class="co-biz__flow">
+          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">한국어 문서를 많이 다루는 기관·기업, 자격시험 교육 사업자, 수험생</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f2k">제공</span><span class="co-biz__v" data-i18n="biz.f2">원문이 나가지 않는 파싱과 근거를 인용하는 답</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.f3">무료 문서 앱 · 설치형 라이선스 · 시험 대비 구독</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">HWP를 포함한 한국어 문서 처리와 게이트를 통과하며 쌓이는 그래프</span></li>
+        </ol>
+        <dl class="co-biz__canvas">
+          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원</dt><dd data-i18n="biz.v1">가설: 기관용 로컬 설치 라이선스와 시험 대비 구독. 문서 앱은 무료로 신뢰를 쌓는 입구입니다. 아직 계획이며 측정한 매출이 아닙니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k2">가격 구조</dt><dd data-i18n="biz.v2">문서 앱은 무료 오픈소스, 기관은 설치 단위 라이선스, 개인은 구독. 단가는 정하지 않았습니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k3">채널</dt><dd data-i18n="biz.v3">공개 배포 페이지와 공개 저장소로 먼저 만나고, 그 신뢰로 기관과 교육 사업자에게 갑니다.</dd></div>
+          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">리스크와 대응</dt><dd data-i18n="biz.v4">시험 지문의 저작권은 번들을 배포하지 않고 화면과 설계 기록만 공개하는 것으로, 판례 속 개인정보는 개인정보 게이트로, 지어낸 인용은 인용 게이트로 막습니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k5">단위 경제성</dt><dd data-i18n="biz.v5">정성적 가설: 처리가 사용자 기기 안에서 돌아 문서량에 비례하는 서버 처리 비용을 기본 구조로 지지 않습니다.</dd></div>
+        </dl>
+        <aside class="dv-bench" aria-labelledby="ref-title">
+          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.ref">Benchmark references</h3>
+          <ul class="dv-bench__list">
+            <li><span class="dv-bench__name">Reducto</span><span class="dv-bench__why" data-i18n="biz.r1">복잡한 문서를 파싱한 결과의 구조 품질 기준점</span></li>
+            <li><span class="dv-bench__name">Unstructured</span><span class="dv-bench__why" data-i18n="biz.r2">여러 포맷을 한 파이프라인으로 받는 개발자 경험의 기준점</span></li>
+            <li><span class="dv-bench__name">Khanmigo</span><span class="dv-bench__why" data-i18n="biz.r3">답을 대신 주지 않고 생각하게 만드는 튜터 UX의 기준점</span></li>
+          </ul>
+          <p class="dv-bench__caveat"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 로드맵 -->
+  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">다음 서랍</h2>
+        <p class="dv-sec__lede" data-i18n="road.lede">지금 표식 위는 이미 한 일, 아래는 계획입니다. 계획에는 날짜를 약속하지 않습니다.</p>
+      </header>
+      <ol class="co-roadmap dv-sec__body">
+        <li class="co-mile" data-status="shipped"><span class="co-mile__when" data-i18n="road.w1">공개 배포</span><h3 class="co-mile__t" data-i18n="road.t1">로컬 우선 문서 앱 hanji</h3><p class="co-mile__d" data-i18n="road.d1">macOS와 Windows 설치 파일. 매 실행마다 외부 요청 0건을 실제 브라우저로 확인합니다.</p></li>
+        <li class="co-mile" data-status="prototype"><span class="co-mile__when" data-i18n="road.w2">비공개 프로토타입</span><h3 class="co-mile__t" data-i18n="road.t2">시험 지식 파이프라인과 데스크톱 앱</h3><p class="co-mile__d" data-i18n="road.d2">한국사 자격시험에서 정답 파싱부터 지식 그래프, 간격 반복 카드까지. IT 감사 자격시험으로 옮겨 붙였습니다.</p></li>
+        <li class="co-mile" data-status="prototype"><span class="co-mile__when" data-i18n="road.w2">비공개 프로토타입</span><h3 class="co-mile__t" data-i18n="road.t3">법령 데이터 단계</h3><p class="co-mile__d" data-i18n="road.d3">조문 분할, 인용 게이트, 판례 개인정보 검사, 법령 단위 분할.</p></li>
+        <li class="co-mile" data-status="dev" data-co-now><span class="co-mile__when" data-i18n="road.w4">지금</span><h3 class="co-mile__t" data-i18n="road.t4">진단·처방 시험 엔진</h3><p class="co-mile__d" data-i18n="road.d4">설명해 보기로 약점을 찾고 짧은 영상을 처방합니다. 설계 기록과 PRD 단계입니다.</p></li>
+        <li class="co-mile" data-status="vision"><span class="co-mile__when" data-i18n="road.w5">다음</span><h3 class="co-mile__t" data-i18n="road.t5">조문 단위 검색과 소형 모델 미세조정</h3><p class="co-mile__d" data-i18n="road.d5">조문 블록 임베딩 검색, 법령 단위로 나눈 데이터로 작은 모델 미세조정.</p></li>
+        <li class="co-mile" data-status="vision"><span class="co-mile__when" data-i18n="road.w6">그 다음</span><h3 class="co-mile__t" data-i18n="road.t6">인용하는 검색 제품과 적응형 튜터</h3><p class="co-mile__d" data-i18n="road.d6">답마다 출처 블록을 붙이는 검색, 그래프 위에서 다음 질문을 고르는 튜터. 방향이지 약속이 아닙니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dv-foot"></footer>
+
+<script type="module">
+  import { initCompany } from "/assets/js/company-kit.js";
+  import STRINGS from "/d/document-knowledge-ai/strings.js";
+  import { createDemo } from "/d/document-knowledge-ai/demo.js";
+
+  const page = initCompany({
+    slug: "document-knowledge-ai",
+    strings: STRINGS,
+    mountScene: () => import("/d/document-knowledge-ai/hero-scene.js")
+  });
+
+  /* hero: the scene reports which pipeline stage is on screen */
+  const phaseEl = document.querySelector(".dk-phase");
+  page.scene.then((h) => h?.api?.onPhase?.((i) => { if (phaseEl) phaseEl.dataset.dkPhase = String(i); }));
+
+  createDemo(document.querySelector("#experience"), { t: page.t, lang: page.lang });
+</script>
+</body>
+</html>

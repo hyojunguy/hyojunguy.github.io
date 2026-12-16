@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Optimization OS · 한효정</title>
+<meta name="description" content="스케줄러와 수리 최적화. 제약을 모델로 바꾸고, 여러 솔버를 같은 기준으로 비교하고, 결과를 독립 검증기로 다시 계산하는 최적화 회사. 도메인별 최적화기, 솔버 포트폴리오, 브라우저에서 직접 돌리는 근무표 솔버, 측정 원장, 로드맵.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0d1119">
+<link rel="canonical" href="https://hyojunguy.github.io/d/optimization-os/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/d/optimization-os/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/d/optimization-os/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/d/optimization-os/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Optimization OS · 한효정">
+<meta property="og:description" content="Solving the Problems AI Alone Cannot Solve. 스케줄러와 수리 최적화.">
+<meta property="og:url" content="https://hyojunguy.github.io/d/optimization-os/">
+<meta property="og:image" content="https://hyojunguy.github.io/d/optimization-os/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1119'/%3E%3Cg stroke='%23cde05a' stroke-width='1.6' fill='none' stroke-linecap='round'%3E%3Cpath d='M5 22c4-8 7 2 11-6s7-6 11-2' opacity='.55'/%3E%3Ccircle cx='21' cy='15' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/d/optimization-os/page.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body class="dv co" data-division="optimization-os" data-co-type="technical">
+<a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
+
+<header class="dv-head"></header>
+<nav class="co-nav" aria-label="회사 섹션"></nav>
+
+<main id="main">
+
+  <!-- 01 개요: 해 지형 3D 히어로 -->
+  <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
+    <div class="dv-hero oo-hero">
+      <div class="dv-stage oo-world" aria-hidden="true">
+        <div class="dv-fallback">
+          <svg class="oo-fb" viewBox="0 0 1200 800" preserveAspectRatio="xMaxYMid slice">
+            <g class="oo-fb__iso">
+              <path d="M790 420c0-80 70-150 160-150s150 60 150 140-60 150-150 150-160-60-160-140z"/>
+              <path d="M830 420c0-58 52-108 118-108s110 44 110 102-46 108-110 108-118-44-118-102z"/>
+              <path d="M870 420c0-36 34-68 78-68s70 28 70 64-30 66-70 66-78-28-78-62z"/>
+              <path d="M905 420c0-15 18-30 42-30s36 13 36 28-15 30-36 30-42-13-42-28z"/>
+              <path d="M720 600c0-60 48-104 110-104s100 44 100 100-40 100-100 100-110-38-110-96z"/>
+              <path d="M760 600c0-36 30-64 70-64s62 28 62 62-26 62-62 62-70-24-70-60z"/>
+              <path d="M800 600c0-14 12-26 30-26s26 12 26 26-10 26-26 26-30-10-30-26z"/>
+              <path d="M700 300c120-120 300-150 460-60M700 740c160 50 340 40 480-60"/>
+            </g>
+            <path class="oo-fb__path" d="M760 560c30 -40 60 -60 90 -50 40 10 50 -60 95 -90"/>
+            <circle class="oo-fb__opt" cx="945" cy="420" r="9"/>
+          </svg>
+        </div>
+        <canvas class="dv-canvas"></canvas>
+        <div class="oo-hud">
+          <p class="oo-hud__k">SOLUTION LANDSCAPE · ILLUSTRATIVE</p>
+          <ol class="oo-hud__phases">
+            <li data-ph="0">MODEL</li><li data-ph="1">SEARCH</li><li data-ph="2">VERIFY</li><li data-ph="3">RE-OPTIMIZE</li>
+          </ol>
+        </div>
+      </div>
+      <div class="dv-hero__copy">
+        <p class="dv-kicker">
+          <span class="dv-kicker__idx" data-dv="index"></span>
+          <span data-dv="group">AUTONOMOUS ENTERPRISE</span>
+          <span data-dv="groupKr">기업과 소상공인의 AI 전환</span>
+        </p>
+        <h1 class="dv-title" id="dv-title" data-dv="name">Optimization OS</h1>
+        <p class="dv-tag" lang="en" data-dv="tag">Solving the Problems AI Alone Cannot Solve.</p>
+        <p class="lede" data-i18n="hero.lede">근무표, 교대 조합, 배차, 리그 일정. AI는 수요를 예측하지만 규칙을 하나도 어기지 않는 답은 수리 최적화가 냅니다. 제약을 모델로 적고, 여러 솔버를 같은 기준으로 겨루게 하고, 나온 답을 독립 검증기로 다시 계산합니다.</p>
+        <ul class="oo-chips" aria-label="Solver portfolio">
+          <li>CP-SAT</li><li>SA + ILS</li><li>LNS</li><li>Greedy</li><li class="oo-chips__v" data-i18n="hero.chipVerify">독립 검증기</li>
+        </ul>
+        <div class="dv-hero__actions">
+          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">근무표 직접 풀어 보기</a>
+          <a class="dv-btn" href="#products" data-i18n="hero.cta2">제품 보기</a>
+        </div>
+        <p class="oo-hero__status"><span class="dv-badge" data-status="prototype"></span><span data-i18n="hero.status">합성 데이터와 공개 벤치마크로 만든 레퍼런스 구현입니다. 고객 사례가 아닙니다.</span></p>
+      </div>
+    </div>
+    <div class="co-glance">
+      <p class="co-glance__mission" data-i18n-html="ov.mission">예측이 아니라 <em>규칙을 하나도 어기지 않는 결정</em>을 만들고, 그 결정을 솔버와 무관한 검증기로 다시 계산해 보여 줍니다.</p>
+      <div data-co-statusmix></div>
+      <dl class="co-facts">
+        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">교대 근무표 · 배차 · 일정 · 배정</dd></div>
+        <div><dt data-i18n="ov.k2">고객</dt><dd data-i18n="ov.v2">교대 인력이 많은 운영 조직</dd></div>
+        <div><dt data-i18n="ov.k3">지금의 형태</dt><dd data-i18n="ov.v3">연구 랩 + 브라우저 데모, 제품 셸은 로드맵</dd></div>
+        <div><dt data-i18n="ov.k4">기반</dt><dd data-i18n="ov.v4">CP-SAT · 독립 검증기 · 재현 프로토콜</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 02 제품 라인업 -->
+  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">도메인별 최적화기</h2>
+        <p class="dv-sec__lede" data-i18n="prod.lede">같은 모델·검증 골격 위에 도메인별 제약 라이브러리를 얹습니다. 일곱 도메인은 합성 데이터나 공개 벤치마크에서 돌아가는 프로토타입이고, 네 도메인은 아직 계획입니다.</p>
+      </header>
+      <div data-co-lineup>
+        <ul class="co-lineup__list">
+          <li class="co-product" id="p-workforce" data-status="prototype" data-co-tier="flagship">
+            <p class="co-product__k">O1 · Flagship · Healthcare</p>
+            <h3 class="co-product__name">Workforce</h3>
+            <p class="co-product__what" data-i18n="prod.p1">간호 교대 근무표 최적화기. 일별 필요 인원, 연속 근무 한도, 휴식, 휴무 요청, 공정성을 한 모델에 담고, 풀 수 없는 조건이면 어떤 제약끼리 충돌하는지 설명합니다. 결근이 생기면 기존 근무표에서 출발해 덜 흔드는 쪽으로 다시 풉니다.</p>
+            <ul class="co-product__specs">
+              <li data-i18n="prod.p1s1">공개 NRP 8개 인스턴스 하드 위반 0</li>
+              <li data-i18n="prod.p1s2">불가능 설명 엔진</li>
+              <li data-i18n="prod.p1s3">재최적화: 기존 근무표에서 출발 + 변경 벌점</li>
+            </ul>
+          </li>
+          <li class="co-product" id="p-contact" data-status="prototype">
+            <span class="co-product__no">O2</span>
+            <div><p class="co-product__k">Contact center</p><h3 class="co-product__name">Shift Mix</h3></div>
+            <p class="co-product__what" data-i18n="prod.p2">교대 조합 설계와 결근 뒤 재최적화. 같은 인건비 상한에서 서비스 수준을 올립니다.</p>
+          </li>
+          <li class="co-product" id="p-logistics" data-status="prototype">
+            <span class="co-product__no">O3</span>
+            <div><p class="co-product__k">Logistics</p><h3 class="co-product__name">Dispatch</h3></div>
+            <p class="co-product__what" data-i18n="prod.p3">시간창이 있는 배송 배차(VRPTW). 중형에서는 정확해법이 앞서고, 대형에서는 아직 탐욕 기준선을 넘지 못합니다.</p>
+          </li>
+          <li class="co-product" id="p-sports" data-status="prototype">
+            <span class="co-product__no">O4</span>
+            <div><p class="co-product__k">Sports</p><h3 class="co-product__name">Fixtures</h3></div>
+            <p class="co-product__what" data-i18n="prod.p4">리그 경기 일정. 홈·원정 균형, 연속 원정, 휴식 간격.</p>
+          </li>
+          <li class="co-product" id="p-rooms" data-status="prototype">
+            <span class="co-product__no">O5</span>
+            <div><p class="co-product__k">Hospitality</p><h3 class="co-product__name">Rooms</h3></div>
+            <p class="co-product__what" data-i18n="prod.p5">선호를 읽는 객실 배정. 하드 제약을 지키면서 함께 쓰고 싶은 사람과 피하고 싶은 사람을 반영합니다.</p>
+          </li>
+          <li class="co-product" id="p-crew" data-status="prototype">
+            <span class="co-product__no">O6</span>
+            <div><p class="co-product__k">Airline</p><h3 class="co-product__name">Crew Pairing</h3></div>
+            <p class="co-product__what" data-i18n="prod.p6">비행 구간을 근무 규정 안의 연속 일정으로 묶습니다. 검증기가 시각표에서 처음부터 다시 계산합니다.</p>
+          </li>
+          <li class="co-product" id="p-timetable" data-status="prototype">
+            <span class="co-product__no">O7</span>
+            <div><p class="co-product__k">Education</p><h3 class="co-product__name">Timetable</h3></div>
+            <p class="co-product__what" data-i18n="prod.p7">교사·교실·학급의 충돌 없이 주간 시간표를 짭니다.</p>
+          </li>
+          <li class="co-product" id="p-factory" data-status="vision">
+            <span class="co-product__no">O8</span>
+            <div><p class="co-product__k">Manufacturing</p><h3 class="co-product__name">Factory</h3></div>
+            <p class="co-product__what" data-i18n="prod.p8">제조·현장 작업 스케줄링. 공개 벤치마크 비교 하니스는 있고, 제품으로서의 최적화기는 계획입니다.</p>
+          </li>
+          <li class="co-product" id="p-hospital" data-status="vision">
+            <span class="co-product__no">O9</span>
+            <div><p class="co-product__k">Hospital</p><h3 class="co-product__name">Hospital Ops</h3></div>
+            <p class="co-product__what" data-i18n="prod.p9">병상·수술실·인력을 함께 보는 병원 운영 최적화. 현재 공개된 병원 데모는 시뮬레이션이며 최적화기가 아닙니다.</p>
+          </li>
+          <li class="co-product" id="p-gpu" data-status="vision">
+            <span class="co-product__no">O10</span>
+            <div><p class="co-product__k">Compute</p><h3 class="co-product__name">GPU Resource</h3></div>
+            <p class="co-product__what" data-i18n="prod.p10">GPU 작업 배치와 대기열 최적화.</p>
+          </li>
+          <li class="co-product" id="p-revenue" data-status="vision">
+            <span class="co-product__no">O11</span>
+            <div><p class="co-product__k">Commerce</p><h3 class="co-product__name">Revenue</h3></div>
+            <p class="co-product__what" data-i18n="prod.p11">가격과 재고 배분으로 매출을 최적화.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 산업별 솔루션 -->
+  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">현장별로 다른 규칙, 같은 골격</h2>
+        <p class="dv-sec__lede" data-i18n="sol.lede">모두 합성 데이터나 공개 벤치마크로 만든 레퍼런스 구현입니다. 고객 사례가 아닙니다. 결과 칸의 숫자는 벤치마크 섹션의 측정 원장과 같은 값입니다.</p>
+      </header>
+      <div class="co-solutions" data-co-switcher>
+        <section class="co-sol" data-co-industry="healthcare" data-co-default>
+          <h3 class="co-sol__name" data-i18n="sol.a">의료</h3>
+          <p class="co-sol__problem" data-i18n="sol.ap">병동 근무표는 필요 인원, 연속 근무, 휴식, 휴무 요청이 한꺼번에 걸립니다. 조건이 조금만 빠듯해도 손으로 짠 표는 어딘가에서 규칙을 어깁니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">하드 위반 없는 근무표, 안 되면 왜 안 되는지</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">CP-SAT 모델 + 독립 검증기 + 불가능 설명</dd></div>
+            <div><dt data-i18n="sol.ko">측정된 결과</dt><dd data-i18n="sol.ao">공개 NRP 8개 인스턴스 하드 위반 0, 최선 해 대비 중앙값 갭 1.68%</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-workforce">Workforce</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="contact">
+          <h3 class="co-sol__name" data-i18n="sol.b">컨택센터</h3>
+          <p class="co-sol__problem" data-i18n="sol.bp">사람을 더 뽑지 않고 서비스 수준을 올려야 하고, 결근이 나면 전원의 일정을 다시 흔들지 않아야 합니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">같은 인건비 상한, 더 높은 SLA</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">교대 조합 설계 + 기존 근무표에서 출발하는 재최적화</dd></div>
+            <div><dt data-i18n="sol.ko">측정된 결과</dt><dd data-i18n="sol.bo">SLA 최소 +4.97%p, 결근 뒤 바뀐 칸 60% 넘게 감소</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-contact">Shift Mix</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="logistics">
+          <h3 class="co-sol__name" data-i18n="sol.c">물류</h3>
+          <p class="co-sol__problem" data-i18n="sol.cp">시간창이 있는 배송을 차량에 나누는 문제는 규모가 커질수록 정확해법이 시간 예산 안에 따라오지 못합니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">미배정 주문과 이동 거리를 함께 줄이기</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">중형은 CP-SAT, 대형은 기준선과 롤링 호라이즌 비교</dd></div>
+            <div><dt data-i18n="sol.ko">측정된 결과</dt><dd data-i18n="sol.co">주문 120건에서 앞서고, 400건에서는 탐욕 기준선에 졌습니다</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-logistics">Dispatch</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="hospitality">
+          <h3 class="co-sol__name" data-i18n="sol.d">숙박</h3>
+          <p class="co-sol__problem" data-i18n="sol.dp">모든 선호를 들어줄 수는 없습니다. 상충하는 선호와 정원이 만드는 한계 안에서 최대한 들어주는 배정이 필요합니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.dc">하드 제약을 지키면서 선호 만족률 올리기</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.dd">선호를 목적함수에 넣은 배정 모델</dd></div>
+            <div><dt data-i18n="sol.ko">측정된 결과</dt><dd data-i18n="sol.do">선호 만족률 2–12%에서 60–69%로 (소·중형 인스턴스)</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-rooms">Rooms</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="airline">
+          <h3 class="co-sol__name" data-i18n="sol.e">항공</h3>
+          <p class="co-sol__problem" data-i18n="sol.ep">승무원 페어링이 근무 규정을 지켰는지는 눈으로 훑어서 확인할 수 없습니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ec">규정 안의 연속 일정으로 모든 비행 구간 덮기</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ed">페어링 후보 열거 + 집합분할 + 분리된 검증기</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.eo">검증기가 다시 센 위반 0. 프로토타입 단계입니다</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-crew">Crew Pairing</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="education">
+          <h3 class="co-sol__name" data-i18n="sol.f">교육</h3>
+          <p class="co-sol__problem" data-i18n="sol.fp">학급이 늘수록 같은 계산 예산으로는 최적에 얼마나 가까운지 점점 불투명해집니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.fc">교사·교실·학급 충돌 없는 주간 시간표</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.fd">시간표 모델 + 독립 검증기</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.fo">충돌 0. 규모별 증명 한계를 화면에 드러냅니다</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-timetable">Timetable</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="sports">
+          <h3 class="co-sol__name" data-i18n="sol.g">스포츠</h3>
+          <p class="co-sol__problem" data-i18n="sol.gp">이동거리를 줄이는 것과 연속 원정·연속 홈을 줄이는 것은 서로 당깁니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.gc">홈·원정 균형과 휴식 간격을 지키는 대진표</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.gd">라운드로빈 생성 + 지역 탐색</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.go">두 목표 사이의 교환비를 숫자로 보여 주기</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-sports">Fixtures</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 자체 기술 -->
+  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">모델, 탐색, 검증, 재최적화</h2>
+        <p class="dv-sec__lede" data-i18n="tech.lede">네 단계는 히어로의 지형 위에서 일어나는 일과 같습니다. 옆의 코드는 이 페이지 체험관의 솔버(demo.js)에서 그대로 발췌했습니다.</p>
+      </header>
+
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T1 · Model</p>
+          <h3 class="co-tech__t" data-i18n="tech.t1">제약이 지형이 됩니다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t1p">일별 필요 인원, 연속 근무 한도, 저녁 근무 다음 날 주간 금지, 휴무 요청. 근무표의 규칙을 변수와 제약으로 적으면 가능한 모든 근무표가 하나의 지형이 됩니다. 낮을수록 좋은 답입니다.</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t1a">하드 제약을 어길 때마다 위반을 하나씩 센다</li>
+            <li data-i18n="tech.t1b">초과 인원, 공정성 편차, 바뀐 칸은 소프트 벌점으로</li>
+            <li data-i18n="tech.t1c">비용 = 하드 위반 × 100 + 소프트 벌점</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>왜 중요한가.</b> 규칙이 목적함수에 그대로 들어가 있어야 솔버가 어떤 답을 내든 같은 잣대로 잴 수 있습니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">demo.js · evaluate() excerpt</figcaption>
+<pre><code><span class="tk-k">if</span> (v) {
+  run++; tot++;
+  <span class="tk-k">if</span> (run &gt; cfg.maxRun) hard++;            <span class="tk-c">// consecutive days</span>
+  <span class="tk-k">if</span> (locks[i]) hard++;                     <span class="tk-c">// day-off request</span>
+  <span class="tk-k">if</span> (cfg.noED &amp;&amp; v === EVE &amp;&amp; g[i + 1] === DAY) hard++;
+} <span class="tk-k">else</span> run = <span class="tk-s">0</span>;
+<span class="tk-c">// ...per day: headcount shortfall is hard, surplus is soft</span>
+<span class="tk-k">const</span> soft = over + spreadT * <span class="tk-s">3</span> + spreadE * <span class="tk-s">2</span> + change * <span class="tk-s">0.6</span>;
+<span class="tk-k">return</span> { hard, soft, cost: hard * <span class="tk-s">100</span> + soft };</code></pre>
+        </figure>
+      </article>
+
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T2 · Search</p>
+          <h3 class="co-tech__t" data-i18n="tech.t2">솔버는 함정에 빠집니다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t2p">탐욕 휴리스틱은 가장 가까운 골짜기에서 멈춥니다. 어닐링과 LNS는 일부러 언덕을 넘어 더 깊은 골짜기를 찾고, CP-SAT은 작은 문제에서 더 낮은 곳이 없다는 사실까지 증명합니다. 그래서 하나를 고르지 않고 포트폴리오로 둡니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>정직한 비교.</b> 같은 인스턴스를 네 축(품질·시간·하드 위반·공정성)으로 기록하고, 시드 간 범위가 겹치면 승패 대신 INCONCLUSIVE 로 남깁니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">demo.js · anneal() acceptance</figcaption>
+<pre><code><span class="tk-k">const</span> T = t0 * Math.pow(t1 / t0, it / iters);   <span class="tk-c">// cooling</span>
+<span class="tk-c">// ...flip one cell, or swap two staff on one day</span>
+<span class="tk-k">const</span> c = evaluate(cur, cfg, locks, ref).cost;
+<span class="tk-k">if</span> (c &lt;= curC || rnd() &lt; Math.exp((curC - c) / T)) {
+  curC = c;                                     <span class="tk-c">// accept, sometimes uphill</span>
+  <span class="tk-k">if</span> (c &lt; bestC) { bestC = c; best.set(cur); }
+} <span class="tk-k">else</span> {
+  cur[a] = va; <span class="tk-k">if</span> (b &gt;= <span class="tk-s">0</span>) cur[b] = vb;          <span class="tk-c">// undo</span>
+}</code></pre>
+        </figure>
+      </article>
+
+      <div class="oo-portfolio">
+        <h3 class="oo-portfolio__t" data-i18n="meth.title">한 솔버가 모든 문제를 이기지 않습니다</h3>
+        <ul class="oo-axes" aria-label="Scoring axes">
+          <li><span class="oo-axes__k">Q</span><span data-i18n="meth.ax1">품질 · 최선 해 대비 갭</span></li>
+          <li><span class="oo-axes__k">T</span><span data-i18n="meth.ax2">시간 · 같은 예산</span></li>
+          <li><span class="oo-axes__k">V</span><span data-i18n="meth.ax3">하드 위반 · 0이 아니면 탈락</span></li>
+          <li><span class="oo-axes__k">F</span><span data-i18n="meth.ax4">공정성 · 근무 편차</span></li>
+        </ul>
+        <ol class="oo-methods">
+          <li class="oo-m">
+            <h4 class="oo-m__n">CP-SAT</h4>
+            <p class="oo-m__kind" data-i18n="meth.k1">정확해법 · 제약 프로그래밍</p>
+            <p class="oo-m__gain" data-i18n="meth.g1">작은·중간 문제에서 최적성을 증명합니다. 하드 제약을 어기는 답을 내지 않습니다.</p>
+            <p class="oo-m__cost" data-i18n="meth.c1">큰 인스턴스에서는 시간 예산 안에 기준선보다 나빠질 수 있습니다. 배차 400건에서 실제로 그랬습니다.</p>
+            <span class="dv-badge" data-status="prototype"></span>
+          </li>
+          <li class="oo-m">
+            <h4 class="oo-m__n">Greedy</h4>
+            <p class="oo-m__kind" data-i18n="meth.k2">휴리스틱 · 기준선</p>
+            <p class="oo-m__gain" data-i18n="meth.g2">즉시 답이 나오고, 다른 방법이 넘어야 할 바닥을 정합니다.</p>
+            <p class="oo-m__cost" data-i18n="meth.c2">가까운 골짜기에 갇히고 공정성을 챙기지 못합니다.</p>
+            <span class="dv-badge" data-status="prototype"></span>
+          </li>
+          <li class="oo-m">
+            <h4 class="oo-m__n">SA + ILS</h4>
+            <p class="oo-m__kind" data-i18n="meth.k3">메타휴리스틱 · 어닐링 + 반복 지역 탐색</p>
+            <p class="oo-m__gain" data-i18n="meth.g3">시간을 더 쓸수록 좋아지는 답을 언제든 꺼낼 수 있습니다. 체험관의 솔버가 같은 계열입니다.</p>
+            <p class="oo-m__cost" data-i18n="meth.c3">얼마나 좋은지 증명하지 못합니다.</p>
+            <span class="dv-badge" data-status="prototype"></span>
+          </li>
+          <li class="oo-m">
+            <h4 class="oo-m__n">LNS</h4>
+            <p class="oo-m__kind" data-i18n="meth.k4">대규모 이웃 탐색 · 부분 문제에 CP-SAT</p>
+            <p class="oo-m__gain" data-i18n="meth.g4">큰 문제를 창문 단위로 잘라 정확해법의 힘을 빌립니다.</p>
+            <p class="oo-m__cost" data-i18n="meth.c4">이웃을 넓힐지 지금 풀지가 성능을 좌우합니다. 이 계산 배분 문제를 별도 연구 트랙으로 다뤘고, 그 트랙은 닫았습니다.</p>
+            <span class="dv-badge" data-status="prototype"></span>
+          </li>
+          <li class="oo-m oo-m--plan">
+            <h4 class="oo-m__n">MILP</h4>
+            <p class="oo-m__kind" data-i18n="meth.k5">혼합정수계획</p>
+            <p class="oo-m__gain" data-i18n="meth.g5">선형 구조가 강한 배분·가격 문제의 비교 축으로 넣을 계획입니다.</p>
+            <p class="oo-m__cost" data-i18n="meth.c5">아직 같은 하니스로 잰 결과가 없습니다.</p>
+            <span class="dv-badge" data-status="roadmap"></span>
+          </li>
+        </ol>
+      </div>
+
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T3 · Verify &amp; explain</p>
+          <h3 class="co-tech__t" data-i18n="tech.t3">답은 다시 계산해서 믿습니다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t3p">솔버가 낸 근무표를 별도 검증기가 해 격자에서 처음부터 다시 셉니다. 하드 위반이 0이어야 통과합니다. 풀 수 없는 조건이면 어떤 제약끼리 충돌하는지 설명합니다. 지역 탐색은 불가능을 증명하지 못하므로, '해 없음'은 계산으로 증명될 때만 말합니다.</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t3a">날마다 쓸 수 있는 인력이 필요 인원보다 적은지 센다</li>
+            <li data-i18n="tech.t3b">연속 근무 한도로 가능한 최대 근무 횟수를 센다</li>
+            <li data-i18n="tech.t3c">필요한 근무가 그보다 많으면 불가능, 아니면 판단을 보류한다</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>검증.</b> 2023년 원래 모델은 18개 인스턴스 중 12개를 해 없음으로 반환했습니다. 재설계 모델은 같은 인스턴스를 위반 0으로 최적까지 풉니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">demo.js · countingProof() excerpt</figcaption>
+<pre><code><span class="tk-c">// sound lower bound: if this says infeasible, it is</span>
+<span class="tk-k">for</span> (<span class="tk-k">let</span> d = <span class="tk-s">0</span>; d &lt; DAYS; d++) {
+  <span class="tk-k">let</span> a = <span class="tk-s">0</span>;
+  <span class="tk-k">for</span> (<span class="tk-k">let</span> s = <span class="tk-s">0</span>; s &lt; STAFF; s++) <span class="tk-k">if</span> (!locks[s * DAYS + d]) a++;
+  <span class="tk-k">if</span> (a &lt; need) days.push([d + <span class="tk-s">1</span>, a, need]);
+}
+<span class="tk-c">// ...cap = most shifts possible under maxRun</span>
+<span class="tk-k">return</span> { days, total, cap,
+  infeasible: days.length &gt; <span class="tk-s">0</span> || total &gt; cap };</code></pre>
+        </figure>
+      </article>
+
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T4 · Re-optimize</p>
+          <h3 class="co-tech__t" data-i18n="tech.t4">현장이 바뀌면 지형도 움직입니다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t4p">결근이 생기면 최적점이 옮겨 갑니다. 기존 근무표에서 출발하고(warm start) 바뀌는 칸마다 벌점을 주어, 서비스 수준을 지키면서 사람들의 일정은 최대한 덜 흔듭니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t4w"><b>측정.</b> 컨택센터 결근 2건, 5건 뒤 재최적화에서 바뀐 칸이 194에서 76, 207에서 76으로 60% 넘게 줄었고 SLA 는 유지했습니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">demo.js · change penalty</figcaption>
+<pre><code><span class="tk-c">// ref = the roster people already have</span>
+<span class="tk-k">if</span> (ref &amp;&amp; ref[i] !== v) change++;
+<span class="tk-c">// ...every moved cell costs something</span>
+<span class="tk-k">const</span> soft = over + spreadT * <span class="tk-s">3</span> + spreadE * <span class="tk-s">2</span>
+           + change * <span class="tk-s">0.6</span>;
+<span class="tk-c">// solve() starts from the current roster, not from scratch</span></code></pre>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 아키텍처 -->
+  <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">모델, 솔버, 검증을 떼어 놓은 구조</h2>
+        <p class="dv-sec__lede" data-i18n="arch.lede">솔버를 믿지 않는 것이 설계의 출발점입니다. 어떤 솔버가 답을 내든 같은 검증기가 같은 기준으로 다시 계산하고, 같은 네 축으로 기록합니다.</p>
+      </header>
+      <div class="co-arch dv-sec__body">
+        <figure class="dv-arch">
+          <div class="dv-arch__canvas">
+            <svg viewBox="0 0 900 420" role="img" aria-labelledby="arch-svg-t">
+              <title id="arch-svg-t">Domain spec to model builder to a solver portfolio (CP-SAT, greedy, SA+ILS, LNS, MILP planned), an independent verifier and a four-axis report, with explain and re-optimize loops</title>
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
+
+              <rect x="8" y="8" width="884" height="40" rx="6" class="arch-box arch-box--muted"/>
+              <text x="24" y="33" class="arch-label">Optimization OS shell</text><text x="210" y="33" class="arch-sub">domain picker · constraint editor · solver compare · verified report (roadmap)</text>
+
+              <rect x="8" y="64" width="210" height="270" rx="10" class="arch-zone"/>
+              <text x="22" y="84" class="arch-zone-label">MODEL</text>
+              <rect x="24" y="100" width="178" height="70" rx="6" class="arch-box"/>
+              <text x="38" y="128" class="arch-label">Domain spec</text><text x="38" y="148" class="arch-sub">rules · demand · requests</text>
+              <rect x="24" y="200" width="178" height="70" rx="6" class="arch-box"/>
+              <text x="38" y="228" class="arch-label">Model builder</text><text x="38" y="248" class="arch-sub">vars · constraints · objective</text>
+              <path d="M113 170V198" class="arch-edge" marker-end="url(#arr)"/>
+
+              <rect x="240" y="64" width="250" height="270" rx="10" class="arch-zone"/>
+              <text x="254" y="84" class="arch-zone-label">SOLVER PORTFOLIO</text>
+              <rect x="256" y="98" width="218" height="38" rx="5" class="arch-box arch-box--accent"/>
+              <text x="270" y="122" class="arch-label">CP-SAT</text><text x="350" y="122" class="arch-sub">exact · proofs</text>
+              <rect x="256" y="144" width="218" height="38" rx="5" class="arch-box"/>
+              <text x="270" y="168" class="arch-label">Greedy</text><text x="350" y="168" class="arch-sub">baseline</text>
+              <rect x="256" y="190" width="218" height="38" rx="5" class="arch-box"/>
+              <text x="270" y="214" class="arch-label">SA + ILS</text><text x="350" y="214" class="arch-sub">anytime</text>
+              <rect x="256" y="236" width="218" height="38" rx="5" class="arch-box"/>
+              <text x="270" y="260" class="arch-label">LNS</text><text x="350" y="260" class="arch-sub">CP-SAT in windows</text>
+              <rect x="256" y="282" width="218" height="38" rx="5" class="arch-box arch-box--muted"/>
+              <text x="270" y="306" class="arch-label">MILP</text><text x="350" y="306" class="arch-sub">planned arm</text>
+              <path d="M202 235H254" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+
+              <rect x="512" y="64" width="380" height="270" rx="10" class="arch-zone"/>
+              <text x="526" y="84" class="arch-zone-label">TRUST</text>
+              <rect x="528" y="100" width="200" height="70" rx="6" class="arch-box arch-box--accent"/>
+              <text x="542" y="128" class="arch-label">Independent verifier</text><text x="542" y="148" class="arch-sub">recount from the grid</text>
+              <rect x="750" y="100" width="126" height="70" rx="6" class="arch-box"/>
+              <text x="764" y="128" class="arch-label">Report</text><text x="764" y="148" class="arch-sub">4 axes</text>
+              <rect x="528" y="200" width="160" height="70" rx="6" class="arch-box"/>
+              <text x="542" y="228" class="arch-label">Explain</text><text x="542" y="248" class="arch-sub">infeasibility</text>
+              <rect x="706" y="200" width="170" height="70" rx="6" class="arch-box"/>
+              <text x="720" y="228" class="arch-label">Re-optimize</text><text x="720" y="248" class="arch-sub">warm start · change cost</text>
+              <text x="542" y="304" class="arch-sub">quality gap · time · hard violations · fairness</text>
+              <text x="542" y="322" class="arch-sub">overlapping ranges → INCONCLUSIVE</text>
+              <path d="M474 135H526" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M728 135H748" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M608 170V198" class="arch-edge" marker-end="url(#arr)"/>
+
+              <path d="M790 270V362H113V272" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+              <text x="300" y="356" class="arch-sub">absence / new rule → re-model, keep the old roster as the start</text>
+
+              <rect x="8" y="378" width="884" height="34" rx="6" class="arch-zone"/>
+              <text x="22" y="400" class="arch-zone-label">REPRODUCIBILITY</text><text x="180" y="400" class="arch-sub">fixed seed · deterministic time budget · load-gated measurement · retract what does not reproduce</text>
+            </svg>
+          </div>
+          <figcaption data-i18n="arch.cap">점선 상자는 아직 계획 단계입니다: MILP 비교 축과 도메인을 하나로 묶는 제품 셸.</figcaption>
+        </figure>
+        <ul class="co-legend">
+          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">핵심 자체 기술</span><span class="co-legend__d" data-i18n="arch.l1d">검증기와 정확해법 축</span></li>
+          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">구현된 구성 요소</span><span class="co-legend__d" data-i18n="arch.l2d">모델, 기준선, 리포트, 재최적화</span></li>
+          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">계획</span><span class="co-legend__d" data-i18n="arch.l3d">MILP 축과 통합 셸</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 체험관: 브라우저 안에서 진짜로 도는 작은 솔버 -->
+  <section class="dv-sec oo-lab-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="lab.title">직접 흔들어 보는 근무표</h2>
+        <p class="dv-sec__lede" data-i18n="lab.lede">8명 × 14일 근무표입니다. 필요 인원을 바꾸고, 칸을 눌러 휴무를 요청하고, 결근을 일으켜 보세요. 브라우저 안의 솔버가 기존 근무표에서 출발해 바로 다시 풉니다.</p>
+      </header>
+
+      <div class="oo-lab" data-state="idle">
+        <form class="oo-ctrl" aria-labelledby="ctrl-title" onsubmit="return false">
+          <h3 class="oo-ctrl__t" id="ctrl-title" data-i18n="lab.ctrl">제약</h3>
+          <div class="oo-range">
+            <label for="c-d" data-i18n="lab.reqD">주간(D) 필요 인원 / 일</label>
+            <output for="c-d">3</output>
+            <input id="c-d" type="range" min="1" max="5" step="1" value="3">
+          </div>
+          <div class="oo-range">
+            <label for="c-e" data-i18n="lab.reqE">저녁(E) 필요 인원 / 일</label>
+            <output for="c-e">2</output>
+            <input id="c-e" type="range" min="0" max="4" step="1" value="2">
+          </div>
+          <div class="oo-range">
+            <label for="c-run" data-i18n="lab.run">최대 연속 근무일</label>
+            <output for="c-run">5</output>
+            <input id="c-run" type="range" min="2" max="7" step="1" value="5">
+          </div>
+          <button type="button" class="oo-toggle" id="c-ed" aria-pressed="true">
+            <span class="oo-toggle__box" aria-hidden="true"></span>
+            <span data-i18n="lab.noED">저녁 근무 다음 날 주간 금지</span>
+          </button>
+          <div class="oo-ctrl__acts">
+            <button type="button" class="dv-btn dv-btn--accent" id="b-solve" data-i18n="lab.solve">처음부터 풀기</button>
+            <button type="button" class="dv-btn" id="b-absence" data-i18n="lab.absence">결근 일으키기</button>
+            <button type="button" class="dv-btn" id="b-reset" data-i18n="lab.reset">초기화</button>
+          </div>
+        </form>
+
+        <div class="oo-board">
+          <div class="oo-grid-wrap">
+          <div class="oo-grid-scroll" role="region" aria-labelledby="grid-cap">
+            <table class="oo-grid" id="lab-grid">
+              <caption id="grid-cap"><span data-i18n="lab.cap">근무표 (행: 인력, 열: 일차, Σ: 총 근무일)</span> <span class="oo-kbd" data-i18n="lab.kbd">· 방향키로 칸 이동, Enter·Space 로 휴무 요청</span></caption>
+            </table>
+          </div>
+          <p class="oo-scroll-hint" aria-hidden="true" data-i18n="lab.scroll">밀어서 14일 모두 보기 →</p>
+          </div>
+          <ul class="oo-legend">
+            <li><span class="oo-sw" data-st="d" aria-hidden="true">D</span><span data-i18n="lab.lgD">주간</span></li>
+            <li><span class="oo-sw" data-st="e" aria-hidden="true">E</span><span data-i18n="lab.lgE">저녁</span></li>
+            <li><span class="oo-sw" data-st="req" aria-hidden="true">×</span><span data-i18n="lab.lgReq">휴무 요청</span></li>
+            <li><span class="oo-sw" data-st="abs" aria-hidden="true">×</span><span data-i18n="lab.lgAbs">결근</span></li>
+            <li><span class="oo-sw oo-sw--short" aria-hidden="true">2</span><span data-i18n="lab.lgShort">필요 인원 미달</span></li>
+          </ul>
+
+          <dl class="oo-read">
+            <div class="oo-read__i oo-read__i--big"><dt data-i18n="lab.hard">하드 위반</dt><dd id="r-hard">-</dd></div>
+            <div class="oo-read__i"><dt data-i18n="lab.soft">소프트 벌점</dt><dd id="r-soft">-</dd></div>
+            <div class="oo-read__i"><dt data-i18n="lab.fair">공정성 편차 (총 / 저녁)</dt><dd id="r-fair">-</dd></div>
+            <div class="oo-read__i"><dt data-i18n="lab.changed">직전 대비 바뀐 칸</dt><dd id="r-changed">-</dd></div>
+            <div class="oo-read__i"><dt data-i18n="lab.iter">반복</dt><dd id="r-iter">-</dd></div>
+            <div class="oo-read__i"><dt data-i18n="lab.ms">계산 시간 (이 기기)</dt><dd id="r-ms">-</dd></div>
+            <div class="oo-read__i"><dt data-i18n="lab.seed">시드</dt><dd id="r-seed">-</dd></div>
+          </dl>
+
+          <figure class="oo-trace">
+            <svg viewBox="0 0 300 76" preserveAspectRatio="none" aria-hidden="true">
+              <path class="oo-trace__grid" d="M0 6H300M0 38H300M0 70H300"/>
+              <polyline id="lab-trace-line" class="oo-trace__line" points=""/>
+            </svg>
+            <figcaption data-i18n="lab.trace">탐색이 진행되는 동안 최선 비용의 하강 (로그 축)</figcaption>
+          </figure>
+
+          <p class="oo-status" id="r-status" role="status" aria-live="polite" data-i18n="lab.idle">체험관이 화면에 들어오면 첫 근무표를 풉니다.</p>
+          <p class="oo-proof" id="r-proof"></p>
+        </div>
+      </div>
+
+      <p class="dv-note" data-illustrative data-i18n="lab.note">실제로 동작하는 솔버입니다. 이 페이지의 자바스크립트가 브라우저 안에서 시드를 고정한 시뮬레이티드 어닐링(지역 탐색)을 돌립니다. 다만 연구실의 CP-SAT 엔진이 아니고, 최적성을 증명하지 않으며, 데이터는 합성입니다. 결근 패턴도 화면의 시드에서 만들어 같은 시드면 같은 결근이 나옵니다. '불가능' 판정은 계산으로 증명될 때만 표시합니다. 맨 위 3D 지형은 설명을 위한 그림이며 실제 목적함수가 아닙니다.</p>
+    </div>
+  </section>
+
+  <!-- 07 제품 갤러리: 실제 데모 화면 -->
+  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">제품 갤러리</h2>
+        <p class="dv-sec__lede" data-i18n="gal.lede">도메인별 브라우저 데모의 실제 화면입니다. 모두 합성 데이터로 브라우저에서 계산하며, 화면마다 무엇을 증명하는지 한 줄을 붙였습니다.</p>
+      </header>
+      <ul class="co-gallery">
+        <li class="co-shot" data-co-size="lead">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/optimization-os/media/19-nurse-roster.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="간호사 근무표 편성 시뮬레이터 화면" data-i18n-attr="alt:gal.a1"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c1">간호 근무표 편성 · Workforce</span>
+              <span class="co-shot__proves" data-i18n="gal.p1">같은 편성 문제를 하드 제약만 거는 모델과 부족분을 드러내는 모델로 나란히 풀어, 근무표가 안 풀리는 이유를 숫자로 보여 준다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/optimization-os/media/20-contact-staffing.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="컨택센터 인력 배치와 교대 최적화 시뮬레이터 화면" data-i18n-attr="alt:gal.a2"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c2">컨택센터 교대 조합 · Shift Mix</span>
+              <span class="co-shot__proves" data-i18n="gal.p2">같은 인건비 상한에서 교대 구성만 바꿔도 서비스 수준이 오른다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/optimization-os/media/decision-os.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="조합 최적화 의사결정 데모 화면" data-i18n-attr="alt:gal.a3"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c3">조합 최적화 의사결정 데모</span>
+              <span class="co-shot__proves" data-i18n="gal.p3">다섯 배정 문제에서 하드·소프트 경계를 직접 움직이고 공정성 트레이드오프를 볼 수 있다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" data-co-size="wide">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/optimization-os/media/live-dispatch.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="실제 지도 위 라이브 배차 화면" data-i18n-attr="alt:gal.a4"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c4">지도 위 라이브 배차 · Dispatch</span>
+              <span class="co-shot__proves" data-i18n="gal.p4">브라우저 데모는 가벼운 휴리스틱이고 화면의 지표는 시뮬레이션 값이라는 사실까지 화면에 적는다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/optimization-os/media/22-room-assign.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="방배정 선호충족 최적화 시뮬레이터 화면" data-i18n-attr="alt:gal.a5"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c5">선호를 읽는 객실 배정 · Rooms</span>
+              <span class="co-shot__proves" data-i18n="gal.p5">선호를 모두 들어줄 수 없는 한계가 상충 관계와 정원에서 온다는 것을 계산으로 보여 준다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/optimization-os/media/25-crew-pairing.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="크루 페어링 최적화 데모 화면" data-i18n-attr="alt:gal.a6"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c6">승무원 페어링 · Crew Pairing</span>
+              <span class="co-shot__proves" data-i18n="gal.p6">데모와 분리된 검증기가 시각표에서 처음부터 다시 세어 위반 건수를 보인다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/optimization-os/media/26-timetable.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="시간표 자동 편성 시뮬레이터 화면" data-i18n-attr="alt:gal.a7"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c7">학교 시간표 · Timetable</span>
+              <span class="co-shot__proves" data-i18n="gal.p7">학급이 늘수록 같은 예산에서 증명이 흔들리는 지점을 숨기지 않는다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/optimization-os/media/21-league-fixture.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="리그 일정 최적화 시뮬레이터 화면" data-i18n-attr="alt:gal.a8"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c8">리그 일정 · Fixtures</span>
+              <span class="co-shot__proves" data-i18n="gal.p8">이동거리와 연속 원정 사이의 교환비를 가중치로 직접 움직여 본다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 08 벤치마크 -->
+  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">재측정에서 살아남은 숫자</h2>
+        <p class="dv-sec__lede" data-i18n="bm.lede">다시 재서 재현되지 않은 인스턴스별 점추정과 LNS 승패 비교는 철회했습니다. 진 결과도 함께 적습니다. 연구 저장소는 이 페이지에서 링크하지 않습니다.</p>
+      </header>
+      <dl class="oo-proofs">
+        <div class="oo-proofs__i"><dt>1.68%</dt><dd data-i18n="ev.n1">공개 NRP 8개 인스턴스, 알려진 최선 해 대비 중앙값 갭</dd></div>
+        <div class="oo-proofs__i"><dt>0</dt><dd data-i18n="ev.n2">같은 8개 인스턴스의 하드 제약 위반</dd></div>
+        <div class="oo-proofs__i"><dt>12 / 18</dt><dd data-i18n="ev.n3">2023년 원래 모델이 해 없음(INFEASIBLE)으로 반환한 인스턴스. 재설계 모델은 같은 인스턴스를 위반 0으로 최적까지 풉니다.</dd></div>
+        <div class="oo-proofs__i"><dt>60%+</dt><dd data-i18n="ev.n4">결근 뒤 재최적화에서 줄어든 변경 칸, SLA 유지</dd></div>
+      </dl>
+      <div class="co-bench">
+        <table class="co-bench__table">
+          <caption data-i18n="bm.cap">측정 원장</caption>
+          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
+          <tbody>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r1">간호 근무표 · 최선 해 대비 갭</th>
+              <td class="co-bench__v" data-i18n="bm.r1v">중앙값 1.68%</td>
+              <td class="co-bench__cond" data-i18n="bm.r1c">공개 NRP 8개 인스턴스. 최선 해 값은 2차 출처</td>
+              <td class="co-bench__src"><a href="#r-lab" data-i18n="bm.src1">CP-SAT 랩 실행 기록</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r2">간호 근무표 · 하드 위반</th>
+              <td class="co-bench__v">0</td>
+              <td class="co-bench__cond" data-i18n="bm.r2c">같은 8개 인스턴스, 독립 검증기로 재계산</td>
+              <td class="co-bench__src"><a href="#r-lab" data-i18n="bm.src1">CP-SAT 랩 실행 기록</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r3">간호 근무표 · 최적성 증명</th>
+              <td class="co-bench__v" data-i18n="bm.r3v">0.1초</td>
+              <td class="co-bench__cond" data-i18n="bm.r3c">NRP 인스턴스 1, 2</td>
+              <td class="co-bench__src"><a href="#r-lab" data-i18n="bm.src1">CP-SAT 랩 실행 기록</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r4">재설계 전후 · 해 없음 반환</th>
+              <td class="co-bench__v" data-i18n="bm.r4v">12 / 18 → 0, 위반 0으로 최적</td>
+              <td class="co-bench__cond" data-i18n="bm.r4c">2023년 원래 모델과 재설계 모델, 같은 18개 인스턴스</td>
+              <td class="co-bench__src"><a href="#r-explain" data-i18n="bm.src2">재설계 비교 기록</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r5">배차 120건 · 미배정 주문</th>
+              <td class="co-bench__v" data-i18n="bm.r5v">44.3 (탐욕 56.7)</td>
+              <td class="co-bench__cond" data-i18n="bm.r5c">VRPTW, 시드 3개 평균, CP-SAT 대 탐욕 기준선</td>
+              <td class="co-bench__src"><a href="#r-harness" data-i18n="bm.src3">방법 비교 하니스</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r6">배차 120건 · 이동 거리</th>
+              <td class="co-bench__v" data-i18n="bm.r6v">418.5 (탐욕 663.4)</td>
+              <td class="co-bench__cond" data-i18n="bm.r5c">VRPTW, 시드 3개 평균, CP-SAT 대 탐욕 기준선</td>
+              <td class="co-bench__src"><a href="#r-harness" data-i18n="bm.src3">방법 비교 하니스</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r7">배차 400건</th>
+              <td class="co-bench__v" data-i18n="bm.r7v">탐욕 기준선이 더 나음</td>
+              <td class="co-bench__cond" data-i18n="bm.r7c">정확해법이 시간 예산 안에서 짐. 롤링 호라이즌도 아직 못 이김</td>
+              <td class="co-bench__src"><a href="#r-dispatch" data-i18n="bm.src4">대형 배차 기록</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r8">컨택센터 · SLA</th>
+              <td class="co-bench__v" data-i18n="bm.r8v">최소 +4.97%p</td>
+              <td class="co-bench__cond" data-i18n="bm.r8c">교대 조합만 변경, 같은 인건비 상한</td>
+              <td class="co-bench__src"><a href="#r-lab" data-i18n="bm.src1">CP-SAT 랩 실행 기록</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r9">컨택센터 · 결근 뒤 바뀐 칸</th>
+              <td class="co-bench__v" data-i18n="bm.r9v">194 → 76, 207 → 76</td>
+              <td class="co-bench__cond" data-i18n="bm.r9c">결근 2건, 5건. 재최적화, SLA 유지</td>
+              <td class="co-bench__src"><a href="#r-lab" data-i18n="bm.src1">CP-SAT 랩 실행 기록</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r10">객실 배정 · 선호 만족률</th>
+              <td class="co-bench__v" data-i18n="bm.r10v">2–12% → 60–69%</td>
+              <td class="co-bench__cond" data-i18n="bm.r10c">소·중형 인스턴스만</td>
+              <td class="co-bench__src"><a href="#r-lab" data-i18n="bm.src1">CP-SAT 랩 실행 기록</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r11">스케줄링 비교 하니스 · 자체 점검</th>
+              <td class="co-bench__v">8 / 8</td>
+              <td class="co-bench__cond" data-i18n="bm.r11c">공개 NRP 인스턴스 위의 갭·실현 가능성·재현성·시간 예산·기준선</td>
+              <td class="co-bench__src"><a href="#r-factory" data-i18n="bm.src5">비교 하니스 점검 기록</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="simulated">
+              <th scope="row" data-i18n="bm.r12">체험관 근무표 · 하드 위반과 계산 시간</th>
+              <td class="co-bench__v" data-i18n="bm.r12v">화면에서 실시간 계산</td>
+              <td class="co-bench__cond" data-i18n="bm.r12c">8명 × 14일 합성 데이터, 이 기기에서 시드 고정 어닐링</td>
+              <td class="co-bench__src"><a href="#experience" data-i18n="bm.src6">체험관 솔버</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 연구 -->
+  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">연구와 실험 기록</h2>
+        <p class="dv-sec__lede" data-i18n="res.lede">제품을 받치는 랩과 하니스, 그리고 닫은 연구 트랙까지 그대로 적습니다. 논문으로 발표한 것은 아직 없습니다.</p>
+      </header>
+      <ol class="co-research dv-sec__body">
+        <li class="co-paper" id="r-lab" data-status="prototype">
+          <p class="co-paper__meta"><span>Lab</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t1">CP-SAT 할당·스케줄링 랩</h3>
+          <p class="co-paper__d" data-i18n="res.d1">일곱 도메인(간호 근무표, 컨택센터 인력, 리그 일정, 객실 배정, 승무원 페어링, 시간표, 라이브 배차)과 도메인별 독립 검증기.</p>
+          <p class="co-paper__links"><a href="#gallery" data-i18n="res.l1">데모 화면 보기</a></p>
+        </li>
+        <li class="co-paper" id="r-harness" data-status="prototype">
+          <p class="co-paper__meta"><span>Harness</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t2">방법 비교 하니스</h3>
+          <p class="co-paper__d" data-i18n="res.d2">CP-SAT, 탐욕, SA + ILS, LNS 를 품질·시간·위반·공정성으로 비교합니다. 시드 간 범위가 겹치면 INCONCLUSIVE 판정. 간호 근무표에서는 공정성 트레이드오프도 함께 기록합니다.</p>
+        </li>
+        <li class="co-paper" id="r-explain" data-status="prototype">
+          <p class="co-paper__meta"><span>Method</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t3">불가능 설명 엔진과 재현성 프로토콜</h3>
+          <p class="co-paper__d" data-i18n="res.d3">풀 수 없는 근무표 조건에서 충돌하는 제약을 설명합니다. 측정은 고정 시드, 결정론적 시간 예산, 부하가 낮을 때만 재는 게이트로 합니다.</p>
+          <p class="co-paper__links"><a href="#technology" data-i18n="res.l3">관련 기술 블록</a></p>
+        </li>
+        <li class="co-paper" id="r-factory" data-status="prototype">
+          <p class="co-paper__meta"><span>Harness</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t4">제조·현장 스케줄링 비교 하니스</h3>
+          <p class="co-paper__d" data-i18n="res.d4">공개 NRP 인스턴스 위에서 갭, 실현 가능성, 재현성, 시간 예산, 기준선을 함께 재는 하니스. 자체 점검 8/8 통과.</p>
+        </li>
+        <li class="co-paper" id="r-wslns" data-status="prototype">
+          <p class="co-paper__meta"><span>Research · Closed</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t5">WS-LNS: 이웃을 넓힐지, 지금 풀지 (종료)</h3>
+          <p class="co-paper__d" data-i18n="res.d5">LNS 안의 이 선택을 계산 배분 문제로 본 연구 트랙입니다. 합성 환경 v2와 정책을 만들고 E1 생성 비용 게이트를 통과했지만, 사전등록한 예측 가능성 게이트를 공정하게 검정할 수 없다는 사실이 드러나 확증 트랙을 닫았습니다. 그보다 앞선 예산 제약 이웃 탐색 설계도, 워커 8개로 돌린 기본 CP-SAT이 설계한 단계를 이미 제공한다는 것을 확인하고 닫았습니다. 둘 다 부정 결과로 남깁니다.</p>
+        </li>
+        <li class="co-paper" id="r-dispatch" data-status="dev">
+          <p class="co-paper__meta"><span>Open problem</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t6">대형 배차 인스턴스</h3>
+          <p class="co-paper__d" data-i18n="res.d6">주문 400건에서 정확해법이 탐욕에 졌고, 롤링 호라이즌은 아직 더 낫지 않습니다. 질문은 열려 있습니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 10 비즈니스 모델 -->
+  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">근무표 도구 옆에서, 검증과 재최적화부터</h2>
+        <p class="dv-sec__lede" data-i18n="biz.lede">아래 사업 구조는 설계 가설입니다. 아직 판매 실적은 없습니다.</p>
+      </header>
+      <div class="co-biz">
+        <ol class="co-biz__flow">
+          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.v1">교대 인력이 많은 운영 조직. 병동, 컨택센터, 물류 거점, 리그 운영, 학교.</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f2k">진입</span><span class="co-biz__v" data-i18n="biz.v2">이미 쓰는 근무표 도구를 바꾸지 않고, 그 결과를 검증하고 결근 뒤 재최적화해 주는 것부터.</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.v3">스케줄 대상 인원·자원 수 기준 구독, 큰 재최적화는 계산 사용량.</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.v4">도메인별 제약 라이브러리, 독립 검증기, 불가능 설명, 재현 가능한 비교 기록. 도메인이 늘수록 다음 도메인이 빨라집니다.</span></li>
+        </ol>
+        <dl class="co-biz__canvas">
+          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원 (계획)</dt><dd data-i18n="biz.c1">검증·재최적화 구독이 첫 수익원이 되도록 설계했습니다. 지금은 계획이며 매출은 없습니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k2">가격 단위</dt><dd data-i18n="biz.c2">스케줄 대상 인원·자원 수, 큰 재최적화는 계산량</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k3">채널</dt><dd data-i18n="biz.c3">기존 근무표 도구 옆에 붙는 검증 계층</dd></div>
+          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">리스크와 대응</dt><dd data-i18n="biz.c4">큰 인스턴스에서는 정확해법이 기준선에 질 수 있습니다(배차 400건). 그래서 한 솔버에 걸지 않고 포트폴리오로 두며, 이기지 못한 결과도 원장에 그대로 남깁니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k5">단위 경제성</dt><dd data-i18n="biz.c5">도메인별 제약 라이브러리와 검증기를 재사용할수록 다음 도메인의 비용이 내려가는 구조. 숫자는 아직 없습니다.</dd></div>
+        </dl>
+        <aside class="dv-bench" aria-labelledby="ref-title">
+          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.bench">Benchmark references</h3>
+          <ul class="dv-bench__list">
+            <li><span class="dv-bench__name" data-i18n="biz.n1">엔터프라이즈 WFM 스위트</span><span class="dv-bench__why" data-i18n="biz.b1">수요 예측과 스케줄 편집 UX 의 기준점</span></li>
+            <li><span class="dv-bench__name" data-i18n="biz.n2">대형 조직용 근태·스케줄 플랫폼</span><span class="dv-bench__why" data-i18n="biz.b2">대규모 조직 근태·스케줄 운영 범위의 기준점</span></li>
+            <li><span class="dv-bench__name" data-i18n="biz.n3">소규모 사업장용 모바일 교대 앱</span><span class="dv-bench__why" data-i18n="biz.b3">소규모 사업장의 모바일 교대 경험의 기준점</span></li>
+            <li><span class="dv-bench__name" data-i18n="biz.n4">계획 솔버 SDK</span><span class="dv-bench__why" data-i18n="biz.b4">계획 솔버를 제품으로 내놓는 개발자 경험의 기준점</span></li>
+            <li><span class="dv-bench__name" data-i18n="biz.n5">상용 수리계획(MIP) 솔버</span><span class="dv-bench__why" data-i18n="biz.b5">수리 최적화 솔버의 문서와 신뢰성 기준점</span></li>
+          </ul>
+          <p class="dv-bench__caveat"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 로드맵 -->
+  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">실험실에서 제품으로</h2>
+        <p class="dv-sec__lede" data-i18n="road.lede">지금 표식 위는 이미 한 일, 아래는 계획입니다. 계획에는 날짜를 붙이지 않습니다.</p>
+      </header>
+      <ol class="co-roadmap dv-sec__body">
+        <li class="co-mile" data-status="prototype"><time class="co-mile__when" datetime="2023">2023</time><h3 class="co-mile__t" data-i18n="road.t1">첫 근무표 모델</h3><p class="co-mile__d" data-i18n="road.d1">18개 인스턴스 중 12개를 해 없음으로 반환했습니다. 재설계의 출발점입니다.</p></li>
+        <li class="co-mile" data-status="prototype"><span class="co-mile__when">DONE</span><h3 class="co-mile__t" data-i18n="road.t2">7개 도메인 랩과 브라우저 데모</h3><p class="co-mile__d" data-i18n="road.d2">재설계 모델, 도메인별 독립 검증기, 방법 비교 하니스, 한계를 화면에 적은 브라우저 솔버.</p></li>
+        <li class="co-mile" data-status="prototype"><span class="co-mile__when">CLOSED</span><h3 class="co-mile__t" data-i18n="road.t6">LNS 계산 배분 연구 종료</h3><p class="co-mile__d" data-i18n="road.d6">WS-LNS 확증 트랙과 그 앞의 예산 제약 이웃 탐색 설계를 부정 결과로 닫았습니다.</p></li>
+        <li class="co-mile" data-status="dev" data-co-now><span class="co-mile__when">NOW</span><h3 class="co-mile__t" data-i18n="road.t3">대형 배차라는 열린 문제</h3><p class="co-mile__d" data-i18n="road.d3">주문 400건에서 정확해법 계열이 탐욕 기준선을 넘지 못한 문제. 다음 측정부터는 벽시계 대신 결정론적 시간 예산으로 잽니다.</p></li>
+        <li class="co-mile" data-status="vision"><span class="co-mile__when">NEXT</span><h3 class="co-mile__t" data-i18n="road.t4">MILP 축과 통합 셸</h3><p class="co-mile__d" data-i18n="road.d4">MILP 비교 축 추가, 도메인 선택·제약 편집·솔버 비교·검증 리포트를 묶는 셸.</p></li>
+        <li class="co-mile" data-status="vision"><span class="co-mile__when">LATER</span><h3 class="co-mile__t" data-i18n="road.t5">새 도메인의 최적화기</h3><p class="co-mile__d" data-i18n="road.d5">병원 운영, 공장 스케줄러 제품화, GPU 자원, 매출·가격 최적화기. 비전이며 약속이 아닙니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dv-foot"></footer>
+
+<script type="module" src="/d/optimization-os/content.js"></script>
+</body>
+</html>

@@ -1,0 +1,845 @@
+<!doctype html>
+<!--
+  2i Storage: 분산 스토리지 회사 페이지. company-kit 위에 얹는다 (API 는 d/_company-template/index.html 머리 주석).
+  방향: 산업 정밀 기계. 흑연 표면 + 상태 LED 앰버 + 강철 청색, 모노 대문자 제목(technical).
+  정직성: 수치는 전부 media/manifest.json 의 실제 실행에서 왔다. 체험관은 시뮬레이션이고 그렇게 적는다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2i Storage · 한효정</title>
+<meta name="description" content="2i Storage: AI 시대의 분산 데이터 인프라. 스케일아웃 오브젝트 스토리지 코어, 결함 주입으로 확인한 내구성, 용량 계산과 장애 재구성 체험관.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#14120f">
+<link rel="canonical" href="https://hyojunguy.github.io/d/2i-storage/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/d/2i-storage/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/d/2i-storage/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/d/2i-storage/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="2i Storage · One Storage. Infinite Scale.">
+<meta property="og:description" content="AI 시대의 분산 데이터 인프라. 스케일아웃 · 복원력 · AI 대응.">
+<meta property="og:url" content="https://hyojunguy.github.io/d/2i-storage/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2314120f'/%3E%3Cg fill='none' stroke='%23a9b6c6' stroke-width='1.4'%3E%3Crect x='6' y='7' width='20' height='5' rx='1'/%3E%3Crect x='6' y='14' width='20' height='5' rx='1'/%3E%3Crect x='6' y='21' width='20' height='5' rx='1'/%3E%3C/g%3E%3Cg fill='%23f0a640'%3E%3Ccircle cx='22.5' cy='9.5' r='1.2'/%3E%3Ccircle cx='22.5' cy='16.5' r='1.2'/%3E%3Ccircle cx='22.5' cy='23.5' r='1.2'/%3E%3C/g%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/d/2i-storage/page.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body class="dv co" data-division="2i-storage" data-co-type="technical">
+<a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
+
+<header class="dv-head"></header>
+<nav class="co-nav" aria-label="회사 섹션" data-i18n-attr="aria-label:nav.aria"></nav>
+
+<main id="main">
+
+  <!-- 01 개요 -->
+  <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
+    <div class="dv-hero st-hero">
+      <div class="dv-stage" aria-hidden="true">
+        <div class="dv-fallback">
+          <svg viewBox="0 0 400 300" class="st-rack-fb">
+            <g class="arch-box"><rect x="120" y="40" width="200" height="30" rx="2"/><rect x="120" y="76" width="200" height="30" rx="2"/><rect x="120" y="112" width="200" height="30" rx="2"/><rect x="120" y="148" width="200" height="30" rx="2"/><rect x="120" y="184" width="200" height="30" rx="2"/><rect x="120" y="220" width="200" height="30" rx="2"/></g>
+            <g class="arch-box--accent"><circle cx="300" cy="55" r="3"/><circle cx="300" cy="127" r="3"/><circle cx="300" cy="199" r="3"/></g>
+          </svg>
+        </div>
+        <canvas class="dv-canvas"></canvas>
+      </div>
+      <div class="dv-hero__copy">
+        <p class="dv-kicker">
+          <span class="dv-kicker__idx" data-dv="index"></span>
+          <span data-dv="group">INTELLIGENT INFRASTRUCTURE</span>
+          <span data-dv="groupKr">미래 산업의 핵심 인프라</span>
+        </p>
+        <h1 class="dv-title" id="dv-title" data-dv="name">2i Storage</h1>
+        <p class="dv-tag" lang="en" data-dv="tag">One Storage. Infinite Scale.</p>
+        <p class="lede" data-i18n="hero.lede">AI 시대의 분산 데이터 인프라. 서버를 더할수록 용량이 늘고, 디스크와 노드가 죽어도 데이터가 남는다는 약속을 결함을 직접 주입해 세어 본 결과로 증명합니다.</p>
+        <div class="dv-hero__actions">
+          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">스토리지 랩 열기</a>
+          <a class="dv-btn" href="#products" data-i18n="hero.cta2">제품 라인업</a>
+        </div>
+      </div>
+    </div>
+    <div class="co-glance">
+      <p class="co-glance__mission" data-i18n-html="ov.mission">하나의 스토리지 풀을 서버 단위로 키우고, 모든 내구성 주장을 <em>재현 가능한 측정</em>으로만 말하는 회사.</p>
+      <ol class="st-pillars">
+        <li class="st-pillar">
+          <span class="st-pillar__no">P/01</span>
+          <h2 class="st-pillar__t">Scale-out</h2>
+          <p class="st-pillar__d" data-i18n="ov.p1">노드를 더하면 풀이 커집니다. 배치는 랑데부 해싱이라 노드 하나를 더할 때 옮기는 데이터가 적습니다.</p>
+        </li>
+        <li class="st-pillar">
+          <span class="st-pillar__no">P/02</span>
+          <h2 class="st-pillar__t">Resilience</h2>
+          <p class="st-pillar__d" data-i18n="ov.p2">정족수 복제와 Reed-Solomon 소거 부호, 체크섬과 스크럽. 비트가 썩고 전원이 끊기고 노드가 죽는 상황을 하네스로 재현합니다.</p>
+        </li>
+        <li class="st-pillar">
+          <span class="st-pillar__no">P/03</span>
+          <h2 class="st-pillar__t">AI-ready</h2>
+          <p class="st-pillar__d" data-i18n="ov.p3">학습 파이프라인이 이미 쓰는 S3 API 로 접근합니다. 데이터셋 규모 기능(데이터 레이크·버전 스냅샷)은 아직 비전입니다.</p>
+        </li>
+      </ol>
+      <div data-co-statusmix></div>
+      <dl class="co-facts">
+        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">온프렘 분산 오브젝트 스토리지</dd></div>
+        <div><dt data-i18n="ov.k2">대상 고객</dt><dd data-i18n="ov.v2">자체 서버로 AI·기업 데이터를 운영하는 팀</dd></div>
+        <div><dt data-i18n="ov.k3">배포 형태</dt><dd data-i18n="ov.v3">범용 서버 위 소프트웨어 · 어플라이언스는 비전</dd></div>
+        <div><dt data-i18n="ov.k4">기반</dt><dd data-i18n="ov.v4">20년 이상의 엔지니어링 · 검증 우선 설계</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 02 제품 -->
+  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">제품 라인업</h2>
+        <p class="dv-sec__lede" data-i18n="prod.lede">열 개 제품 가운데 실제로 돌아가는 것은 코어와 그 위의 계층들입니다. 나머지는 상태를 숨기지 않고 비전으로 둡니다.</p>
+      </header>
+      <div data-co-lineup>
+        <ul class="co-lineup__list">
+          <li class="co-product" id="p-core" data-status="prototype" data-co-tier="flagship">
+            <p class="co-product__k">Flagship engine</p>
+            <h3 class="co-product__name">2i Storage Core</h3>
+            <p class="co-product__what" data-i18n="prod.p1">온프렘 오브젝트 스토리지 엔진. 내용 주소 청크 저장소 위에 정족수 복제, Reed-Solomon 소거 부호, 실패 도메인 배치, 스크럽, 리밸런싱을 올렸습니다. 노트북 한 대에서 전부 시험할 수 있는 크기로 만들었고, 각 성질은 결함 주입 하네스가 실제로 부수고 셉니다.</p>
+            <ul class="co-product__specs">
+              <li data-i18n="prod.p1s1">쓰기 성공 = fsync 와 rename 이 끝난 내구성 ack</li>
+              <li data-i18n="prod.p1s2">복제본이 W 보다 적으면 쓰기를 거절</li>
+              <li data-i18n="prod.p1s3">로컬 테스트 10개 패키지, 불안정 1건까지 공개</li>
+            </ul>
+          </li>
+          <li class="co-product" id="p-object" data-status="prototype">
+            <span class="co-product__no">P2</span>
+            <div><p class="co-product__k">S3 gateway</p><h3 class="co-product__name">2i Object Storage</h3></div>
+            <p class="co-product__what" data-i18n="prod.p2">코어를 S3 API 로 엽니다. SigV4(시각 창 포함), 버킷·객체, 범위 조회, 조건부 쓰기, 멀티파트, 버전관리, 오브젝트 락, 만료 수명주기. ACL·정책·CORS 는 성공을 흉내 내지 않고 NotImplemented 로 거절합니다.</p>
+          </li>
+          <li class="co-product" id="p-protect" data-status="prototype">
+            <span class="co-product__no">P3</span>
+            <div><p class="co-product__k">Integrity engine</p><h3 class="co-product__name">2i Data Protection</h3></div>
+            <p class="co-product__what" data-i18n="prod.p3">체크섬 검증, 배경 스크럽과 복구, 읽기 경로의 내용 주소 검증. 머클 트리 anti-entropy 는 라이브러리와 테스트까지 있고 서버 루프에는 아직 연결하지 않았습니다.</p>
+          </li>
+          <li class="co-product" id="p-proof" data-status="prototype">
+            <span class="co-product__no">P4</span>
+            <div><p class="co-product__k">Verification kit</p><h3 class="co-product__name">2i Storage ProofKit</h3></div>
+            <p class="co-product__what" data-i18n="prod.p4">스토리지가 내세우는 주장을 S3 엔드포인트에 겨눠 확인하는 검증 키트. 로컬에서 86개 통과, 실제 S3 백엔드가 필요한 9개는 건너뛰었습니다.</p>
+          </li>
+          <li class="co-product" id="p-manager" data-status="dev">
+            <span class="co-product__no">P5</span>
+            <div><p class="co-product__k">Management UI</p><h3 class="co-product__name">2i Storage Manager</h3></div>
+            <p class="co-product__what" data-i18n="prod.p5">클러스터 개요, 노드, 버킷 브라우저, 설치 마법사를 갖춘 관리 화면(ko/en). 지금은 목 API 의 시험 데이터로만 돌고 실제 코어와의 연결을 만드는 중입니다.</p>
+          </li>
+          <li class="co-product" id="p-cluster" data-status="dev">
+            <span class="co-product__no">P6</span>
+            <div><p class="co-product__k">Scale-out cluster</p><h3 class="co-product__name">2i Cluster</h3></div>
+            <p class="co-product__what" data-i18n="prod.p6">여러 호스트의 노드를 HTTP 로 묶는 배선은 있고 테스트도 합니다. 멤버십 관리, 합의 기반 메타데이터, 운영 도구가 아직 없어 개발 중으로 둡니다.</p>
+          </li>
+          <li class="co-product" id="p-nas" data-status="vision">
+            <span class="co-product__no">P7</span>
+            <div><p class="co-product__k">File appliance</p><h3 class="co-product__name">2i NAS</h3></div>
+            <p class="co-product__what" data-i18n="prod.p7">NFS·SMB 로 여는 파일 스토리지 어플라이언스. 파일 프로토콜은 별도 구현이 필요하고 아직 없습니다.</p>
+          </li>
+          <li class="co-product" id="p-backup" data-status="vision">
+            <span class="co-product__no">P8</span>
+            <div><p class="co-product__k">Backup target</p><h3 class="co-product__name">2i Backup</h3></div>
+            <p class="co-product__what" data-i18n="prod.p8">버전관리와 오브젝트 락 위에 세울 백업 대상. 스냅샷 일정과 원격 복제가 먼저 필요합니다.</p>
+          </li>
+          <li class="co-product" id="p-lake" data-status="vision">
+            <span class="co-product__no">P9</span>
+            <div><p class="co-product__k">AI data</p><h3 class="co-product__name">2i AI Data Lake</h3></div>
+            <p class="co-product__what" data-i18n="prod.p9">학습 데이터셋과 체크포인트를 위한 계층. 데이터셋 버전, 대용량 스트리밍 읽기를 풀려는 목표만 있습니다.</p>
+          </li>
+          <li class="co-product" id="p-edge" data-status="vision">
+            <span class="co-product__no">P10</span>
+            <div><p class="co-product__k">Edge</p><h3 class="co-product__name">2i Edge Storage</h3></div>
+            <p class="co-product__what" data-i18n="prod.p10">현장 소형 노드에서 쓰고 중앙 클러스터로 올리는 구성. 다중 사이트와 네트워크 분단을 다루지 않는 지금 코어로는 아직 갈 수 없습니다.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 솔루션 -->
+  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">워크로드별 솔루션</h2>
+        <p class="dv-sec__lede" data-i18n="sol.lede">아래 결과는 제품 목표입니다. 고객 현장에서 측정한 값이 아닙니다.</p>
+      </header>
+      <div class="co-solutions" data-co-switcher>
+        <section class="co-sol" data-co-industry="ai" data-co-default>
+          <h3 class="co-sol__name" data-i18n="sol.a">AI · ML</h3>
+          <p class="co-sol__problem" data-i18n="sol.ap">체크포인트 하나를 잃으면 며칠치 학습이 사라집니다. 그런데 "복제본이 3개"라는 말은 어느 순간 몇 개가 실제로 살아 있는지 말해 주지 않습니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">ack 를 받은 체크포인트가 정말 내구성이 있는가</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">S3 게이트웨이 + 정족수 W ≥ 2 + 스크럽</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">ack 이후 노드가 죽어도 체크포인트가 남는 쓰기 경로</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-core">Core</a></li><li><a href="#p-object">Object Storage</a></li><li><a href="#p-lake">AI Data Lake</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="enterprise">
+          <h3 class="co-sol__name" data-i18n="sol.b">엔터프라이즈 보관</h3>
+          <p class="co-sol__problem" data-i18n="sol.bp">감사 기록과 계약 문서는 지워지면 안 되고, 몇 년 동안 조용히 썩어도 안 됩니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">삭제 방지와 장기 무결성을 함께</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">버전관리 · 오브젝트 락 · 소거 부호 · 정기 스크럽</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">정상 S3 클라이언트로는 보존 중인 버전을 지울 수 없음. 하드웨어 수준 WORM 은 아님을 명시</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-object">Object Storage</a></li><li><a href="#p-protect">Data Protection</a></li><li><a href="#p-backup">Backup</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="media">
+          <h3 class="co-sol__name" data-i18n="sol.c">미디어 · 엣지</h3>
+          <p class="co-sol__problem" data-i18n="sol.cp">현장 장비가 큰 파일을 쏟아 내고, 편집실은 파일 공유로 받고 싶어 합니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">파일 프로토콜과 원거리 사이트</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">NAS 접근 계층 · 엣지 노드 (둘 다 비전)</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">현장에서 쓰고 중앙에서 보호하는 하나의 풀</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-nas">NAS</a></li><li><a href="#p-edge">Edge Storage</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 기술 -->
+  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">자체 기술</h2>
+        <p class="dv-sec__lede" data-i18n="tech.lede">다섯 가지 성질을 각각 측정할 수 있는 형태로 구현했습니다. 아래 코드는 원리를 보이는 일반적인 의사코드입니다.</p>
+      </header>
+
+      <article class="co-tech" id="t-quorum">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T1 · Quorum replication</p>
+          <h3 class="co-tech__t" data-i18n="tech.t1">정족수 복제: ack 는 약속이다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t1p">객체를 N 개 노드에 쓰고, 그중 W 개가 디스크에 내구성 있게 기록했을 때만 성공을 돌려줍니다. 살아 있는 노드가 W 보다 적으면 조용히 낮은 중복도로 받지 않고 거절합니다.</p>
+          <p class="st-eq" aria-label="accept if live nodes ≥ W; acknowledged copies ≥ W">accept ⇔ live ≥ W &nbsp;·&nbsp; acked ≥ W</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t1a">임시 파일에 쓰고 fsync, rename, 디렉터리 fsync 까지 끝나야 노드가 ack 한다</li>
+            <li data-i18n="tech.t1b">느린 노드의 ack 는 마감 전에 오지 않으면 세지 않는다</li>
+            <li data-i18n="tech.t1c">W = 1 은 허용하지만, ack 한 노드가 죽으면 잃는다는 것을 실험으로 보인다</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>검증.</b> W=1 은 ack 직후 그 노드를 죽이면 20/20 을 잃고 W=2·3 은 0 을 잃었습니다. <a href="#bm-e1">벤치마크 E1</a></p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">quorum write · pseudocode</figcaption>
+<pre><code><span class="tk-k">func</span> Put(key, blob) <span class="tk-k">error</span> {
+  live := cluster.Healthy(placement(key, N))
+  <span class="tk-k">if</span> len(live) &lt; W { <span class="tk-k">return</span> ErrBelowQuorum }
+  acks := fanOut(live, durableWrite(blob), deadline)
+  <span class="tk-k">if</span> acks &lt; W { <span class="tk-k">return</span> ErrBelowQuorum }
+  <span class="tk-k">return</span> <span class="tk-k">nil</span> <span class="tk-c">// acked = on W disks</span>
+}</code></pre>
+        </figure>
+      </article>
+
+      <article class="co-tech" id="t-ec">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T2 · Reed-Solomon RS(k, m)</p>
+          <h3 class="co-tech__t" data-i18n="tech.t2">소거 부호: 같은 보호를 절반의 공간으로</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t2p">객체를 k 개 데이터 조각으로 나누고 GF(2⁸) 위에서 m 개 패리티 조각을 계산합니다. k+m 개 중 아무 k 개만 있으면 원본을 되살립니다. 대가는 재구성 때 조각 k 개를 읽어야 한다는 것입니다.</p>
+          <p class="st-eq">efficiency = k / (k + m) &nbsp;·&nbsp; tolerates m losses</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t2a">RS(4,2): 사용 가능 비율 0.667, 조각 2개 손실까지 견딘다</li>
+            <li data-i18n="tech.t2b">3중 복제: 사용 가능 비율 0.333, 역시 2개 손실까지 견딘다</li>
+            <li data-i18n="tech.t2c">조각 하나를 다시 만들 때 쓰는 양은 작지만, 읽는 양은 k 배다</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>정직하게.</b> 4 MiB 객체의 단위 하나를 재구성할 때 쓰기는 1 MiB 대 4 MiB 였습니다. 재구성 시간은 실행마다 겹쳐 속도 순위는 매기지 않았습니다. <a href="#bm-e4">벤치마크 E4</a></p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">erasure set · pseudocode</figcaption>
+<pre><code>shards := split(blob, k)            <span class="tk-c">// k data shards</span>
+parity := rs.Encode(shards, m)      <span class="tk-c">// m parity, GF(2^8)</span>
+writeQuorum(append(shards, parity...))
+
+<span class="tk-c">// any k of k+m rebuild the object</span>
+<span class="tk-k">if</span> alive(set) &gt;= k { blob = rs.Reconstruct(set) }
+usable := <span class="tk-n">float64</span>(k) / <span class="tk-n">float64</span>(k+m)</code></pre>
+        </figure>
+      </article>
+
+      <article class="co-tech" id="t-integrity">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T3 · Checksums, scrubbing, Merkle anti-entropy</p>
+          <h3 class="co-tech__t" data-i18n="tech.t3">무결성: 스크럽과 anti-entropy 는 분업이다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t3p">청크마다 crc32c 체크섬을 같은 파일 머리에 두고 읽을 때 검증합니다. 배경 스크러버는 청크를 다시 읽어 손상된 복제본을 정상 복제본에서 고치고, 고칠 수 없는 건수도 셉니다. 머클 트리는 노드가 가진 것과 배치 함수가 가져야 한다고 말하는 것을 비교해 누락과 잉여를 찾습니다.</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t3a">청크 ID 는 내용 해시다. 그래서 바이트가 썩어도 ID 는 그대로이고, 머클 비교로는 비트로트가 보이지 않는다</li>
+            <li data-i18n="tech.t3b">비트로트는 스크럽이, 누락과 잉여는 anti-entropy 가 맡는다. 수렴 상태에서는 노드당 해시 하나만 비교한다</li>
+            <li data-i18n="tech.t3c">저장 전에 데이터를 망가뜨리는 노드는 망가진 바이트에 체크섬을 붙인다. 읽기 경로의 내용 주소 검증이 이것을 잡는다</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>검증.</b> 체크섬이 있으면 비트 뒤집기 20/20 탐지, 없으면 0/20. 스크럽을 끄면 6회 동안 객체 8/60 을 잃었습니다. <a href="#bm-e2">벤치마크 E2</a></p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">scrub pass · pseudocode</figcaption>
+<pre><code><span class="tk-k">for</span> _, c := <span class="tk-k">range</span> node.Chunks() {
+  <span class="tk-k">if</span> crc32c(c.Body) == c.Sum &amp;&amp; hash(c.Body) == c.ID {
+    report.Checked++; <span class="tk-k">continue</span>
+  }
+  report.Corrupt++
+  <span class="tk-k">if</span> good := healthyReplica(c.ID); good != <span class="tk-k">nil</span> {
+    rewrite(c, good); report.Repaired++
+  } <span class="tk-k">else</span> { report.Unrepairable++ } <span class="tk-c">// never hide this</span>
+}</code></pre>
+        </figure>
+      </article>
+
+      <article class="co-tech" id="t-place">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T4 · Failure-domain placement (HRW)</p>
+          <h3 class="co-tech__t" data-i18n="tech.t4">배치: 같은 사고로 함께 죽지 않게</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t4p">랑데부 해싱(HRW)으로 키마다 모든 노드에 점수를 매기고 높은 순서로 고르되, 같은 실패 도메인(랙·전원)은 한 번만 씁니다. 도메인이 모자라면 축소된 결과와 함께 명시적으로 오류를 냅니다. CRUSH 가 아니며 그 차이를 숨기지 않습니다.</p>
+          <p class="st-eq">score(key, node) = fmix64(hash(key ‖ node)) &nbsp;·&nbsp; E[moved] ≈ U / (n + 1)</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t4a">같은 키와 같은 클러스터 맵이면 언제나 같은 노드 순서가 나온다</li>
+            <li data-i18n="tech.t4b">노드 하나를 더하면 그 노드가 상위에 오른 키만 움직인다</li>
+            <li data-i18n="tech.t4c">해시 마무리 함수가 빠졌을 때 한 노드가 1순위를 독차지했다. 분포를 실제로 세고 나서야 보였고, 지금은 균등성 회귀 테스트가 막는다</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t4w"><b>검증.</b> 도메인 중복 0%(단순 상위 N 은 50.2%), 노드 추가 시 이동 7.0%·9.8%. <a href="#bm-e5">벤치마크 E5</a></p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">placement · pseudocode</figcaption>
+<pre><code><span class="tk-k">func</span> Place(key, nodes, n) []Node {
+  sort.By(nodes, <span class="tk-k">func</span>(x) { <span class="tk-k">return</span> -score(key, x) })
+  out, used := []Node{}, set{}
+  <span class="tk-k">for</span> _, x := <span class="tk-k">range</span> nodes {
+    <span class="tk-k">if</span> used[x.Domain] { <span class="tk-k">continue</span> }
+    out, used[x.Domain] = append(out, x), <span class="tk-k">true</span>
+    <span class="tk-k">if</span> len(out) == n { <span class="tk-k">return</span> out }
+  }
+  <span class="tk-k">return</span> out <span class="tk-c">// + ErrNotEnoughDomains</span>
+}</code></pre>
+        </figure>
+      </article>
+
+      <article class="co-tech" id="t-rebalance">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T5 · Rebalancing with QoS</p>
+          <h3 class="co-tech__t" data-i18n="tech.t5">리밸런싱: 옮기되 손님을 기다리게 하지 않는다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t5p">클러스터 맵이 바뀌면 이전 배치와 새 배치의 차이로 이동 계획을 만듭니다. 계획은 결정론적 순수 계산이고, 실행에는 동시성 상한, 토큰 버킷 대역폭 상한, 클래스 기반 우선순위가 붙습니다.</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t5a">plan = diff(place(old map), place(new map))</li>
+            <li data-i18n="tech.t5b">복사 → 검증 → 새 위치 확정 → 옛 위치 삭제 순서로 옮긴다</li>
+            <li data-i18n="tech.t5c">상한이 도움이 되는지는 코드가 주장하지 않고 실험이 잰다</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t5w"><b>검증.</b> 209건 이동 중 클라이언트 오류 0. 리밸런스 중 p99 는 상한 없음 631 ms, 대역폭 상한 140 ms. <a href="#bm-e6">벤치마크 E6</a></p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">rebalance · pseudocode</figcaption>
+<pre><code>plan := diff(place(oldMap), place(newMap))
+bucket := tokenBucket(bytesPerSec)
+<span class="tk-k">for</span> _, mv := <span class="tk-k">range</span> plan {
+  bucket.Wait(mv.Size)          <span class="tk-c">// clients keep their share</span>
+  copyVerify(mv.From, mv.To)
+  commit(mv); drop(mv.From)
+}</code></pre>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 아키텍처 -->
+  <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">아키텍처</h2>
+        <p class="dv-sec__lede" data-i18n="arch.lede">실선은 구현된 부분, 점선은 별도 구현이 필요한 부분입니다.</p>
+      </header>
+      <div class="co-arch dv-sec__body">
+        <figure class="dv-arch">
+          <div class="dv-arch__canvas">
+            <svg viewBox="0 0 760 470" role="img" aria-labelledby="arch-svg-t">
+              <title id="arch-svg-t">Workloads reach the storage through an S3 gateway (implemented) and NFS/SMB or CSI access layers (not yet implemented); the distributed storage core handles replication, erasure coding, placement and rebalancing on top of a data integrity engine.</title>
+              <defs><marker id="st-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
+
+              <text x="20" y="28" class="arch-zone-label">01 · WORKLOADS</text>
+              <rect x="20" y="40" width="226" height="54" rx="4" class="arch-box"/><text x="36" y="64" class="arch-label">AI / ML</text><text x="36" y="82" class="arch-sub">datasets · checkpoints</text>
+              <rect x="267" y="40" width="226" height="54" rx="4" class="arch-box"/><text x="283" y="64" class="arch-label">Enterprise</text><text x="283" y="82" class="arch-sub">archive · WORM · versions</text>
+              <rect x="514" y="40" width="226" height="54" rx="4" class="arch-box"/><text x="530" y="64" class="arch-label">Media / Edge</text><text x="530" y="82" class="arch-sub">large files · remote sites</text>
+
+              <text x="20" y="128" class="arch-zone-label">02 · ACCESS</text>
+              <rect x="20" y="140" width="226" height="58" rx="4" class="arch-box arch-box--accent"/><text x="36" y="165" class="arch-label">S3 Gateway</text><text x="36" y="184" class="arch-sub">SigV4 · multipart · object lock</text>
+              <rect x="267" y="140" width="226" height="58" rx="4" class="arch-box arch-box--muted"/><text x="283" y="165" class="arch-label">NFS / SMB</text><text x="283" y="184" class="arch-sub">needs separate implementation</text>
+              <rect x="514" y="140" width="226" height="58" rx="4" class="arch-box arch-box--muted"/><text x="530" y="165" class="arch-label">CSI / Block</text><text x="530" y="184" class="arch-sub">needs separate implementation</text>
+
+              <path d="M133 94V138" class="arch-edge arch-edge--accent" marker-end="url(#st-arr)"/>
+              <path d="M380 94V138" class="arch-edge arch-edge--flow" marker-end="url(#st-arr)"/>
+              <path d="M627 94V138" class="arch-edge arch-edge--flow" marker-end="url(#st-arr)"/>
+              <path d="M300 94L160 138" class="arch-edge" marker-end="url(#st-arr)"/>
+
+              <text x="20" y="232" class="arch-zone-label">03 · DISTRIBUTED STORAGE CORE</text>
+              <rect x="20" y="244" width="720" height="96" rx="6" class="arch-zone"/>
+              <rect x="36" y="262" width="160" height="62" rx="4" class="arch-box arch-box--accent"/><text x="50" y="288" class="arch-label">Replication</text><text x="50" y="306" class="arch-sub">quorum N / W</text>
+              <rect x="210" y="262" width="160" height="62" rx="4" class="arch-box arch-box--accent"/><text x="224" y="288" class="arch-label">Erasure coding</text><text x="224" y="306" class="arch-sub">RS(k, m)</text>
+              <rect x="384" y="262" width="160" height="62" rx="4" class="arch-box arch-box--accent"/><text x="398" y="288" class="arch-label">Placement</text><text x="398" y="306" class="arch-sub">HRW · failure domains</text>
+              <rect x="558" y="262" width="166" height="62" rx="4" class="arch-box arch-box--accent"/><text x="572" y="288" class="arch-label">Rebalancing</text><text x="572" y="306" class="arch-sub">plan diff · QoS</text>
+              <path d="M133 198V260" class="arch-edge arch-edge--accent" marker-end="url(#st-arr)"/>
+              <path d="M380 198V242" class="arch-edge arch-edge--flow"/>
+              <path d="M627 198V242" class="arch-edge arch-edge--flow"/>
+
+              <text x="20" y="372" class="arch-zone-label">04 · DATA INTEGRITY ENGINE</text>
+              <rect x="20" y="384" width="720" height="72" rx="6" class="arch-zone"/>
+              <rect x="36" y="398" width="160" height="44" rx="4" class="arch-box arch-box--accent"/><text x="50" y="425" class="arch-label">Checksum</text>
+              <rect x="210" y="398" width="160" height="44" rx="4" class="arch-box arch-box--accent"/><text x="224" y="425" class="arch-label">Scrubbing</text>
+              <rect x="384" y="398" width="160" height="44" rx="4" class="arch-box"/><text x="398" y="418" class="arch-label">Anti-entropy</text><text x="398" y="434" class="arch-sub">library · not wired</text>
+              <rect x="558" y="398" width="166" height="44" rx="4" class="arch-box arch-box--accent"/><text x="572" y="425" class="arch-label">Repair</text>
+              <path d="M380 340V396" class="arch-edge arch-edge--accent" marker-end="url(#st-arr)"/>
+            </svg>
+          </div>
+          <figcaption data-i18n="arch.cap">쓰기는 예외 없이 코어의 정족수 경로를 지납니다. 메타데이터 색인도 청크와 같은 정족수 경로에 올라가 있지만, 그 복제는 합의가 아니라 최고 epoch 승리입니다.</figcaption>
+        </figure>
+        <ul class="co-legend">
+          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">구현 · 테스트됨</span><span class="co-legend__d" data-i18n="arch.l1d">로컬 테스트와 결함 주입으로 확인</span></li>
+          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">라이브러리만</span><span class="co-legend__d" data-i18n="arch.l2d">테스트는 있으나 서버에 미연결</span></li>
+          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">별도 구현 필요</span><span class="co-legend__d" data-i18n="arch.l3d">파일·블록 접근은 아직 없음</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 체험관 -->
+  <section class="dv-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">Scale-out Storage Lab</h2>
+        <p class="dv-sec__lede" data-i18n="xp.lede">노드 수, 드라이브, 보호 방식을 바꾸고 디스크나 노드를 죽여 보세요. 객체 40개가 어떻게 흩어지고, 잃은 조각이 어디서 다시 만들어지고, 노드를 더할 때 무엇만 옮겨지는지 보입니다.</p>
+      </header>
+      <div class="co-xp" data-co-xp>
+        <div class="co-xp__stage">
+          <span class="co-xp__badge" data-i18n="xp.badge">Simulation</span>
+          <div class="co-xp__fallback" aria-hidden="true">
+            <svg viewBox="0 0 400 300">
+              <g class="arch-box">
+                <rect x="40" y="70" width="90" height="34" rx="3"/><rect x="155" y="70" width="90" height="34" rx="3"/><rect x="270" y="70" width="90" height="34" rx="3"/>
+                <rect x="40" y="190" width="90" height="34" rx="3"/><rect x="155" y="190" width="90" height="34" rx="3"/><rect x="270" y="190" width="90" height="34" rx="3"/>
+              </g>
+              <g class="arch-box--accent">
+                <rect x="52" y="54" width="12" height="8"/><rect x="70" y="54" width="12" height="8"/><rect x="167" y="54" width="12" height="8"/><rect x="185" y="54" width="12" height="8"/><rect x="203" y="54" width="12" height="8"/><rect x="282" y="54" width="12" height="8"/>
+                <rect x="52" y="174" width="12" height="8"/><rect x="167" y="174" width="12" height="8"/><rect x="185" y="174" width="12" height="8"/><rect x="282" y="174" width="12" height="8"/><rect x="300" y="174" width="12" height="8"/>
+              </g>
+              <path d="M76 54C120 10 170 10 209 50" class="arch-edge arch-edge--flow"/>
+            </svg>
+          </div>
+          <canvas class="co-xp__canvas" role="img" data-i18n-attr="aria-label:xp.aria" aria-label="스토리지 노드 섀시와 그 위에 쌓인 데이터 조각을 보여 주는 3D 시뮬레이션"></canvas>
+        </div>
+        <form class="co-xp__panel" aria-labelledby="xp-panel-t">
+          <h3 id="xp-panel-t" data-i18n="xp.panel">클러스터 구성</h3>
+          <div class="co-ctl">
+            <label for="xp-nodes" data-i18n="xp.nodes">노드 수</label>
+            <output for="xp-nodes" data-co-readout="nodes">6</output>
+            <input id="xp-nodes" type="range" min="3" max="16" step="1" value="6" data-co-control="nodes">
+          </div>
+          <div class="co-ctl">
+            <label for="xp-drives" data-i18n="xp.drives">노드당 드라이브</label>
+            <output for="xp-drives" data-co-readout="drives">12</output>
+            <input id="xp-drives" type="range" min="4" max="24" step="4" value="12" data-co-control="drives">
+          </div>
+          <div class="co-ctl">
+            <label for="xp-size" data-i18n="xp.size">드라이브 용량</label>
+            <output for="xp-size" data-co-readout="size">20 TB</output>
+            <input id="xp-size" type="range" min="4" max="40" step="2" value="20" data-co-control="size" data-co-unit=" TB">
+          </div>
+          <div class="co-ctl">
+            <label for="xp-scheme" data-i18n="xp.scheme">보호 방식</label>
+            <select id="xp-scheme" data-co-control="scheme">
+              <option value="rep2" data-i18n="xp.rep2">복제 ×2</option>
+              <option value="rep3" selected data-i18n="xp.rep3">복제 ×3</option>
+              <option value="ec4+2" data-i18n="xp.ec42">소거 부호 RS 4+2</option>
+              <option value="ec6+3" data-i18n="xp.ec63">소거 부호 RS 6+3</option>
+              <option value="ec8+3" data-i18n="xp.ec83">소거 부호 RS 8+3</option>
+            </select>
+          </div>
+          <fieldset class="co-ctl">
+            <legend data-i18n="xp.view">보기</legend>
+            <div class="co-seg">
+              <label><input type="radio" name="xp-view" value="cluster" data-co-control="view" checked><span data-i18n="xp.cluster">클러스터</span></label>
+              <label><input type="radio" name="xp-view" value="exploded" data-co-control="view"><span data-i18n="xp.exploded">드라이브 분해</span></label>
+            </div>
+          </fieldset>
+          <div class="co-xp__actions st-actions">
+            <button type="button" class="dv-btn st-btn--fail" data-co-action="fail-disk" data-i18n="xp.failDisk">디스크 고장</button>
+            <button type="button" class="dv-btn st-btn--fail" data-co-action="fail-node" data-i18n="xp.failNode">노드 고장</button>
+            <button type="button" class="dv-btn dv-btn--accent" data-co-action="add-node" data-i18n="xp.addNode">노드 추가</button>
+            <button type="button" class="dv-btn" data-co-action="reset" data-i18n="xp.reset">초기화</button>
+          </div>
+          <p class="st-health"><span class="st-health__k" data-i18n="xp.health">상태</span><output data-co-readout="health" data-i18n="xp.healthInit">3D 를 불러오면 상태가 여기에 나옵니다</output></p>
+        </form>
+      </div>
+
+      <div class="st-calc" data-lab-calc aria-labelledby="calc-t">
+        <div class="st-calc__head">
+          <h3 class="st-calc__t" id="calc-t" data-i18n="calc.title">용량 계산</h3>
+          <p class="st-calc__f"><span data-i18n="calc.usableIs">사용 가능 =</span> <code data-calc="formula">raw × 1/3</code></p>
+        </div>
+        <dl class="st-calc__grid">
+          <div class="st-calc__cell" data-k="raw"><dt data-i18n="calc.raw">원시 용량</dt><dd><output data-calc="raw">1,440 TB</output></dd></div>
+          <div class="st-calc__cell" data-k="usable"><dt data-i18n="calc.usable">이론상 사용 가능</dt><dd><output data-calc="usable">480 TB</output></dd></div>
+          <div class="st-calc__cell"><dt data-i18n="calc.eff">공간 효율</dt><dd><output data-calc="eff">33.3%</output></dd></div>
+          <div class="st-calc__cell"><dt data-i18n="calc.over">저장 배수</dt><dd><output data-calc="over">3.00×</output></dd></div>
+          <div class="st-calc__cell"><dt data-i18n="calc.tol">견디는 손실</dt><dd><output data-calc="tol">복제본 2개</output></dd></div>
+        </dl>
+        <div class="st-calc__bar" aria-hidden="true"><span class="st-calc__fill"></span></div>
+        <p class="st-calc__warn" data-calc="warn" role="status" hidden></p>
+        <p class="dv-note st-calc__note" data-i18n="calc.note">이론값입니다. 메타데이터, 예약 공간, 재구성 여유분, 파일시스템 오버헤드는 빼지 않았습니다. 실제로 쓸 수 있는 용량은 이보다 작습니다. TB 는 드라이브 표기와 같은 10¹² 바이트입니다.</p>
+        <ul class="st-calc__real">
+          <li><span class="st-calc__tag" data-i18n="calc.measured">실측 대응</span> <a href="#bm-e4" data-i18n="calc.r1">RS(4,2) 0.667 대 3중 복제 0.333 · E4</a></li>
+          <li><span class="st-calc__tag" data-i18n="calc.measured">실측 대응</span> <a href="#bm-e5b" data-i18n="calc.r2">노드 추가 시 이동 7.0% · 9.8% · E5</a> <small data-i18n="calc.r2n">실측 클러스터는 노드 수와 복제 수가 달라 체험관 수치와 직접 비교되지 않습니다. 이동 비율은 대략 1/노드 수에 비례합니다.</small></li>
+          <li><span class="st-calc__tag" data-i18n="calc.measured">실측 대응</span> <a href="#g-scrub" data-i18n="calc.r3">손상 3·유실 1 탐지와 복구 실행 영상</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 갤러리 -->
+  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실제 화면</h2>
+        <p class="dv-sec__lede" data-i18n="gal.lede">전부 로컬에서 실제로 실행한 화면입니다. 터미널 화면은 실제 표준 출력이고, 관리 UI 는 목 API 의 시험 데이터로 돌아가는 프로토타입입니다. 노드 주소는 문서용 예시 대역입니다.</p>
+      </header>
+      <ul class="co-gallery">
+        <li class="co-shot" data-co-size="lead" id="g-scrub">
+          <figure>
+            <div class="co-shot__frame"><video src="/d/2i-storage/media/scrub-repair-run.mp4" poster="/d/2i-storage/media/scrub-repair-run.webp" width="1280" height="800" muted playsinline controls preload="none" data-i18n-attr="aria-label:gal.a1" aria-label="스크럽 탐지와 복구 실행 기록 영상"></video></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c1">실제 실행: 4노드 3중 복제, 1 MiB 객체 12개. 복제본 3개의 비트를 뒤집고 1개를 지우자 스크럽이 손상 3·유실 1 을 찾아 4건을 복구했고, 재검사는 깨끗했으며 12/12 가 원본과 바이트 단위로 같았습니다. 실제 실행은 약 1.1초이고 영상은 느리게 재생합니다.</span>
+              <span class="co-shot__proves" data-i18n="gal.p1">장애 탐지와 복구, 스크럽 보고서, 내용 해시로 이름 붙인 객체</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" data-co-size="wide">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/2i-storage/media/durability-lab.webp" width="1280" height="800" loading="lazy" decoding="async" alt="결함 주입 실험 E1부터 E6까지의 요약 출력" data-i18n-attr="alt:gal.a2"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c2">결함 주입 실험 E1~E6 요약. 개수는 시드 고정으로 재현되고 밀리초는 이 노트북의 값입니다.</span>
+              <span class="co-shot__proves" data-i18n="gal.p2">정족수, 비트로트, 전원 차단, 소거 부호, 배치, 리밸런스가 기능적으로 동작한다는 것 (하드웨어 처리량이 아님)</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/2i-storage/media/nas-dashboard-ko.webp" width="1280" height="800" loading="lazy" decoding="async" alt="클러스터 관리 대시보드" data-i18n-attr="alt:gal.a3|src:gal.s3"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c3">Storage Manager 대시보드: 노드, 버킷, 사용량, 상태 점수. 시험 데이터.</span>
+              <span class="co-shot__proves" data-i18n="gal.p3">클러스터 개요 화면과 ko/en 지원 (UI 만, 백엔드 미연결)</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/2i-storage/media/nas-nodes.webp" width="1280" height="800" loading="lazy" decoding="async" alt="노드 관리 화면" data-i18n-attr="alt:gal.a4"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c4">노드 화면: 리더 표시, 노드별 용량, 마지막 확인 시각. 시험 데이터.</span>
+              <span class="co-shot__proves" data-i18n="gal.p4">노드 관리 흐름 (UI 만)</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/2i-storage/media/test-suites.webp" width="1280" height="800" loading="lazy" decoding="async" alt="로컬 테스트 실행 요약" data-i18n-attr="alt:gal.a5"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c5">로컬 테스트: 코어 10개 패키지 중 9개 통과, 게이트웨이 1건 불안정 실패 후 재실행 5/5 통과. 실험 스위트 9/9, 검증 키트 86 통과·9 건너뜀.</span>
+              <span class="co-shot__proves" data-i18n="gal.p5">검증. 실패를 숨기지 않았다는 것까지</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/2i-storage/media/nas-object-browser.webp" width="1280" height="800" loading="lazy" decoding="async" alt="S3 버킷 객체 브라우저" data-i18n-attr="alt:gal.a6"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c6">S3 버킷 객체 브라우저. 시험 데이터.</span>
+              <span class="co-shot__proves" data-i18n="gal.p6">버킷 탐색 화면 (UI 만)</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/2i-storage/media/nas-setup-wizard.webp" width="1280" height="800" loading="lazy" decoding="async" alt="클러스터 설치 마법사 첫 단계" data-i18n-attr="alt:gal.a7"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c7">설치 마법사 첫 단계. 화면 속 "자동 장애 조치" 같은 문구는 UI 문구일 뿐이며 멀티 NAS 클러스터링은 구현되지 않았습니다.</span>
+              <span class="co-shot__proves" data-i18n="gal.p7">온보딩 흐름 (UI 만)</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 08 벤치마크 -->
+  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">측정 원장</h2>
+        <p class="dv-sec__lede" data-i18n="bm.lede">모든 수치는 노트북 한 대(Apple M3 Pro, 12 CPU, Go 1.24.2)의 임시 디렉터리에서 실제로 실행한 결과입니다. 실제 디스크, 네트워크, NAS 장비는 쓰지 않았으므로 하드웨어 처리량 지표가 아니라 기능 검증입니다.</p>
+      </header>
+      <div class="co-bench">
+        <table class="co-bench__table">
+          <caption data-i18n="bm.cap">결함 주입 실험 (seed 20260731) · 스크럽 실행 · 테스트</caption>
+          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
+          <tbody>
+            <tr data-co-tag="measured" id="bm-e1">
+              <th scope="row" data-i18n="bm.r1">E1 정족수 계약</th>
+              <td class="co-bench__v" data-i18n="bm.r1v">위반 0 / 쓰기 180</td>
+              <td class="co-bench__cond" data-i18n="bm.r1c">N=3, 살아 있는 노드 ≥ W 일 때만 수락</td>
+              <td class="co-bench__src"><a href="/d/2i-storage/media/durability-lab.webp" data-i18n="bm.srcLab">실험 출력</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r2">E1 ack 후 노드 사망</th>
+              <td class="co-bench__v" data-i18n="bm.r2v">W=1 20/20 손실 · W=2 0 · W=3 0</td>
+              <td class="co-bench__cond" data-i18n="bm.r2c">ack 한 노드를 즉시 죽임, 객체 20개</td>
+              <td class="co-bench__src"><a href="/d/2i-storage/media/durability-lab.webp" data-i18n="bm.srcLab">실험 출력</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured" id="bm-e2">
+              <th scope="row" data-i18n="bm.r3">E2 1비트 뒤집기 탐지</th>
+              <td class="co-bench__v" data-i18n="bm.r3v">체크섬 켬 20/20 · 끔 0/20</td>
+              <td class="co-bench__cond" data-i18n="bm.r3c">끄면 손상된 읽기 20건이 조용히 반환됨</td>
+              <td class="co-bench__src"><a href="/d/2i-storage/media/durability-lab.webp" data-i18n="bm.srcLab">실험 출력</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r4">E2 스크럽 6회 (손상 144개)</th>
+              <td class="co-bench__v" data-i18n="bm.r4v">켬 손실 0/60 · 끔 8/60 (13.3%)</td>
+              <td class="co-bench__cond" data-i18n="bm.r4c">평균 탐지 49 ms(주기 25 ms) · 233 ms(주기 200 ms)</td>
+              <td class="co-bench__src"><a href="/d/2i-storage/media/durability-lab.webp" data-i18n="bm.srcLab">실험 출력</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured" id="bm-e3">
+              <th scope="row" data-i18n="bm.r5">E3 전원 차단 200회</th>
+              <td class="co-bench__v" data-i18n="bm.r5v">찢어진 읽기 0 (기본 경로) · 100 (단순 쓰기, 50%)</td>
+              <td class="co-bench__cond" data-i18n="bm.r5c">원자적 쓰기 + 체크섬 대 단순 쓰기. rename 과 디렉터리 fsync 사이 차단은 측정 못 함</td>
+              <td class="co-bench__src"><a href="/d/2i-storage/media/durability-lab.webp" data-i18n="bm.srcLab">실험 출력</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured" id="bm-e4">
+              <th scope="row" data-i18n="bm.r6">E4 RS(4,2) 대 3중 복제</th>
+              <td class="co-bench__v" data-i18n="bm.r6v">사용 가능 0.667 대 0.333 · 둘 다 2개 손실 견딤</td>
+              <td class="co-bench__cond" data-i18n="bm.r6c">단위 하나 재구성 쓰기 1 MiB 대 4 MiB (4 MiB 객체). 재구성 시간은 실행마다 겹쳐 순위 없음</td>
+              <td class="co-bench__src"><a href="/d/2i-storage/media/durability-lab.webp" data-i18n="bm.srcLab">실험 출력</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured" id="bm-e5">
+              <th scope="row" data-i18n="bm.r7">E5 실패 도메인 배치</th>
+              <td class="co-bench__v" data-i18n="bm.r7v">도메인 공유 0% · 단순 상위 N 50.2%</td>
+              <td class="co-bench__cond" data-i18n="bm.r7c">청크 5,000개, 노드 12대, 도메인 4개</td>
+              <td class="co-bench__src"><a href="/d/2i-storage/media/durability-lab.webp" data-i18n="bm.srcLab">실험 출력</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured" id="bm-e5b">
+              <th scope="row" data-i18n="bm.r8">E5 노드 추가 시 이동</th>
+              <td class="co-bench__v" data-i18n="bm.r8v">7.0% (기존 도메인) · 9.8% (새 도메인)</td>
+              <td class="co-bench__cond" data-i18n="bm.r8c">옮겨진 복제본 비율, 같은 클러스터</td>
+              <td class="co-bench__src"><a href="/d/2i-storage/media/durability-lab.webp" data-i18n="bm.srcLab">실험 출력</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured" id="bm-e6">
+              <th scope="row" data-i18n="bm.r9">E6 리밸런스 중 클라이언트</th>
+              <td class="co-bench__v" data-i18n="bm.r9v">이동 209건, 오류 0 · p99 631 / 140 / 140 ms</td>
+              <td class="co-bench__cond" data-i18n="bm.r9c">상한 없음 / 토큰 버킷 / 클래스 QoS. 기준 p99 115 / 115 / 90 ms</td>
+              <td class="co-bench__src"><a href="/d/2i-storage/media/durability-lab.webp" data-i18n="bm.srcLab">실험 출력</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r10">스크럽 탐지와 복구</th>
+              <td class="co-bench__v" data-i18n="bm.r10v">손상 3·유실 1 탐지, 4건 복구, 12/12 일치</td>
+              <td class="co-bench__cond" data-i18n="bm.r10c">4노드 3중 복제, 1 MiB × 12. 탐지 56.1 ms · 복구 229.6 ms · 재검사 55.8 ms (복제본 36개)</td>
+              <td class="co-bench__src"><a href="#g-scrub" data-i18n="bm.srcVideo">실행 영상</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r11">테스트 스위트</th>
+              <td class="co-bench__v" data-i18n="bm.r11v">코어 202 통과 · 1 불안정 실패 · 1 건너뜀</td>
+              <td class="co-bench__cond" data-i18n="bm.r11c">실패한 게이트웨이 테스트는 재실행 5/5 통과. 실험 스위트 178/178, 검증 키트 86 통과 · 9 건너뜀</td>
+              <td class="co-bench__src"><a href="/d/2i-storage/media/test-suites.webp" data-i18n="bm.srcTests">테스트 로그</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="st-limits" aria-labelledby="lim-t">
+        <h3 class="st-limits__t" id="lim-t" data-i18n="lim.title">하지 않는 것, 아직 못 하는 것</h3>
+        <p class="st-limits__lede" data-i18n="lim.lede">Ceph 나 QNAP 급 제품을 대체한다고 주장하지 않습니다. 그 제품들은 구조를 배우는 기준점입니다.</p>
+        <ul class="st-limits__list">
+          <li><span class="st-lim__k" data-i18n="lim.k1">메타데이터 합의</span><span class="st-lim__s" data-s="partial" data-i18n="lim.s1">부분</span><span class="st-lim__d" data-i18n="lim.d1">색인은 정족수 경로로 복제되지만 합의가 아니라 최고 epoch 승리입니다.</span></li>
+          <li><span class="st-lim__k" data-i18n="lim.k2">다중 게이트웨이 일관성</span><span class="st-lim__s" data-s="no" data-i18n="lim.s2">목표 아님</span><span class="st-lim__d" data-i18n="lim.d2">게이트웨이 두 대가 같은 epoch 를 쓰면 한쪽 갱신이 조용히 사라질 수 있습니다. 선형화 검증도 하지 않습니다.</span></li>
+          <li><span class="st-lim__k" data-i18n="lim.k3">네트워크 분단 · 다중 사이트</span><span class="st-lim__s" data-s="no" data-i18n="lim.s3">미지원</span><span class="st-lim__d" data-i18n="lim.d3">분단, 시계 편차, 사이트 간 복제를 다루지 않습니다.</span></li>
+          <li><span class="st-lim__k">NFS / SMB</span><span class="st-lim__s" data-s="no" data-i18n="lim.s4">미구현</span><span class="st-lim__d" data-i18n="lim.d4">파일 프로토콜은 별도 구현이 필요합니다.</span></li>
+          <li><span class="st-lim__k">CSI / Block</span><span class="st-lim__s" data-s="no" data-i18n="lim.s4">미구현</span><span class="st-lim__d" data-i18n="lim.d5">쿠버네티스 볼륨과 블록 장치는 없습니다.</span></li>
+          <li><span class="st-lim__k" data-i18n="lim.k6">하드웨어 성능</span><span class="st-lim__s" data-s="no" data-i18n="lim.s6">측정 안 함</span><span class="st-lim__d" data-i18n="lim.d6">처리량·지연 튜닝을 하지 않았고, 게이트웨이는 객체 본문을 메모리에 버퍼링합니다(기본 상한 64 MiB).</span></li>
+          <li><span class="st-lim__k" data-i18n="lim.k7">청크 회수 · CI</span><span class="st-lim__s" data-s="partial" data-i18n="lim.s7">진행 중</span><span class="st-lim__d" data-i18n="lim.d7">객체를 지워도 청크를 회수하지 않습니다. 최근 CI 실행은 실패였고 로그가 만료되어 원인을 확인하지 못했으므로 "CI 통과"라고 쓰지 않습니다.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 연구 -->
+  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">연구 노트</h2>
+        <p class="dv-sec__lede" data-i18n="res.lede">제품을 받치는 실험 기록과 설계 노트입니다.</p>
+      </header>
+      <ol class="co-research dv-sec__body">
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><time datetime="2026-08">2026-08</time><span>Experiment report</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t1">복제는 내구성이 아니다</h3>
+          <p class="co-paper__d" data-i18n="res.d1">복제본 수가 아니라 ack 정책, 체크섬, 스크럽, 배치가 손실을 정한다는 것을 E1~E6 결함 주입으로 셌습니다.</p>
+          <p class="co-paper__links"><a href="#benchmarks" data-i18n="res.l1">측정 원장</a></p>
+        </li>
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><time datetime="2026-08">2026-08</time><span>Design note</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t2">로컬 체크섬은 저장 전 오염을 인증해 준다</h3>
+          <p class="co-paper__d" data-i18n="res.d2">노드가 망가진 바이트에 체크섬을 붙이면 그 복제본은 노드 입장에서 무결합니다. 내용 주소 검증을 읽기 경로에 넣어 막았습니다.</p>
+          <p class="co-paper__links"><a href="#t-integrity" data-i18n="res.l2">T3 무결성</a></p>
+        </li>
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><time datetime="2026-08">2026-08</time><span>Design note</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t3">왜 CRUSH 가 아니라 HRW 인가</h3>
+          <p class="co-paper__d" data-i18n="res.d3">결정성과 이동량. 단일 계층 HRW 에 도메인 중복 제거를 얹은 것이 무엇을 포기하는지까지 적었습니다.</p>
+          <p class="co-paper__links"><a href="#t-place" data-i18n="res.l3">T4 배치</a></p>
+        </li>
+        <li class="co-paper" data-status="dev">
+          <p class="co-paper__meta"><time datetime="2026">2026</time><span>In progress</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t4">anti-entropy 를 서버 루프에 연결하기</h3>
+          <p class="co-paper__d" data-i18n="res.d4">질문: 스크럽 주기와 머클 비교 주기를 어떻게 나눠야 읽기 부하 없이 누락을 빨리 찾는가.</p>
+        </li>
+        <li class="co-paper" data-status="vision">
+          <p class="co-paper__meta"><time datetime="2027">2027</time><span>Vision</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t5">합의 기반 메타데이터 평면</h3>
+          <p class="co-paper__d" data-i18n="res.d5">다중 게이트웨이에서 갱신을 잃지 않으려면 무엇이 필요한가. 아직 설계 전입니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 10 사업 -->
+  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">비즈니스 모델</h2>
+        <p class="dv-sec__lede" data-i18n="biz.lede">매출이 아직 없는 회사의 계획입니다. 가격과 채널은 전부 계획입니다.</p>
+      </header>
+      <div class="co-biz">
+        <ol class="co-biz__flow">
+          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">자체 서버에서 AI·기업 데이터를 운영하는 팀</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f2k">제공</span><span class="co-biz__v" data-i18n="biz.f2">범용 서버 위 오브젝트 스토리지 + 검증 키트</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.f3">노드·용량 단위 구독 + 지원 (계획)</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">주장마다 재현 가능한 결함 주입 시험이 붙는 것</span></li>
+        </ol>
+        <dl class="co-biz__canvas">
+          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원</dt><dd data-i18n="biz.v1">계획: 설치형 소프트웨어 구독. 고객이 직접 결함을 주입해 내구성을 확인할 수 있는 ProofKit 을 도입 전 검증 도구로 함께 제공합니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k2">가격 구조</dt><dd data-i18n="biz.v2">노드 수 또는 원시 용량 기준 (계획)</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k3">채널</dt><dd data-i18n="biz.v3">서버 공급사·통합 업체와의 번들 (계획)</dd></div>
+          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">리스크와 대응</dt><dd data-i18n="biz.v4">가장 큰 리스크는 성숙한 오픈소스와 대형 벤더 옆에서의 신뢰입니다. 대응은 기능 목록이 아니라 측정 원장입니다. 모르는 것과 못 하는 것을 먼저 공개합니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k5">단위 경제성</dt><dd data-i18n="biz.v5">범용 서버를 쓰므로 하드웨어 마진이 아니라 소프트웨어와 지원에서 나옵니다. 숫자는 아직 쓰지 않습니다.</dd></div>
+        </dl>
+        <aside class="dv-bench" aria-labelledby="ref-title">
+          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.ref">Reference products</h3>
+          <ul class="dv-bench__list">
+            <li><span class="dv-bench__name">QNAP QuTS MEGA</span><span class="dv-bench__why" data-i18n="biz.r1">스케일아웃 페이지 구조: 복제와 소거 부호 비교, 장애 조치 단계</span></li>
+            <li><span class="dv-bench__name">Synology</span><span class="dv-bench__why" data-i18n="biz.r2">용도별 제품 분리, 오버헤드를 밝히는 용량 계산기</span></li>
+            <li><span class="dv-bench__name">NetApp ONTAP</span><span class="dv-bench__why" data-i18n="biz.r3">파일·블록·오브젝트를 한 데이터 관리 계층으로 묶는 구조</span></li>
+          </ul>
+          <p class="dv-bench__caveat"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 로드맵 -->
+  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">로드맵</h2>
+        <p class="dv-sec__lede" data-i18n="road.lede">지금 표식 위는 이미 한 일, 아래는 계획입니다. 날짜는 약속이 아니라 방향입니다.</p>
+      </header>
+      <ol class="co-roadmap dv-sec__body">
+        <li class="co-mile" data-status="prototype"><time class="co-mile__when">2026-07</time><h3 class="co-mile__t" data-i18n="road.t1">코어와 결함 주입 하네스</h3><p class="co-mile__d" data-i18n="road.d1">내용 주소 저장소, 정족수 복제, 스크럽, 배치, 결함 주입.</p></li>
+        <li class="co-mile" data-status="prototype"><time class="co-mile__when">2026-08</time><h3 class="co-mile__t" data-i18n="road.t2">S3 게이트웨이 · 소거 부호 · 메타데이터 복제</h3><p class="co-mile__d" data-i18n="road.d2">버전관리, 오브젝트 락, 데이터 경로의 RS, 머클 anti-entropy 라이브러리.</p></li>
+        <li class="co-mile" data-status="dev" data-co-now><time class="co-mile__when">2026 H2</time><h3 class="co-mile__t" data-i18n="road.t3">운영 계층</h3><p class="co-mile__d" data-i18n="road.d3">anti-entropy 연결, 관리 UI 와 코어 연결, CI 복구, 클러스터 멤버십.</p></li>
+        <li class="co-mile" data-status="vision"><time class="co-mile__when">2027</time><h3 class="co-mile__t" data-i18n="road.t4">접근 계층 확장</h3><p class="co-mile__d" data-i18n="road.d4">NFS·SMB, CSI, 합의 기반 메타데이터.</p></li>
+        <li class="co-mile" data-status="vision"><time class="co-mile__when">2027+</time><h3 class="co-mile__t" data-i18n="road.t5">제품군</h3><p class="co-mile__d" data-i18n="road.d5">NAS 어플라이언스, Backup, AI Data Lake, Edge Storage.</p></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dv-foot"></footer>
+
+<script type="module">
+  import { initCompany } from "/assets/js/company-kit.js";
+  import STRINGS from "/d/2i-storage/strings.js";
+  import { bindCalculator } from "/d/2i-storage/calc.js";
+
+  const page = initCompany({
+    slug: "2i-storage",
+    strings: STRINGS,
+    division: { name: "2i Storage", tag: "One Storage. Infinite Scale.", kr: "분산 스토리지 · 스케일아웃 · 데이터 무결성", group: "infra" },
+    mountScene: () => import("/d/2i-storage/hero-scene.js"),
+    experience: () => import("/d/2i-storage/experience.js")
+  });
+  bindCalculator(document.querySelector("#experience"), page.lang, page.t);
+
+  // 3D 가 없으면 3D 전용 버튼을 진짜로 잠그고(탭 순서에서도 빠짐), 상태 줄도 그 사실을 말한다.
+  const xp = document.querySelector("#experience .co-xp, #experience [data-xp]");
+  const health = document.querySelector('[data-co-readout="health"]');
+  const NO3D = { ko: "이 브라우저에서는 3D 를 쓸 수 없어 고장·증설 시뮬레이션이 꺼져 있습니다. 아래 계산기는 그대로 동작합니다.",
+                 en: "3D is unavailable in this browser, so the failure and scale-out simulation is off. The calculator below still works." };
+  const syncFallback = () => {
+    if (!xp || xp.dataset.xp !== "fallback") return;
+    xp.querySelectorAll("[data-co-action]").forEach((b) => { b.disabled = true; b.setAttribute("aria-disabled", "true"); });
+    if (health) { health.removeAttribute("data-i18n"); health.textContent = NO3D[document.documentElement.lang === "en" ? "en" : "ko"]; }
+  };
+  if (xp) {
+    new MutationObserver(syncFallback).observe(xp, { attributes: true, attributeFilter: ["data-xp"] });
+    new MutationObserver(syncFallback).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    syncFallback();
+  }
+</script>
+</body>
+</html>

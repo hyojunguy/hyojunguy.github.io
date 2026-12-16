@@ -1,0 +1,612 @@
+<!doctype html>
+<!--
+  회사형 디비전 페이지 레퍼런스. 복사해서 d/<slug>/index.html 로 쓴다. (division-kit 위에 company-kit 을 얹는다)
+
+  손잡이 (회사마다 다르게):
+    page.css      body.co 에 --co-accent / --co-accent-2 / --co-hue
+    <body>        data-co-type="grotesk | editorial | technical"  (글꼴 짝)
+
+  섹션 선언: <section id="..." data-co-section="키">  키 = overview products solutions technology architecture
+             experience gallery benchmarks research business roadmap. 내비 순서는 DOM 순서, 라벨은 co.nav.<키>.
+             섹션 번호는 <p class="dv-sec__no" data-co-no></p> 를 비워 두면 키트가 "02 · 제품" 으로 채운다.
+
+  블록 (HTML 이 원본, 키트가 조작 장치만 단다):
+    제품      [data-co-lineup] > ul.co-lineup__list > li.co-product[data-status=shipped|prototype|dev|vision] (+ data-co-tier="flagship")
+              배지는 비워 두면 키트가 넣는다. 필터(전체/구현됨/개발 중/비전)는 자동. [data-co-statusmix] 에 비율 막대.
+    솔루션    [data-co-switcher] > section.co-sol[data-co-industry] — 첫 h3 가 탭 이름. data-co-default 로 처음 탭.
+    기술      article.co-tech > header.co-tech__head + div.co-tech__body (+ ol.co-algo) + figure.co-callout > figcaption.co-callout__cap + pre
+    아키텍처  .co-arch > figure.dv-arch (인라인 SVG, division.css 의 arch-* 클래스) + ul.co-legend
+    체험관    [data-co-xp] > .co-xp__stage(.co-xp__fallback + canvas.co-xp__canvas) + form.co-xp__panel
+              [data-co-control="이름"] 입력 · [data-co-action="이름"] 버튼 · output[data-co-readout="이름"] (data-co-unit)
+              실제 엔진이 아니면 시뮬레이션 고지가 자동으로 붙는다. initCompany({ experience: () => import("./experience.js") })
+    갤러리    ul.co-gallery > li.co-shot[data-co-size=lead|wide] > figure > .co-shot__frame > img(width,height,loading=lazy)|video
+              + figcaption > .co-shot__cap + .co-shot__proves (필수). 실제 화면만. 라이트박스는 자동.
+    벤치마크  .co-bench > table.co-bench__table, tr[data-co-tag=measured|simulated] (필수), td.co-bench__src (measured 면 필수)
+              태그 없는 행은 빨갛게 표시되고 콘솔 경고. 생성한 성능 수치는 쓰지 않는다.
+    연구      ol.co-research > li.co-paper[data-status]
+    사업      .co-biz > ol.co-biz__flow + dl.co-biz__canvas > div.co-biz__cell[data-span=lead|wide|full] (+ division 의 .dv-bench)
+    로드맵    ol.co-roadmap > li.co-mile[data-status] (지금 위치에 data-co-now)
+
+  금지: 회사 제품명·고객명·내부 호스트·로컬 경로. 계획은 Vision 배지. 경쟁사는 참고 기준점일 뿐 우열 비교 금지.
+  지울 곳: <meta name="robots" content="noindex"> (템플릿만 색인 제외)
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Company Template · 한효정</title>
+<meta name="description" content="회사형 디비전 페이지 레퍼런스 템플릿. 제품 라인업, 솔루션, 기술, 아키텍처, 체험관, 갤러리, 벤치마크, 연구, 사업 모델, 로드맵.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d1119">
+<link rel="canonical" href="https://hyojunguy.github.io/d/_company-template/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/d/_company-template/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/d/_company-template/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/d/_company-template/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Company Template · 한효정">
+<meta property="og:description" content="회사형 디비전 페이지 레퍼런스 템플릿.">
+<meta property="og:url" content="https://hyojunguy.github.io/d/_company-template/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1119'/%3E%3Cg stroke='%237fd8e8' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M7 10h18M7 16h18M7 22h18' opacity='.55'/%3E%3Cpath d='M16 5v22' stroke='%23c08ef0'/%3E%3C/g%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/d/_company-template/page.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body class="dv co" data-division="_company-template" data-co-type="grotesk">
+<a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
+
+<header class="dv-head"></header>
+<!-- 키트가 채운다: 11개 섹션 내비 (스크롤 스파이 · 좁은 화면 메뉴) -->
+<nav class="co-nav" aria-label="회사 섹션"></nav>
+
+<main id="main">
+
+  <!-- 01 개요: 히어로(3D) + 한눈에 띠 -->
+  <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
+    <div class="dv-hero">
+      <div class="dv-stage" aria-hidden="true">
+        <div class="dv-fallback"></div>
+        <canvas class="dv-canvas"></canvas>
+      </div>
+      <div class="dv-hero__copy">
+        <p class="dv-kicker">
+          <span class="dv-kicker__idx" data-dv="index"></span>
+          <span data-dv="group">INTELLIGENT INFRASTRUCTURE</span>
+          <span data-dv="groupKr">미래 산업의 핵심 인프라</span>
+        </p>
+        <h1 class="dv-title" id="dv-title" data-dv="name">Company Name</h1>
+        <p class="dv-tag" lang="en" data-dv="tag">The One Line a Customer Remembers.</p>
+        <p class="lede" data-i18n="hero.lede">이 회사가 어떤 산업 문제를 어떤 제품으로 푸는지 두 문장으로 씁니다. 숫자는 근거가 있을 때만 씁니다.</p>
+        <div class="dv-hero__actions">
+          <a class="dv-btn dv-btn--accent" href="#products" data-i18n="hero.cta">제품 보기</a>
+          <a class="dv-btn" href="#experience" data-i18n="hero.cta2">체험관 열기</a>
+        </div>
+      </div>
+    </div>
+    <div class="co-glance">
+      <p class="co-glance__mission" data-i18n-html="ov.mission">회사의 미션을 한 문장으로. 고객이 얻는 것을 <em>강조</em>합니다.</p>
+      <div data-co-statusmix></div>
+      <dl class="co-facts">
+        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">산업 · 문제 영역</dd></div>
+        <div><dt data-i18n="ov.k2">고객</dt><dd data-i18n="ov.v2">누가 쓰는가</dd></div>
+        <div><dt data-i18n="ov.k3">배포 형태</dt><dd data-i18n="ov.v3">SaaS · 설치형 · API</dd></div>
+        <div><dt data-i18n="ov.k4">기반</dt><dd data-i18n="ov.v4">20년 이상의 엔지니어링 경험</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 02 제품 라인업 -->
+  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">제품 라인업</h2>
+        <p class="dv-sec__lede" data-i18n="prod.lede">제품마다 상태가 붙습니다. 구현된 것과 비전을 필터로 나눠 볼 수 있습니다.</p>
+      </header>
+      <div data-co-lineup>
+        <ul class="co-lineup__list">
+          <li class="co-product" id="p-core" data-status="prototype" data-co-tier="flagship">
+            <p class="co-product__k">Flagship platform</p>
+            <h3 class="co-product__name">Core</h3>
+            <p class="co-product__what" data-i18n="prod.p1">가장 중요한 제품 하나를 지면 한 판으로 크게 보여 줍니다. 무엇을 하는지, 누가 쓰는지 한 문단.</p>
+            <ul class="co-product__specs">
+              <li data-i18n="prod.p1s1">핵심 기능 하나</li>
+              <li data-i18n="prod.p1s2">배포 형태</li>
+              <li data-i18n="prod.p1s3">연동 지점</li>
+            </ul>
+          </li>
+          <li class="co-product" id="p-ops" data-status="shipped">
+            <span class="co-product__no">P2</span>
+            <div><p class="co-product__k">Ops</p><h3 class="co-product__name">Console</h3></div>
+            <p class="co-product__what" data-i18n="prod.p2">이미 배포되어 쓰이는 운영 도구.</p>
+          </li>
+          <li class="co-product" id="p-api" data-status="dev">
+            <span class="co-product__no">P3</span>
+            <div><p class="co-product__k">API</p><h3 class="co-product__name">Gateway</h3></div>
+            <p class="co-product__what" data-i18n="prod.p3">개발 중인 연동 계층. 범위만 씁니다.</p>
+          </li>
+          <li class="co-product" id="p-edge" data-status="vision">
+            <span class="co-product__no">P4</span>
+            <div><p class="co-product__k">Edge</p><h3 class="co-product__name">Edge Runtime</h3></div>
+            <p class="co-product__what" data-i18n="prod.p4">아직 계획인 제품은 Vision 으로 표시합니다.</p>
+          </li>
+          <li class="co-product" id="p-insight" data-status="vision">
+            <span class="co-product__no">P5</span>
+            <div><p class="co-product__k">Analytics</p><h3 class="co-product__name">Insight</h3></div>
+            <p class="co-product__what" data-i18n="prod.p5">비전 제품도 무엇을 풀려는지는 구체적으로 씁니다.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 산업별 솔루션 -->
+  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">산업별 솔루션</h2>
+      </header>
+      <div class="co-solutions" data-co-switcher>
+        <section class="co-sol" data-co-industry="manufacturing" data-co-default>
+          <h3 class="co-sol__name" data-i18n="sol.a">제조</h3>
+          <p class="co-sol__problem" data-i18n="sol.ap">이 산업의 현장 문제를 한두 문장으로.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">무엇이 막혀 있는가</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">어떤 제품 조합으로</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">제품 목표. 측정 전이면 목표라고 씁니다</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-core">Core</a></li><li><a href="#p-ops">Console</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="finance">
+          <h3 class="co-sol__name" data-i18n="sol.b">금융</h3>
+          <p class="co-sol__problem" data-i18n="sol.bp">규제와 감사가 먼저인 산업의 문제.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">설명 가능해야 쓸 수 있다</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">감사 로그와 승인 흐름</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">모든 판단을 되짚을 수 있게</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-core">Core</a></li><li><a href="#p-api">Gateway</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="public">
+          <h3 class="co-sol__name" data-i18n="sol.c">공공</h3>
+          <p class="co-sol__problem" data-i18n="sol.cp">망 분리와 설치형 배포가 기본인 환경.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">외부 연결 없이 돌아야 한다</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">설치형 런타임</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">현장 안에서 끝나는 처리</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-edge">Edge Runtime</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 기술 딥다이브 -->
+  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">자체 기술</h2>
+        <p class="dv-sec__lede" data-i18n="tech.lede">블록마다 문제, 접근, 핵심 알고리즘을 쓰고 코드나 의사코드를 옆에 붙입니다.</p>
+      </header>
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T1 · Scheduling</p>
+          <h3 class="co-tech__t" data-i18n="tech.t1">기술 블록 제목: 무엇을 어떻게 푸는가</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t1p">문제를 한 문단으로 정의합니다. 왜 기존 방식이 안 되는지까지.</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t1a">입력을 정규화한다</li>
+            <li data-i18n="tech.t1b">후보를 점수로 정렬한다</li>
+            <li data-i18n="tech.t1c">제약을 넘는 후보를 버린다</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>왜 중요한가.</b> 이 기술이 제품의 어느 기능을 가능하게 하는지 한 줄.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">place.js · simplified</figcaption>
+<pre><code><span class="tk-k">export function</span> place(job, nodes) {
+  <span class="tk-c">// 1. normalize</span>
+  <span class="tk-k">const</span> c = nodes.filter((n) =&gt; n.free &gt;= job.need);
+  <span class="tk-c">// 2. score: cost first, then spread</span>
+  c.sort((a, b) =&gt; a.cost - b.cost || a.load - b.load);
+  <span class="tk-c">// 3. reject what breaks a constraint</span>
+  <span class="tk-k">return</span> c.find((n) =&gt; n.zone !== job.avoid) ?? <span class="tk-s">"queue"</span>;
+}</code></pre>
+        </figure>
+      </article>
+      <article class="co-tech">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T2 · Verification</p>
+          <h3 class="co-tech__t" data-i18n="tech.t2">두 번째 블록은 좌우가 바뀝니다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t2p">블록이 짝수 번째면 콜아웃이 왼쪽으로 갑니다. 같은 모양이 반복되지 않게 합니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>검증.</b> 이 기술의 주장을 무엇으로 확인했는지 벤치마크 섹션과 연결합니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">gate.py · pseudocode</figcaption>
+<pre><code><span class="tk-k">def</span> gate(result, spec):
+    <span class="tk-c"># a claim ships only with its evidence</span>
+    <span class="tk-k">if</span> result.source <span class="tk-k">is</span> <span class="tk-k">None</span>:
+        <span class="tk-k">return</span> <span class="tk-s">"simulated"</span>
+    <span class="tk-k">return</span> <span class="tk-s">"measured"</span> <span class="tk-k">if</span> spec.check(result) <span class="tk-k">else</span> <span class="tk-s">"rejected"</span></code></pre>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 아키텍처 -->
+  <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">아키텍처</h2>
+        <p class="dv-sec__lede" data-i18n="arch.lede">점선은 아직 계획인 부분입니다.</p>
+      </header>
+      <div class="co-arch dv-sec__body">
+        <figure class="dv-arch">
+          <div class="dv-arch__canvas">
+            <svg viewBox="0 0 720 300" role="img" aria-labelledby="arch-svg-t">
+              <title id="arch-svg-t">Clients to gateway to core to runtime, with an edge runtime planned</title>
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
+              <rect x="10" y="14" width="700" height="272" rx="10" class="arch-zone"/>
+              <text x="26" y="36" class="arch-zone-label">PLATFORM</text>
+              <rect x="30" y="110" width="140" height="76" rx="6" class="arch-box"/>
+              <text x="46" y="142" class="arch-label">Clients</text><text x="46" y="164" class="arch-sub">console · api</text>
+              <rect x="215" y="110" width="140" height="76" rx="6" class="arch-box"/>
+              <text x="231" y="142" class="arch-label">Gateway</text><text x="231" y="164" class="arch-sub">auth · routing</text>
+              <rect x="400" y="60" width="150" height="176" rx="6" class="arch-box arch-box--accent"/>
+              <text x="416" y="92" class="arch-label">Core</text><text x="416" y="114" class="arch-sub">scheduler</text><text x="416" y="134" class="arch-sub">verifier</text>
+              <rect x="590" y="60" width="110" height="76" rx="6" class="arch-box"/>
+              <text x="604" y="92" class="arch-label">Runtime</text><text x="604" y="114" class="arch-sub">workers</text>
+              <rect x="590" y="160" width="110" height="76" rx="6" class="arch-box arch-box--muted"/>
+              <text x="604" y="192" class="arch-label">Edge</text><text x="604" y="214" class="arch-sub">vision</text>
+              <path d="M170 148H213" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M355 148H398" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M550 98H588" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M550 198H588" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+            </svg>
+          </div>
+          <figcaption data-i18n="arch.cap">요청은 게이트웨이를 지나 코어가 배치를 정하고 런타임이 실행합니다.</figcaption>
+        </figure>
+        <ul class="co-legend">
+          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">핵심 자체 기술</span><span class="co-legend__d" data-i18n="arch.l1d">우리가 만든 부분</span></li>
+          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">표준 구성 요소</span><span class="co-legend__d" data-i18n="arch.l2d">검증된 오픈소스 위에</span></li>
+          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">계획</span><span class="co-legend__d" data-i18n="arch.l3d">Vision 단계</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 체험관 -->
+  <section class="dv-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">체험관</h2>
+        <p class="dv-sec__lede" data-i18n="xp.lede">제품의 동작 방식을 직접 만져 봅니다. 화면에 가까워질 때 불러오고, 화면 밖이면 멈춥니다.</p>
+      </header>
+      <div class="co-xp" data-co-xp>
+        <div class="co-xp__stage">
+          <span class="co-xp__badge" data-i18n="xp.badge">Simulation</span>
+          <div class="co-xp__fallback" aria-hidden="true">
+            <svg viewBox="0 0 400 300">
+              <circle cx="200" cy="150" r="110" class="arch-zone"/>
+              <circle cx="200" cy="150" r="34" class="arch-box--accent"/>
+              <g class="arch-edge"><path d="M200 150L310 150M200 150L255 245M200 150L145 245M200 150L90 150M200 150L145 55M200 150L255 55"/></g>
+              <g class="arch-box"><circle cx="310" cy="150" r="10"/><circle cx="255" cy="245" r="10"/><circle cx="145" cy="245" r="10"/><circle cx="90" cy="150" r="10"/><circle cx="145" cy="55" r="10"/><circle cx="255" cy="55" r="10"/></g>
+            </svg>
+          </div>
+          <canvas class="co-xp__canvas" role="img" data-i18n-attr="aria-label:xp.aria" aria-label="코어와 노드 링 사이를 오가는 요청을 보여 주는 3D 시뮬레이션"></canvas>
+        </div>
+        <form class="co-xp__panel" aria-labelledby="xp-panel-t">
+          <h3 id="xp-panel-t" data-i18n="xp.panel">조작</h3>
+          <div class="co-ctl">
+            <label for="xp-nodes" data-i18n="xp.nodes">노드 수</label>
+            <output for="xp-nodes" data-co-readout="nodes">8</output>
+            <input id="xp-nodes" type="range" min="3" max="16" step="1" value="8" data-co-control="nodes">
+          </div>
+          <div class="co-ctl">
+            <label for="xp-load" data-i18n="xp.load">요청 밀도</label>
+            <output for="xp-load" data-co-readout="load">40%</output>
+            <input id="xp-load" type="range" min="0" max="100" step="5" value="40" data-co-control="load" data-co-unit="%">
+          </div>
+          <fieldset class="co-ctl">
+            <legend data-i18n="xp.view">시점</legend>
+            <div class="co-seg">
+              <label><input type="radio" name="xp-view" value="orbit" data-co-control="view" checked><span data-i18n="xp.orbit">궤도</span></label>
+              <label><input type="radio" name="xp-view" value="top" data-co-control="view"><span data-i18n="xp.top">위에서</span></label>
+            </div>
+          </fieldset>
+          <div class="co-xp__actions">
+            <button type="button" class="dv-btn dv-btn--accent" data-co-action="pulse" data-i18n="xp.pulse">신호 보내기</button>
+            <button type="button" class="dv-btn" data-co-action="reset" data-i18n="xp.reset">초기화</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 제품 갤러리: 실제 화면만 -->
+  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">제품 갤러리</h2>
+        <p class="dv-sec__lede" data-i18n="gal.lede">실제 제품 화면만 씁니다. 화면마다 무엇을 증명하는지 한 줄을 붙입니다. 템플릿에는 공개 데모 화면을 예시로 넣었습니다.</p>
+      </header>
+      <ul class="co-gallery">
+        <li class="co-shot" data-co-size="lead">
+          <figure>
+            <div class="co-shot__frame"><img src="/assets/img/demos/16-storage-durability.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="복제 내구성 시뮬레이터 화면" data-i18n-attr="alt:gal.a1"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c1">복제는 내구성이 아니다 · 시뮬레이터</span>
+              <span class="co-shot__proves" data-i18n="gal.p1">복제본을 늘려도 남는 손실 경로를 결함을 주입해 세어 보여 준다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/assets/img/demos/17-storage-proofkit.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="스토리지 진단 커버리지 화면" data-i18n-attr="alt:gal.a2"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c2">진단 커버리지 매핑</span>
+              <span class="co-shot__proves" data-i18n="gal.p2">검사 항목 수와 실제로 덮는 실패의 범위가 다르다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/assets/img/demos/18-storage-cost-model.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="스토리지 비용 모델 화면" data-i18n-attr="alt:gal.a3"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c3">스토리지 비용 모델</span>
+              <span class="co-shot__proves" data-i18n="gal.p3">정책을 바꾸면 총비용이 어떻게 움직이는지 계산 과정까지 보인다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" data-co-size="wide">
+          <figure>
+            <div class="co-shot__frame"><img src="/assets/img/demos/11-agent-orchestrator.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="대화형 오케스트레이터 흐름 화면" data-i18n-attr="alt:gal.a4"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c4">대화형 오케스트레이터</span>
+              <span class="co-shot__proves" data-i18n="gal.p4">요청이 도구를 거치는 단계와 사람 승인 지점이 한 흐름 안에 있다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 08 벤치마크: 출처 열 + measured/simulated 태그 필수 -->
+  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">벤치마크</h2>
+        <p class="dv-sec__lede" data-i18n="bm.lede">수치마다 조건과 출처를 붙이고, 측정한 값인지 시뮬레이션 값인지 표시합니다.</p>
+      </header>
+      <div class="co-bench">
+        <table class="co-bench__table">
+          <caption data-i18n="bm.cap">측정 원장</caption>
+          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
+          <tbody>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r1">지표 이름</th>
+              <td class="co-bench__v" data-i18n="bm.r1v">값 · 단위</td>
+              <td class="co-bench__cond" data-i18n="bm.r1c">데이터셋 · 하드웨어 · 반복 횟수</td>
+              <td class="co-bench__src"><a href="#research" data-i18n="bm.r1s">실행 기록</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="simulated">
+              <th scope="row" data-i18n="bm.r2">시뮬레이션 지표</th>
+              <td class="co-bench__v" data-i18n="bm.r2v">값 · 단위</td>
+              <td class="co-bench__cond" data-i18n="bm.r2c">모델 가정을 적습니다</td>
+              <td class="co-bench__src"><a href="#experience" data-i18n="bm.r2s">체험관 시뮬레이터</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 연구 -->
+  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">연구</h2>
+        <p class="dv-sec__lede" data-i18n="res.lede">제품을 받치는 논문, 기술 노트, 실험 기록.</p>
+      </header>
+      <ol class="co-research dv-sec__body">
+        <li class="co-paper" data-status="shipped">
+          <p class="co-paper__meta"><time datetime="2026">2026</time><span>Tech note</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t1">기술 노트 제목</h3>
+          <p class="co-paper__d" data-i18n="res.d1">무엇을 보였는지 한 문장.</p>
+          <p class="co-paper__links"><a href="#technology" data-i18n="res.l1">관련 기술 블록</a></p>
+        </li>
+        <li class="co-paper" data-status="dev">
+          <p class="co-paper__meta"><time datetime="2026">2026</time><span>Preprint</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t2">진행 중인 연구 제목</h3>
+          <p class="co-paper__d" data-i18n="res.d2">아직 결론이 없으면 질문을 씁니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 10 비즈니스 모델 -->
+  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">비즈니스 모델</h2>
+      </header>
+      <div class="co-biz">
+        <ol class="co-biz__flow">
+          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">누가 문제를 겪는가</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f2k">제공</span><span class="co-biz__v" data-i18n="biz.f2">무엇을 쥐여 주는가</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.f3">구독 · 사용량 · 성과</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">쌓일수록 강해지는 것</span></li>
+        </ol>
+        <dl class="co-biz__canvas">
+          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원</dt><dd data-i18n="biz.v1">가장 큰 수익원을 한 문장으로. 계획이면 계획이라고 씁니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k2">가격 구조</dt><dd data-i18n="biz.v2">단위와 기준</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k3">채널</dt><dd data-i18n="biz.v3">어떻게 만나는가</dd></div>
+          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">리스크와 대응</dt><dd data-i18n="biz.v4">가장 큰 리스크 하나와 그에 대한 설계.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k5">단위 경제성</dt><dd data-i18n="biz.v5">정성적으로. 근거 없는 숫자는 쓰지 않습니다.</dd></div>
+        </dl>
+        <aside class="dv-bench" aria-labelledby="ref-title">
+          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.ref">Reference products</h3>
+          <ul class="dv-bench__list">
+            <li><span class="dv-bench__name">Reference A</span><span class="dv-bench__why" data-i18n="biz.r1">제품 구조의 기준점</span></li>
+            <li><span class="dv-bench__name">Reference B</span><span class="dv-bench__why" data-i18n="biz.r2">가격 구조의 기준점</span></li>
+          </ul>
+          <p class="dv-bench__caveat"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 로드맵 -->
+  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">로드맵</h2>
+        <p class="dv-sec__lede" data-i18n="road.lede">지금 표식 위는 이미 한 일, 아래는 계획입니다.</p>
+      </header>
+      <ol class="co-roadmap dv-sec__body">
+        <li class="co-mile" data-status="shipped"><time class="co-mile__when">2025 H2</time><h3 class="co-mile__t" data-i18n="road.t1">첫 제품 배포</h3><p class="co-mile__d" data-i18n="road.d1">이미 쓰이고 있는 것.</p></li>
+        <li class="co-mile" data-status="prototype"><time class="co-mile__when">2026 H1</time><h3 class="co-mile__t" data-i18n="road.t2">플래그십 프로토타입</h3><p class="co-mile__d" data-i18n="road.d2">돌아가는 데모가 있는 것.</p></li>
+        <li class="co-mile" data-status="dev" data-co-now><time class="co-mile__when">2026 H2</time><h3 class="co-mile__t" data-i18n="road.t3">연동 계층 개발</h3><p class="co-mile__d" data-i18n="road.d3">지금 만드는 것.</p></li>
+        <li class="co-mile" data-status="vision"><time class="co-mile__when">2027+</time><h3 class="co-mile__t" data-i18n="road.t4">엣지 런타임</h3><p class="co-mile__d" data-i18n="road.d4">비전. 날짜는 약속이 아니라 방향입니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dv-foot"></footer>
+
+<script type="module">
+  import { initCompany } from "/assets/js/company-kit.js";
+
+  const STRINGS = {
+    ko: {},
+    en: {
+      "meta.title": "Company Template · Hyojung Han",
+      "meta.desc": "Reference template for company-style division pages: products, solutions, technology, architecture, experience center, gallery, benchmarks, research, business model, roadmap.",
+      "hero.lede": "Two sentences on which industry problem this company solves and with which products. Numbers only when there is evidence behind them.",
+      "hero.cta": "See the products", "hero.cta2": "Open the experience center",
+      "ov.mission": "The company mission in one sentence, with what the customer gets <em>emphasized</em>.",
+      "ov.k1": "Focus", "ov.v1": "Industry · problem space",
+      "ov.k2": "Customers", "ov.v2": "Who uses it",
+      "ov.k3": "Delivery", "ov.v3": "SaaS · on-prem · API",
+      "ov.k4": "Foundation", "ov.v4": "20+ years of engineering",
+      "prod.title": "Product lineup",
+      "prod.lede": "Every product carries a status. Filter to separate what is implemented from what is vision.",
+      "prod.p1": "The single most important product, set as a full spread. One paragraph on what it does and who uses it.",
+      "prod.p1s1": "One core capability", "prod.p1s2": "Delivery model", "prod.p1s3": "Integration points",
+      "prod.p2": "An ops tool that is already deployed and in use.",
+      "prod.p3": "An integration layer in development. State the scope only.",
+      "prod.p4": "Products that are still planned carry the Vision badge.",
+      "prod.p5": "Even a vision product says concretely what it sets out to solve.",
+      "sol.title": "Solutions by industry",
+      "sol.kc": "Challenge", "sol.kd": "What we deploy", "sol.ko": "Target outcome",
+      "sol.a": "Manufacturing", "sol.ap": "The shop-floor problem of this industry in a sentence or two.",
+      "sol.ac": "What is blocked", "sol.ad": "Which combination of products", "sol.ao": "A product goal. Call it a goal until it is measured",
+      "sol.b": "Finance", "sol.bp": "Problems in an industry where regulation and audit come first.",
+      "sol.bc": "It must be explainable to be usable", "sol.bd": "Audit logs and approval flows", "sol.bo": "Every decision can be traced back",
+      "sol.c": "Public sector", "sol.cp": "Environments where network separation and on-prem delivery are the default.",
+      "sol.cc": "It has to run with no outside connection", "sol.cd": "An on-prem runtime", "sol.co": "Processing that finishes on site",
+      "tech.title": "Our technology",
+      "tech.lede": "Each block states the problem, the approach and the core algorithm, with code or pseudocode alongside.",
+      "tech.t1": "Technology block title: what it solves and how",
+      "tech.t1p": "Define the problem in one paragraph, including why the usual approach does not work.",
+      "tech.t1a": "Normalize the input", "tech.t1b": "Rank candidates by score", "tech.t1c": "Drop candidates that break a constraint",
+      "tech.t1w": "<b>Why it matters.</b> One line on which product capability this technology makes possible.",
+      "tech.t2": "The second block flips sides",
+      "tech.t2p": "On even blocks the callout moves to the left, so the same shape does not repeat.",
+      "tech.t2w": "<b>Verification.</b> Link the claims of this technology to what checked them in the benchmarks section.",
+      "arch.title": "Architecture", "arch.lede": "Dashed parts are still planned.",
+      "arch.cap": "Requests pass the gateway, the core decides placement, and the runtime executes.",
+      "arch.l1": "Core in-house technology", "arch.l1d": "The parts we built",
+      "arch.l2": "Standard components", "arch.l2d": "On proven open source",
+      "arch.l3": "Planned", "arch.l3d": "Vision stage",
+      "xp.title": "Experience Center",
+      "xp.lede": "Get hands-on with how the product behaves. It loads as you approach and pauses when off screen.",
+      "xp.badge": "Simulation",
+      "xp.aria": "3D simulation of requests moving between a core and a ring of nodes",
+      "xp.panel": "Controls", "xp.nodes": "Nodes", "xp.load": "Request density", "xp.view": "View",
+      "xp.orbit": "Orbit", "xp.top": "Top", "xp.pulse": "Send a signal", "xp.reset": "Reset",
+      "gal.title": "Product gallery",
+      "gal.lede": "Real product screens only, each with one line on what it proves. The template uses public demo screens as examples.",
+      "gal.a1": "Replication durability simulator screen", "gal.c1": "Replication is not durability · simulator",
+      "gal.p1": "It counts, by injecting faults, the loss paths that adding replicas leaves open.",
+      "gal.a2": "Storage diagnostic coverage screen", "gal.c2": "Diagnostic coverage map",
+      "gal.p2": "That the number of checks and the range of failures they cover are not the same thing.",
+      "gal.a3": "Storage cost model screen", "gal.c3": "Storage cost model",
+      "gal.p3": "That changing a policy shows how total cost moves, down to the calculation.",
+      "gal.a4": "Conversational orchestrator flow screen", "gal.c4": "Conversational orchestrator",
+      "gal.p4": "That the tool steps and the human approval points live in one flow.",
+      "bm.title": "Benchmarks",
+      "bm.lede": "Every number carries its conditions and source, and says whether it was measured or simulated.",
+      "bm.cap": "Measurement ledger",
+      "bm.c1": "Metric", "bm.c2": "Result", "bm.c3": "Conditions", "bm.c4": "Source", "bm.c5": "Type",
+      "bm.r1": "Metric name", "bm.r1v": "value · unit", "bm.r1c": "Dataset · hardware · repetitions", "bm.r1s": "Run record",
+      "bm.r2": "Simulated metric", "bm.r2v": "value · unit", "bm.r2c": "State the model assumptions", "bm.r2s": "Experience center simulator",
+      "res.title": "Research", "res.lede": "Papers, technical notes and experiment records behind the products.",
+      "res.t1": "Technical note title", "res.d1": "One sentence on what it showed.", "res.l1": "Related technology block",
+      "res.t2": "Research in progress", "res.d2": "If there is no conclusion yet, state the question.",
+      "biz.title": "Business model",
+      "biz.f1k": "Customer", "biz.f1": "Who has the problem",
+      "biz.f2k": "Offer", "biz.f2": "What we put in their hands",
+      "biz.f3k": "Pricing", "biz.f3": "Subscription · usage · outcome",
+      "biz.f4k": "Moat", "biz.f4": "What gets stronger as it accumulates",
+      "biz.k1": "Revenue streams", "biz.v1": "The largest revenue stream in one sentence. If it is planned, say so.",
+      "biz.k2": "Pricing structure", "biz.v2": "Unit and basis",
+      "biz.k3": "Channels", "biz.v3": "How we meet customers",
+      "biz.k4": "Risks and response", "biz.v4": "The biggest risk and the design that answers it.",
+      "biz.k5": "Unit economics", "biz.v5": "Qualitative. No numbers without evidence.",
+      "biz.ref": "Reference products", "biz.r1": "Reference point for product structure", "biz.r2": "Reference point for pricing structure",
+      "road.title": "Roadmap", "road.lede": "Above the Now marker is done, below it is planned.",
+      "road.t1": "First product shipped", "road.d1": "Already in use.",
+      "road.t2": "Flagship prototype", "road.d2": "Has a running demo.",
+      "road.t3": "Integration layer in development", "road.d3": "What we are building now.",
+      "road.t4": "Edge runtime", "road.d4": "Vision. Dates show direction, not a promise."
+    }
+  };
+
+  initCompany({
+    slug: "_company-template",
+    strings: STRINGS,
+    division: { name: "Company Name", tag: "The One Line a Customer Remembers.", kr: "한국어 부제 · 영역 · 키워드", group: "infra" },
+    mountScene: () => import("/d/_company-template/hero-scene.js"),
+    experience: () => import("/d/_company-template/experience.js")
+  });
+</script>
+</body>
+</html>

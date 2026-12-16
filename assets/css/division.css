@@ -1,0 +1,661 @@
+/* ==========================================================================
+   디비전 페이지 공용 레이어 — style.css 다음에 로드한다 (토큰을 그대로 쓴다).
+   방향: 계측기 + 편집 지면. 모노 인덱스, 헤어라인, 비대칭 12열.
+   색은 :root 토큰만 쓴다. 페이지별 색은 body[data-division] 이 --d-accent 로 바꾼다.
+   애니메이션은 transform / opacity 만.
+   ========================================================================== */
+
+:root {
+  /* --- 디비전 accent (divisions.js 의 accent 필드가 이 이름을 가리킨다) --- */
+  --acc-video-vision:             oklch(80% 0.15 200);
+  --acc-communication-systems:   oklch(78% 0.14 225);
+  --acc-armada-cloud:            oklch(78% 0.13 250);
+  --acc-resilience-engineering:  oklch(80% 0.13 178);
+  --acc-autonomous-soc:          oklch(73% 0.18 25);
+  --acc-agent-companyos:         oklch(81% 0.15 65);
+  --acc-optimization-os:         oklch(84% 0.17 112);
+  --acc-ai-model-foundry:        oklch(74% 0.18 300);
+  --acc-industrial-intelligence: oklch(79% 0.16 140);
+  --acc-document-knowledge-ai:   oklch(86% 0.07 88);
+  --acc-generative-media-studio: oklch(75% 0.2 340);
+  --acc-platAid-geo:             oklch(76% 0.16 275);
+  --acc-voice-intelligence:      oklch(85% 0.12 158);
+  --acc-revenue-intelligence:    oklch(75% 0.17 5);
+  --acc-valuationproof:          oklch(82% 0.16 85);
+
+  /* --- 상태 배지 (의미색) --- */
+  --st-shipped:   var(--ok);
+  --st-prototype: var(--cy);
+  --st-dev:       var(--am);
+  --st-roadmap:   oklch(80% 0.06 265);
+
+  /* accent 위에 올라가는 글자 (밝은 accent 위 어두운 잉크) */
+  --on-accent: oklch(16% 0.03 265);
+
+  --d-head-h: 56px;
+}
+
+/* 페이지 accent. JS 없이도 맞는 색이 나오게 속성 선택자로 건다. */
+body { --d-accent: var(--cy); }
+[data-division="video-vision"]             { --d-accent: var(--acc-video-vision); }
+[data-division="communication-systems"]   { --d-accent: var(--acc-communication-systems); }
+[data-division="armada-cloud"]            { --d-accent: var(--acc-armada-cloud); }
+[data-division="resilience-engineering"]  { --d-accent: var(--acc-resilience-engineering); }
+[data-division="autonomous-soc"]          { --d-accent: var(--acc-autonomous-soc); }
+[data-division="agent-companyos"]         { --d-accent: var(--acc-agent-companyos); }
+[data-division="optimization-os"]         { --d-accent: var(--acc-optimization-os); }
+[data-division="ai-model-foundry"]        { --d-accent: var(--acc-ai-model-foundry); }
+[data-division="industrial-intelligence"] { --d-accent: var(--acc-industrial-intelligence); }
+[data-division="document-knowledge-ai"]   { --d-accent: var(--acc-document-knowledge-ai); }
+[data-division="generative-media-studio"] { --d-accent: var(--acc-generative-media-studio); }
+[data-division="platAid-geo"]             { --d-accent: var(--acc-platAid-geo); }
+[data-division="voice-intelligence"]      { --d-accent: var(--acc-voice-intelligence); }
+[data-division="revenue-intelligence"]    { --d-accent: var(--acc-revenue-intelligence); }
+[data-division="valuationproof"]          { --d-accent: var(--acc-valuationproof); }
+
+body.dv {
+  --d-accent-dim:  color-mix(in oklch, var(--d-accent) 14%, transparent);
+  --d-accent-line: color-mix(in oklch, var(--d-accent) 45%, var(--line));
+  --d-head-bg:     color-mix(in oklch, var(--bg) 90%, transparent);
+}
+body.dv ::selection { background: var(--d-accent); color: var(--on-accent); }
+body.dv :focus-visible { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--d-accent); }
+
+/* ==========================================================================
+   헤더 — 얇고 고정. 우주로 돌아가기 · 그룹 · 이전/다음 · 언어
+   ========================================================================== */
+.dv-head {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--d-head-h);
+  background: var(--d-head-bg);
+  border-bottom: 1px solid var(--line-soft);
+}
+.dv-head__in {
+  height: 100%;
+  width: min(100% - var(--gutter) * 2, var(--maxw));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.dv-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 0.35rem 0.6rem;
+  margin-left: -0.35rem;
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+  transition: color var(--dur) var(--ease);
+}
+.dv-back:hover { color: var(--fg); }
+.dv-back__glyph {
+  display: inline-block;
+  transition: transform var(--dur) var(--ease);
+}
+.dv-back:hover .dv-back__glyph { transform: translateX(-3px); }
+
+.dv-crumb {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.dv-crumb::before {
+  content: "";
+  flex: none;
+  width: 1px;
+  height: 18px;
+  background: var(--line-bright);
+}
+.dv-crumb__group { overflow: hidden; text-overflow: ellipsis; }
+.dv-crumb__idx { color: var(--d-accent); flex: none; }
+
+.dv-pager { display: flex; align-items: center; gap: 2px; flex: none; }
+.dv-pager__b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.5rem;
+  border-radius: var(--radius);
+  color: var(--fg-2);
+  font-size: var(--t-sm);
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.dv-pager__b:hover { color: var(--fg); background: var(--bg-3); }
+.dv-pager__b[aria-disabled="true"] { color: var(--fg-4); pointer-events: none; }
+.dv-pager__name { display: none; max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 1100px) { .dv-pager__name { display: inline; } }
+
+.dv-head .langpick { margin-left: 0.25rem; }
+.dv-head .langpick__b { min-height: 44px; }
+.dv-head .langpick__b[aria-current="true"] { background: var(--d-accent); color: var(--on-accent); }
+
+@media (max-width: 599px) {
+  .dv-crumb__group { display: none; }
+  .dv-back__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* ==========================================================================
+   히어로 — 풀블리드. 캔버스 슬롯과 정적 폴백 슬롯이 같은 자리에 겹친다.
+   ========================================================================== */
+.dv-hero {
+  position: relative;
+  min-height: calc(100svh - var(--d-head-h));
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  isolation: isolate;
+}
+.dv-stage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.dv-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.1s var(--ease-soft);
+}
+body[data-scene="live"] .dv-canvas { opacity: 1; }
+body[data-scene="fallback"] .dv-canvas { display: none; }
+
+/* 정적 폴백: WebGL 이 없거나 실패하면 이 층만 남는다. 페이지가 SVG/이미지를 넣어도 된다. */
+.dv-fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 60% at 78% 30%, var(--d-accent-dim), transparent 70%),
+    radial-gradient(40% 50% at 15% 85%, color-mix(in oklch, var(--d-accent) 8%, transparent), transparent 70%),
+    repeating-linear-gradient(90deg, var(--line-soft) 0 1px, transparent 1px 72px),
+    repeating-linear-gradient(0deg, var(--line-soft) 0 1px, transparent 1px 72px);
+  opacity: 0.9;
+  transition: opacity 1.1s var(--ease-soft);
+}
+.dv-fallback > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+body[data-scene="live"] .dv-fallback { opacity: 0; }
+
+/* 글자 뒤 국소 베일: 3D 위에서도 4.5:1 이 유지되게 */
+.dv-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, var(--bg) 0%, color-mix(in oklch, var(--bg) 70%, transparent) 38%, transparent 70%),
+    linear-gradient(to right, color-mix(in oklch, var(--bg) 75%, transparent) 0%, transparent 60%);
+}
+
+.dv-hero__copy {
+  width: min(100% - var(--gutter) * 2, var(--maxw));
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 2rem + 4vw, 6rem) clamp(2.5rem, 1.5rem + 5vw, 7rem);
+}
+.dv-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.dv-kicker__idx {
+  color: var(--d-accent);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--d-accent-line);
+  border-radius: var(--radius);
+}
+.dv-title {
+  margin-top: 1.1rem;
+  font-size: clamp(2.5rem, 0.9rem + 7.2vw, 7.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  font-weight: 760;
+  max-width: 14ch;
+  overflow-wrap: anywhere;
+}
+.dv-tag {
+  margin-top: 1.2rem;
+  font-size: clamp(1.15rem, 0.9rem + 1.3vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 560;
+  color: var(--d-accent);
+  max-width: 26ch;
+}
+.dv-sub {
+  margin-top: 0.8rem;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.06em;
+  color: var(--fg-3);
+}
+.dv-sub:empty, .dv-kicker span:empty { display: none; }
+.dv-hero .lede { color: var(--fg-2); max-width: 54ch; }
+.dv-hero__actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
+
+/* 버튼 */
+.dv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--glass);
+  transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.dv-btn:hover { transform: translateY(-1px); border-color: var(--d-accent-line); }
+.dv-btn:active { transform: translateY(0); }
+.dv-btn--accent { background: var(--d-accent); border-color: var(--d-accent); color: var(--on-accent); }
+
+/* ==========================================================================
+   섹션 프리미티브 — 왼쪽 레일 헤드 + 오른쪽 본문 (데스크톱 12열 비대칭)
+   ========================================================================== */
+.dv-sec {
+  position: relative;
+  padding-block: var(--section);
+  border-top: 1px solid var(--line-soft);
+}
+.dv-sec__in {
+  width: min(100% - var(--gutter) * 2, var(--maxw));
+  margin-inline: auto;
+}
+.dv-sec__head { margin-bottom: clamp(2rem, 1.2rem + 3vw, 3.6rem); max-width: 60ch; }
+.dv-sec__no {
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--d-accent);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.dv-sec__no::after { content: ""; width: 2.4rem; height: 1px; background: currentColor; opacity: 0.7; }
+.dv-sec__title {
+  margin-top: 0.9rem;
+  font-size: var(--t-h2);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+.dv-sec__lede { margin-top: 1.1rem; color: var(--fg-2); max-width: 58ch; }
+
+@media (min-width: 1000px) {
+  .dv-sec--rail .dv-sec__in {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 1rem + 1.5vw, 3rem);
+    align-items: start;
+  }
+  .dv-sec--rail .dv-sec__head {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(var(--d-head-h) + 2rem);
+    margin-bottom: 0;
+  }
+  .dv-sec--rail .dv-sec__body { grid-column: 5 / -1; }
+}
+
+/* 스크롤 등장. JS 가 켜졌을 때만 숨긴다 (JS 가 죽어도 본문은 보인다). */
+.dv-js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.dv-js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ==========================================================================
+   시네마틱 — 고정 무대(sticky) + 스크롤 스텝. 진행률은 --p (0..1) 로 노출.
+   ========================================================================== */
+.dv-cine {
+  position: relative;
+  border-top: 1px solid var(--line-soft);
+  --p: 0;
+}
+.dv-cine__in {
+  width: min(100% - var(--gutter) * 2, var(--maxw));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.dv-cine__stage {
+  position: sticky;
+  top: var(--d-head-h);
+  height: min(46svh, 420px);
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--bg);
+}
+.dv-cine__meter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--d-accent);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p));
+}
+.dv-cine__steps { position: relative; z-index: 1; list-style: none; padding: 0; }
+.dv-step {
+  min-height: 70svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 3rem;
+  max-width: 46ch;
+  opacity: 0.38;
+  transition: opacity var(--dur-slow) var(--ease);
+}
+.dv-step.is-active { opacity: 1; }
+.dv-step__no { font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.14em; color: var(--d-accent); }
+.dv-step__title { margin-top: 0.6rem; font-size: var(--t-h3); line-height: 1.3; letter-spacing: -0.022em; font-weight: 650; }
+.dv-step__body { margin-top: 0.7rem; color: var(--fg-2); }
+
+@media (min-width: 900px) {
+  .dv-cine__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 4vw, 5rem); }
+  .dv-cine__steps { grid-column: 1; grid-row: 1; }
+  .dv-cine__stage {
+    grid-column: 2;
+    grid-row: 1;
+    top: calc(var(--d-head-h) + 4svh);
+    height: calc(100svh - var(--d-head-h) - 8svh);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    margin-block: 4svh;
+  }
+  .dv-step { min-height: 90svh; }
+}
+
+/* ==========================================================================
+   목록 1 — 편집 원장(테이블). 카드 그리드가 아니라 행으로 읽힌다.
+   ========================================================================== */
+.dv-ledger { width: 100%; border-collapse: collapse; }
+.dv-ledger caption {
+  text-align: left;
+  caption-side: top;
+  padding-bottom: 0.9rem;
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.dv-ledger th,
+.dv-ledger td {
+  text-align: left;
+  vertical-align: top;
+  padding: 1.15rem 1rem 1.15rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+.dv-ledger thead th {
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  border-top: 0;
+  padding-block: 0 0.7rem;
+}
+.dv-ledger tbody tr { transition: background-color var(--dur) var(--ease); }
+.dv-ledger tbody tr:hover { background: var(--bg-2); }
+.dv-ledger__no { font-family: var(--mono); font-size: var(--t-xs); color: var(--d-accent); width: 3.5rem; }
+.dv-ledger__name { font-weight: 650; font-size: 1.08rem; letter-spacing: -0.015em; width: 30%; }
+.dv-ledger__desc { color: var(--fg-2); }
+.dv-ledger__st { width: 1%; white-space: nowrap; }
+.dv-ledger tbody tr:last-child td,
+.dv-ledger tbody tr:last-child th { border-bottom: 1px solid var(--line-soft); }
+
+@media (max-width: 719px) {
+  .dv-ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dv-ledger tbody tr {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0.3rem 0.4rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--line-soft);
+  }
+  .dv-ledger tbody th,
+  .dv-ledger tbody td { padding: 0; border: 0; width: auto; }
+  .dv-ledger__no { grid-row: 1 / span 3; }
+  .dv-ledger__desc, .dv-ledger__st { grid-column: 2; }
+  .dv-ledger__st { white-space: normal; margin-top: 0.4rem; }
+}
+
+/* ==========================================================================
+   목록 2 — 벤토. 칸 크기가 서로 다르다 (data-span: wide | tall | hero).
+   ========================================================================== */
+.dv-bento {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: minmax(9rem, auto);
+  grid-auto-flow: dense;
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.dv-bento__item {
+  grid-column: span 2;
+  background: var(--bg-2);
+  padding: clamp(1.1rem, 0.8rem + 1vw, 1.8rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+  transition: background-color var(--dur) var(--ease);
+}
+.dv-bento__item:hover { background: var(--bg-3); }
+.dv-bento__item[data-span="wide"] { grid-column: span 4; }
+.dv-bento__item[data-span="tall"] { grid-row: span 2; }
+.dv-bento__item[data-span="hero"] { grid-column: span 4; grid-row: span 2; background: linear-gradient(160deg, var(--d-accent-dim), var(--bg-2) 60%); }
+.dv-bento__k { font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--d-accent); }
+.dv-bento__t { font-size: var(--t-h3); line-height: 1.25; letter-spacing: -0.022em; font-weight: 650; }
+.dv-bento__item[data-span="hero"] .dv-bento__t { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem); }
+.dv-bento__d { color: var(--fg-2); font-size: 0.98rem; }
+.dv-bento__item .dv-badge { margin-top: auto; align-self: flex-start; }
+
+@media (max-width: 899px) {
+  .dv-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dv-bento__item, .dv-bento__item[data-span="tall"] { grid-column: span 1; grid-row: auto; }
+  .dv-bento__item[data-span="wide"], .dv-bento__item[data-span="hero"] { grid-column: span 2; grid-row: auto; }
+}
+@media (max-width: 539px) {
+  .dv-bento { grid-template-columns: minmax(0, 1fr); }
+  .dv-bento__item, .dv-bento__item[data-span] { grid-column: auto; }
+}
+
+/* ==========================================================================
+   아키텍처 다이어그램 — 인라인 SVG. 색은 전부 토큰이라 테마를 따라간다.
+   좁은 화면에서는 페이지가 아니라 다이어그램 안에서 가로 스크롤한다.
+   ========================================================================== */
+.dv-arch { margin: 0; }
+.dv-arch__canvas {
+  overflow-x: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    var(--bg-2);
+  padding: clamp(0.8rem, 0.5rem + 1.5vw, 2rem);
+}
+.dv-arch svg { display: block; width: 100%; min-width: 620px; height: auto; font-family: var(--mono); }
+.dv-arch figcaption { margin-top: 0.8rem; color: var(--fg-3); font-size: var(--t-sm); }
+
+.arch-box { fill: var(--bg-3); stroke: var(--line-bright); stroke-width: 1; }
+.arch-box--accent { fill: var(--d-accent-dim); stroke: var(--d-accent); }
+.arch-box--muted { fill: none; stroke: var(--line-bright); stroke-dasharray: 4 4; }
+.arch-zone { fill: none; stroke: var(--line); stroke-dasharray: 2 6; }
+.arch-edge { fill: none; stroke: var(--fg-4); stroke-width: 1.2; }
+.arch-edge--accent { stroke: var(--d-accent); }
+.arch-edge--flow { stroke-dasharray: 5 6; }
+.arch-arrow { fill: var(--fg-4); }
+.arch-label { fill: var(--fg); font-size: 13px; font-weight: 600; }
+.arch-sub { fill: var(--fg-3); font-size: 11px; }
+.arch-zone-label { fill: var(--fg-3); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* ==========================================================================
+   증거 블록 — 각 주장 옆에 상태 배지. 계획은 계획이라고 쓴다.
+   ========================================================================== */
+.dv-badge {
+  --st: var(--st-roadmap);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.6rem 0.28rem 0.5rem;
+  border: 1px solid color-mix(in oklch, var(--st) 50%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--st) 12%, transparent);
+  color: var(--st);
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dv-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.dv-badge[data-status="shipped"]   { --st: var(--st-shipped); }
+.dv-badge[data-status="prototype"] { --st: var(--st-prototype); }
+.dv-badge[data-status="dev"]       { --st: var(--st-dev); }
+.dv-badge[data-status="roadmap"]   { --st: var(--st-roadmap); }
+.dv-badge[data-status="roadmap"]::before { background: none; border: 1px solid currentColor; }
+
+.dv-evidence { list-style: none; padding: 0; border-top: 1px solid var(--line-soft); }
+.dv-evidence__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  padding-block: 1.3rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+.dv-evidence__claim { font-weight: 600; font-size: 1.05rem; letter-spacing: -0.012em; }
+.dv-evidence__proof { color: var(--fg-3); font-size: var(--t-sm); }
+.dv-evidence__proof a { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--d-accent-line); text-underline-offset: 3px; }
+@media (min-width: 760px) {
+  .dv-evidence__item { grid-template-columns: 11.5rem minmax(0, 1fr); column-gap: 1.5rem; align-items: baseline; }
+  .dv-evidence__item > .dv-badge { grid-row: 1 / span 2; justify-self: start; }
+}
+
+/* 예시(일러스트레이티브) 고지 — 실제 엔진이 아니면 반드시 보인다 */
+.dv-note {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  margin-top: 1.2rem;
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--line-bright);
+  border-radius: var(--radius);
+  color: var(--fg-2);
+  font-size: var(--t-sm);
+  max-width: 70ch;
+}
+.dv-note::before {
+  content: "i";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  border: 1px solid var(--st-dev);
+  color: var(--st-dev);
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  font-weight: 700;
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   비즈니스 모델 + 벤치마크 레퍼런스 — 비대칭 두 칸
+   ========================================================================== */
+.dv-biz { display: grid; gap: clamp(2rem, 4vw, 4rem); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .dv-biz { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.dv-biz__model { display: grid; gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); overflow: hidden; }
+.dv-biz__row { background: var(--bg-2); padding: 1.1rem 1.3rem; display: grid; gap: 0.25rem; }
+.dv-biz__row dt { font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--d-accent); }
+.dv-biz__row dd { margin: 0; color: var(--fg-2); }
+@media (min-width: 640px) {
+  .dv-biz__row { grid-template-columns: 9rem minmax(0, 1fr); column-gap: 1.2rem; align-items: baseline; }
+}
+.dv-bench__title { font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); }
+.dv-bench__list { list-style: none; padding: 0; margin-top: 0.8rem; }
+.dv-bench__list li { padding-block: 0.8rem; border-top: 1px solid var(--line-soft); display: grid; gap: 0.15rem; }
+.dv-bench__name { font-weight: 600; }
+.dv-bench__why { color: var(--fg-3); font-size: var(--t-sm); }
+.dv-bench__caveat { margin-top: 0.9rem; color: var(--fg-3); font-size: var(--t-sm); }
+
+/* ==========================================================================
+   푸터
+   ========================================================================== */
+.dv-foot { border-top: 1px solid var(--line-soft); padding-block: 2.5rem 3rem; }
+.dv-foot__in {
+  width: min(100% - var(--gutter) * 2, var(--maxw));
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  color: var(--fg-3);
+  font-size: var(--t-sm);
+}
+.dv-foot__nav { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.dv-foot__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.7rem;
+  border-radius: var(--radius);
+  color: var(--fg-2);
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.dv-foot__nav a:hover { color: var(--fg); background: var(--bg-3); }
+
+/* ==========================================================================
+   모션 줄이기 — 전부 즉시
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .dv-canvas, .dv-fallback, .dv-step, .dv-js [data-reveal], .dv-btn, .dv-back__glyph { transition: none; }
+  .dv-js [data-reveal] { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}

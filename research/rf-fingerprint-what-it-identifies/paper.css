@@ -1,0 +1,183 @@
+/* ==========================================================================
+   RF 지문은 무엇을 식별하는가 — 페이지 레이어 (research.css 다음에 로드)
+   방향: 측정대(bench). 귀무분포는 회색 띠, 실제 그룹은 시안 트레이스 한 줄.
+   "비교가 결과이고 크기는 결과가 아니다" 를 시각 문법으로 고정한다:
+   축은 코퍼스마다 다시 잡히고, 눈금 대신 띠와 점의 위치 관계만 강조한다.
+   색은 토큰만, 애니메이션은 transform/opacity 만.
+   ========================================================================== */
+
+body.rfi {
+  --rfi-trace:  oklch(85% 0.11 195);
+  --rfi-null:   oklch(74% 0.03 255);
+  --rfi-band:   color-mix(in oklch, var(--rfi-null) 26%, transparent);
+  --rfi-zero:   var(--line-bright);
+  --rfi-fam-1:  oklch(82% 0.1 195);
+  --rfi-fam-2:  oklch(84% 0.09 82);
+  --rfi-fam-3:  oklch(78% 0.1 320);
+  --rfi-yes:    var(--ok);
+  --rfi-no:     var(--am);
+  --rfi-panel:  var(--rl-paper-2);
+}
+
+/* 표제부 한 줄 결론 */
+.rfi-verdict {
+  margin-top: 1.2rem;
+  max-width: 62ch;
+  padding: 0.9rem 1rem 0.9rem 1.1rem;
+  border-left: 2px solid var(--rfi-trace);
+  background: var(--rfi-panel);
+  color: var(--fg);
+  font-size: var(--t-sm);
+  line-height: 1.6;
+}
+.rfi-verdict__k {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rfi-trace);
+}
+
+/* §3 개념도 */
+.rfi-schema { margin: 1.8rem 0 0; max-width: 72ch; }
+.rfi-schema svg { display: block; width: 100%; height: auto; font-family: var(--mono); }
+.rfi-schema__lbl text { fill: var(--fg-2); font-size: 12px; }
+.rfi-schema__grp rect { fill: var(--rfi-panel); stroke: var(--line); stroke-width: 1; }
+.rfi-schema__dev .f1 { fill: var(--rfi-fam-1); }
+.rfi-schema__dev .f2 { fill: var(--rfi-fam-2); }
+.rfi-schema__dev .f3 { fill: var(--rfi-fam-3); }
+.rfi-schema__arrow { stroke: var(--fg-3); stroke-width: 1.2; stroke-dasharray: 3 4; fill: none; }
+.rfi-schema figcaption { margin-top: 0.7rem; color: var(--fg-2); font-size: var(--t-sm); max-width: var(--rl-measure); }
+.rfi-schema figcaption b { color: var(--fg); font-weight: 600; }
+
+/* 다섯 안전장치: 번호 괘선 목록 */
+.rfi-guards { list-style: none; padding: 0; margin: 1.8rem 0 0; counter-reset: g; max-width: var(--rl-measure); }
+.rfi-guards li {
+  counter-increment: g;
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  gap: 0.15rem 0.6rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--rl-rule);
+  color: var(--fg-2);
+  font-size: 0.97rem;
+}
+.rfi-guards li:last-child { border-bottom: 1px solid var(--rl-rule); }
+.rfi-guards li::before {
+  content: "G" counter(g);
+  grid-row: span 2;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--rfi-trace);
+  padding-top: 0.15rem;
+}
+.rfi-guards b { color: var(--fg); font-weight: 600; }
+
+/* 정적 폴백 SVG */
+.rfi-fig .rfi-axis, .rfi-fig .rfi-zero { stroke: var(--rfi-zero); stroke-width: 1; fill: none; }
+.rfi-fig .rfi-zero { stroke-dasharray: 2 4; }
+.rfi-fig .rfi-band { fill: var(--rfi-band); stroke: var(--rfi-null); stroke-width: 1; }
+.rfi-fig .rfi-mean { stroke: var(--rfi-null); stroke-width: 2; fill: none; }
+.rfi-fig .rfi-real { stroke: var(--rfi-trace); stroke-width: 2.5; fill: none; }
+.rfi-fig .rfi-real-dot { fill: var(--rfi-trace); }
+.rfi-fig .arch-sub { fill: var(--fg-2); font-family: var(--mono); font-size: 11px; }
+
+/* §7 지지 / 비지지 원장 */
+.rfi-ledger {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0;
+  margin: 1.4rem 0 1.6rem;
+  max-width: 80ch;
+  border-top: 2px solid var(--rl-rule-strong);
+  border-bottom: 2px solid var(--rl-rule-strong);
+}
+.rfi-ledger__col { padding: 1rem 1.1rem 1.1rem 0; }
+.rfi-ledger__col + .rfi-ledger__col { padding-left: 1.1rem; border-left: 1px solid var(--rl-rule); }
+@media (max-width: 640px) {
+  .rfi-ledger__col + .rfi-ledger__col { padding-left: 0; border-left: 0; border-top: 1px solid var(--rl-rule); }
+}
+.rfi-ledger h3 {
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.rfi-ledger__col[data-kind="yes"] h3 { color: var(--rfi-yes); }
+.rfi-ledger__col[data-kind="no"] h3 { color: var(--rfi-no); }
+.rfi-ledger ul { list-style: none; padding: 0; margin: 0.6rem 0 0; }
+.rfi-ledger li { padding: 0.45rem 0; color: var(--fg-2); font-size: 0.96rem; line-height: 1.55; }
+.rfi-ledger li + li { border-top: 1px dashed var(--rl-rule); }
+
+.rfi-pubnote { margin-top: 1rem; color: var(--fg-2); font-size: var(--t-sm); max-width: var(--rl-measure); }
+
+.rl-results-wrap + .rl-results-wrap { margin-top: 2rem; }
+
+/* ---------- 그림 1 (figure.js 가 그린다) ---------- */
+.rfifig { padding: clamp(1rem, 0.6rem + 1.5vw, 1.8rem); display: grid; gap: 1.1rem; }
+.rfifig__arms { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.rfifig__arm {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  min-height: 44px; padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--rfi-panel); color: var(--fg-2);
+  font: inherit; font-size: var(--t-sm); cursor: pointer;
+}
+.rfifig__arm:hover { color: var(--fg); border-color: var(--line-bright); }
+.rfifig__arm:focus-visible { outline: 2px solid var(--rfi-trace); outline-offset: 2px; }
+.rfifig__arm[aria-pressed="true"] { color: var(--fg); border-color: var(--rfi-trace); }
+.rfifig__armk { font-family: var(--mono); font-size: var(--t-2xs); color: var(--rfi-trace); letter-spacing: 0.08em; }
+
+.rfifig__plot { display: block; width: 100%; height: auto; font-family: var(--mono); overflow: visible; }
+.rfifig__axis, .rfifig__tick { stroke: var(--rfi-zero); stroke-width: 1; fill: none; }
+.rfifig__zero { stroke: var(--rfi-zero); stroke-width: 1; stroke-dasharray: 2 4; fill: none; }
+.rfifig__band { fill: var(--rfi-band); stroke: var(--rfi-null); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.rfifig__mean { stroke: var(--rfi-null); stroke-width: 2; fill: none; }
+.rfifig__bracket { stroke: var(--rfi-trace); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; vector-effect: non-scaling-stroke; opacity: 0.8; }
+.rfifig__real path { stroke: var(--rfi-trace); stroke-width: 2.5; fill: none; }
+.rfifig__real circle { fill: var(--rfi-trace); }
+.rfifig__band, .rfifig__mean, .rfifig__bracket, .rfifig__real, .rfifig__zero, .rfifig__lbl {
+  transform-box: view-box; transform-origin: 0 0;
+  transition: transform var(--rfifig-dur, 0ms) var(--ease);
+}
+.rfifig__lbl { fill: var(--fg); font-size: 12px; }
+.rfifig__lbl--real { fill: var(--rfi-trace); }
+.rfifig__lbl--dim { fill: var(--fg-2); font-size: 11px; }
+.rfifig--narrow .rfifig__lbl { font-size: 15px; }
+.rfifig--narrow .rfifig__lbl--dim { font-size: 14px; }
+
+.rfifig__sub { font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-2); }
+.rfifig__read {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0; margin: 0; border-top: 1px solid var(--rl-rule);
+}
+.rfifig__cell { padding: 0.6rem 0.8rem 0.6rem 0; border-bottom: 1px solid var(--rl-rule); }
+.rfifig__cell dt { font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.06em; color: var(--fg-2); }
+.rfifig__cell dd { margin: 0.2rem 0 0; font-family: var(--mono); font-size: var(--t-sm); color: var(--fg); overflow-wrap: anywhere; }
+
+.rfifig__perm {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.4rem 1rem;
+  padding-top: 1rem; border-top: 1px dashed var(--line);
+}
+.rfifig__plab, .rfifig__pm { font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-2); }
+.rfifig__pm { min-width: 9ch; text-align: right; color: var(--fg); }
+.rfifig__perm input[type=range] { width: 100%; min-height: 44px; accent-color: var(--rfi-trace); }
+.rfifig__floor { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-2); }
+.rfifig__floorv { color: var(--fg); }
+.rfifig__meter { flex: 1 1 8rem; height: 6px; background: var(--rfi-panel); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.rfifig__meterfill { display: block; height: 100%; background: var(--rfi-trace); transform-origin: 0 50%; transition: transform var(--rfifig-dur, 0ms) var(--ease); }
+.rfifig__used { grid-column: 1 / -1; font-size: var(--t-xs); color: var(--fg-2); }
+@media (max-width: 480px) {
+  .rfifig__arms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rfifig__arm { flex-direction: column; align-items: flex-start; gap: 0.1rem; text-align: left; }
+  .rfifig__perm { grid-template-columns: minmax(0, 1fr) auto; }
+  .rfifig__perm input[type=range] { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* 표 1: 구간은 평균 아래 줄로, 긴 E_G 주석은 줄바꿈 허용 */
+.rfi .rl-results .rfi-ci { display: block; color: var(--fg-2); font-size: 0.86em; }
+.rfi .rl-results td.rfi-wrap { white-space: normal; min-width: 11ch; }
+.rfi .rl-results th[scope="row"] { min-width: 14ch; }

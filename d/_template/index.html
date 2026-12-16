@@ -1,0 +1,335 @@
+<!doctype html>
+<!--
+  디비전 페이지 레퍼런스. 복사해서 d/<slug>/index.html 로 쓴다.
+  바꿀 곳: (1) 모든 "_template" → 내 slug  (2) <title>/meta/OG  (3) body data-division
+           (4) 본문 블록  (5) 맨 아래 STRINGS 와 mountScene (실제 페이지는 import("./scene.js"))
+  지울 곳: <meta name="robots" content="noindex"> (템플릿만 색인 제외)
+  규칙: 회사 제품명·고객명 금지 · 계획은 Roadmap/In development 배지 · 예시 데모엔 .dv-note[data-illustrative]
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Division Template · 한효정</title>
+<meta name="description" content="디비전 페이지 레퍼런스 템플릿. 모든 디비전 페이지가 이 골격을 복사해 씁니다.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d1119">
+<link rel="canonical" href="https://hyojunguy.github.io/d/_template/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/d/_template/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/d/_template/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/d/_template/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Division Template · 한효정">
+<meta property="og:description" content="디비전 페이지 레퍼런스 템플릿.">
+<meta property="og:url" content="https://hyojunguy.github.io/d/_template/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1119'/%3E%3Cg stroke='%237fd8e8' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M7 10h18M7 16h18M7 22h18' opacity='.55'/%3E%3Cpath d='M16 5v22' stroke='%23c08ef0'/%3E%3C/g%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body class="dv" data-division="_template">
+<a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
+
+<!-- 키트가 채운다: 우주로 돌아가기 · 그룹 · 이전/다음 · 언어 -->
+<header class="dv-head"></header>
+
+<main id="main">
+
+  <!-- ① 히어로: .dv-stage 안에 캔버스와 정적 폴백이 겹친다 -->
+  <section class="dv-hero" aria-labelledby="dv-title">
+    <div class="dv-stage" aria-hidden="true">
+      <div class="dv-fallback"><!-- 선택: 페이지 고유 정적 그림(SVG/이미지) --></div>
+      <canvas class="dv-canvas"></canvas>
+    </div>
+    <div class="dv-hero__copy">
+      <p class="dv-kicker">
+        <span class="dv-kicker__idx" data-dv="index"></span>
+        <span data-dv="group">INTELLIGENT INFRASTRUCTURE</span>
+        <span data-dv="groupKr">미래 산업의 핵심 인프라</span>
+      </p>
+      <h1 class="dv-title" id="dv-title" data-dv="name">Division Name</h1>
+      <p class="dv-tag" lang="en" data-dv="tag">One Line That Names the Shift.</p>
+      <p class="dv-sub" data-dv="kr">한국어 부제 · 영역 · 키워드</p>
+      <p class="lede" data-i18n="hero.lede">이 디비전이 어떤 산업 문제를 푸는지 두 문장으로 씁니다. 숫자는 근거가 있을 때만 씁니다.</p>
+      <div class="dv-hero__actions">
+        <a class="dv-btn dv-btn--accent" href="#how" data-i18n="hero.cta">어떻게 동작하나</a>
+        <a class="dv-btn" href="#evidence" data-i18n="hero.cta2">증거 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 시네마틱: 고정 무대 + 스크롤 스텝. 키트 cinematic() 이 --p 와 .is-active 를 건다 -->
+  <section class="dv-cine" id="how" aria-labelledby="how-title">
+    <div class="dv-cine__in">
+      <div class="dv-cine__stage" aria-hidden="true">
+        <svg viewBox="0 0 200 200" width="200" height="200" class="tpl-orbit">
+          <circle cx="100" cy="100" r="70" class="arch-zone"/>
+          <circle cx="100" cy="100" r="40" class="arch-box--accent"/>
+        </svg>
+        <span class="dv-cine__meter"></span>
+      </div>
+      <ol class="dv-cine__steps">
+        <li class="dv-step">
+          <h2 class="dv-sec__no" id="how-title" data-i18n="how.no">01 · How it works</h2>
+          <h3 class="dv-step__title" data-i18n="how.s1t">입력: 현장의 신호를 받는다</h3>
+          <p class="dv-step__body" data-i18n="how.s1b">스텝 하나는 화면 하나 분량입니다. 무대는 고정되고 글만 지나갑니다.</p>
+        </li>
+        <li class="dv-step">
+          <p class="dv-step__no">02</p>
+          <h3 class="dv-step__title" data-i18n="how.s2t">판단: 모델과 규칙이 함께 본다</h3>
+          <p class="dv-step__body" data-i18n="how.s2b">진행률은 섹션의 --p 로, 활성 스텝은 .is-active 로 노출됩니다.</p>
+        </li>
+        <li class="dv-step">
+          <p class="dv-step__no">03</p>
+          <h3 class="dv-step__title" data-i18n="how.s3t">실행: 결과가 업무로 돌아간다</h3>
+          <p class="dv-step__body" data-i18n="how.s3b">씬에 진행률을 넘기려면 scene.setProgress(p) 를 구독에 연결합니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ③ 모듈: 편집 원장 (레일 헤드 + 표) -->
+  <section class="dv-sec dv-sec--rail" aria-labelledby="mod-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no">02 · Modules</p>
+        <h2 class="dv-sec__title" id="mod-title" data-i18n="mod.title">구성 모듈</h2>
+        <p class="dv-sec__lede" data-i18n="mod.lede">카드 격자가 아니라 원장처럼 읽히는 목록입니다. 상태 배지는 비워 두면 키트가 표준 라벨을 채웁니다.</p>
+      </header>
+      <div class="dv-sec__body">
+        <table class="dv-ledger">
+          <caption data-i18n="mod.caption">모듈 원장</caption>
+          <thead><tr><th scope="col">#</th><th scope="col" data-i18n="mod.colName">모듈</th><th scope="col" data-i18n="mod.colDesc">하는 일</th><th scope="col" data-i18n="mod.colSt">상태</th></tr></thead>
+          <tbody>
+            <tr><td class="dv-ledger__no">M1</td><th scope="row" class="dv-ledger__name">Ingest</th><td class="dv-ledger__desc" data-i18n="mod.m1">입력을 표준 이벤트로 바꿉니다.</td><td class="dv-ledger__st"><span class="dv-badge" data-status="shipped"></span></td></tr>
+            <tr><td class="dv-ledger__no">M2</td><th scope="row" class="dv-ledger__name">Reason</th><td class="dv-ledger__desc" data-i18n="mod.m2">모델과 규칙으로 판단합니다.</td><td class="dv-ledger__st"><span class="dv-badge" data-status="prototype"></span></td></tr>
+            <tr><td class="dv-ledger__no">M3</td><th scope="row" class="dv-ledger__name">Act</th><td class="dv-ledger__desc" data-i18n="mod.m3">결정을 업무 시스템에 씁니다.</td><td class="dv-ledger__st"><span class="dv-badge" data-status="dev"></span></td></tr>
+            <tr><td class="dv-ledger__no">M4</td><th scope="row" class="dv-ledger__name">Learn</th><td class="dv-ledger__desc" data-i18n="mod.m4">결과로 다음 판단을 고칩니다.</td><td class="dv-ledger__st"><span class="dv-badge" data-status="roadmap"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 제품: 벤토 (data-span 으로 칸 크기를 다르게) -->
+  <section class="dv-sec" aria-labelledby="prod-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no">03 · Products</p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">제품 구성</h2>
+      </header>
+      <ul class="dv-bento">
+        <li class="dv-bento__item" data-span="hero" data-reveal>
+          <p class="dv-bento__k">Core</p>
+          <h3 class="dv-bento__t" data-i18n="prod.p1t">핵심 제품 하나를 크게</h3>
+          <p class="dv-bento__d" data-i18n="prod.p1d">가장 중요한 것이 가장 큰 칸을 차지합니다.</p>
+          <span class="dv-badge" data-status="prototype"></span>
+        </li>
+        <li class="dv-bento__item" data-span="tall" data-reveal>
+          <p class="dv-bento__k">Ops</p>
+          <h3 class="dv-bento__t" data-i18n="prod.p2t">세로로 긴 칸</h3>
+          <p class="dv-bento__d" data-i18n="prod.p2d">운영 도구처럼 설명이 긴 항목.</p>
+          <span class="dv-badge" data-status="dev"></span>
+        </li>
+        <li class="dv-bento__item" data-reveal>
+          <p class="dv-bento__k">API</p>
+          <h3 class="dv-bento__t" data-i18n="prod.p3t">작은 칸</h3>
+          <span class="dv-badge" data-status="shipped"></span>
+        </li>
+        <li class="dv-bento__item" data-span="wide" data-reveal>
+          <p class="dv-bento__k">Next</p>
+          <h3 class="dv-bento__t" data-i18n="prod.p4t">가로로 넓은 칸</h3>
+          <p class="dv-bento__d" data-i18n="prod.p4d">아직 계획인 것은 Roadmap 으로 표시합니다.</p>
+          <span class="dv-badge" data-status="roadmap"></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ⑤ 아키텍처: 인라인 SVG, 클래스만 쓰면 색은 토큰을 따른다 -->
+  <section class="dv-sec dv-sec--rail" aria-labelledby="arch-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no">04 · Architecture</p>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">구조</h2>
+      </header>
+      <figure class="dv-arch dv-sec__body">
+        <div class="dv-arch__canvas">
+          <svg viewBox="0 0 720 240" role="img" aria-labelledby="arch-svg-t">
+            <title id="arch-svg-t">Input to reasoning to action pipeline</title>
+            <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
+            <rect x="10" y="20" width="700" height="200" rx="10" class="arch-zone"/>
+            <text x="26" y="42" class="arch-zone-label">RUNTIME</text>
+            <rect x="40" y="80" width="170" height="80" rx="6" class="arch-box"/>
+            <text x="56" y="114" class="arch-label">Ingest</text><text x="56" y="136" class="arch-sub">events · streams</text>
+            <rect x="275" y="80" width="170" height="80" rx="6" class="arch-box arch-box--accent"/>
+            <text x="291" y="114" class="arch-label">Reason</text><text x="291" y="136" class="arch-sub">model + rules</text>
+            <rect x="510" y="80" width="170" height="80" rx="6" class="arch-box arch-box--muted"/>
+            <text x="526" y="114" class="arch-label">Act</text><text x="526" y="136" class="arch-sub">roadmap</text>
+            <path d="M210 120H273" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+            <path d="M445 120H508" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+          </svg>
+        </div>
+        <figcaption data-i18n="arch.cap">점선 상자는 아직 계획 단계인 부분입니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ⑥ 증거: 주장마다 상태 배지와 근거 -->
+  <section class="dv-sec" id="evidence" aria-labelledby="ev-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no">05 · Evidence</p>
+        <h2 class="dv-sec__title" id="ev-title" data-i18n="ev.title">증거</h2>
+        <p class="dv-sec__lede" data-i18n="ev.lede">만든 것, 돌아가는 것, 만드는 중인 것, 계획인 것을 섞지 않습니다.</p>
+      </header>
+      <ul class="dv-evidence">
+        <li class="dv-evidence__item"><span class="dv-badge" data-status="shipped"></span><p class="dv-evidence__claim" data-i18n="ev.c1">배포되어 쓰이고 있는 것</p><p class="dv-evidence__proof" data-i18n="ev.p1">근거: 공개 저장소, 데모, 문서.</p></li>
+        <li class="dv-evidence__item"><span class="dv-badge" data-status="prototype"></span><p class="dv-evidence__claim" data-i18n="ev.c2">돌아가는 프로토타입</p><p class="dv-evidence__proof" data-i18n="ev.p2">근거: 직접 실행 가능한 데모.</p></li>
+        <li class="dv-evidence__item"><span class="dv-badge" data-status="dev"></span><p class="dv-evidence__claim" data-i18n="ev.c3">개발 중인 것</p><p class="dv-evidence__proof" data-i18n="ev.p3">근거: 진행 중인 작업 범위.</p></li>
+        <li class="dv-evidence__item"><span class="dv-badge" data-status="roadmap"></span><p class="dv-evidence__claim" data-i18n="ev.c4">계획인 것</p><p class="dv-evidence__proof" data-i18n="ev.p4">아직 구현되지 않았습니다.</p></li>
+      </ul>
+      <p class="dv-note" data-illustrative></p>
+    </div>
+  </section>
+
+  <!-- ⑦ 비즈니스 모델 + 벤치마크 레퍼런스 -->
+  <section class="dv-sec" aria-labelledby="biz-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no">06 · Business</p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">사업 구조</h2>
+      </header>
+      <div class="dv-biz">
+        <dl class="dv-biz__model">
+          <div class="dv-biz__row"><dt data-i18n="biz.k1">고객</dt><dd data-i18n="biz.v1">누가 돈을 내는가.</dd></div>
+          <div class="dv-biz__row"><dt data-i18n="biz.k2">과금</dt><dd data-i18n="biz.v2">구독, 사용량, 성과 중 무엇으로.</dd></div>
+          <div class="dv-biz__row"><dt data-i18n="biz.k3">해자</dt><dd data-i18n="biz.v3">쌓일수록 강해지는 것.</dd></div>
+        </dl>
+        <aside class="dv-bench" aria-labelledby="bench-title">
+          <h3 class="dv-bench__title" id="bench-title" data-i18n="biz.bench">Benchmark references</h3>
+          <ul class="dv-bench__list">
+            <li><span class="dv-bench__name">Reference A</span><span class="dv-bench__why" data-i18n="biz.b1">온보딩 경험의 기준점</span></li>
+            <li><span class="dv-bench__name">Reference B</span><span class="dv-bench__why" data-i18n="biz.b2">리포트 가독성의 기준점</span></li>
+          </ul>
+          <p class="dv-bench__caveat"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dv-foot"></footer>
+
+<script type="module">
+  import { initPage } from "/assets/js/division-kit.js";
+
+  /* 페이지 문구. HTML 에 한국어가 이미 있으므로 en 이 핵심이다.
+     meta.title / meta.desc 를 주면 영어일 때 <title> 과 description 도 바뀐다. */
+  const STRINGS = {
+    ko: {},
+    en: {
+      "meta.title": "Division Template · Hyojung Han",
+      "meta.desc": "Reference template that every division page copies.",
+      "hero.lede": "Two sentences on the industry problem this division solves. Numbers only when there is evidence behind them.",
+      "hero.cta": "How it works",
+      "hero.cta2": "See the evidence",
+      "how.no": "01 · How it works",
+      "how.s1t": "Sense: take in signals from the field",
+      "how.s1b": "Each step is one screen tall. The stage stays pinned while the text passes.",
+      "how.s2t": "Decide: models and rules look together",
+      "how.s2b": "Progress is exposed as --p on the section and the active step gets .is-active.",
+      "how.s3t": "Act: the result flows back into work",
+      "how.s3b": "To drive the scene, connect scene.setProgress(p) to the subscription.",
+      "mod.title": "Modules",
+      "mod.lede": "A list that reads like a ledger, not a card grid. Leave a badge empty and the kit fills the standard label.",
+      "mod.caption": "Module ledger",
+      "mod.colName": "Module", "mod.colDesc": "What it does", "mod.colSt": "Status",
+      "mod.m1": "Turns input into standard events.",
+      "mod.m2": "Decides with models and rules.",
+      "mod.m3": "Writes decisions back into business systems.",
+      "mod.m4": "Uses outcomes to correct the next decision.",
+      "prod.title": "Products",
+      "prod.p1t": "The core product, large", "prod.p1d": "What matters most takes the biggest cell.",
+      "prod.p2t": "A tall cell", "prod.p2d": "For items with longer descriptions, like ops tools.",
+      "prod.p3t": "A small cell",
+      "prod.p4t": "A wide cell", "prod.p4d": "Anything still planned is labeled Roadmap.",
+      "arch.title": "Architecture",
+      "arch.cap": "Dashed boxes are still at the planning stage.",
+      "ev.title": "Evidence",
+      "ev.lede": "Shipped, running, in progress and planned are never mixed.",
+      "ev.c1": "Deployed and in use", "ev.p1": "Proof: public repository, demo, documentation.",
+      "ev.c2": "Running prototype", "ev.p2": "Proof: a demo you can run yourself.",
+      "ev.c3": "In development", "ev.p3": "Proof: scope of the work in progress.",
+      "ev.c4": "Planned", "ev.p4": "Not implemented yet.",
+      "biz.title": "Business model",
+      "biz.k1": "Customer", "biz.v1": "Who pays.",
+      "biz.k2": "Pricing", "biz.v2": "Subscription, usage or outcome.",
+      "biz.k3": "Moat", "biz.v3": "What gets stronger as it accumulates.",
+      "biz.bench": "Benchmark references",
+      "biz.b1": "Reference point for onboarding experience",
+      "biz.b2": "Reference point for report readability"
+    }
+  };
+
+  /* 자리표시 씬. 실제 페이지는: mountScene: () => import("./scene.js")
+     scene.js 는 export default function mount(ctx) { ...; return { render, resize, setProgress, dispose } } */
+  function mount({ THREE, renderer, width, height, accent, reducedMotion }) {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+    camera.position.set(0, 0, 6);
+    const mesh = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.6, 1),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(accent), wireframe: true })
+    );
+    mesh.position.x = width > 900 ? 1.8 : 0;
+    scene.add(mesh);
+    let progress = 0;
+    return {
+      render(time) {
+        if (!reducedMotion) { mesh.rotation.y = time * 0.25; mesh.rotation.x = time * 0.1; }
+        mesh.rotation.z = progress * Math.PI;
+        renderer.render(scene, camera);
+      },
+      resize(w, h) { camera.aspect = w / h; camera.updateProjectionMatrix(); mesh.position.x = w > 900 ? 1.8 : 0; },
+      setProgress(p) { progress = p; },
+      dispose() { mesh.geometry.dispose(); mesh.material.dispose(); }
+    };
+  }
+
+  const page = initPage({
+    slug: "_template",
+    strings: STRINGS,
+    mountScene: async () => ({ default: mount }),
+    // 등록부 밖 slug 라서 표시값을 직접 준다. 실제 디비전 페이지는 이 줄이 필요 없다.
+    division: { name: "Division Name", tag: "One Line That Names the Shift.", kr: "한국어 부제 · 영역 · 키워드", group: "infra" }
+  });
+
+  // 시네마틱 진행률 → 씬
+  const cine = page.cinematic(document.querySelector(".dv-cine"));
+  page.scene.then((s) => s && cine?.subscribe((p) => s.setProgress(p)));
+</script>
+</body>
+</html>

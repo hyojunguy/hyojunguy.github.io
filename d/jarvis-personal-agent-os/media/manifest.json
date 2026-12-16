@@ -1,0 +1,152 @@
+{
+ "generated": "2026-12-15",
+ "notes": {
+  "ko": "모든 화면은 로컬에서 실제로 실행한 것이다. 작업 보드의 작업 제목과 예약 사이트는 표본·시험용이며 개인·회사 데이터는 넣지 않았다. CLI 이미지는 실제 표준 출력을 터미널 틀에 렌더한 것이다.",
+  "en": "Every capture comes from software actually run locally. Board task titles and the booking site are sample/test fixtures; no personal or company data. CLI images are real stdout rendered in a terminal frame."
+ },
+ "media": [
+  {
+   "file": "board-live-completion.mp4",
+   "kind": "video",
+   "bytes": 312522,
+   "caption": {
+    "ko": "실제 작업 보드 웹 UI. 화면을 연 채로 에이전트가 CLI 로 하위 작업을 완료하자 진행률이 1/3 → 3/3 으로 새로고침 없이 갱신된다. 표본 작업 데이터.",
+    "en": "The real task-board web UI. While the page is open, the agent closes subtasks from the CLI and progress moves 1/3 to 3/3 live, no reload. Sample task data."
+   },
+   "proves": "task board, task completion",
+   "provenance": "Real UI (local web server, demo mode) driven by real CLI writes; task titles are sample data in an isolated events file."
+  },
+  {
+   "file": "board-main.webp",
+   "kind": "image",
+   "bytes": 36526,
+   "caption": {
+    "ko": "작업 보드 첫 화면: 진행 중 작업, 대기·막힘·완료 집계, 프로젝트별 목록. 표본 데이터.",
+    "en": "Task board home: what is in progress, waiting / blocked / done counts, per-project lists. Sample data."
+   },
+   "proves": "task board",
+   "provenance": "Real UI, sample data."
+  },
+  {
+   "file": "board-detail.webp",
+   "kind": "image",
+   "bytes": 46700,
+   "caption": {
+    "ko": "작업 상세 패널: 우선순위·담당·완료 기준·검증 명령(코드가 통과를 판정) 필드. 표본 데이터.",
+    "en": "Task detail panel: priority, owner, acceptance criteria and a verification command (code decides pass). Sample data."
+   },
+   "proves": "task board",
+   "provenance": "Real UI, sample data."
+  },
+  {
+   "file": "board-after.webp",
+   "kind": "image",
+   "bytes": 45620,
+   "caption": {
+    "ko": "완료 반영 후: 상위 작업 3/3, 완료 2 → 4.",
+    "en": "After completion: parent task 3/3, done count 2 to 4."
+   },
+   "proves": "task completion",
+   "provenance": "Real UI, sample data."
+  },
+  {
+   "file": "browser-booking-approval.mp4",
+   "kind": "video",
+   "bytes": 46344,
+   "caption": {
+    "ko": "실 브라우저(Chromium)에서 로컬 시험 예약 사이트를 끝까지: 세션 만료 → 재로그인 → 날짜·시간 선택 → 사람 승인 뒤에만 확정 → 예약번호 확인. 가상 병원 사이트, 실제 예약 아님.",
+    "en": "A real Chromium browser runs a booking on a local test site: expired session, re-login, date and time, commit only after human approval, booking number confirmed. Fictional clinic site, no real booking."
+   },
+   "proves": "task completion, approval gate",
+   "provenance": "Same flow as tests/test_browser_env.py, recorded with Playwright video; slowed for visibility."
+  },
+  {
+   "file": "browser-awaiting-approval.webp",
+   "kind": "image",
+   "bytes": 16462,
+   "caption": {
+    "ko": "확정 직전 멈춤: 슬롯은 골랐지만 '예약 확인'은 승인 전까지 누르지 않는다.",
+    "en": "Paused before commit: slot chosen, but the confirm button waits for approval."
+   },
+   "proves": "approval gate",
+   "provenance": "Local test site."
+  },
+  {
+   "file": "browser-after-commit.webp",
+   "kind": "image",
+   "bytes": 17550,
+   "caption": {
+    "ko": "승인 뒤 확정: 예약 완료와 예약번호. 검증기가 사이트 기록과 대조해 success 판정.",
+    "en": "Committed after approval: booking number shown; the verifier checks it against the site record (outcome: success)."
+   },
+   "proves": "task completion",
+   "provenance": "Local test site."
+  },
+  {
+   "file": "cli-voice-real.webp",
+   "kind": "image",
+   "bytes": 25334,
+   "caption": {
+    "ko": "실제 음성 파일 3개를 로컬 STT(Qwen3-ASR)로 받아 목표 → 후보 선택 → 승인 → 예약 1건 완료. 시뮬 예약 세계.",
+    "en": "Three real audio files through local STT (Qwen3-ASR): goal, choice, approval, then one booking done. Simulated booking world."
+   },
+   "proves": "voice processing",
+   "provenance": "Actual stdout of python -m pao.voice, rendered in a terminal frame. 8m32s wall time on a laptop."
+  },
+  {
+   "file": "cli-voice-hedge.webp",
+   "kind": "image",
+   "bytes": 32284,
+   "caption": {
+    "ko": "애매한 대답('응, 아니, 잠깐만요')은 승인으로 치지 않고 다시 묻는다. 거절하면 예약 0건.",
+    "en": "A hedged answer ('yes, no, wait') is not treated as approval; the assistant asks again, and a refusal books nothing."
+   },
+   "proves": "voice processing, fail-closed approval",
+   "provenance": "Actual stdout, transcript mode (STT bypassed)."
+  },
+  {
+   "file": "cli-demo.webp",
+   "kind": "image",
+   "bytes": 19270,
+   "caption": {
+    "ko": "예약 과업 끝까지: 후보 3개 → 선택 → 승인 요청 → 확정 → 코드 검증 일치 → 궤적 5건 기록.",
+    "en": "Booking task end to end: three candidates, choice, approval request, commit, code verification match, five trajectory steps recorded."
+   },
+   "proves": "task completion, trajectory capture",
+   "provenance": "Actual stdout of python -m pao.demo (simulated site)."
+  },
+  {
+   "file": "cli-console-board.webp",
+   "kind": "image",
+   "bytes": 62926,
+   "caption": {
+    "ko": "운영 콘솔 board: 사람 결정이 필요한 과업(질문·승인 대기·기한 초과)을 맨 위에, 되돌릴 수 없는 발송은 표시.",
+    "en": "Operator console board: tasks needing a human (question, approval, overdue) on top; irreversible sends are flagged."
+   },
+   "proves": "human-in-the-loop console",
+   "provenance": "Actual stdout against the test fixture DB from the repo."
+  },
+  {
+   "file": "cli-verify-gate.webp",
+   "kind": "image",
+   "bytes": 24088,
+   "caption": {
+    "ko": "Jarvis verify_gate: 단계를 넘기기 전 명령의 종료 코드로 판정. 음성·브라우저 계약 시험 161 통과, 5 예상 실패(xfail).",
+    "en": "Jarvis verify_gate: the phase advances on the command's exit code. Voice and browser contract suites: 161 passed, 5 expected failures (xfail)."
+   },
+   "proves": "Goal Mode machine gate",
+   "provenance": "Actual run on 2026-12-15."
+  },
+  {
+   "file": "cli-skills.webp",
+   "kind": "image",
+   "bytes": 27656,
+   "caption": {
+    "ko": "스킬 인벤토리를 저장소 자체 도구(skill_axis status, 읽기 전용)로 측정: 매니페스트 2,229개, 개인 축 235개.",
+    "en": "Skill inventory measured with the repo's own tool (skill_axis status, read-only): 2,229 in the manifest, 235 on the personal axis."
+   },
+   "proves": "skill count",
+   "provenance": "Actual stdout on 2026-12-15; hostname redacted."
+  }
+ ]
+}

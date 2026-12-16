@@ -5,7 +5,7 @@
 파일을 읽어 demos/comms/data/*.json 을 만든다. 저장소가 없는 머신에서는
 아무것도 하지 않고 그 사실을 말한다 (산출물은 커밋되어 있다).
 
-사용: COMMSTACK_ROOT=~/thaki/commstack python3 tools/build_comms_data.py
+사용: COMMSTACK_ROOT=/path/to/stack python3 tools/build_comms_data.py
 """
 from __future__ import annotations
 
@@ -14,7 +14,10 @@ import os
 import sys
 from pathlib import Path
 
-SRC = Path(os.environ.get("COMMSTACK_ROOT", "~/thaki/commstack")).expanduser()
+_ROOT = os.environ.get("COMMSTACK_ROOT")
+if not _ROOT:
+    sys.exit("COMMSTACK_ROOT 환경변수를 지정하세요 (원본 측정 레포 경로).")
+SRC = Path(_ROOT).expanduser()
 OUT = Path(__file__).resolve().parents[1] / "demos" / "comms" / "data"
 
 

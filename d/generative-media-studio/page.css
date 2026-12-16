@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Generative Media Studio — 밤의 사운드 스테이지.
+   방향: 텅스텐 키라이트 + 마젠타 탈리 램프, 세리프 크레디트 제목(editorial),
+   지면 문법은 클래퍼보드 띠 · 필름 퍼포레이션 · 뷰파인더 모서리 · 타임코드 모노.
+   색은 토큰만, 움직임은 transform/opacity 만.
+   ========================================================================== */
+:root {
+  --gm-tungsten: oklch(84% 0.12 72);
+  --gm-cool: oklch(82% 0.05 235);
+  --gm-ink: oklch(15% 0.02 330);
+}
+body.co[data-division="generative-media-studio"] {
+  --co-accent: oklch(79% 0.16 348);
+  --co-accent-2: var(--gm-tungsten);
+  --co-hue: 18;
+  --gm-card: color-mix(in oklch, var(--bg) 90%, transparent);
+  --gm-stripe: repeating-linear-gradient(135deg, var(--co-accent) 0 6px, var(--gm-ink) 6px 12px);
+  --gm-perf: radial-gradient(circle at 50% 50%, var(--bg) 2.5px, transparent 3px) 0 0 / 14px 10px repeat-x;
+  --gm-up: var(--ok);
+  --gm-down: oklch(76% 0.14 45);
+}
+
+/* 클래퍼보드 띠: 섹션 번호 앞 */
+.gm .dv-sec__no::before {
+  content: "";
+  flex: none;
+  width: 26px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--gm-stripe);
+}
+.gm .dv-tag { color: var(--co-accent-2); }
+
+/* ---------------- 히어로 ---------------- */
+.gm-hero .dv-fallback { background: var(--bg); }
+.gm-fb__cyc { fill: var(--bg-2); }
+.gm-fb__floor { fill: var(--bg-3); }
+.gm-fb__beam { fill: color-mix(in oklch, var(--gm-tungsten) 10%, transparent); }
+.gm-fb__beam--rim { fill: color-mix(in oklch, var(--co-accent) 12%, transparent); }
+.gm-fb__table { fill: var(--bg-2); stroke: var(--co-accent); stroke-width: 2; }
+.gm-fb__fig { fill: var(--fg-3); stroke: var(--fg-3); stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+.gm-fb__fig--sm { stroke-width: 9; }
+.gm-fb__fig path { fill: none; }
+.gm-fb__wave path { stroke: var(--co-accent); stroke-width: 4; }
+.gm-fb__board rect { fill: var(--bg-2); stroke: var(--line-bright); stroke-width: 2; }
+.gm-fb__frame { fill: none; stroke: var(--fg-3); stroke-width: 2; }
+
+.gm-slate {
+  position: absolute;
+  top: clamp(1rem, 3vw, 2rem);
+  right: var(--gutter);
+  z-index: 1;
+  display: grid;
+  justify-items: end;
+  gap: 0.35rem;
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.14em;
+  color: var(--fg-2);
+  pointer-events: none;
+}
+.gm-slate > span {
+  padding: 0.25rem 0.55rem;
+  background: var(--bg);
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+}
+.gm-slate__rec, .gm-vf__rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--fg);
+  font-weight: 700;
+}
+.gm-slate__rec::before, .gm-vf__rec::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--co-accent);
+  animation: gm-tally 1.6s steps(2, jump-none) infinite;
+}
+@keyframes gm-tally { to { opacity: 0.25; } }
+
+/* 좁은 화면: 무대는 글 위의 띠 안에만 둔다. 캔버스 픽셀이 글자 밑으로 들어오지 않는다. */
+@media (max-width: 899px) {
+  .gm .co-overview .dv-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+  }
+  .gm .co-overview .dv-stage {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    flex: none;
+    height: clamp(190px, 34svh, 320px);
+    overflow: hidden;
+  }
+  .gm .co-overview .dv-stage::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 38%;
+    pointer-events: none;
+    background: linear-gradient(to top, var(--bg), transparent);
+  }
+  .gm .co-overview .dv-hero::after { display: none; }
+  .gm .co-overview .dv-hero__copy { padding-top: 1.25rem; }
+  .gm-slate { display: none; }
+}
+/* 넓은 화면: 무대는 오른쪽(씬이 뷰 오프셋으로 민다), 글 단 뒤는 거의 불투명한 베일 */
+@media (min-width: 900px) {
+  .gm .co-overview .dv-hero::after {
+    background:
+      linear-gradient(to right,
+        var(--bg) 0%,
+        var(--bg) 52%,
+        color-mix(in oklch, var(--bg) 70%, transparent) 57%,
+        transparent 64%),
+      linear-gradient(to top, var(--bg) 0%, transparent 26%);
+  }
+  .gm .co-overview .dv-hero__copy > * { max-width: min(40rem, 44vw); }
+}
+
+/* ---------------- 제품: 플래그십에 필름 퍼포레이션 ---------------- */
+.gm .co-product[data-co-tier="flagship"] { position: relative; }
+.gm .co-product[data-co-tier="flagship"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--gm-perf), color-mix(in oklch, var(--co-accent-2) 70%, var(--bg));
+  pointer-events: none;
+}
+
+/* ---------------- 체험관: 뷰파인더 + 샷 설계 패널 ---------------- */
+.gm-xp .co-xp__stage { background: var(--bg); }
+.gm-vf { position: absolute; inset: 0.8rem; z-index: 1; pointer-events: none; }
+.gm-vf__c { position: absolute; width: 26px; height: 26px; border: 0 solid var(--fg-2); }
+.gm-vf__c--tl { top: 2.2rem; left: 0; border-width: 2px 0 0 2px; }
+.gm-vf__c--tr { top: 2.2rem; right: 0; border-width: 2px 2px 0 0; }
+.gm-vf__c--bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.gm-vf__c--br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+.gm-vf__read {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.12em;
+  color: var(--fg);
+  padding: 0.25rem 0.55rem;
+  background: var(--bg);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.gm-vf__read--top { top: 0; right: 0; display: inline-flex; gap: 0.6rem; }
+.gm-vf__read--bot { bottom: 0.6rem; left: 2rem; max-width: calc(100% - 4rem); overflow: hidden; text-overflow: ellipsis; }
+
+/* 3D 가 없어도 컴포저는 그대로 쓸 수 있다 (프롬프트 조립 · WebAudio 는 3D 와 무관) */
+.gm-xp[data-xp="fallback"] .co-xp__panel { opacity: 1; }
+.gm-seg--mono label { font-family: var(--mono); font-size: var(--t-xs); }
+
+.gm-spec {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.gm-spec > div { padding: 0.55rem 0.6rem; background: var(--bg); }
+.gm-spec > div + div { border-left: 1px solid var(--line); }
+.gm-spec dt { font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.12em; color: var(--fg-3); }
+.gm-spec dt abbr { text-decoration: none; }
+.gm-spec dd { margin: 0.2rem 0 0; font-family: var(--mono); font-size: var(--t-sm); color: var(--co-accent-2); }
+.gm-out__k { margin: 0 0 0.35rem; font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); }
+.gm-prompt {
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  border-left: 3px solid var(--co-accent);
+  background: var(--bg);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  line-height: 1.6;
+  color: var(--fg-2);
+  overflow-wrap: anywhere;
+}
+.gm-status { min-height: 1.4em; margin: 0; font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.06em; color: var(--fg-2); }
+
+/* ---------------- 벤치마크 ---------------- */
+.gm-up { color: var(--gm-up); font-weight: 600; }
+.gm-down { color: var(--gm-down); font-weight: 600; }
+.gm-rtf { margin: 1.5rem 0 0; max-width: 620px; }
+.gm-rtf__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.gm-rtf__list li {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) 3.2rem;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--fg-2);
+}
+.gm-rtf__n i { font-style: normal; color: var(--fg-3); font-size: var(--t-2xs); margin-left: 0.3rem; }
+.gm-rtf__bar {
+  position: relative;
+  height: 10px;
+  background:
+    linear-gradient(90deg, transparent calc(40% - 1px), var(--fg-3) calc(40% - 1px) calc(40% + 1px), transparent calc(40% + 1px)),
+    var(--bg-3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.gm-rtf__bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--co-accent);
+  transform-origin: 0 50%;
+  transform: scaleX(calc(var(--v) / 2.5));
+  opacity: 0.85;
+}
+.gm-rtf__v { text-align: right; color: var(--fg); }
+.gm-rtf figcaption { margin-top: 0.6rem; color: var(--fg-3); font-size: var(--t-xs); }
+@media (max-width: 479px) {
+  .gm-rtf__list li { grid-template-columns: minmax(0, 1fr) 3.2rem; }
+  .gm-rtf__bar { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ---------------- 로드맵 정책 ---------------- */
+.gm-policy {
+  margin: 1.5rem 0 0;
+  padding: 0.9rem 1rem 0.9rem 1.1rem;
+  border-left: 3px solid var(--co-accent-2);
+  background: var(--bg-2);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--fg-2);
+  font-size: var(--t-sm);
+  max-width: 68ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-slate__rec::before, .gm-vf__rec::before { animation: none; }
+}
+
+/* 출처 링크: 짧은 라벨도 44px 터치 영역 */
+.gm .co-bench__src a { min-width: 44px; justify-content: flex-start; padding-right: 0.5rem; }

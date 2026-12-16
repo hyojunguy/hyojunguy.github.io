@@ -1,0 +1,86 @@
+/* ==========================================================================
+   답이 읽힌다고 결정은 아니다 — 페이지 레이어 (research.css 다음에 로드)
+   방향: 이중 트레이스 계기판. 같은 위치를 두 표적으로 읽는다:
+   청록 = 다음 언급 M (방출), 호박색 = 최종 답 F (결정). 이 두 색만 의미색으로 쓴다.
+   색은 토큰만, 애니메이션은 transform / opacity 만.
+   ========================================================================== */
+
+body.adn {
+  --adn-m: var(--cy);
+  --adn-f: var(--am);
+  --adn-sel: var(--rl-paper-2);
+  --adn-gap: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+}
+
+.adn .rl-paper-head__title {
+  font-size: clamp(1.4rem, 0.95rem + 2.3vw, 2.9rem);
+  max-width: 34ch;
+}
+
+/* ---------- 두 가지 읽기 ---------- */
+.adn-split {
+  margin-block: clamp(1.8rem, 1rem + 2.4vw, 3rem) 0;
+  max-width: 86ch;
+}
+.adn-split__title {
+  margin: 0 0 1rem; font-family: var(--mono); font-size: var(--t-xs);
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-2); font-weight: 500;
+}
+.adn-trace {
+  margin: 0; padding: 1rem 1.1rem;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.5rem;
+  font-family: var(--mono); font-size: clamp(0.9rem, 0.82rem + 0.4vw, 1.08rem); color: var(--fg-2);
+  border-top: 1px solid var(--rl-rule-strong); border-bottom: 1px solid var(--rl-rule);
+}
+.adn-trace__tok--cand { color: var(--fg); }
+.adn-trace__tok--m { color: var(--adn-m); font-style: italic; }
+.adn-trace__tok--f { color: var(--adn-f); font-style: italic; }
+.adn-trace__tok--ans { color: var(--fg); }
+.adn-trace__h {
+  position: relative; display: inline-block; white-space: nowrap; text-align: center;
+  min-width: 2.6rem; padding: 0.1rem 0.45rem;
+  border: 1px solid var(--fg-2); color: var(--fg);
+}
+.adn-trace__h::after {
+  /* 탐침 위치를 가리키는 깜빡임 표식: opacity 만 움직인다 */
+  content: ""; position: absolute; inset: -4px; border: 1px solid var(--adn-f);
+  opacity: 0; animation: adn-probe 2.4s var(--ease) infinite;
+}
+@keyframes adn-probe { 0%, 100% { opacity: 0; } 50% { opacity: 0.85; } }
+
+.adn-split__grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0; margin-top: 1rem;
+}
+.adn-read {
+  position: relative; padding: 1rem clamp(0.8rem, 0.4rem + 1.4vw, 1.6rem) 1.1rem;
+  border-top: 3px solid var(--adn-read);
+}
+.adn-read--m { --adn-read: var(--adn-m); }
+.adn-read--f { --adn-read: var(--adn-f); border-left: 1px solid var(--rl-rule); }
+.adn-read__k {
+  margin: 0 0 0.5rem; display: flex; align-items: baseline; gap: 0.6rem;
+  font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-2);
+}
+.adn-read__sym {
+  font-family: var(--serif); font-style: italic; text-transform: none;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem); letter-spacing: 0; color: var(--adn-read); line-height: 1;
+}
+.adn-read__v { margin: 0; color: var(--fg-2); font-size: var(--t-sm); line-height: 1.6; }
+.adn-read__v b { color: var(--adn-read); font-weight: 600; }
+.adn-split__note { margin: 0.9rem 0 0; font-size: var(--t-xs); color: var(--fg-3); max-width: 70ch; }
+
+/* ---------- 결과 표: M 열과 F 열을 의미색으로 ---------- */
+.adn-t1 td:nth-child(3) { color: var(--adn-m); }
+.adn-t1 td:nth-child(4) { color: var(--adn-f); }
+.adn-t3 td:nth-child(2) { color: var(--adn-m); }
+.adn-t3 td:nth-child(3) { color: var(--adn-f); }
+
+@media (max-width: 640px) {
+  .adn-split__grid { grid-template-columns: minmax(0, 1fr); }
+  .adn-read--f { border-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adn-trace__h::after { animation: none; opacity: 0.85; }
+}
+body[data-motion="reduced"] .adn-trace__h::after { animation: none; opacity: 0.85; }

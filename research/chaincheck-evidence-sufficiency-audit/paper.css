@@ -1,0 +1,197 @@
+/* 페이지 레이어: chaincheck-evidence-sufficiency-audit
+   방향: 감사 대장(audit ledger). 2×2 반사실 셀 행렬이 표제를 잡고, 빈 칸 C 는 사선으로 지운다.
+   의미 색 두 개만 쓴다: 사슬 = 청록, 편집 흔적 = 주황. Σ 판정은 같은 두 색과 중립 잉크로 읽는다.
+   토큰만 쓰고, 움직임은 transform / opacity 만. */
+
+body[data-paper="chaincheck-evidence-sufficiency-audit"] {
+  --cc-chain:      oklch(80% 0.11 175);
+  --cc-chain-dim:  oklch(80% 0.11 175 / 0.16);
+  --cc-edit:       oklch(78% 0.14 45);
+  --cc-edit-dim:   oklch(78% 0.14 45 / 0.16);
+  --cc-neutral:    var(--fg-3);
+  --cc-gap:        clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  --cc-track-h:    0.55rem;
+}
+
+/* ---------- 표제부: 셀 행렬 + 증거 세 줄 ---------- */
+.cc-lede {
+  margin-top: clamp(2rem, 1.2rem + 2.4vw, 3.2rem);
+  border-top: 3px double var(--rl-rule-strong);
+  padding-top: var(--cc-gap);
+  display: grid;
+  gap: clamp(1.4rem, 1rem + 2vw, 2.6rem);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 900px) {
+  .cc-lede { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; }
+}
+.cc-cells { margin: 0; }
+.cc-cells__grid { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--t-sm); }
+.cc-cells__grid caption {
+  caption-side: bottom; text-align: left; padding-top: 0.7rem;
+  font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-3);
+}
+.cc-cells__grid thead th {
+  font-family: var(--mono); font-size: var(--t-xs); font-weight: 400; color: var(--fg-2);
+  text-align: left; padding: 0 0.6rem 0.5rem; letter-spacing: 0.02em;
+}
+.cc-cells__grid thead td { width: 24%; }
+.cc-cells__grid tbody th {
+  font-family: var(--mono); font-size: var(--t-xs); font-weight: 400; text-align: left;
+  padding: 0.6rem 0.6rem 0.6rem 0; vertical-align: top;
+}
+.cc-cells__alive  { color: var(--cc-chain); }
+.cc-cells__broken { color: var(--fg-2); }
+.cc-cell {
+  border: 1px solid var(--rl-rule-strong);
+  padding: 0.75rem 0.7rem 0.85rem;
+  vertical-align: top;
+  color: var(--fg-2);
+  line-height: 1.45;
+}
+.cc-cell b {
+  display: block; font-family: var(--serif); font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem);
+  font-weight: 600; line-height: 1; margin-bottom: 0.35rem; color: var(--fg);
+}
+.cc-cell--a { background: var(--cc-chain-dim); box-shadow: inset 3px 0 0 var(--cc-chain); }
+.cc-cell--b { background: linear-gradient(90deg, var(--cc-chain-dim), var(--cc-edit-dim)); box-shadow: inset 3px 0 0 var(--cc-edit); }
+.cc-cell--d { background: var(--cc-edit-dim); box-shadow: inset 3px 0 0 var(--cc-edit); }
+.cc-cell--c {
+  color: var(--fg-3);
+  background: repeating-linear-gradient(135deg, transparent 0 9px, var(--line-soft) 9px 10px);
+}
+.cc-cell--c b { color: var(--fg-3); text-decoration: line-through; text-decoration-thickness: 2px; }
+
+.cc-proof { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: none; }
+.cc-proof li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 0.8rem;
+  padding: 0.9rem 0; border-bottom: 1px solid var(--rl-rule);
+}
+.cc-proof li:first-child { padding-top: 0; }
+.cc-proof__v {
+  grid-column: 1 / -1; font-family: var(--mono); color: var(--fg);
+  font-size: clamp(1.45rem, 1.05rem + 1.6vw, 2.2rem); line-height: 1.1; letter-spacing: -0.01em;
+}
+.cc-proof li:nth-child(1) .cc-proof__v, .cc-proof li:nth-child(2) .cc-proof__v { color: var(--cc-edit); }
+.cc-proof__k { color: var(--fg-2); font-size: var(--t-sm); line-height: 1.5; }
+.cc-proof .rl-srcref { align-self: start; }
+
+/* ---------- 알고리즘 주석 ---------- */
+.cc-cmt { color: var(--fg-3); }
+
+/* ---------- 결과 표 ---------- */
+.cc-table th.cc-th--chain { color: var(--cc-chain); }
+.cc-table th.cc-th--edit  { color: var(--cc-edit); }
+.cc-table .cc-row--neg th   { box-shadow: inset 3px 0 0 var(--cc-edit); }
+.cc-table .cc-row--pos th   { box-shadow: inset 3px 0 0 var(--cc-chain); }
+.cc-table .cc-row--judge    { background: var(--cc-chain-dim); }
+.cc-table .cc-row--ref th, .cc-table .cc-row--base th { color: var(--fg-2); }
+.cc-table .cc-row--base     { background: var(--cc-edit-dim); }
+.rl-results-wrap + .rl-results-wrap { margin-top: 1.6rem; }
+.cc-key {
+  list-style: none; padding: 0; margin: 0.8rem 0 0;
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: var(--t-xs); color: var(--fg-3);
+}
+.cc-key li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.cc-key__sw { display: inline-block; width: 3px; height: 1rem; }
+.cc-key__sw--neg  { background: var(--cc-edit); }
+.cc-key__sw--pos  { background: var(--cc-chain); }
+.cc-key__sw--zero { background: var(--fg-4); }
+.cc-art-note { margin-top: 1rem; max-width: var(--rl-measure); color: var(--fg-2); font-size: var(--t-sm); }
+
+/* ---------- 정적 폴백 SVG ---------- */
+.cc-fb__axis path { stroke: var(--fg-3); stroke-width: 1; fill: none; }
+.cc-fb__t { fill: var(--fg-2); font-family: var(--mono); font-size: 12px; }
+.cc-fb__band { fill: var(--cc-chain-dim); stroke: var(--cc-chain); }
+.cc-fb__ref { stroke: var(--cc-edit); stroke-width: 2; stroke-dasharray: 5 4; }
+.cc-fb__dot { fill: var(--fg-3); }
+
+/* ---------- 그림 1 (figure.js) ---------- */
+.ccf { padding: clamp(0.9rem, 0.5rem + 1.6vw, 1.6rem); display: grid; gap: 0.9rem; }
+.ccf__tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.ccf__tab {
+  min-height: 44px; padding: 0 0.85rem; border: 1px solid var(--rl-rule-strong); border-radius: var(--radius);
+  background: transparent; color: var(--fg-2); font: inherit; font-size: var(--t-sm); cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.ccf__tab:hover { color: var(--fg); border-color: var(--fg-3); }
+.ccf__tab:focus-visible { outline: 2px solid var(--rl-accent); outline-offset: 2px; }
+.ccf__tab[aria-checked="true"] { background: var(--rl-accent); border-color: var(--rl-accent); color: var(--on-accent); }
+.ccf__meta { margin: 0; font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-3); }
+.ccf__legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: var(--t-xs); color: var(--fg-2); }
+.ccf__legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.ccf__sw { display: inline-block; width: 1.2rem; height: 0.55rem; }
+.ccf__sw--chain { background: var(--cc-chain); }
+.ccf__sw--edit  { background: var(--cc-edit); }
+.ccf__sw--sig   { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--fg); }
+
+.ccf__head, .ccf__rowbtn {
+  display: grid; align-items: center; gap: 0.35rem 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+  .ccf__head, .ccf__rowbtn { grid-template-columns: minmax(9rem, 0.8fr) minmax(0, 1.25fr) minmax(0, 1fr); }
+  .ccf[data-slice="crossed"] .ccf__head, .ccf[data-slice="crossed"] .ccf__rowbtn { grid-template-columns: minmax(9rem, 0.8fr) minmax(0, 2.25fr) 0; }
+}
+.ccf__head { font-family: var(--mono); font-size: var(--t-2xs); color: var(--fg-3); padding-inline: 0.5rem; }
+@media (max-width: 639px) { .ccf__head { display: none; } }
+
+.ccf__rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.ccf__rowbtn {
+  width: 100%; min-height: 44px; padding: 0.45rem 0.5rem; text-align: left; cursor: pointer;
+  background: transparent; border: 1px solid transparent; border-radius: var(--radius); color: var(--fg-2); font: inherit;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.ccf__rowbtn:hover { background: var(--line-soft); }
+.ccf__rowbtn:focus-visible { outline: 2px solid var(--rl-accent); outline-offset: 1px; }
+.ccf__rowbtn[aria-pressed="true"] { border-color: var(--rl-rule-strong); background: var(--line-soft); color: var(--fg); }
+.ccf__label { font-size: var(--t-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ccf__row--j .ccf__label { color: var(--cc-chain); }
+.ccf__row--b .ccf__label { color: var(--fg-3); font-style: italic; }
+
+.ccf__track { position: relative; display: block; height: 1.6rem; overflow: visible; }
+.ccf__track::before { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: var(--line); }
+.ccf__bar {
+  position: absolute; left: 0; top: 0.2rem; width: 100%; height: var(--cc-track-h);
+  transform-origin: 0 50%; transition: transform var(--dur-slow) var(--ease);
+}
+.ccf__bar--lower { top: calc(0.25rem + var(--cc-track-h)); }
+.ccf__bar--chain { background: var(--cc-chain); }
+.ccf__bar--edit  { background: var(--cc-edit); }
+.ccf__tick { position: absolute; left: 0; top: -0.1rem; bottom: -0.1rem; width: 100%; pointer-events: none; }
+.ccf__tick::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--fg-3); }
+.ccf__tick--ref::before { width: 0; border-left: 2px dashed var(--cc-edit); }
+.ccf__ticklab {
+  position: absolute; left: 0.3rem; top: -1.05rem; font-family: var(--mono); font-size: var(--t-2xs); color: var(--fg-3); white-space: nowrap;
+}
+.ccf__tick--ref .ccf__ticklab { left: auto; right: 100%; margin-right: -0.3rem; transform: translateX(-0.4rem); color: var(--cc-edit); }
+.ccf__ci { position: absolute; inset: 0; pointer-events: none; }
+.ccf__ciseg {
+  position: absolute; left: 0; top: calc(50% - 1px); width: 100%; height: 3px; background: var(--fg-2);
+  transform-origin: 0 50%; transition: transform var(--dur-slow) var(--ease);
+}
+.ccf[data-slice="crossed"] .ccf__ciseg { top: calc(0.2rem + var(--cc-track-h) / 2 - 1.5px); background: var(--fg); }
+.ccf__dotpos { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; pointer-events: none; transition: transform var(--dur-slow) var(--ease); }
+.ccf__dot {
+  position: absolute; left: -0.36rem; top: calc(50% - 0.36rem); width: 0.72rem; height: 0.72rem; border-radius: 50%;
+  background: var(--fg-2); box-shadow: 0 0 0 2px var(--rl-paper-2);
+}
+.ccf__dotpos--pos .ccf__dot { background: var(--cc-chain); }
+.ccf__dotpos--neg .ccf__dot { background: var(--cc-edit); }
+
+.ccf__out {
+  display: grid; gap: 0.25rem; padding: 0.8rem 0.9rem; border-left: 3px solid var(--fg-3);
+  background: var(--line-soft); font-size: var(--t-sm); color: var(--fg-2);
+}
+.ccf__out[data-tone="pos"] { border-color: var(--cc-chain); }
+.ccf__out[data-tone="neg"] { border-color: var(--cc-edit); }
+.ccf__outname { color: var(--fg); font-weight: 600; }
+.ccf__calc { font-family: var(--mono); color: var(--fg); overflow-wrap: anywhere; }
+.ccf__verdict { color: var(--fg-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ccf__bar, .ccf__ciseg, .ccf__dotpos, .ccf__tab, .ccf__rowbtn { transition: none; }
+}
+@media (max-width: 639px) {
+  .ccf__track--sig .ccf__ticklab { top: auto; bottom: -1rem; }
+}

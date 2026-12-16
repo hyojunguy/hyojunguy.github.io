@@ -1,0 +1,6 @@
+/* 이 회사만의 얼굴. company.css 의 손잡이만 바꾼다 (주색 · 보조색 · 표면 색조 · 글꼴 짝은 body 의 data-co-type). */
+body.co[data-division="_company-template"] {
+  --co-accent: oklch(82% 0.13 172);
+  --co-accent-2: oklch(80% 0.12 72);
+  --co-hue: 228;
+}

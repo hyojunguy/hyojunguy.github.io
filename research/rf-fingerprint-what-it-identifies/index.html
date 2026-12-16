@@ -1,0 +1,354 @@
+<!doctype html>
+<!--
+  논문 페이지: What Does an RF Fingerprint Identify? (arXiv:2611.14835 v1)
+  메타데이터(제목·저자·arXiv·DOI·상태·BibTeX)는 /research/papers.json 이 정본이다.
+  본문 수치는 전부 arXiv e-print 원문(§3~§8, 초록)에서 옮겼고 각 행에 절 번호를 단다.
+  en 문구는 strings.js, 그림은 figure.js (보고된 수치만 다시 그린다).
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RF 지문은 무엇을 식별하는가 · Research Lab · 한효정</title>
+<meta name="description" content="RF 지문 벤치마크의 분리도가 개별 단말을 가리키는지 하드웨어 계열을 가리키는지, 크기를 맞춘 무작위 그룹과 비교해 WiSig·LoRa·동일 모델 코퍼스에서 따진 논문.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0f131c">
+<link rel="canonical" href="https://hyojunguy.github.io/research/rf-fingerprint-what-it-identifies/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/research/rf-fingerprint-what-it-identifies/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/research/rf-fingerprint-what-it-identifies/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/research/rf-fingerprint-what-it-identifies/">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="What Does an RF Fingerprint Identify? · Research Lab · Hyojung Han">
+<meta property="og:description" content="A cross-corpus audit of whether RF fingerprinting benchmarks separate individual units or hardware families, against size-matched random groupings.">
+<meta property="og:url" content="https://hyojunguy.github.io/research/rf-fingerprint-what-it-identifies/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f131c'/%3E%3Cpath d='M8 9h16M8 12h16' stroke='%23e3c88f' stroke-width='1.4'/%3E%3Cpath d='M8 17h11M8 21h14M8 25h9' stroke='%23a9b6cc' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400-italic.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/research/research.css">
+<link rel="stylesheet" href="./paper.css">
+</head>
+
+<body class="dv rl rfi" data-lab="paper" data-paper="rf-fingerprint-what-it-identifies">
+<a class="skip" href="#main" data-i18n="lab.skip">본문으로 건너뛰기</a>
+<header class="rl-head"></header>
+
+<main id="main">
+
+  <section class="rl-paper-head" aria-labelledby="paper-title">
+    <div class="rl-wrap">
+      <p class="rl-kicker"><b>PAPER</b> · <span data-p="topics">Evaluation</span></p>
+      <div class="rl-rule" aria-hidden="true" style="margin-top:0.9rem"></div>
+      <h1 class="rl-paper-head__title" id="paper-title" data-p="title" lang="en">What Does an RF Fingerprint Identify?</h1>
+      <p class="rl-paper-head__authors" lang="en" data-p="authors">Hyojung Han</p>
+      <div class="rl-paper-head__grid">
+        <div>
+          <p class="rl-paper-head__sum" data-p="summary"></p>
+          <p class="rfi-verdict"><span class="rfi-verdict__k" data-i18n="head.verdictK">한 줄 결론</span> <span data-i18n="head.verdict">WiSig 와 LoRa 에서 실제 하드웨어 계열 그룹은 크기를 맞춘 무작위 그룹 999개를 모두 넘었습니다. 이것은 방향에 대한 결론이며, 양의 정보량을 인증하지는 않습니다.</span></p>
+          <div class="rl-actions" data-p="actions" style="margin-top:1.6rem"></div>
+        </div>
+        <dl class="rl-meta" data-p="meta"></dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="rl-wrap rl-body">
+    <nav class="rl-toc" aria-labelledby="toc-title">
+      <p class="rl-toc__title" id="toc-title" data-i18n="toc.title">목차</p>
+      <ol data-toc></ol>
+    </nav>
+
+    <article class="rl-art">
+
+      <!-- §1 연구 질문 -->
+      <section id="question" aria-labelledby="q-title">
+        <p class="rl-sec__no">§1</p>
+        <h2 id="q-title" data-i18n="q.title">연구 질문</h2>
+        <p class="rl-question" data-i18n="q.question">RF 지문 벤치마크가 보고하는 분리도는 개별 송신기를 가리키는가, 아니면 그 송신기가 속한 하드웨어 계열을 가리키는가?</p>
+        <div class="rl-prose" style="margin-top:1.4rem">
+          <p data-i18n="q.why">벤치마크는 분류기가 송신기를 얼마나 잘 가르는지 보고하지만, 정확도만으로는 그 벤치마크가 무엇을 재는지 알 수 없습니다. 여러 하드웨어 모델이 섞인 데이터에서는 하드웨어 모델이 안테나 위치, 수집 세션, 수신기 설정 같은 전혀 다른 요인과 함께 움직일 수 있고, 그래도 정확도는 높게 나옵니다. 이 논문은 분류기가 아니라 벤치마크 자체를 시험 대상으로 놓습니다.</p>
+          <p data-i18n="q.narrow">처음에는 "RF 신호에 신원 정보가 얼마나 들어 있나"를 물었지만, 이 질문은 송신기의 성질과 그것을 뽑아내는 측정 파이프라인의 성질을 섞습니다. 그래서 질문을 좁혔습니다. 벤치마크가 실제로 재는 것은 신원의 어느 층위인가.</p>
+        </div>
+      </section>
+
+      <!-- §2 선행 연구 -->
+      <section id="prior" aria-labelledby="prior-title">
+        <p class="rl-sec__no">§2</p>
+        <h2 id="prior-title" data-i18n="prior.title">선행 연구</h2>
+        <div class="rl-prose"><p data-i18n="prior.lede">신원 정보를 비트로 재는 일도, 데이터셋의 교란 요인을 지적하는 일도 새롭지 않습니다. 남은 빈틈은 측정된 양이 하드웨어 계열 성분과 개별 단말 성분으로 나뉘는지, 그리고 그 분해가 벤치마크 안의 우연한 상관을 견디는지입니다. 서지는 논문 §2 에 실린 그대로 옮겼습니다.</p></div>
+        <ol class="rl-refs">
+          <li><span><span data-i18n-html="prior.r1">Wang, Sun, Ren, Zhu. <a href="https://arxiv.org/abs/1511.00150" rel="noopener" target="_blank">arXiv:1511.00150</a>; IEEE ICC 2016; IEEE Access 2017. RF 지문과 신원 사이의 상호정보량을 직접 계산해 물리층 식별의 사용자 수 상한을 유도했습니다.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g1">남긴 빈틈: 측정한 양이 계열 공유 성분과 단말 고유 성분으로 나뉘는지, 벤치마크의 하드웨어 상관을 견디는지는 묻지 않습니다.</span></span></li>
+          <li><span><span data-i18n-html="prior.r2">Zhang, Wang, Zhao, Zhang, Shen, Jiang. <a href="https://arxiv.org/abs/2608.06805" rel="noopener" target="_blank">arXiv:2608.06805</a>. 높은 정확도가 모델의 성공 이유를 설명하지 못하며, 수신기 의존 아티팩트나 신호 설정 편향 같은 지름길을 쓸 수 있다고 지적하고 지문을 만드는 처리 단계를 열거합니다.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g2">남긴 빈틈: 특정 알고리즘이나 데이터셋을 벤치마크하지 않는다고 스스로 밝힙니다. 이 논문의 두 번째 기여가 그 자리를 채웁니다.</span></span></li>
+          <li><span><span data-i18n-html="prior.r3">Oligeri, Sciancalepore, Huso, Al-Mousawi. <a href="https://arxiv.org/abs/2607.21564" rel="noopener" target="_blank">arXiv:2607.21564</a>. BPSK 수신 체인의 다섯 지점에서 지문을 뽑아 탭 위치에 따라 분류 성능이 바뀜을 보였습니다.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g3">남긴 빈틈: 상호정보량을 보고하지 않고, 두 탭의 비교가 데이터 처리 부등식으로 정당화되는 조건을 묻지 않습니다.</span></span></li>
+          <li><span><span data-i18n-html="prior.r4">SMoRFFI. Guo, Jia, Zhu, Huang, Chen. <a href="https://arxiv.org/abs/2511.07770" rel="noopener" target="_blank">arXiv:2511.07770</a>; Computer Networks 282:112309, 2026. 공정한 평가를 위해 단일 하드웨어 모델 123대를 수집해 모델 이질성을 설계로 없앴습니다.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g4">남긴 빈틈: 이질성을 없애는 쪽이지 이질적 그룹을 재는 쪽이 아닙니다. 이 논문은 같은 종류의 동일 모델 코퍼스를 대조군으로 씁니다.</span></span></li>
+          <li><span><span data-i18n-html="prior.r5">Pan, Wang, Huo, Cheng, Xu (<a href="https://arxiv.org/abs/2510.09405" rel="noopener" target="_blank">arXiv:2510.09405</a>) 의 적대적 분리, Yu Wang (IEEE TIFS 21:8008-8021, 2026) 의 수신기 간 정보 병목, Yu, Ge, Tang, Tang, Liu (IEEE Communications Letters 30:2243-2247, 2026) 의 상호정보량 기반 이중 스트림 인코더. 모두 수신기 유발 변동을 표현 학습으로 다룹니다.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g5">남긴 빈틈: 표현을 배울 뿐, 겉보기 신원을 계열 성분과 계열 내 성분으로 분해하거나 그 분해를 정합 귀무분포로 감사하지 않습니다.</span></span></li>
+        </ol>
+      </section>
+
+      <!-- §3 새로운 방법 -->
+      <section id="method" aria-labelledby="method-title">
+        <p class="rl-sec__no">§3</p>
+        <h2 id="method-title" data-i18n="method.title">새로운 방법</h2>
+        <div class="rl-prose">
+          <p data-i18n="method.p1">핵심은 실제 하드웨어 그룹이 0보다 큰 점수를 내는지가 아니라, 같은 모양의 무작위 그룹보다 높은 점수를 내는지를 묻는 것입니다. 하드웨어 계열은 기기에 대한 결정적 함수이므로, 기기를 식별할 수 있는 신호라면 아무 의미 없는 그룹도 정보를 물려받습니다. 그래서 양의 점수 자체는 "기기를 식별할 수 있다"는 말과 구별되지 않습니다.</p>
+          <p data-i18n="method.p2">이를 위해 기존 추정기를 조합한 보정된 측정 절차를 씁니다. 실제 그룹을 크기·카디널리티·평가 절차가 같고 기기-그룹 배정만 섞은 무작위 그룹 999개와 비교하고, 기기 단위로 나눈 교차 적합으로 학습에 없던 기기에서만 평가합니다. 점수는 잘라내지 않은 변분 하한(비트)이며, 자기 라벨 순열 귀무분포에 대해 보정합니다.</p>
+        </div>
+
+        <figure class="rfi-schema" aria-labelledby="schema-cap">
+          <svg viewBox="0 0 560 176" role="img" aria-labelledby="schema-t">
+            <title id="schema-t">Schematic: the same twelve devices grouped by real hardware family and by a size-matched random grouping</title>
+            <g class="rfi-schema__lbl">
+              <text x="12" y="44" data-i18n="schema.real">실제 계열</text>
+              <text x="12" y="132" data-i18n="schema.rand">무작위 (크기 동일)</text>
+            </g>
+            <g class="rfi-schema__grp">
+              <rect x="150" y="22" width="122" height="36" rx="18"/>
+              <rect x="284" y="22" width="122" height="36" rx="18"/>
+              <rect x="418" y="22" width="122" height="36" rx="18"/>
+              <rect x="150" y="110" width="122" height="36" rx="18"/>
+              <rect x="284" y="110" width="122" height="36" rx="18"/>
+              <rect x="418" y="110" width="122" height="36" rx="18"/>
+            </g>
+            <g class="rfi-schema__dev">
+              <circle class="f1" cx="171" cy="40" r="8"/><circle class="f1" cx="198" cy="40" r="8"/><circle class="f1" cx="225" cy="40" r="8"/><circle class="f1" cx="252" cy="40" r="8"/>
+              <circle class="f2" cx="305" cy="40" r="8"/><circle class="f2" cx="332" cy="40" r="8"/><circle class="f2" cx="359" cy="40" r="8"/><circle class="f2" cx="386" cy="40" r="8"/>
+              <circle class="f3" cx="439" cy="40" r="8"/><circle class="f3" cx="466" cy="40" r="8"/><circle class="f3" cx="493" cy="40" r="8"/><circle class="f3" cx="520" cy="40" r="8"/>
+              <circle class="f2" cx="171" cy="128" r="8"/><circle class="f1" cx="198" cy="128" r="8"/><circle class="f3" cx="225" cy="128" r="8"/><circle class="f3" cx="252" cy="128" r="8"/>
+              <circle class="f1" cx="305" cy="128" r="8"/><circle class="f3" cx="332" cy="128" r="8"/><circle class="f2" cx="359" cy="128" r="8"/><circle class="f1" cx="386" cy="128" r="8"/>
+              <circle class="f2" cx="439" cy="128" r="8"/><circle class="f1" cx="466" cy="128" r="8"/><circle class="f3" cx="493" cy="128" r="8"/><circle class="f2" cx="520" cy="128" r="8"/>
+            </g>
+            <path class="rfi-schema__arrow" d="M345 66v32"/>
+          </svg>
+          <figcaption id="schema-cap"><b data-i18n="schema.capB">개념도.</b> <span data-i18n="schema.cap">점 하나가 기기 하나이고 색은 실제 계열입니다. 귀무분포는 기기-그룹 배정만 섞고, 그룹 크기와 평가 절차는 그대로 둡니다. 기기는 자기 패킷을 모두 데리고 움직입니다. 수치가 아닌 개념 그림입니다.</span></figcaption>
+        </figure>
+
+        <ol class="rfi-guards">
+          <li><b data-i18n="guard.k1">하한 귀무 보정</b> <span data-i18n="guard.v1">모든 값은 잘라내지 않은 유한 표본 하한이고, 0이 아니라 자기 라벨 순열 바닥에 대해 읽습니다.</span></li>
+          <li><b data-i18n="guard.k2">계층 정합 순열 귀무</b> <span data-i18n="guard.v2">그룹 크기·카디널리티·주변 엔트로피·평가 절차를 맞추고 배정만 섞습니다.</span></li>
+          <li><b data-i18n="guard.k3">라벨을 보지 않는 기기 단위 교차 적합</b> <span data-i18n="guard.v3">폴드는 계층 라벨 없이 정하고 모든 그룹에 같은 폴드를 씁니다. 시험 기기는 학습에 나오지 않으므로 기기별 조회가 구조적으로 불가능합니다.</span></li>
+          <li><b data-i18n="guard.k4">수신 체인의 마르코프 적격성 감사</b> <span data-i18n="guard.v4">단계 간 정보 비교가 데이터 처리 부등식으로 허용되는지 구현만 보고 판정하고, 독립 d-분리 오라클로 14개 그래프에서 속성 시험했습니다.</span></li>
+          <li><b data-i18n="guard.k5">추정기 속성 시험</b> <span data-i18n="guard.v5">위상 회전·가역 스케일링처럼 정답을 해석적으로 아는 변환에서 추정기를 검사합니다.</span></li>
+        </ol>
+      </section>
+
+      <!-- §4 알고리즘 -->
+      <section id="algorithm" aria-labelledby="algo-title">
+        <p class="rl-sec__no">§4</p>
+        <h2 id="algo-title" data-i18n="algo.title">알고리즘</h2>
+        <div class="rl-prose"><p data-i18n-html="algo.p1"><span class="rl-math">D</span> 는 송신 기기, <span class="rl-math">X</span> 는 관측 신호, <span class="rl-math">G = f(D)</span> 는 칩셋 세대 같은 거친 하드웨어 속성입니다. <span class="rl-math">G</span> 가 <span class="rl-math">D</span> 의 결정적 함수이므로 식 (1) 은 모집단에서 정확히 성립합니다. 데이터에서 이를 되찾는 것은 발견이 아니라 세 하한의 자기 일관성 검사입니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>I(D;X) = I(G;X) + I(D;X \mid G)</div>
+          <span class="rl-eq__no">(1)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>I(D;X) \ge H(D) - \mathrm{CE}(q)</div>
+          <span class="rl-eq__no">(2)</span>
+        </div>
+        <div class="rl-prose"><p data-i18n-html="algo.p2">교차 적합에서는 행마다 다른 폴드의 디코더가 점수를 매기므로 예측기는 사실상 폴드 <span class="rl-math">F</span> 를 압니다. 그래서 전역 <span class="rl-math">H(G)</span> 를 빼면 하한이 되지 않고, 각 그룹을 자기 조건부 엔트로피 <span class="rl-math">H(G_\pi \mid F)</span> 에 대해 채점해야 합니다 (식 3). WiSig 에서 라벨 없이 정한 폴드도 <span class="rl-math">I(G;F) = 0.226</span> 비트의 그룹 불균형을 남겼고, 전역 엔트로피를 쓰면 이 불균형이 고스란히 디코더의 공으로 잡힙니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>B_{G}^{CF} = H(G \mid F) - \sum_{f} p(f)\, \mathrm{CE}_{f} \le I(G ; X \mid F)</div>
+          <span class="rl-eq__no">(3)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>E_{G} = \hat{B}(G_{\text{real}};X) - \mathbb{E}_{\pi}\big[\hat{B}(G_{\pi};X)\big], \qquad p = \frac{b + 1}{M + 1}</div>
+          <span class="rl-eq__no">(4)</span>
+        </div>
+        <div class="rl-prose"><p data-i18n-html="algo.p3"><span class="rl-math">E_G</span> 는 비트 단위지만 상호정보량이 아닙니다. 같은 절차를 공유하는 두 유한 표본 하한의 차이, 곧 정합 귀무로 보정한 점수 차입니다. <span class="rl-math">b</span> 는 실제 값 이상인 귀무 표본 수이며, <span class="rl-math">M = 999</span> 에서 도달 가능한 최소 p 는 0.001 입니다. 보조 대조인 기기 사후분포 조회는 기기 분류기 하나를 적합한 뒤 <span class="rl-math">q(G = g \mid X) = \sum_{d \in g} q(D = d \mid X)</span> 로 모든 계층을 한 번에 채점합니다.</p></div>
+        <div class="rl-algo" role="group" aria-labelledby="algo-cap">
+          <p class="rl-algo__cap" id="algo-cap"><b>Algorithm 1</b> <span lang="en">Matched-hierarchy permutation test on unseen devices</span></p>
+          <ol lang="en">
+            <li><span class="kw">input</span> devices D with packets X, real grouping G_real = f(D), permutations M</li>
+            <li>assign devices to K folds <span class="kw">without</span> any hierarchy label; fix the fold map F</li>
+            <li><span class="kw">for</span> π = 0 … M <span class="kw">do</span>  (π = 0 is G_real)</li>
+            <li>&nbsp;&nbsp;G_π ← permute the device-to-group map, group sizes kept exactly</li>
+            <li>&nbsp;&nbsp;<span class="kw">for</span> each fold f: fit q on devices ∉ f, score CE_f on devices ∈ f</li>
+            <li>&nbsp;&nbsp;B_π ← H(G_π | F) − Σ_f p(f) CE_f   (unclipped)</li>
+            <li><span class="kw">end for</span></li>
+            <li>E_G ← B_0 − mean(B_1 … B_M);  b ← #{π ≥ 1 : B_π ≥ B_0}</li>
+            <li><span class="kw">return</span> E_G, p = (b + 1) / (M + 1)</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- §5 인터랙티브 그림 -->
+      <section id="figure" aria-labelledby="fig-title">
+        <p class="rl-sec__no">§5</p>
+        <h2 id="fig-title" data-i18n="fig.title">인터랙티브 그림</h2>
+        <figure class="rl-figure rfi-fig" data-figure aria-labelledby="fig-cap">
+          <div class="rl-figure__frame">
+            <div class="rl-figure__fallback">
+              <svg viewBox="0 0 640 200" role="img" aria-labelledby="fig-svg-t">
+                <title id="fig-svg-t">WiSig, M = 999: real generation grouping at -0.004 bits against a matched random null with mean -0.291 bits and 95% interval -0.408 to -0.189 bits</title>
+                <path class="rfi-axis" d="M40 140H600"/>
+                <rect class="rfi-band" x="125.9" y="84" width="204.4" height="40"/>
+                <path class="rfi-mean" d="M235.1 76V132"/>
+                <path class="rfi-zero" d="M506.7 40V150"/>
+                <path class="rfi-real" d="M503 48V132"/>
+                <circle class="rfi-real-dot" cx="503" cy="48" r="5"/>
+                <text x="40" y="166" class="arch-sub">-0.5</text>
+                <text x="226" y="166" class="arch-sub">-0.3</text>
+                <text x="413" y="166" class="arch-sub">-0.1</text>
+                <text x="128" y="74" class="arch-sub">null mean -0.291, 95% [-0.408, -0.189]</text>
+                <text x="420" y="36" class="arch-sub">real -0.004</text>
+                <text x="40" y="192" class="arch-sub">B_G^CF, bits · WiSig, M = 999 (static)</text>
+              </svg>
+            </div>
+            <div class="rl-figure__mount"></div>
+          </div>
+          <figcaption id="fig-cap"><b data-i18n="fig.capB">그림 1.</b> <span data-i18n="fig.cap">코퍼스를 고르면 논문이 보고한 실제 그룹의 교차 적합 하한(점)과 크기를 맞춘 무작위 그룹 999개의 평균·95% 구간(띠)을 다시 그립니다. 슬라이더는 식 (4) 의 p = (b+1)/(M+1) 을 b = 0 에서 계산해 순열 수 M 이 정하는 해상도 바닥을 보여줍니다.</span></figcaption>
+          <p class="dv-note" data-i18n="fig.note">그림의 수치는 모두 논문(§3.7, §6, §8.3, §8.5)에 보고된 값입니다. 논문은 귀무분포를 평균과 95% 구간으로만 보고하므로 개별 귀무 표본은 그리지 않습니다. 슬라이더 값은 결과가 아니라 공식의 계산입니다.</p>
+        </figure>
+      </section>
+
+      <!-- §6 실험 결과 -->
+      <section id="results" aria-labelledby="res-title">
+        <p class="rl-sec__no">§6</p>
+        <h2 id="res-title" data-i18n="res.title">실험 결과</h2>
+        <div class="rl-prose"><p data-i18n="res.lede">결과는 비교이고 크기가 아닙니다. 아래 표의 B 는 잘라내지 않은 교차 적합 하한(비트)이고, E_G 는 정합 귀무로 보정한 점수 차입니다. 논문의 표에는 LaTeX 표 번호가 없어 출처는 절 번호로 답니다.</p></div>
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap" tabindex="0">
+          <table class="rl-results">
+            <caption id="res-cap" data-i18n="res.cap">표 1. 실제 그룹 대 크기 정합 무작위 그룹 (기기 단위 교차 적합, 학습에 없던 기기)</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="res.c1">코퍼스 · 그룹</th>
+              <th scope="col" data-i18n="res.c2">기기·그룹</th>
+              <th scope="col" data-i18n="res.c3">실제 B</th>
+              <th scope="col" data-i18n="res.c4">귀무 평균 [95%]</th>
+              <th scope="col" lang="en">E_G</th>
+              <th scope="col" data-i18n="res.c6">p (M)</th>
+              <th scope="col" data-i18n="res.c7">출처</th>
+            </tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="res.r1">WiSig · 세대 (등화)</th><td class="num">134 · 4</td><td class="num">−0.004</td><td class="num">−0.291<span class="rfi-ci">[−0.408, −0.189]</span></td><td class="num">+0.288</td><td class="num">0.001 (999)</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.r2">WiSig · 세대 (비등화)</th><td class="num">134 · 4</td><td class="num">—</td><td class="num">—</td><td class="num">+0.149</td><td class="num">0.0099 (100)</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+              <tr><th scope="row" data-i18n="res.r3">WiSig · 기기 사후분포 조회 대조</th><td class="num">134 · 4</td><td class="num">—</td><td class="num">—</td><td class="num rfi-wrap" data-i18n="res.v3">+0.639 / 보정 후 +0.217</td><td class="num">0.001 (999)</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.r4">LoRa · 하드웨어 모델 (사전등록)</th><td class="num">15 · 3</td><td class="num">+0.391</td><td class="num">−4.713<span class="rfi-ci">[−9.239, −1.056]</span></td><td class="num rfi-wrap" data-i18n="res.v4">+5.104 (크기 비교 불가)</td><td class="num">0.001 (999)</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row" data-i18n="res.r5">LoRa + LoPy4 · 모델 라벨 (민감도)</th><td class="num">25 · 4</td><td class="num">+1.234</td><td class="num">−6.959<span class="rfi-ci">[−11.048, −3.560]</span></td><td class="num">—</td><td class="num">0.001 (999)</td><td><a class="rl-srcref" href="#src-4">S4</a></td></tr>
+              <tr><th scope="row" data-i18n="res.r6">LoRa + LoPy4 · 칩셋 라벨 (민감도)</th><td class="num">25 · 3</td><td class="num">+0.996</td><td class="num">−4.468<span class="rfi-ci">[−7.897, −1.628]</span></td><td class="num">—</td><td class="num">0.001 (999)</td><td><a class="rl-srcref" href="#src-4">S4</a></td></tr>
+              <tr><th scope="row" data-i18n="res.r7">SMoRFFI · OUI 블록 (동일 모델 대조)</th><td class="num">121 · 2</td><td class="num">—</td><td class="num">—</td><td class="num">+0.129</td><td class="num">0.1287 (100)</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rl-results-wrap" role="region" aria-labelledby="res2-cap" tabindex="0">
+          <table class="rl-results">
+            <caption id="res2-cap" data-i18n="res2.cap">표 2. 추정기 보정과 개별 단말 신원</caption>
+            <thead><tr><th scope="col" data-i18n="res2.c1">측정</th><th scope="col" data-i18n="res2.c2">값</th><th scope="col" data-i18n="res.c7">출처</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="res2.r1">합성 64기기 함대, 알려진 상한 6비트</th><td class="num" data-i18n="res2.v1">5.910 비트 (상한의 98.5%), 홀드아웃 CE 0.090 비트</td><td><a class="rl-srcref" href="#src-5">S5</a></td></tr>
+              <tr><th scope="row" data-i18n="res2.r2">라벨 셔플 귀무 (잘라내지 않음)</th><td class="num" data-i18n="res2.v2">평균 −0.201 비트 [−0.983, −0.024]</td><td><a class="rl-srcref" href="#src-5">S5</a></td></tr>
+              <tr><th scope="row" data-i18n="res2.r3">체인룰 잔차</th><td class="num" data-i18n="res2.v3">+0.072 (합성) · +0.060 (WiSig) · +0.296 (LoRa) 비트</td><td><a class="rl-srcref" href="#src-5">S5</a> <a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row" data-i18n="res2.r4">동일 모델 ESP32 122대, 개별 신원 (H(D) = 6.931 비트)</th><td class="num" data-i18n="res2.v4">온도 보정 후 +3.338 비트 (T = 3.33, ECE 0.048)</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+              <tr><th scope="row" data-i18n="res2.r5">같은 측정, 보정 전</th><td class="num" data-i18n="res2.v5">+0.514 비트 (ECE 0.372), 제외 기기 복원 시 −0.097</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rl-prose" style="margin-top:1.4rem">
+          <p data-i18n="res.read">WiSig 의 실제 세대 그룹은 양의 하한에 이르지 못했습니다(−0.004 비트). 결론은 "양의 세대 정보가 인증됐다"가 아니라 "크기를 맞춘 무작위 그룹보다 높았다"입니다. 비등화 프리앰블에서는 초과분이 대략 절반으로 줄었는데, 등화가 그 차이를 만들었다는 설명과는 맞지 않지만 물리적 기원은 열어 둡니다. LoRa 의 +5.104 는 무작위 세 계열 분할이 디코더를 심하게 과신하게 만들어 귀무가 크게 내려간 결과이므로 크기로 읽지 않습니다.</p>
+        </div>
+        <ol class="rl-src">
+          <li id="src-1"><span lang="en">S1.</span> <span data-i18n-html="res.s1"><a href="https://arxiv.org/abs/2611.14835" rel="noopener" target="_blank">arXiv:2611.14835</a> v1, §3.7 과 §6 (WiSig, 고정 절차 최종 순열 검정, M = 999).</span></li>
+          <li id="src-2"><span lang="en">S2.</span> <span data-i18n="res.s2">같은 논문 §6 (비등화 프리앰블 재실행, SMoRFFI 개별 신원 S1 · OUI 분할 S2).</span></li>
+          <li id="src-3"><span lang="en">S3.</span> <span data-i18n="res.s3">같은 논문 §8.3 (LoRa 사전등록 재현, 기기 15대 · 계열 3개 · 폴드 5개).</span></li>
+          <li id="src-4"><span lang="en">S4.</span> <span data-i18n="res.s4">같은 논문 §8.5 (LoPy4 를 더한 두 민감도 분석, 사전에 정한 역전 규칙).</span></li>
+          <li id="src-5"><span lang="en">S5.</span> <span data-i18n="res.s5">같은 논문 §4 (추정기 보정) 와 초록.</span></li>
+        </ol>
+      </section>
+
+      <!-- §7 한계와 후속 -->
+      <section id="limitations" aria-labelledby="lim-title">
+        <p class="rl-sec__no">§7</p>
+        <h2 id="lim-title" data-i18n="lim.title">한계와 후속</h2>
+        <div class="rfi-ledger">
+          <div class="rfi-ledger__col" data-kind="yes">
+            <h3 data-i18n="led.yesT">증거가 지지하는 것</h3>
+            <ul>
+              <li data-i18n="led.y1">WiSig 와 LoRa 에서 하드웨어 계열 그룹이 크기 정합 무작위 그룹보다 신원 연관 신호를 더 강하게 냈다는 방향.</li>
+              <li data-i18n="led.y2">모델을 하나로 고정한 코퍼스에서도 기기 고유 신원이 상당히 남는다는 것 (수집 세션 효과와 분리되지 않은 채로).</li>
+              <li data-i18n="led.y3">추정기가 알려진 상한에 다가갈 수 있다는 것 (합성 데이터 한정).</li>
+            </ul>
+          </div>
+          <div class="rfi-ledger__col" data-kind="no">
+            <h3 data-i18n="led.noT">지지하지 않는 것</h3>
+            <ul>
+              <li data-i18n="led.n1">실리콘에 대한 물리적 진술. WiSig 의 세대는 ORBIT 격자 위치와 함께 움직입니다.</li>
+              <li data-i18n="led.n2">효과의 크기. 비교만 결과이고 크기는 결과가 아닙니다.</li>
+              <li data-i18n="led.n3">양의 계열 정보량 인증. WiSig 에서는 어떤 그룹도 양의 하한에 이르지 못했습니다.</li>
+            </ul>
+          </div>
+        </div>
+        <ul class="rl-limits">
+          <li data-i18n="lim.l1">LoRa 는 방향 재현일 뿐입니다. 초과분 크기는 잘못 보정된 귀무를 반영하고, 체인룰 잔차가 +0.296 비트로 분해가 자기 일관적이지 않으며, 수집 순서가 기록되어 있지 않습니다. 사후 시간 연속성 대리 검정은 효과를 재현하지 않았지만 순서 효과를 배제하지는 못합니다.</li>
+          <li data-i18n="lim.l2">동일 모델 코퍼스의 개별 신원은 기기별 수집 세션 효과와 분리되지 않습니다. 보정된 하한에 기대기로 한 것은 보정 전 하한의 부호가 바뀐 것을 본 뒤의 결정이며, 논문 부록 A 에 그렇게 기록했습니다.</li>
+          <li data-i18n="lim.l3">WiSig 의 M = 999 실행은 사전등록 확증 검정이 아니라 고정 절차 최종 순열 검정입니다. 이 데이터를 보는 동안 절차 오류(불공정한 층화 분할, 전역 엔트로피 기준)를 고쳤기 때문입니다.</li>
+          <li data-i18n="lim.l4">WIDEFT Bluetooth 와 WIDEFT Wi-Fi 두 코퍼스는 사전등록한 수집 게이트에서 제외되었고, 단조로운 세대 추세는 재현되지 않아 결론 없음으로 철회했습니다.</li>
+          <li data-i18n="lim.l5">후속: 논문이 밝히듯 결과를 확증으로 만드는 것은 순열 수를 늘리는 일이 아니라 독립 데이터셋에서의 외부 재현입니다. 수집 순서와 위치 같은 수집 구조를 기록한 코퍼스라면 귀무분포가 그 구조를 보존하도록 만들 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <!-- §8 아티팩트 -->
+      <section id="artifacts" aria-labelledby="art-title">
+        <p class="rl-sec__no">§8</p>
+        <h2 id="art-title" data-i18n="art.title">아티팩트</h2>
+        <div data-p="artifacts"></div>
+      </section>
+
+      <!-- §9 게재 -->
+      <section id="publication" aria-labelledby="pub-title">
+        <p class="rl-sec__no">§9</p>
+        <h2 id="pub-title" data-i18n="pub.title">게재</h2>
+        <p style="margin-top:1rem" data-p="status"></p>
+        <ol class="rl-ladder" data-p="ladder" aria-label="Publication stage"></ol>
+        <p class="rfi-pubnote" data-i18n="pub.note">arXiv 프리프린트 v1 (cs.CR, cs.LG 교차 등록), 2026-11-10 최초 공개. 학술지·학회 게재는 아직 없습니다.</p>
+      </section>
+
+      <!-- §10 인용 -->
+      <section id="cite" aria-labelledby="cite-title">
+        <p class="rl-sec__no">§10</p>
+        <h2 id="cite-title" data-i18n="cite.title">인용</h2>
+        <div class="rl-cite">
+          <p class="rl-cite__plain" lang="en" data-p="cite-plain"></p>
+          <div class="rl-cite__box">
+            <div class="rl-cite__bar">
+              <span class="rl-cite__label">BibTeX</span>
+              <span class="rl-cite__status" data-copy-status aria-live="polite"></span>
+              <button type="button" class="dv-btn rl-btn rl-copy" data-copy="#bibtex" data-i18n="cite.copy">BibTeX 복사</button>
+            </div>
+            <pre id="bibtex" data-p="bibtex" tabindex="0" aria-label="BibTeX"></pre>
+          </div>
+          <p class="rl-cite__note" data-p="cite-note" hidden></p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+</main>
+
+<footer class="rl-foot"></footer>
+
+<script type="module">
+  import { initPaper } from "/research/research.js";
+  import { STRINGS } from "./strings.js";
+
+  initPaper({
+    slug: "rf-fingerprint-what-it-identifies",
+    strings: STRINGS,
+    figure: () => import("./figure.js")
+  });
+</script>
+</body>
+</html>

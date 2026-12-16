@@ -1,94 +1,139 @@
-/* 포트폴리오 콘텐츠 원본.
-   마크업과 카피를 분리해 둔다. 문구 수정은 이 파일만 고치면 된다. */
+/* 포트폴리오 콘텐츠 원본 (허브 · Portfolio 2.0).
+   마크업과 카피를 분리해 둔다. 문구 수정은 이 파일만 고치면 된다.
+   디비전 이름 · 태그라인 · 그룹은 여기 두지 않는다 — assets/js/divisions.js 가 정본이다.
+   정직성 규칙: 여기 적는 디비전 설명은 "설계 범위"다. 출시 여부는 디비전 페이지의 상태 배지가 말한다. */
 
 export const profile = {
   name: "한효정",
   nameEn: "Hyojung Han",
-  role: "AI Systems Engineer",
-  tagline: "연구에서 배포까지, 한 사람이 관통합니다",
-  /* tagline 안에서 그라데이션으로 강조할 부분. 정규식으로 어미를 맞히던 것을
-     문자열 지정으로 바꿨다 — 언어가 늘면 정규식은 매번 새로 짜야 한다. */
-  grad: "한 사람이 관통합니다",
+  role: "AI Systems Architect · Researcher · Engineering Lead",
+  eyebrow: "HYOJUNGUY TECHNOLOGY STUDIO / INDEPENDENT ENGINEERING & RESEARCH",
+  positioning: "20+ Years of Engineering Experience",
+  tagline: "Engineering the Future of Entire Industries.",
+  /* tagline 안에서 그라데이션으로 강조할 부분(문자열 지정) */
+  grad: "Entire Industries.",
+  sub: "From fundamental science to autonomous enterprises.",
   lead:
-    "2007년부터 쉬지 않고 Daum, 삼성전자, Toss에서 인식 엔진과 머신러닝 플랫폼을 만들어 왔습니다. " +
-    "지금은 ThakiCloud에서 추론·학습·에이전트 플랫폼 세 개를 기획하고 설계하고 있습니다.",
-  sub:
-    "모델 하나를 튜닝하는 일에서 멈추지 않습니다. 그 모델이 돌아갈 학습·추론 인프라, " +
-    "그 위에 얹을 클라우드 플랫폼, 사용자가 실제로 쓰는 제품까지 직접 만듭니다.",
-  photo: { webp: "assets/img/profile-960.webp", jpg: "assets/img/profile-960.jpg", alt: "한효정 프로필 사진" },
-  location: "서울시 송파구 잠실동",
-  email: "hyojunguy@gmail.com",
-  /* 전화번호는 공개 레포에 두지 않는다. 필요하면 메일로 요청받는다. */
+    "원천 알고리즘과 수학에서 출발해 모델과 런타임, 그리고 스스로 움직이는 기업 운영 체계까지 " +
+    "직접 설계하고 만듭니다. 이력서가 아니라 기술 지도입니다. 22개 기술 디비전이 하나의 아키텍처 위에서 맞물립니다.",
+  metaTitle: "한효정 · AI Systems Architect — Engineering the Future of Entire Industries",
+  metaDesc:
+    "2007년부터 인식 엔진, 머신러닝 플랫폼, AI 인프라를 만들어 온 한효정의 기술 스튜디오. " +
+    "원천 과학에서 자율형 기업까지, 22개 기술 디비전을 하나의 아키텍처로 설계합니다.",
+  photo: { webp: "assets/img/profile-480.webp", jpg: "assets/img/profile-480.jpg", alt: "한효정 프로필 사진" },
+  location: "서울",
   education: "연세대학교 컴퓨터과학과 석사 · 2007",
-  current: { org: "ThakiCloud", where: "서울 역삼", since: "2025.04" }
+  current: { org: "ThakiCloud", where: "서울", since: "2025.04" }
 };
 
+/* 히어로 계기판 세 칸. 국문 · 영문의 value 는 한 글자도 달라선 안 된다(qa number-parity). */
 export const stats = [
-  { value: "19", unit: "년", label: "2007년부터 공백 없이" },
-  { value: "1,704", unit: "편", label: "공개 운영 중인 한국어 · 영어 기술 블로그" },
-  { value: "174", unit: "개", label: "직접 만들어 굴리는 저장소" },
-  { value: "42", unit: "건", label: "측정값이 붙은 완성 구현" }
+  { value: "20+", unit: "년", label: "엔지니어링 경력 · 2007년부터" },
+  { value: "12", unit: "편", label: "arXiv 논문" },
+  { value: "22", unit: "개", label: "기술 디비전" },
+  { value: "3", unit: "건", label: "특허" }
 ];
 
-/* 스택 관통 — 3D 씬의 레이어와 1:1 대응한다. 순서를 바꾸면 씬도 같이 바뀐다. */
-export const layers = [
-  {
-    id: "product",
-    depth: 0,
-    tag: "L5",
-    title: "제품 · 사용자",
-    line: "쓰는 사람이 있는 물건까지 만듭니다",
-    body:
-      "생성 AI 콘텐츠 앱을 직접 운영해 유료 결제 사용자 5만 명, 누적 매출 4억 원을 만들었습니다. " +
-      "일본과 대만, 홍콩까지 내보냈고, 기획서가 아니라 결제되는 제품으로 검증했습니다.",
-    keys: ["제품 기획", "풀스택 구현", "해외 출시", "수익화"]
+/* 허브 화면 문구. 디비전별 설명은 slug 로 키를 잡는다. */
+export const hub = {
+  careerH2: "2007년부터, 인식 엔진에서 AI 플랫폼까지",
+  explore: "22개 디비전 둘러보기",
+  contactBtn: "연락하기",
+  universe: {
+    label: "기술 우주 — 22개 디비전, 5개 그룹",
+    idleKicker: "TECHNOLOGY UNIVERSE",
+    idle: "노드에 마우스를 올리거나 아래 목록에 포커스를 두면 디비전이 표시됩니다. 누르면 이동합니다.",
+    indexTitle: "22개 디비전 바로가기",
+    fallbackNote: "3D를 쓸 수 없는 환경에서는 정적 지도와 목록으로 보여 드립니다."
   },
-  {
-    id: "platform",
-    depth: 1,
-    tag: "L4",
-    title: "클라우드 플랫폼",
-    line: "여러 팀이 함께 쓰는 판을 깝니다",
-    body:
-      "삼성 사내 클라우드에 Kubernetes 기반 ML 플랫폼을 올려 모델 배포 시간을 며칠에서 몇 시간으로 줄였습니다. " +
-      "지금은 ThakiCloud에서 추론과 학습, 에이전트 자동화 세 축을 설계합니다. " +
-      "에이전트 쪽은 하네스와 루프, 그래프를 직접 엔지니어링합니다.",
-    keys: ["Kubernetes", "멀티테넌시", "GPU 스케줄링", "에이전트 하네스", "GitOps"]
+  proof: {
+    eyebrow: "Proof of Independent Business Capability",
+    h2: "사업 하나를 처음부터 끝까지 혼자 세울 수 있다는 증거",
+    lede:
+      "네 개의 독립 사업입니다. 도메인 규칙을 이해하고, 운영 흐름을 설계하고, 에이전트와 최적화 엔진으로 " +
+      "실제로 굴러가게 만드는 일까지 한 사람이 맡습니다.",
+    note:
+      "아래 설명은 각 사업의 설계 범위입니다. 기능별 상태(출시 · 프로토타입 · 개발 중 · 로드맵)는 " +
+      "디비전 페이지에 따로 표기합니다.",
+    proves: "증명하는 것",
+    open: "디비전 열기"
   },
-  {
-    id: "infra",
-    depth: 2,
-    tag: "L3",
-    title: "학습 · 추론 인프라",
-    line: "모델이 실제로 돌아가게 만듭니다",
-    body:
-      "파인튜닝 파이프라인과 서빙 스택을 직접 깔고 튜닝합니다. NVFP4와 W4A16으로 양자화하고 MoE를 압축해 " +
-      "같은 GPU에서 더 많이 돌립니다. 음성과 영상 모델도 같은 방식으로 얹습니다.",
-    keys: ["vLLM · Dynamo", "SFT · DPO · GRPO", "NVFP4 양자화", "TTS · STT · VLM", "CUDA"]
+  systems: {
+    eyebrow: "Large-Scale System Design",
+    h2: "대규모 시스템 설계",
+    lede:
+      "실시간 영상, 무선 신호, 보안 관제, 멀티클라우드처럼 규모와 신뢰성이 먼저인 시스템입니다. " +
+      "구성 요소를 어떻게 나누고 어디서 실패를 막는지가 설계의 중심입니다.",
+    scope: "설계 범위"
   },
-  {
-    id: "model",
-    depth: 3,
-    tag: "L2",
-    title: "모델 · 알고리즘",
-    line: "필요하면 엔진부터 새로 씁니다",
-    body:
-      "얼굴 인식, 음악 인식, 사물 인식 엔진을 외부 API 없이 처음부터 만들었습니다. " +
-      "300만 곡을 실시간으로 찾아내고 700만 장의 이미지를 즉시 매칭하는 인덱싱 구조를 설계했습니다.",
-    keys: ["컴퓨터 비전", "생성 모델", "검색 · 인덱싱", "최적화 이론"]
+  divisions: {
+    eyebrow: "Technology Universe",
+    h2: "22개 기술 디비전",
+    lede:
+      "네 그룹으로 묶었습니다. 인프라에서 시작해 기업 운영, 원천 기술, 매출과 기업 가치로 올라갑니다. " +
+      "각 디비전은 자기 주소와 자기 3D 세계를 가집니다.",
+    flagship: "독립 사업",
+    system: "시스템 설계"
   },
-  {
-    id: "research",
-    depth: 4,
-    tag: "L1",
-    title: "연구 · 고속 구현",
-    line: "아는 분야를 훨씬 빨리 넓힙니다",
-    body:
-      "오래 다뤄 온 영역을 에이전트로 확장해 곧바로 구현으로 옮깁니다. 저장소 174개를 그렇게 만들었고 " +
-      "42건은 측정값이 붙은 완성 구현입니다. 결과는 미화하지 않고 그대로 적습니다.",
-    keys: ["에이전트 리서치", "고속 프로토타이핑", "정직한 측정", "재현 가능성"]
+  arch: {
+    eyebrow: "Independent Technology Architecture",
+    h2: "독립 기술 아키텍처",
+    lede:
+      "제품은 서로 다르지만 아래 층은 같습니다. 실행 엔진이 상태와 승인, 검증, 장기 기억을 책임지고, " +
+      "그 아래 지능 엔진과 런타임, 원천 공학이 받칩니다.",
+    caption:
+      "설계 아키텍처입니다. 구성 요소별 구현 상태는 각 디비전 페이지에 표기합니다.",
+    tiers: [
+      { key: "products", label: "Products", sub: "제품",
+        items: ["CompanyOS", "Merchant AI", "Scheduler", "Security", "Voice AI", "GEO", "Revenue AI", "Valuation"] },
+      { key: "engine", label: "Execution Engine", sub: "Independent Business Execution Engine",
+        items: ["실행", "상태", "승인", "검증", "장기 기억"] },
+      { key: "intel", label: "Intelligence Engines", sub: "지능 엔진",
+        items: ["LLM", "음성", "비전", "검색", "추천", "최적화"] },
+      { key: "runtime", label: "Independent Runtime", sub: "독립 런타임",
+        items: ["로컬 AI", "API", "GPU", "모델 게이트웨이", "데이터"] },
+      { key: "core", label: "Core Engineering & Research", sub: "원천 공학 · 연구",
+        items: ["알고리즘", "수학", "시스템", "물리"] }
+    ]
+  },
+  /* 히어로 아래 앞세우는 두 줄. 순서가 곧 화면 순서다. */
+  flagship: ["personal-ai", "agent-companyos", "platAid-geo", "optimization-os"],
+  showcase: ["video-vision", "communication-systems", "autonomous-soc", "armada-cloud"],
+  copy: {
+    "agent-companyos": {
+      d: "세무 · 회계 · 인사 같은 기업 운영 업무를 에이전트가 맡고, 사람은 승인과 판단만 하도록 설계한 기업 운영 체계입니다. 모든 실행은 상태 기록과 승인, 검증 게이트를 거칩니다.",
+      proves: "규정이 촘촘한 도메인 규칙을 코드와 승인 흐름으로 옮기는 설계"
+    },
+    "platAid-geo": {
+      d: "생성형 AI 검색이 브랜드를 어떻게 답하는지 측정하고, 답변 안에 들어가도록 콘텐츠와 구조를 고치는 GEO(생성형 검색 최적화) 서비스입니다.",
+      proves: "측정에서 출발해 마케팅 성과로 끝나는 제품 루프"
+    },
+    "personal-ai": {
+      d: "일정 · 메일 · 메모 · 파일을 기기 안에서 엮어, 사람이 묻기 전에 다음 할 일을 먼저 챙기는 개인 AI 비서입니다. 내부 엔진은 Jarvis 이고, 데이터는 사용자 기기를 떠나지 않는 것을 원칙으로 합니다.",
+      proves: "수백 개의 개인용 스킬을 하나의 비서 흐름으로 엮는 오케스트레이션 설계"
+    },
+    "optimization-os": {
+      d: "근무표, 배차, 생산 일정처럼 제약이 얽힌 배정 문제를 수리 최적화로 풉니다. 언어 모델은 요구를 제약으로 옮기고, 답은 솔버가 냅니다.",
+      proves: "토스에서 2주 걸리던 근무 편성을 5분으로 줄였던 풀이를 범용 제품으로 다시 설계"
+    },
+    "video-vision": {
+      d: "여러 카메라 스트림을 받아 영상 언어 모델로 장면을 이해하고, 사건을 검색 가능한 기록으로 남기는 영상 관제 시스템입니다.",
+      scope: ["스트림 수집", "엣지 추론", "이벤트 기록", "영상 검색"]
+    },
+    "communication-systems": {
+      d: "송신기 · 채널 · 수신기를 분리해 신호 처리 체인을 일반 서버에서 돌리고, 신호 지문을 학습으로 일반화하는 통신 · RF 시스템입니다.",
+      scope: ["RF 지문", "채널 모델", "수신 체인", "GPU 신호 처리"]
+    },
+    "autonomous-soc": {
+      d: "경보가 오면 에이전트가 로그와 자산 정보를 모아 먼저 조사하고, 대응은 사람의 승인을 거쳐 실행하는 자율형 보안 관제입니다.",
+      scope: ["경보 분류", "조사 에이전트", "승인 대응", "감사 추적"]
+    },
+    "armada-cloud": {
+      d: "여러 클라우드와 온프레미스 GPU를 하나의 함대처럼 스케줄링하고 배포하는 멀티클라우드 AI 플랫폼입니다.",
+      scope: ["멀티클러스터 스케줄링", "GPU 큐", "GitOps 배포", "모델 게이트웨이"]
+    }
   }
-];
+};
 
 /* 케이스 스터디 — 문제 / 접근 / 결과 3단 고정. 수치는 이력 원본 그대로. */
 export const work = [
@@ -317,9 +362,9 @@ export const work = [
     tags: ["최적화", "운영 자동화"]
   },
   {
-    id: "samsung-mlplatform",
+    id: "electronics-mlplatform",
     era: "2017 — 2018",
-    org: "삼성전자",
+    org: "글로벌 전자 기업",
     title: "사내 클라우드 머신러닝 플랫폼",
     summary: "모델 배포에 며칠 걸리던 조직을 몇 시간짜리로 바꿨습니다.",
     problem:
@@ -336,9 +381,9 @@ export const work = [
     featured: true
   },
   {
-    id: "samsung-vran", fold: true,
+    id: "electronics-vran", fold: true,
     era: "2019 — 2020",
-    org: "삼성전자 네트워크",
+    org: "글로벌 전자 기업 · 네트워크",
     title: "5G vRAN GPU 자동화와 통계 분석",
     summary: "5G 조기 런칭에서 터진 문제를 UDP 로그 분석 설계로 잡았습니다.",
     problem:
@@ -353,9 +398,9 @@ export const work = [
     tags: ["GPU", "5G", "글로벌 협업"]
   },
   {
-    id: "samsung-music",
+    id: "electronics-music",
     era: "2014 — 2015",
-    org: "삼성전자 리서치",
+    org: "글로벌 전자 기업 · 리서치",
     title: "300만 곡 실시간 음악 인식 엔진",
     summary: "외부 API 없이 자체 지문 인식 엔진을 만들었습니다.",
     problem:
@@ -365,7 +410,7 @@ export const work = [
       "안드로이드 앱과 메타데이터 관리 UI까지 붙였습니다.",
     result:
       "300만 곡 이상을 실시간으로 인식했습니다. 외부 API 의존을 없애 비용과 안정성을 함께 잡았고 " +
-      "삼성전자 논문상 최종 후보에 올랐습니다.",
+      "사내 논문상 최종 후보에 올랐습니다.",
     metrics: [
       { k: "인덱스 규모", v: "300만 곡+" },
       { k: "사내 인정", v: "논문상 최종 후보" }
@@ -399,7 +444,7 @@ export const timeline = [
     period: "2025.04 — 현재",
     org: "ThakiCloud",
     role: "AI 플랫폼 기획 · 설계 · 리딩",
-    where: "서울 역삼",
+    where: "서울",
     note: "추론·학습·에이전트 플랫폼 세 축을 만들고 팀을 이끌고 있습니다.",
     accent: true
   },
@@ -419,9 +464,9 @@ export const timeline = [
   },
   {
     period: "2011.09 — 2020.12",
-    org: "삼성전자",
+    org: "글로벌 전자 기업",
     role: "시니어 소프트웨어 엔지니어 · ML 리서처 · 개발 매니저",
-    where: "수원",
+    where: "경기",
     note: "ML 플랫폼, 5G vRAN GPU, 음악 인식, 통합 검색을 만들고 조직의 기술 방향에 관여했습니다."
   },
   {
@@ -452,18 +497,18 @@ export const strategy = {
       note: "리텐션과 신규 유입을 함께 보는 실행 로드맵을 제안하고 피드백을 반영했습니다."
     },
     {
-      org: "삼성전자",
+      org: "글로벌 전자 기업",
       title: "n-Screen 클라우드 서비스 전략",
       note: "스마트폰과 TV, 태블릿을 잇는 콘텐츠 연동 구조를 기획해 보고했습니다. (2011)"
     },
     {
-      org: "삼성전자",
+      org: "글로벌 전자 기업",
       title: "플랫폼 전환 전략 보고",
-      note: "바다OS 중심 전략의 한계를 분석하고 안드로이드 중심 전환과 챗온 플랫폼화를 제안했습니다. (2012)"
+      note: "자체 모바일 OS 중심 전략의 한계를 분석하고 안드로이드 중심 전환과 메신저 플랫폼화를 제안했습니다. (2012)"
     },
     {
-      org: "삼성전자",
-      title: "C-Lab 1기 평가위원 · 삼성벤처투자 자문",
+      org: "글로벌 전자 기업",
+      title: "사내 벤처 프로그램 1기 평가위원 · 벤처투자 자문",
       note: "초기 아이디어의 시장성과 실행 가능성을 평가했습니다. 제안상도 여러 번 받았습니다."
     },
     {
@@ -562,15 +607,15 @@ export const contact = {
     "<strong>결국 제가 가장 좋아하는 일은 새로운 기술을 연구하는 것, 직접 만들어보는 것, 그리고 그것이 실제로 가치를 만들어내는 순간을 확인하는 것입니다.</strong>"
   ],
   links: [
-    { label: "hyojunguy@gmail.com", url: "mailto:hyojunguy@gmail.com", kind: "mail" },
+    { label: "연락 · 이력서 요청", url: "resume.html", kind: "primary" },
     { label: "GitHub", url: "https://github.com/hyojunguy", kind: "github" },
     { label: "실험 기록", url: "https://2icorp.github.io/papers.html", kind: "link" }
   ],
   resume: {
     title: "이력서",
-    note: "이력서는 공개하지 않습니다. 이메일로 요청해 주시면 PDF로 보내드립니다.",
+    note: "이력서는 공개하지 않습니다. 요청 페이지에서 요청해 주시면 PDF로 보내드립니다.",
     items: [
-      { label: "이력서 요청하기", sub: "이메일", url: "resume.html" }
+      { label: "이력서 요청하기", sub: "요청 페이지", url: "resume.html" }
     ]
   }
 };
@@ -614,7 +659,7 @@ export const reels = [
   { n: "14", slug: "14-devtool", fold: true, cat: "개발 도구", palette: "azure", ready: true, dur: "0:27",
     blurb: "나머지 전부를 빠르게 만드는 바닥. 템플릿, 검사기, 문서화, 저작 도구." },
   { n: "15", slug: "15-career", fold: true, cat: "커리어 아카이브", palette: "crimson", ready: true, dur: "0:53",
-    blurb: "2i 창업에서 토스, 삼성전자, Daum까지. 20년치 화면을 다시 움직이게 했습니다." }
+    blurb: "2i 창업에서 토스, 글로벌 전자 기업, Daum까지. 20년치 화면을 다시 움직이게 했습니다." }
 ];
 
 /* Now — 최근 2개월 산출물. 수치는 2026-10-23 기준 실측(arXiv API · Hugging Face API).
@@ -623,10 +668,14 @@ export const now = {
   eyebrow: "Now · 2026년 9~10월",
   h2: "지금 만들고 있는 것",
   lede: "플랫폼 위에서 모델을 직접 만들고, 논문으로 공개하고, 에이전트로 일하게 합니다. 최근 두 달의 결과물입니다.",
-  papersTitle: "arXiv 논문 8편",
-  papersNote: "2026년 9~10월 제출 · 단독 저자 4편, ThakiCloud 공저 4편 · 날짜는 arXiv v1 제출일(ID 는 공개 월 기준)",
+  papersTitle: "arXiv 논문 12편",
+  papersNote: "2026년 9~11월 제출 · 단독 저자 6편, 공저 6편 · 날짜는 arXiv v1 제출일(ID 는 공개 월 기준)",
   papersMore: "나머지 6편 보기",
   papers: [
+    { id: "2611.21974", date: "11.16", t: "Beyond Bitwidth: Deployment-Constrained Mixed-Precision Quantization for Multilingual LLM Inference on NVIDIA Blackwell", d: "8B 모델의 저비트 양자화를 정확도, 지원 커널 실행, 메모리와 지연 한도라는 배포 조건 아래에서 평가하고, 사전등록한 게이트를 모두 통과하는 혼합 정밀도 구성을 찾습니다." },
+    { id: "2611.14835", date: "11.10", t: "What Does an RF Fingerprint Identify? A Cross-Corpus Evaluation of Hardware-Family-Associated and Unit-Level Signal", d: "RF 지문 벤치마크가 개별 기기를 구분하는지, 하드웨어 계열을 구분하는지를 크기를 맞춘 무작위 그룹과 비교해 여러 코퍼스에서 따져 봅니다." },
+    { id: "2611.11892", date: "11.09", t: "When Answer Decodability Is Not a Decision: Separating Final-Answer and Imminent-Emission Signals in Chain-of-Thought", d: "사고 사슬 은닉 상태에서 답이 읽힌다고 모델이 이미 결정했다고 볼 수는 없습니다." },
+    { id: "2611.11965", date: "11.09", t: "ChainCheck: Near-Perfect Evidence-Sufficiency Scores Can Conceal Sensitivity to Construction Artifacts -- Paired Conditional Contrasts that Expose an Evaluation Confound", d: "근거 충분성 벤치마크의 높은 점수가 다단계 추론이 아니라 편집 흔적에 대한 민감도일 수 있음을, 인공물만 쓰는 기준선과 짝지은 대조로 드러내는 평가 타당성 감사입니다." },
     { id: "2610.27397", date: "10.19", t: "When PTQ Calibration Helps or Hurts", d: "양자화 보정 데이터가 오히려 임베더를 무너뜨리는 지점을 재고, 검증 게이트로 피합니다." },
     { id: "2610.19343", date: "10.14", t: "Counterfactual Gate-Support Decomposition", d: "학습 데이터 필터의 효과를 '고르는 몫'과 '다시 나누는 몫'으로 분리합니다." },
     { id: "2610.17643", date: "10.13", lead: true, r: "정답을 공개하지 않은 300문항 벤치에서, 추론을 쓰면 행동 정확도가 17.3점 오릅니다", t: "When Should Enterprise Policy Decisions Be Learned, and When Should They Be Reasoned?", d: "기업 정책 판단을 학습으로 풀지 추론으로 풀지 가르는 기준을 실측으로 세웁니다." },
@@ -649,7 +698,7 @@ export const now = {
   ],
   foldReels: "나머지 영상 7편 더 보기",
   foldWork: "이전 작업 더 보기",
-  proof: "arXiv 논문 8편 · Hugging Face 공개 모델 124종 · vLLM RFC·PR",
+  proof: "arXiv 논문 12편 · Hugging Face 공개 모델 124종 · vLLM RFC·PR",
   play: "영상 재생",
   subs: "한국어 자막"
 };

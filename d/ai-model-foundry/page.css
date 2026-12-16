@@ -1,0 +1,188 @@
+/* AI Model Foundry: "metallurgy bench".
+   Two temperatures: ember (heat, the bits being removed) and cooled violet
+   (what ships). Numbers are set in mono like stamped plate markings.
+   Colours are tokens; motion is transform/opacity only. */
+body.co[data-division="ai-model-foundry"] {
+  --co-accent: oklch(80% 0.12 292);
+  --co-accent-2: oklch(78% 0.15 52);
+  --co-hue: 275;
+  --mf-ember:      oklch(77% 0.155 58);
+  --mf-ember-dim:  oklch(77% 0.155 58 / 0.14);
+  --mf-ember-line: oklch(77% 0.155 58 / 0.45);
+  --mf-steel:      oklch(58% 0.03 265);
+  --mf-plate:      oklch(17% 0.022 280);
+  --mf-band: min(36svh, 280px);   /* mobile: art band above the copy */
+}
+
+/* ---------- hero ---------- */
+.mf-hero .dv-title { max-width: 9ch; }
+.mf-plate {
+  margin-top: 1.6rem;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--mf-ember);
+  border-radius: var(--radius);
+  background: color-mix(in oklch, var(--bg) 82%, transparent);
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--fg-3);
+}
+.mf-plate__from { color: var(--mf-ember); }
+.mf-plate__to { color: var(--co-accent); }
+.mf-plate__bits { font-size: 1.6rem; color: var(--fg); letter-spacing: -0.03em; line-height: 1; }
+.mf-plate__bits--to { color: var(--co-accent); }
+
+/* static fallback: the forge sits in its own band, never behind the copy.
+   Desktop: right-hand column, top. Mobile: a band above the copy. */
+.mf-hero .dv-fallback .mf-fb {
+  inset: auto;
+  top: clamp(4.5rem, 3rem + 4vw, 7rem);
+  right: var(--gutter);
+  left: auto;
+  width: min(40%, 560px);
+  height: auto;
+  aspect-ratio: 256 / 130;
+}
+.mf-fb__ring { fill: none; stroke: var(--mf-ember); stroke-width: 3; opacity: 0.85; }
+.mf-fb__planes rect { fill: var(--co-accent); opacity: 0.75; }
+.mf-fb__planes rect.m { fill: var(--mf-steel); opacity: 0.5; }
+.mf-fb__ingot rect { fill: var(--co-accent); }
+
+@media (max-width: 1099px) {
+  .mf-hero .dv-hero__copy { padding-top: calc(var(--mf-band) + 1rem); }
+  .mf-hero .dv-fallback .mf-fb {
+    top: 3.5rem;
+    right: var(--gutter);
+    width: calc(100% - var(--gutter) * 2);
+    height: calc(var(--mf-band) - 4rem);
+    aspect-ratio: auto;
+  }
+}
+
+/* ---------- overview: four shipping gates ---------- */
+.mf-gates {
+  list-style: none;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+@media (min-width: 820px) { .mf-gates { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.mf-gate { background: var(--mf-plate); padding: 1rem 1.1rem 1.2rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
+.mf-gate__no { font: 500 var(--t-2xs) var(--mono); letter-spacing: 0.14em; color: var(--mf-ember); }
+.mf-gate__t { margin: 0; font: 600 var(--t-h3) / 1.1 var(--mono); letter-spacing: -0.02em; color: var(--fg); }
+.mf-gate__d { margin: 0; font-size: var(--t-sm); color: var(--fg-2); }
+.mf-gate:nth-child(4) .mf-gate__no { color: var(--co-accent); }
+
+/* ---------- experience: the bench drives the terrain ---------- */
+.mf-xp .co-xp__fallback svg { width: 78%; height: 78%; margin: auto; }
+.mf-xpfb__floor { fill: var(--line-soft); stroke: var(--line); }
+.mf-xpfb__bars rect { fill: var(--mf-steel); }
+.mf-xpfb__spike { fill: var(--mf-ember); }
+
+/* the bench is computed without WebGL, so keep it fully usable in fallback */
+body.co[data-division="ai-model-foundry"] .co-xp[data-xp="fallback"] .co-xp__panel { opacity: 1; }
+body.co[data-division="ai-model-foundry"] .co-xp[data-xp="fallback"] [data-co-action="reset"] { pointer-events: auto; }
+.co-xp[data-xp="fallback"] .mf-3d-only { opacity: 0.55; }
+
+.mf-seg6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.mf-seg6 label { min-height: 44px; justify-content: center; font-family: var(--mono); }
+
+.mf-check { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; cursor: pointer; color: var(--fg-2); font-size: var(--t-sm); }
+.mf-check input {
+  appearance: none;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.mf-check input::after { content: ""; width: 18px; height: 18px; border-radius: 2px; background: var(--co-accent); transform: scale(0); transition: transform var(--dur) var(--ease); }
+.mf-check input:checked { border-color: var(--co-accent); }
+.mf-check input:checked::after { transform: scale(1); }
+.mf-check input:focus-visible, .mf-bench__params:focus-visible { outline: 2px solid var(--co-accent); outline-offset: 2px; }
+.mf-bench__params {
+  min-height: 44px;
+  width: 100%;
+  padding: 0 0.8rem;
+  font: 500 var(--t-sm) var(--mono);
+  color: var(--fg);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.mf-bits__cap { font: 500 var(--t-2xs) var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); margin: 0 0 0.6rem; }
+.mf-bits { display: flex; gap: 3px; height: 30px; --bw: min(22px, calc((100% - 48px) / 17)); }
+.mf-bit { flex: 0 0 var(--bw); border-radius: 2px; background: var(--fg-4); }
+.mf-bit--s { background: var(--mf-ember); }
+.mf-bit--e { background: var(--co-accent); }
+.mf-bit--m { background: var(--mf-steel); }
+.mf-bit--i { background: var(--cy); }
+.mf-bit--scale { flex-basis: calc(var(--bw) * var(--w, 0.5)); min-width: 4px; background: repeating-linear-gradient(135deg, var(--fg-3) 0 2px, transparent 2px 5px); border: 1px solid var(--fg-3); }
+.mf-bits__legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.7rem 0 0; list-style: none; padding: 0; font-size: var(--t-xs); color: var(--fg-3); }
+.mf-bits__legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.mf-bits__legend .mf-bit { width: 10px; height: 10px; flex: none; }
+
+/* readout strip under the stage: histogram + stamped plate numbers */
+.mf-bench__view {
+  margin-top: 1.2rem;
+  display: grid;
+  gap: 1.2rem;
+  padding: clamp(1rem, 0.8rem + 1vw, 1.6rem);
+  background: var(--mf-plate);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+@media (min-width: 960px) { .mf-bench__view { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } }
+.mf-bench__fig { margin: 0; min-width: 0; }
+.mf-bench__chart { display: block; width: 100%; height: clamp(170px, 20vw, 230px); }
+.mf-bench__fig figcaption { margin-top: 0.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; font-size: var(--t-xs); color: var(--fg-3); }
+.mf-key { display: inline-block; width: 14px; height: 10px; }
+.mf-key--bar { background: var(--line-bright); }
+.mf-key--line { height: 2px; background: var(--co-accent); margin-left: 0.6rem; }
+
+.mf-read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); margin: 0; min-width: 0; }
+.mf-read__cell { background: var(--bg); padding: 0.8rem 0.9rem; display: grid; gap: 0.3rem; align-content: start; min-width: 0; }
+.mf-read__cell--big { grid-column: 1 / -1; }
+.mf-read dt { font-size: var(--t-2xs); color: var(--fg-3); letter-spacing: 0.04em; }
+.mf-read dd { margin: 0; font: 500 1.3rem / 1.1 var(--mono); color: var(--fg); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.mf-read__cell--big dd { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.2rem); color: var(--co-accent); }
+.mf-r-note { grid-column: 1 / -1; margin: 0; font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-3); }
+
+/* ---------- benchmarks: stamped plates, not a uniform grid ---------- */
+.mf-metrics { list-style: none; padding: 0; display: grid; gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); overflow: hidden; margin: 0 0 clamp(2rem, 1.4rem + 2vw, 3.2rem); grid-template-columns: minmax(0, 1fr); }
+.mf-metric { background: var(--bg-2); padding: 1.3rem 1.3rem 1.4rem; display: grid; gap: 0.6rem; align-content: start; }
+.mf-metric--hero { background: linear-gradient(150deg, var(--mf-ember-dim), var(--bg-2) 65%); }
+.mf-metric__v { font: 500 clamp(2rem, 1.5rem + 2vw, 3rem) / 1 var(--mono); letter-spacing: -0.04em; color: var(--fg); }
+.mf-metric--hero .mf-metric__v { font-size: clamp(3rem, 2rem + 4vw, 5.4rem); color: var(--mf-ember); }
+.mf-metric__v span { font-size: 0.42em; margin-left: 0.25em; color: var(--fg-3); letter-spacing: 0; }
+.mf-metric__l { font-size: var(--t-sm); color: var(--fg-2); max-width: 40ch; }
+@media (min-width: 700px) {
+  .mf-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mf-metric--hero { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); column-gap: 2rem; align-items: end; }
+}
+
+/* architecture: the hardware budget box gets the ember edge */
+.mf-arch--hw { stroke: var(--mf-ember); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-check input::after { transition: none; }
+}
+
+/* research: short link labels ("arXiv") still get a full 44px target */
+.co-paper__links a { min-width: 44px; justify-content: center; }

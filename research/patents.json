@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "updated": "2026-12-15",
+  "patents": [
+    {
+      "title": {
+        "ko": "딥러닝 기반 사용자 맞춤 이미지 생성 시스템 및 방법",
+        "en": "A System and Method for Generating Customized Images Based on Deep Learning Models"
+      },
+      "jurisdiction": "KR",
+      "number": "KR 10-2026-0016191 A",
+      "date": "2026-02-03",
+      "date_kind": "published",
+      "status": "pending",
+      "topics": [],
+      "url": "https://patents.google.com/patent/KR20260016191A/ko"
+    },
+    {
+      "title": {
+        "ko": "광고 시스템 및 광고 제공 방법",
+        "en": "System and Method for Advertisement"
+      },
+      "jurisdiction": "KR",
+      "number": "KR 10-1174119 B1",
+      "date": "2010-12-02",
+      "date_kind": "filed",
+      "status": "granted",
+      "topics": [],
+      "url": "https://patents.google.com/patent/KR101174119B1/ko"
+    },
+    {
+      "title": {
+        "ko": "중복 콘텐츠 검출 장치 및 검출 방법",
+        "en": "Device and Method for Detecting Duplicate Contents"
+      },
+      "jurisdiction": "KR",
+      "number": "KR 10-1030130 B1",
+      "date": "2009-07-31",
+      "date_kind": "filed",
+      "status": "granted",
+      "topics": [
+        "retrieval"
+      ],
+      "url": "https://patents.google.com/patent/KR101030130B1/ko"
+    }
+  ]
+}

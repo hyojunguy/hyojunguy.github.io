@@ -1,0 +1,260 @@
+/* ==========================================================================
+   Armada Cloud: naval command chart.
+   Identity: deep navy chart surface, cobalt signal accent, sea-glass secondary,
+   amber for cargo (workloads). Chart grid and bearing ticks, mono coordinates.
+   Motion: transform / opacity only. Colors are tokens only.
+   ========================================================================== */
+:root {
+  --ac-cargo:      var(--am);
+  --ac-slot:       var(--line);
+  --ac-slot-other: var(--fg-4);
+}
+body.co[data-division="armada-cloud"] {
+  --co-accent:   oklch(78% 0.12 252);
+  --co-accent-2: oklch(82% 0.08 190);
+  --co-hue: 250;
+  --ac-chart:    color-mix(in oklch, var(--co-accent) 22%, var(--line-soft));
+  --ac-veil:     color-mix(in oklch, var(--bg) 88%, transparent);
+  --ac-plate:    oklch(17% 0.03 var(--co-hue));
+}
+
+/* ---------- hero: chart frame with bearing ticks ---------- */
+body.co[data-division="armada-cloud"] .ac-hero {
+  background:
+    repeating-linear-gradient(90deg, var(--ac-chart) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(0deg, var(--ac-chart) 0 1px, transparent 1px 96px),
+    var(--bg);
+  background-blend-mode: normal;
+}
+body.co[data-division="armada-cloud"] .dv-title { letter-spacing: -0.055em; }
+body.co[data-division="armada-cloud"] .dv-tag { color: var(--co-accent); font-weight: 640; }
+/* static fallback: never behind the copy (which is bottom-aligned).
+   Wide screens: right of the title. Tablets: top band. */
+/* phones: the copy fills the hero, so the drawing stays hidden and only the chart grid remains */
+.ac-fb > svg { display: none; }
+@media (min-width: 560px) {
+  .ac-fb > svg { display: block; inset: 1% 0 auto auto; width: 100%; height: 24%; }
+}
+@media (min-width: 1100px) {
+  .ac-fb > svg { inset: 8% 2% auto auto; width: 40%; height: 62%; }
+}
+.ac-hero .dv-hero__copy { position: relative; isolation: isolate; }
+.ac-hero .dv-hero__copy::before {
+  content: "";
+  position: absolute;
+  inset: -2rem -1.25rem;
+  z-index: -1;
+  background: radial-gradient(ellipse at 30% 60%, var(--ac-veil) 0%, color-mix(in oklch, var(--bg) 60%, transparent) 55%, transparent 80%);
+  pointer-events: none;
+}
+
+/* ---------- overview: ship's log strip ---------- */
+.ac-log-strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+  grid-column: 1 / -1;
+}
+.ac-log-strip li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.7rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--ac-plate);
+  font-size: var(--t-sm);
+  color: var(--fg-2);
+}
+@media (min-width: 820px) {
+  .ac-log-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ac-log-strip li { align-items: flex-start; flex-direction: column; }
+}
+
+/* ---------- status rows inside tech blocks and the experience header ---------- */
+.ac-st {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin: 0.6rem 0 0;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--fg-2);
+}
+.ac-st .dv-badge + span { margin-right: 0.6rem; }
+
+/* ---------- product links: 44px targets ---------- */
+.ac-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.4rem; }
+.ac-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.04em;
+  color: var(--co-accent);
+}
+.ac-links a::after { content: " ↗"; }
+.co-paper__links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-right: 1rem; }
+
+/* ---------- flagship: chart corner ticks ---------- */
+body.co[data-division="armada-cloud"] .co-product[data-co-tier="flagship"] {
+  background:
+    linear-gradient(var(--co-accent), var(--co-accent)) left top / 18px 1px no-repeat,
+    linear-gradient(var(--co-accent), var(--co-accent)) left top / 1px 18px no-repeat,
+    linear-gradient(var(--co-accent), var(--co-accent)) right bottom / 18px 1px no-repeat,
+    linear-gradient(var(--co-accent), var(--co-accent)) right bottom / 1px 18px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 47px, var(--ac-chart) 47px 48px) right top / 40% 100% no-repeat,
+    var(--ac-plate);
+}
+
+/* ---------- experience: fleet placement simulator ---------- */
+.ac-demo { background: linear-gradient(180deg, var(--bg-2), var(--bg) 70%); }
+.ac-sim {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+@media (min-width: 1000px) {
+  .ac-sim { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+}
+.ac-sim__ctl, .ac-sim__board { background: var(--bg-2); padding: clamp(1rem, 0.7rem + 1.2vw, 1.8rem); min-width: 0; }
+.ac-sim__ctl { display: grid; gap: 1.4rem; align-content: start; }
+.ac-sim__ctl fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.ac-sim__ctl legend, .ac-field__l {
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  margin-bottom: 0.55rem;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.ac-field__l output { color: var(--d-accent); letter-spacing: 0.04em; }
+.ac-seg { display: grid; gap: 4px; }
+.ac-seg__o {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.ac-seg__o input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ac-seg__t { font-weight: 600; font-size: 0.95rem; }
+.ac-seg__d { font-size: var(--t-xs); color: var(--fg-3); }
+.ac-seg__o:hover { border-color: var(--line-bright); }
+.ac-seg__o:has(input:checked) { border-color: var(--d-accent); background: var(--d-accent-dim); }
+.ac-seg__o:has(input:focus-visible) { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--d-accent); }
+.ac-seg--row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ac-seg--row .ac-seg__o { align-items: center; text-align: center; padding-inline: 0.3rem; }
+
+.ac-range {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--d-accent);
+  background: transparent;
+  cursor: pointer;
+}
+
+.ac-fleet { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+.ac-ship {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--bg);
+  transition: opacity var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.ac-ship.is-down { border-style: dashed; }
+.ac-ship.is-down .ac-slots { opacity: 0.35; }
+.ac-ship__id { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; min-width: 0; }
+.ac-ship__n { font-weight: 650; }
+.ac-ship__m { font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-3); }
+.ac-ship__st { font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-2); }
+.ac-ship.is-down .ac-ship__st { color: var(--ac-cargo); }
+.ac-ship__fail {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--fg-2);
+  font: inherit;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.ac-ship__fail:hover { border-color: var(--line-bright); color: var(--fg); }
+.ac-ship__fail[aria-pressed="true"] { border-color: var(--ac-cargo); color: var(--ac-cargo); }
+.ac-slots {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  list-style: none;
+  padding: 0;
+}
+.ac-slot {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--ac-slot);
+  transform: scale(0.82);
+  transition: transform var(--dur) var(--spring), opacity var(--dur) var(--ease);
+}
+.ac-slot[data-k="other"] { background: var(--ac-slot-other); transform: scale(0.7); }
+.ac-slot[data-k="mine"] { background: var(--d-accent); transform: scale(1); }
+.ac-slot[data-k="moved"] { background: var(--ac-cargo); transform: scale(1); }
+
+.ac-sim__out { margin-top: 1.2rem; display: grid; gap: 1rem; }
+.ac-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; }
+@media (min-width: 640px) { .ac-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ac-kpis div { background: var(--bg); padding: 0.7rem 0.8rem; }
+.ac-kpis dt { font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-3); }
+.ac-kpis dd { margin: 0.2rem 0 0; font-family: var(--mono); font-size: 1.15rem; color: var(--fg); }
+.ac-kpis dd.is-warn { color: var(--ac-cargo); }
+.ac-log { list-style: none; padding: 0; font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-2); display: grid; gap: 0.3rem; }
+.ac-log li { padding-left: 1rem; position: relative; overflow-wrap: anywhere; }
+.ac-log li::before { content: "›"; position: absolute; left: 0; color: var(--d-accent); }
+.ac-log li[data-k="warn"]::before { color: var(--ac-cargo); }
+.ac-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 0.9rem; font-size: var(--t-xs); color: var(--fg-3); list-style: none; padding: 0; }
+.ac-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.ac-legend .ac-slot { width: 12px; height: 12px; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-slot, .ac-seg__o, .ac-ship { transition: none; }
+}

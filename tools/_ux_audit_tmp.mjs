@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const BASE = "http://127.0.0.1:4177";
-const OUT = "/private/tmp/claude-501/-Users-hanhyojung-thaki-ai-platform-strategy/50ff08bb-e1a0-4715-b207-eee1da8f0769/scratchpad/shots";
+const OUT = "tools/qa-shots/ux";
 mkdirSync(OUT, { recursive: true });
 
 const browser = await chromium.launch();

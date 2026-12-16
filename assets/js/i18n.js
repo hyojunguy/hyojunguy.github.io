@@ -36,7 +36,7 @@ const UI = {
   ko: {
     "meta.title": "한효정 · AI Systems Engineer — 연구에서 배포까지",
     "meta.desc":
-      "19년차 AI 시스템 엔지니어 한효정. Daum, 삼성전자, Toss를 거쳐 지금은 ThakiCloud에서 추론·학습·에이전트 플랫폼을 설계합니다.",
+      "2007년부터 인식 엔진, 머신러닝 플랫폼, AI 인프라를 만들어 온 한효정의 기술 스튜디오. 원천 과학에서 자율형 기업까지, 22개 기술 디비전을 하나의 아키텍처로 설계합니다.",
     "meta.techTitle": "보유 기술 카탈로그 · 한효정",
     "meta.demosTitle": "돌아가는 데모 80개 · 한효정",
 
@@ -86,7 +86,7 @@ const UI = {
     "work.less": "접기",
 
     "career.eyebrow": "Career",
-    "career.h2": "제주에서 수원, 강남을 거쳐 역삼까지",
+    "career.h2": "제주에서 서울까지",
 
     "research.eyebrow": "Research & Evidence",
 
@@ -133,15 +133,15 @@ const UI = {
     "search.failed": "검색 인덱스를 불러오지 못했습니다",
     "demos.shotAlt": "화면 캡처",
 
-    "foot.where": "ThakiCloud · 서울 역삼",
+    "foot.where": "ThakiCloud · 서울",
     "noscript":
-      "이 페이지는 자바스크립트로 내용을 불러옵니다. 연락은 hyojunguy@gmail.com 으로 주세요."
+      "이 페이지는 자바스크립트로 내용을 불러옵니다. 자바스크립트를 켜고 다시 열어 주세요."
   },
 
   en: {
     "meta.title": "Hyojung Han · AI Systems Engineer — Research to Deployment",
     "meta.desc":
-      "Hyojung Han, AI systems engineer with 19 years of experience. Built recognition engines and ML platforms at Daum, Samsung Electronics and Toss. Now designs inference, training and agent platforms at ThakiCloud.",
+      "The technology studio of Hyojung Han, building recognition engines, machine learning platforms and AI infrastructure since 2007. From fundamental science to autonomous enterprises: twenty-two technology divisions on one architecture.",
     "meta.techTitle": "Technology Catalog · Hyojung Han",
     "meta.demosTitle": "80 Live Demos · Hyojung Han",
 
@@ -191,7 +191,7 @@ const UI = {
     "work.less": "Collapse",
 
     "career.eyebrow": "Career",
-    "career.h2": "From Jeju to Suwon, Gangnam and now Yeoksam",
+    "career.h2": "From Jeju to Seoul",
 
     "research.eyebrow": "Research & Evidence",
 
@@ -238,9 +238,9 @@ const UI = {
     "search.failed": "Could not load the search index",
     "demos.shotAlt": "screenshot",
 
-    "foot.where": "ThakiCloud · Yeoksam, Seoul",
+    "foot.where": "ThakiCloud · Seoul",
     "noscript":
-      "This page loads its content with JavaScript. You can reach me at hyojunguy@gmail.com."
+      "This page loads its content with JavaScript. Please enable JavaScript and reload."
   }
 };
 

@@ -1,0 +1,179 @@
+<!doctype html>
+<!--
+  프로젝트 아카이브. assets/data/projects.json 을 그대로 읽어 탐색 가능한 색인으로 보여준다.
+  소유: projects/ (이 파일 · projects.css · projects.js). 데이터 파일은 읽기만 한다.
+  규칙: 데이터에 없는 수치·상태를 만들지 않는다 · 상태 배지는 Shipped / Working prototype /
+        In development / Roadmap 네 가지뿐 · 회사·고객 작업은 이 목록에 없다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Archive · 한효정</title>
+<meta name="description" content="문제를 찾고, 직접 연구하고, 제품으로 만들고, 사업으로 잇는 과정의 공개 기록. 프로젝트를 디비전 · 상태 · 기술로 찾아봅니다.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0d1119">
+<link rel="canonical" href="https://hyojunguy.github.io/projects/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/projects/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/projects/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/projects/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Project Archive · 한효정">
+<meta property="og:description" content="공개 프로젝트 전체 색인. 디비전 · 상태 · 기술로 찾아봅니다.">
+<meta property="og:url" content="https://hyojunguy.github.io/projects/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1119'/%3E%3Cg fill='%237fd8e8'%3E%3Ccircle cx='9' cy='11' r='2'/%3E%3Ccircle cx='22' cy='9' r='1.4'/%3E%3Ccircle cx='16' cy='20' r='2.4'/%3E%3Ccircle cx='25' cy='23' r='1.2'/%3E%3C/g%3E%3Cpath d='M9 11L16 20L22 9M16 20L25 23' stroke='%237fd8e8' stroke-width='.8' fill='none' opacity='.6'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/projects/projects.css">
+</head>
+
+<body class="dv pj">
+<a class="skip" href="#main" data-i18n="skip">본문으로 건너뛰기</a>
+
+<header class="pj-head">
+  <nav class="pj-head__in" aria-label="사이트 탐색" data-i18n-attr="aria-label:navAria">
+    <a class="pj-back" href="/" data-home>
+      <span class="pj-back__glyph" aria-hidden="true">←</span>
+      <span>Universe</span>
+    </a>
+    <a class="pj-mark" href="/projects/" aria-current="page" data-self>
+      <span class="pj-mark__dot" aria-hidden="true"></span>
+      <span data-i18n="mark">프로젝트 아카이브</span>
+    </a>
+    <div class="pj-head__links">
+      <a href="/research/" data-lang-link data-i18n="navResearch">연구</a>
+      <a href="/tech.html" data-lang-link data-i18n="navTech">기술</a>
+    </div>
+    <div class="pj-lang" role="group" aria-label="언어" data-i18n-attr="aria-label:langAria">
+      <a class="pj-lang__b" data-lang="ko" hreflang="ko" lang="ko" href="?lang=ko">한국어</a>
+      <a class="pj-lang__b" data-lang="en" hreflang="en" lang="en" href="?lang=en">EN</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ① 마스트헤드: 별자리(디비전 묶음) + 총괄 숫자 -->
+  <section class="pj-mast" aria-labelledby="pj-title">
+    <div class="pj-mast__in">
+      <div class="pj-mast__copy">
+        <div class="pj-mast__lead">
+        <p class="pj-kicker" lang="en">20+ Years of Engineering Experience</p>
+        <h1 class="pj-title" id="pj-title"><span data-i18n="title">프로젝트 아카이브</span></h1>
+        </div>
+        <div class="pj-mast__side">
+        <p class="pj-lede" data-i18n="lede">문제를 찾고, 직접 연구하고, 제품으로 만들고, 사업으로 잇는 과정의 공개 기록입니다. 만든 것과 만드는 중인 것과 계획인 것을 섞지 않고 상태 그대로 싣습니다.</p>
+        <dl class="pj-figures" aria-live="off">
+          <div class="pj-fig"><dt data-i18n="figProjects">공개 프로젝트</dt><dd data-stat="projects">—</dd></div>
+          <div class="pj-fig"><dt data-i18n="figDivisions">디비전</dt><dd data-stat="divisions">—</dd></div>
+          <div class="pj-fig"><dt data-i18n="figRepos">공개 저장소</dt><dd data-stat="repos">—</dd></div>
+          <div class="pj-fig"><dt data-i18n="figRefreshed">마지막 갱신</dt><dd data-stat="refreshed" class="pj-fig__date">—</dd></div>
+        </dl>
+        </div>
+      </div>
+
+      <figure class="pj-sky" aria-labelledby="pj-sky-cap">
+        <div class="pj-sky__frame">
+          <svg class="pj-sky__svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"></svg>
+          <div class="pj-sky__hot" role="group" aria-label="디비전으로 거르기" data-i18n-attr="aria-label:skyAria"></div>
+        </div>
+        <figcaption id="pj-sky-cap" class="pj-sky__cap" data-i18n="skyCap">별 하나가 프로젝트 하나입니다. 디비전끼리 모여 별자리를 이룹니다. 크고 꽉 찬 별은 출시, 고리는 개발 중, 점선은 계획입니다. 별자리를 누르면 그 디비전만 남습니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ② 색인: 검색 · 필터 · 정렬 + 표 -->
+  <section class="pj-index" id="index" aria-labelledby="pj-index-title">
+    <div class="pj-index__in">
+      <header class="pj-index__head">
+        <p class="pj-no" lang="en">Index</p>
+        <h2 class="pj-index__title" id="pj-index-title" data-i18n="indexTitle">전체 색인</h2>
+        <div class="pj-mix" aria-hidden="true"></div>
+      </header>
+
+      <form class="pj-tools" role="search" aria-label="프로젝트 찾기" data-i18n-attr="aria-label:toolsAria">
+        <div class="pj-field pj-field--q">
+          <label for="pj-q" data-i18n="qLabel">검색</label>
+          <input id="pj-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="이름 · 설명 · 기술" data-i18n-attr="placeholder:qPh">
+          <kbd class="pj-kbd" aria-hidden="true">/</kbd>
+        </div>
+        <fieldset class="pj-status">
+          <legend data-i18n="stLabel">상태</legend>
+          <div class="pj-status__row"></div>
+        </fieldset>
+        <div class="pj-field">
+          <label for="pj-div" data-i18n="divLabel">디비전</label>
+          <select id="pj-div" name="div"></select>
+        </div>
+        <div class="pj-field">
+          <label for="pj-tech" data-i18n="techLabel">기술</label>
+          <select id="pj-tech" name="tech"></select>
+        </div>
+        <div class="pj-field">
+          <label for="pj-sort" data-i18n="sortLabel">정렬</label>
+          <select id="pj-sort" name="sort">
+            <option value="new" data-i18n="sortNew">최근 갱신순</option>
+            <option value="old" data-i18n="sortOld">오래된 순</option>
+            <option value="name" data-i18n="sortName">이름순</option>
+            <option value="status" data-i18n="sortStatus">상태순</option>
+          </select>
+        </div>
+        <button class="pj-reset" type="reset" data-i18n="reset">초기화</button>
+      </form>
+
+      <p class="pj-count" role="status" aria-live="polite"></p>
+
+      <div class="pj-tablewrap">
+        <table class="pj-table">
+          <caption class="pj-sr" data-i18n="caption">프로젝트 색인. 이름, 디비전, 상태, 기술, 갱신일, 공개 링크.</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="pj-c-no">#</th>
+              <th scope="col" class="pj-c-name" data-i18n="colName">프로젝트</th>
+              <th scope="col" class="pj-c-div" data-i18n="colDiv">디비전</th>
+              <th scope="col" class="pj-c-st" data-i18n="colSt">상태</th>
+              <th scope="col" class="pj-c-date" data-i18n="colDate">갱신</th>
+              <th scope="col" class="pj-c-link" data-i18n="colLink">공개 링크</th>
+            </tr>
+          </thead>
+        </table>
+      </div>
+
+      <div class="pj-empty" hidden>
+        <p data-i18n="empty">조건에 맞는 프로젝트가 없습니다.</p>
+        <button type="button" class="pj-reset pj-reset--inline" data-reset data-i18n="reset">초기화</button>
+      </div>
+      <p class="pj-error" role="alert" hidden data-i18n="loadError">프로젝트 목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</p>
+      <noscript><p class="pj-error">이 색인은 JavaScript 로 데이터를 읽습니다. This index needs JavaScript to load its data.</p></noscript>
+
+      <p class="pj-note" data-i18n="note">회사 업무와 고객 프로젝트는 공개 범위 밖이라 이 목록에 넣지 않았습니다. 상태 배지는 저장소·데모·문서로 확인되는 만큼만 표시합니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pj-foot">
+  <div class="pj-foot__in">
+    <p data-i18n="foot">한효정 · AI Systems Architect · Researcher · Engineering Lead</p>
+    <nav aria-label="바닥글 링크" data-i18n-attr="aria-label:footAria">
+      <a href="/" data-lang-link data-i18n="footHome">처음으로</a>
+      <a href="/research/" data-lang-link data-i18n="navResearch">연구</a>
+      <a href="/tech.html" data-lang-link data-i18n="navTech">기술</a>
+      <a href="/assets/data/projects.json" data-i18n="footData">원본 데이터 (JSON)</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="module" src="/projects/projects.js"></script>
+</body>
+</html>

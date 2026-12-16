@@ -5,83 +5,57 @@ import { wireBurger } from "./main-nav.js";
 import { wireSiteSearch } from "./search.js";
 import { isEn, t, applyStatic, renderLangToggle } from "./i18n.js";
 import { renderLeadReel } from "./reel-lead.js";
+import { bySlug } from "./divisions.js";
+import { universeLayout } from "./hub/universe-layout.js";
+import {
+  heroHTML, readoutHTML, proofHTML, systemsHTML, atlasHTML, archHTML, setLayout, divisionHref
+} from "./hub/render.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const el = (id) => document.getElementById(id);
 
 /* 콘텐츠는 언어별 파일 하나씩. 한국어가 기본이라 영문은 필요할 때만 내려받는다. */
-let profile, stats, layers, work, timeline, strategy, research, stack, contact, reels, now;
+let profile, stats, hub, work, timeline, strategy, research, stack, contact, reels, now;
 
 async function loadData() {
   const m = isEn ? await import("./data.en.js") : await import("./data.js");
-  ({ profile, stats, layers, work, timeline, strategy, research, stack, contact, reels, now } = m);
+  ({ profile, stats, hub, work, timeline, strategy, research, stack, contact, reels, now } = m);
 }
+
+/* i18n.js 의 공용 메타 문구는 예전 포지셔닝이다. 허브는 자기 데이터로 덮어쓴다. */
+function applyMeta() {
+  document.title = profile.metaTitle;
+  document.querySelector('meta[name="description"]')?.setAttribute("content", profile.metaDesc);
+}
+
+const layout = universeLayout();
+setLayout(layout);
 
 /* ---------- 렌더 ---------- */
 
 function renderHero() {
-  el("hero").innerHTML = `
-    <div class="wrap hero-in">
-     <div class="hero-grid">
-      <div class="hero-copy">
-      <p class="hero-name rv in">
-        <b>${profile.name}</b>
-        <span>${profile.nameEn}</span>
-        <span>${profile.role}</span>
-      </p>
-      <h1 class="rv in rv-d1">${
-        profile.grad
-          ? profile.tagline.replace(profile.grad, `<span class="grad">${profile.grad}</span>`)
-          : profile.tagline
-      }</h1>
-      <p class="lede hero-lead rv in rv-d2">${profile.lead}</p>
-      <p class="hero-sub rv in rv-d3">${profile.sub}</p>
-      <div class="hero-actions rv in rv-d4">
-        <a class="btn btn-primary" href="#work" data-magnet>${t("hero.workBtn")}</a>
-        <a class="btn btn-ghost" href="#contact" data-magnet>${t("hero.contactBtn")}</a>
-      </div>
-      ${now?.proof ? `<a class="hero-proof rv in rv-d4" href="#now"><span>NOW</span>${now.proof} →</a>` : ""}
-      </div>
-      <figure class="hero-photo rv in rv-d2">
-        <picture>
-          <source srcset="${profile.photo.webp}" type="image/webp">
-          <img src="${profile.photo.jpg}" alt="${profile.photo.alt}" width="960" height="960"
-               fetchpriority="high" decoding="async">
-        </picture>
-      </figure>
-     </div>
-    </div>
-    <p class="hero-hint" aria-hidden="true"><i></i>${t("hero.hint")}</p>
-  `;
+  el("hero").innerHTML = heroHTML({ profile, hub, isEn, groupLabelText: (g) => g.title });
+  el("uni-readout").innerHTML = readoutHTML(null, { hub, isEn });
 }
 
 function renderStats() {
   el("stats").innerHTML = stats
     .map(
-      (s, i) => `
-    <div class="stat rv rv-d${i}">
-      <b>${s.value}</b><i>${s.unit}</i>
+      (s) => `
+    <div class="stat">
+      <b>${s.value}</b>${s.unit ? `<i>${s.unit}</i>` : ""}
       <p>${s.label}</p>
     </div>`
     )
     .join("");
 }
 
-function renderLayers() {
-  el("layers").innerHTML = layers
-    .map(
-      (l, i) => `
-    <article class="layer rv" data-layer="${i}" id="layer-${l.id}">
-      <div class="layer-tag">${l.tag}</div>
-      <div>
-        <h3 class="layer-title">${l.title}</h3>
-        <p class="layer-line">${l.line}</p>
-        <div class="layer-keys">${l.keys.map((k) => `<span class="chip">${k}</span>`).join("")}</div>
-      </div>
-      <div class="layer-body-wrap"><p class="layer-body">${l.body}</p></div>
-    </article>`
-    )
-    .join("");
+function renderHubSections() {
+  el("proof").innerHTML = proofHTML({ hub, isEn });
+  el("systems").innerHTML = systemsHTML({ hub, isEn });
+  el("stack").innerHTML = atlasHTML({ hub, isEn });
+  el("architecture").innerHTML = archHTML({ hub });
+  el("career-h").textContent = hub.careerH2;
 }
 
 const chev = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
@@ -207,8 +181,8 @@ function renderContact() {
       ${contact.links
         .map(
           (l) =>
-            `<a class="btn ${l.kind === "mail" ? "btn-primary" : "btn-ghost"}" href="${l.url}"${
-              l.kind === "mail" ? "" : ' target="_blank" rel="noopener"'
+            `<a class="btn ${l.kind === "primary" ? "btn-primary" : "btn-ghost"}" href="${l.url}"${
+              l.kind === "primary" ? "" : ' target="_blank" rel="noopener"'
             } data-magnet>${l.label}</a>`
         )
         .join("")}
@@ -229,7 +203,7 @@ function renderContact() {
   `;
   el("foot").innerHTML = `
     <span>© ${new Date().getFullYear()} ${profile.name} (${profile.nameEn})</span>
-    <span class="mono">${profile.current.org} · ${profile.current.where}</span>
+    <span class="mono">HYOJUNGUY Technology Studio · ${profile.location}</span>
   `;
 }
 
@@ -318,11 +292,16 @@ function wireNav() {
   const mark = () => {
     if (!pairs.length) return;
     const line = scrollY + innerHeight * 0.35;
+    // 내비 순서와 문서 순서가 다르다(#stack 이 #work 보다 위). "기준선 위에서 가장 아래 섹션"을 고른다.
     let active = null;
-    for (const p of pairs) if (top(p.s) <= line) active = p;
+    let best = -Infinity;
+    for (const p of pairs) {
+      const y = top(p.s);
+      if (y <= line && y > best) { best = y; active = p; }
+    }
     // 마지막 섹션이 짧으면 기준선에 닿지 못한다. 문서 끝에서는 강제로 마지막을 잡는다.
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) {
-      active = pairs[pairs.length - 1];
+      active = pairs.reduce((m, p) => (top(p.s) > top(m.s) ? p : m), pairs[0]);
     }
     pairs.forEach(({ a }) => {
       const on = !!active && a === active.a;
@@ -348,58 +327,132 @@ function wireNav() {
   onScroll();
 }
 
-/* 3D 씬은 있으면 좋고 없어도 되는 층위다. 실패해도 조용히 넘어간다. */
-async function wireScene() {
+/* ---------- 기술 우주 ----------
+   목록(키보드 · 스크린리더 · 폴백)이 정본이고 3D 는 그 위에 얹는 층이다.
+   3D 가 없어도 같은 목록이 같은 판독기를 갱신하고, 정적 지도의 같은 노드를 켠다. */
+function wireUniverse() {
+  const stage = el("uni-stage");
+  const readout = el("uni-readout");
+  if (!stage || !readout) return;
+  const links = [...document.querySelectorAll(".uni-link")];
+  const svgNodes = [...stage.querySelectorAll(".um-node")];
+  let scene = null;
+  let shown = undefined;
+
+  const show = (slug) => {
+    if (slug === shown) return;
+    shown = slug;
+    readout.innerHTML = readoutHTML(slug, { hub, isEn });
+    readout.classList.toggle("is-on", !!slug);
+    links.forEach((a) => a.classList.toggle("is-hot", a.dataset.slug === slug));
+    svgNodes.forEach((n) => n.classList.toggle("is-on", n.dataset.slug === slug));
+    stage.dataset.active = slug || "";
+  };
+
+  /* 목록 → 판독기 · 3D */
+  const focusFromList = (slug) => {
+    if (scene) scene.setFocus(slug);
+    else show(slug);
+  };
+  links.forEach((a) => {
+    const slug = a.dataset.slug;
+    a.addEventListener("pointerenter", () => focusFromList(slug));
+    a.addEventListener("focus", () => focusFromList(slug));
+    a.addEventListener("pointerleave", () => focusFromList(null));
+    a.addEventListener("blur", () => focusFromList(null));
+  });
+
+  wireUniverseScene(stage, show).then((s) => { scene = s; });
+}
+
+async function wireUniverseScene(stage, show) {
   const canvas = el("scene");
-  if (!canvas) return;
-  // 장식용 3D 는 three.js 만 2MB 다. 휴대폰·데이터 절약 모드에서는 받지 않고 CSS 폴백을 쓴다.
+  const fallback = (why) => {
+    document.body.dataset.scene = "fallback";
+    if (why) console.info("3D 우주를 건너뜁니다:", why);
+    return null;
+  };
+  // three.js 는 2MB 다. 휴대폰 · 데이터 절약 모드에서는 받지 않고 정적 지도를 쓴다.
   if (matchMedia("(max-width: 768px)").matches || navigator.connection?.saveData) {
-    console.info("3D 씬을 건너뜁니다: 작은 화면 또는 데이터 절약 모드");
-    return;
+    return fallback("작은 화면 또는 데이터 절약 모드");
   }
+  let kit;
+  try {
+    kit = await import("./division-kit.js");
+    if (!kit.hasWebGL()) return fallback("WebGL 없음");
+  } catch (err) {
+    return fallback(err && err.message);
+  }
+
+  const reducedMotion = kit.prefersReducedMotion();
+  const low = matchMedia("(pointer: coarse), (max-width: 1080px)").matches;
+  const labels = new Map(
+    [...stage.querySelectorAll(".uni-glabel")].map((n) => [n.dataset.g, n])
+  );
+
+  /* 그룹 라벨은 무대 비율 좌표로 기억해 둔다. 무대가 화면 밖이면 렌더 루프가 쉬는데,
+     그 사이 창이 좁아지면 넓은 화면 기준 위치가 남아 가로로 삐진다. 크기가 바뀌면 바로 다시 가둔다. */
+  let lastPts = [];
+  const placeLabels = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    for (const p of lastPts) {
+      const n = labels.get(p.key);
+      if (!n) continue;
+      // 무대 밖으로 나가지 않게 가둔다. 밖으로 삐진 요소는 좁은 화면에서 가로 스크롤을 만든다.
+      const lw = n.offsetWidth, lh = n.offsetHeight;
+      const x = Math.max(8, Math.min(p.u * w - lw / 2, w - lw - 8));
+      const y = Math.max(8, Math.min(p.v * h - 70, h - lh - 8));
+      n.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    }
+  };
+  new ResizeObserver(placeLabels).observe(stage);
+
   let ctl = null;
   try {
     const mod = await import("./scene.js");
-    ctl = mod.initScene(canvas);
+    ctl = mod.initUniverse({
+      canvas,
+      host: stage,
+      layout,
+      reducedMotion,
+      low,
+      colors: {
+        node: (slug) => kit.cssColor(bySlug(slug).accent),
+        line: kit.cssColor("--line-bright"),
+        core: kit.cssColor("--cy"),
+        star: kit.cssColor("--fg-3"),
+        ink: kit.cssColor("--fg")
+      },
+      onHover: (slug) => show(slug),
+      onSelect: (slug) => { location.href = divisionHref(slug, isEn); },
+      onFrame: (pts) => {
+        const w = stage.clientWidth, h = stage.clientHeight;
+        lastPts = pts.map((p) => ({ key: p.key, u: p.x / w, v: p.y / h }));
+        placeLabels();
+      },
+      onFail: (err) => {
+        stage.classList.remove("is-live");
+        fallback(err && err.message);
+      }
+    });
   } catch (err) {
-    console.info("3D 씬을 건너뜁니다:", err && err.message);
-    return;
+    return fallback(err && err.message);
   }
-  if (!ctl) return;
+  if (!ctl) return fallback("WebGL 컨텍스트를 만들지 못했습니다");
+
+  stage.classList.add("is-live");
   canvas.classList.add("ready");
+  document.body.dataset.scene = "live";
+  window.__hub = ctl;
 
-  const onScroll = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    ctl.setProgress(max > 0 ? scrollY / max : 0);
-  };
-  addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll, { passive: true });
-  onScroll();
-
-  const io = new IntersectionObserver(
-    (es) => {
-      es.forEach((e) => {
-        const i = Number(e.target.dataset.layer);
-        e.target.classList.toggle("active", e.isIntersecting);
-        if (e.isIntersecting) ctl.setActiveLayer(i);
-      });
-    },
-    { rootMargin: "-40% 0px -40% 0px" }
+  /* 영상이 도는 동안 3D 루프는 쉰다. 둘 다 GPU를 쓰기 때문에 같이 돌면 둘 다 버벅인다. */
+  const anyPlaying = () => [...document.querySelectorAll("video")].some((v) => !v.paused && !v.ended);
+  ["play", "pause", "ended"].forEach((evt) =>
+    document.addEventListener(evt, (e) => {
+      if (e.target instanceof HTMLVideoElement) ctl.setSuspended(anyPlaying());
+    }, true)
   );
-  document.querySelectorAll("[data-layer]").forEach((n) => io.observe(n));
-
-  /* 영상이 도는 동안 3D 루프는 쉰다. 둘 다 GPU를 쓰기 때문에 같이 돌면 둘 다 버벅인다.
-     stop() 이 아니라 setSuspended 다 — 영상이 끝나면 씬이 돌아와야 한다. */
-  if (typeof ctl.setSuspended === "function") {
-    const vids = () => [...document.querySelectorAll("video")];
-    const anyPlaying = () => vids().some((v) => !v.paused && !v.ended);
-    const sync = () => ctl.setSuspended(anyPlaying());
-    ["play", "pause", "ended"].forEach((evt) =>
-      document.addEventListener(evt, (e) => {
-        if (e.target instanceof HTMLVideoElement) sync();
-      }, true)
-    );
-  }
+  return ctl;
 }
 
 
@@ -509,11 +562,12 @@ async function boot() {
   applyStatic();
   renderLangToggle(el("langpick"));
   await loadData();
+  applyMeta();
 
   renderHero();
   renderStats();
+  renderHubSections();
   renderNow();
-  renderLayers();
   renderWork();
   renderTimeline();
   renderResearch();
@@ -525,9 +579,9 @@ async function boot() {
   wireCards();
   wireCursor();
   wireNav();
-  wireBurger()
-wireSiteSearch();
-  wireScene();
+  wireBurger();
+  wireSiteSearch();
+  wireUniverse();
 
   document.body.dataset.ready = "1";
 }

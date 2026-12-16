@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research Lab · 한효정</title>
+<meta name="description" content="HYOJUNGUY RESEARCH LAB. 모델 효율, 검색, 추론, 에이전트 지능, 평가를 다루는 기초 연구와 그 연구를 실제 시스템으로 옮긴 기록.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0f131c">
+<link rel="canonical" href="https://hyojunguy.github.io/research/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/research/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/research/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/research/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Research Lab · 한효정">
+<meta property="og:description" content="Fundamental Research. Real Systems. 기초 연구와 실제 시스템.">
+<meta property="og:url" content="https://hyojunguy.github.io/research/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f131c'/%3E%3Cpath d='M8 9h16M8 12h16' stroke='%23e3c88f' stroke-width='1.4'/%3E%3Cpath d='M8 17h11M8 21h14M8 25h9' stroke='%23a9b6cc' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400-italic.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/research/research.css">
+</head>
+
+<body class="dv rl" data-lab="hub">
+<a class="skip" href="#main" data-i18n="lab.skip">본문으로 건너뛰기</a>
+<header class="rl-head"></header>
+
+<main id="main">
+
+  <!-- 마스트헤드 -->
+  <section class="rl-mast" aria-labelledby="lab-title">
+    <div class="rl-wrap">
+      <div class="rl-mast__top">
+        <p class="rl-kicker"><b>HYOJUNGUY RESEARCH LAB</b></p>
+        <p class="rl-kicker" data-i18n="hub.kicker">독립 연구 · 논문 · 특허 · 공개 아티팩트</p>
+      </div>
+      <div class="rl-rule" aria-hidden="true"></div>
+      <h1 class="rl-mast__title" id="lab-title" lang="en">Fundamental Research. <em>Real Systems.</em></h1>
+      <div class="rl-mast__grid">
+        <p class="rl-mast__lede" data-i18n="hub.lede">현장에서 부딪힌 문제를 연구 질문으로 바꾸고, 설계부터 측정까지 직접 검증합니다. 논문으로 남긴 방법은 실제로 돌아가는 시스템으로 옮겨 다시 확인합니다. 이 페이지는 그 기록의 색인입니다.</p>
+        <dl class="rl-mast__facts">
+          <div><dt data-i18n="hub.fPapers">Papers</dt><dd><span data-paper-total>0</span></dd></div>
+          <div><dt data-i18n="hub.fAxes">Axes</dt><dd>05</dd></div>
+          <div><dt data-i18n="hub.fUpdated">Index updated</dt><dd data-updated>—</dd></div>
+          <div><dt data-i18n="hub.fExp">Engineering</dt><dd data-i18n="hub.fExpV">20+ years</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 연구 축: 목차식 색인이자 필터 -->
+  <section class="rl-sec" aria-labelledby="axes-title">
+    <div class="rl-wrap rl-split">
+      <header>
+        <p class="rl-sec__no">I · Research axes</p>
+        <h2 class="rl-sec__title" id="axes-title" data-i18n="axes.title">다섯 개의 연구 축</h2>
+        <p class="rl-sec__lede" data-i18n="axes.lede">축을 누르면 아래 논문 목록이 그 축으로 좁혀집니다. 한 논문이 여러 축에 걸칠 수 있습니다.</p>
+      </header>
+      <ul class="rl-axes" role="list" aria-describedby="axes-title">
+        <li><button type="button" class="rl-axis rl-axis--all" data-topic-filter="all" aria-pressed="true" aria-controls="paper-list">
+          <span class="rl-axis__no" aria-hidden="true">∗</span>
+          <span class="rl-axis__name" data-i18n="axes.all">전체</span>
+          <span class="rl-axis__count" data-topic-count>00</span>
+        </button></li>
+        <li><button type="button" class="rl-axis" data-topic-filter="efficiency" aria-pressed="false" aria-controls="paper-list">
+          <span class="rl-axis__no" aria-hidden="true">i</span>
+          <span class="rl-axis__name" lang="en">Model Efficiency</span>
+          <span class="rl-axis__count" data-topic-count>00</span>
+          <span class="rl-axis__desc" data-i18n="axes.efficiency">같은 품질을 더 적은 연산, 메모리, 비트로. 양자화, 압축, 서빙 비용.</span>
+        </button></li>
+        <li><button type="button" class="rl-axis" data-topic-filter="retrieval" aria-pressed="false" aria-controls="paper-list">
+          <span class="rl-axis__no" aria-hidden="true">ii</span>
+          <span class="rl-axis__name" lang="en">Retrieval</span>
+          <span class="rl-axis__count" data-topic-count>00</span>
+          <span class="rl-axis__desc" data-i18n="axes.retrieval">필요한 근거를 필요한 순간에 찾는 일. 임베딩, 인덱스, 재순위화.</span>
+        </button></li>
+        <li><button type="button" class="rl-axis" data-topic-filter="reasoning" aria-pressed="false" aria-controls="paper-list">
+          <span class="rl-axis__no" aria-hidden="true">iii</span>
+          <span class="rl-axis__name" lang="en">Reasoning</span>
+          <span class="rl-axis__count" data-topic-count>00</span>
+          <span class="rl-axis__desc" data-i18n="axes.reasoning">모델이 여러 단계를 거쳐 결론에 이르는 과정과 그 과정을 믿을 수 있게 만드는 방법.</span>
+        </button></li>
+        <li><button type="button" class="rl-axis" data-topic-filter="agents" aria-pressed="false" aria-controls="paper-list">
+          <span class="rl-axis__no" aria-hidden="true">iv</span>
+          <span class="rl-axis__name" lang="en">Agent Intelligence</span>
+          <span class="rl-axis__count" data-topic-count>00</span>
+          <span class="rl-axis__desc" data-i18n="axes.agents">도구를 쓰고 계획하고 스스로 고치는 에이전트. 하네스, 기억, 검증 루프.</span>
+        </button></li>
+        <li><button type="button" class="rl-axis" data-topic-filter="evaluation" aria-pressed="false" aria-controls="paper-list">
+          <span class="rl-axis__no" aria-hidden="true">v</span>
+          <span class="rl-axis__name" lang="en">Evaluation</span>
+          <span class="rl-axis__count" data-topic-count>00</span>
+          <span class="rl-axis__desc" data-i18n="axes.evaluation">무엇이 나아졌는지 재는 방법 자체를 연구합니다. 벤치마크 설계, 측정 재현성.</span>
+        </button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 논문 목록 -->
+  <section class="rl-sec" id="papers" aria-labelledby="papers-title" data-papers-wrap>
+    <div class="rl-wrap">
+      <header class="rl-papers__head">
+        <div>
+          <p class="rl-sec__no">II · Papers</p>
+          <h2 class="rl-sec__title" id="papers-title" data-i18n="papers.title">논문</h2>
+        </div>
+        <p class="rl-papers__count" aria-live="polite"><b data-paper-count>0</b> <span data-i18n="papers.shown">편 표시 중</span></p>
+      </header>
+      <ol class="rl-list" id="paper-list" data-papers></ol>
+      <p class="rl-empty rl-papers__empty" data-i18n="papers.empty">공개 준비 중인 논문을 정리하고 있습니다. 식별자(arXiv · DOI)가 붙는 대로 이 목록에 올립니다.</p>
+    </div>
+  </section>
+
+  <!-- 상태 범례 -->
+  <section class="rl-sec" aria-labelledby="legend-title">
+    <div class="rl-wrap rl-split">
+      <header>
+        <p class="rl-sec__no">III · Status</p>
+        <h2 class="rl-sec__title" id="legend-title" data-i18n="legend.title">상태 표기</h2>
+        <p class="rl-sec__lede" data-i18n="legend.lede">게재 단계를 부풀리지 않기 위해 다섯 단계만 씁니다. 심사 중인 원고를 게재된 것처럼 쓰지 않습니다.</p>
+      </header>
+      <ul class="rl-legend">
+        <li><span class="dv-badge rl-pub" data-pub="published">Published</span><p data-i18n="legend.published">학회나 저널에 게재가 확정되었고 게재지 서지 정보가 있습니다.</p></li>
+        <li><span class="dv-badge rl-pub" data-pub="under_review">Under review</span><p data-i18n="legend.review">제출 후 심사가 진행 중입니다. 결과는 아직 모릅니다.</p></li>
+        <li><span class="dv-badge rl-pub" data-pub="submitted">Submitted</span><p data-i18n="legend.submitted">게재지에 제출했고 심사 배정 전입니다.</p></li>
+        <li><span class="dv-badge rl-pub" data-pub="preprint">Preprint</span><p data-i18n="legend.preprint">arXiv 등 공개 저장소에 올라가 누구나 읽을 수 있지만 동료 심사는 거치지 않았습니다.</p></li>
+        <li><span class="dv-badge rl-pub" data-pub="in_preparation">In preparation</span><p data-i18n="legend.prep">원고를 쓰는 중입니다. 공개 식별자가 없습니다.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 특허로 -->
+  <section class="rl-sec" aria-labelledby="pat-title">
+    <div class="rl-wrap rl-split">
+      <header>
+        <p class="rl-sec__no">IV · Patents</p>
+        <h2 class="rl-sec__title" id="pat-title" data-i18n="pat.title">특허</h2>
+      </header>
+      <div class="rl-prose">
+        <p data-i18n="pat.lede">엔지니어로 일하며 발명해 특허로 출원한 것들의 목록입니다. 등록과 심사 중인 공개 출원을 구분해 적습니다.</p>
+        <p><a class="dv-btn" href="/research/patents/" data-i18n="pat.cta">특허 목록 보기</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rl-foot"></footer>
+
+<script type="module">
+  import { initHub } from "/research/research.js";
+  const STRINGS = {
+    ko: {},
+    en: {
+      "meta.title": "Research Lab · Hyojung Han",
+      "meta.desc": "HYOJUNGUY RESEARCH LAB. Fundamental research in model efficiency, retrieval, reasoning, agent intelligence and evaluation, carried into real systems.",
+      "hub.kicker": "Independent research · papers · patents · open artifacts",
+      "hub.lede": "Problems met in the field become research questions, and each one is verified end to end, from design to measurement. Methods that make it into a paper are carried into running systems and checked again. This page is the index of that record.",
+      "hub.fPapers": "Papers", "hub.fAxes": "Axes", "hub.fUpdated": "Index updated", "hub.fExp": "Engineering", "hub.fExpV": "20+ years",
+      "axes.title": "Five research axes",
+      "axes.lede": "Pick an axis to narrow the paper list below. A paper can sit on more than one axis.",
+      "axes.all": "All",
+      "axes.efficiency": "The same quality with less compute, memory and bits. Quantization, compression, serving cost.",
+      "axes.retrieval": "Finding the right evidence at the right moment. Embeddings, indexes, reranking.",
+      "axes.reasoning": "How a model reaches a conclusion over many steps, and how to make that path trustworthy.",
+      "axes.agents": "Agents that use tools, plan and correct themselves. Harnesses, memory, verification loops.",
+      "axes.evaluation": "Research on how improvement is measured. Benchmark design and measurement reproducibility.",
+      "papers.title": "Papers",
+      "papers.shown": "shown",
+      "papers.empty": "Papers being prepared for public release are still being organized. Each one is added here as soon as it has a public identifier (arXiv or DOI).",
+      "legend.title": "Status labels",
+      "legend.lede": "Only five stages are used, so that no stage is inflated. A manuscript under review is never shown as published.",
+      "legend.published": "Accepted at a conference or journal, with venue bibliographic data.",
+      "legend.review": "Submitted and under peer review. The outcome is not known yet.",
+      "legend.submitted": "Submitted to a venue, before reviewers are assigned.",
+      "legend.preprint": "On a public archive such as arXiv and readable by anyone, without peer review.",
+      "legend.prep": "Manuscript in progress. No public identifier yet.",
+      "pat.title": "Patents",
+      "pat.lede": "Inventions from my engineering work that were filed as patents. Granted patents and published applications still under examination are labelled separately.",
+      "pat.cta": "See the patent list"
+    }
+  };
+  initHub({ strings: STRINGS });
+</script>
+</body>
+</html>

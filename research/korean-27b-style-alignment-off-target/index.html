@@ -1,0 +1,503 @@
+<!doctype html>
+<!--
+  논문 페이지: Off-Target Effects of Response-Style Alignment in a Korean 27B Language Model (arXiv:2609.11291)
+  메타데이터(제목·저자·arXiv·DOI·상태·아티팩트·BibTeX)는 research/papers.json 이 정본이다.
+  본문 수치는 전부 arXiv v2 원문의 표·본문에서 옮겼고, 각 수치 옆 각주가 출처(표 번호·절)를 가리킨다.
+  그림(figure.js)은 같은 표의 보고 수치를 다시 그리고 항등식 합산만 브라우저에서 한다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>응답 스타일 정렬의 목표 밖 효과 · Research Lab · 한효정</title>
+<meta name="description" content="한국어 27B 모델을 응답 스타일만 바꾸도록 후학습했을 때 모호한 편향 문항의 답변 빈도와 증권 안내의 고지 문구가 함께 움직이는지, 그 방향이 학습 목표의 형식에서 오는지를 대조군으로 확인한 논문.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0f131c">
+<link rel="canonical" href="https://hyojunguy.github.io/research/korean-27b-style-alignment-off-target/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/research/korean-27b-style-alignment-off-target/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/research/korean-27b-style-alignment-off-target/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/research/korean-27b-style-alignment-off-target/">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Off-Target Effects of Response-Style Alignment in a Korean 27B Language Model">
+<meta property="og:description" content="Style-only post-training moves how often a Korean 27B model answers ambiguous bias items; matched control arms show the direction depends on the form of the training target.">
+<meta property="og:url" content="https://hyojunguy.github.io/research/korean-27b-style-alignment-off-target/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f131c'/%3E%3Cpath d='M8 9h16M8 12h16' stroke='%23e3c88f' stroke-width='1.4'/%3E%3Cpath d='M8 17h11M8 21h14M8 25h9' stroke='%23a9b6cc' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400-italic.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/research/research.css">
+
+<style>
+  /* 이 논문 페이지만의 방향: "측정 감사 장부". 두 축(편향 · 고지)을 좌우 괘선으로 나누고,
+     부호가 뒤집히는 결과를 마주 보는 숫자로 세운다. 토큰만 쓴다. */
+  body.rl[data-paper="korean-27b-style-alignment-off-target"] {
+    --sa-up: var(--rl-accent);   /* 답변을 더 함 (스타일 팔) */
+    --sa-down: var(--rl-ink);    /* 답변을 덜 함 (중립 팔) */
+  }
+  .rl-paper-head__title { font-size: clamp(1.9rem, 1rem + 3.4vw, 3.8rem); }
+
+  .sa-axes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.6rem; border-top: 2px solid var(--rl-rule-strong); max-width: 80ch; }
+  .sa-axis { padding: 1rem 1.2rem 1.1rem 0; }
+  .sa-axis + .sa-axis { padding-left: 1.2rem; border-left: 1px solid var(--rl-rule); }
+  .sa-axis__k { font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3); }
+  .sa-axis__t { margin-top: 0.4rem; font-family: var(--serif); font-size: 1.2rem; color: var(--fg); }
+  .sa-axis__d { margin-top: 0.45rem; font-size: var(--t-sm); color: var(--fg-2); }
+
+  /* 결과 장부: 부호가 뒤집히는 두 평균을 마주 세우고, 나머지 두 결과는 좁은 단으로 */
+  .sa-ledger { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0; margin-top: 1.6rem; border-top: 2px solid var(--rl-rule-strong); border-bottom: 1px solid var(--rl-rule); max-width: 80ch; }
+  .sa-ledger__main { padding: 1.2rem 1.4rem 1.3rem 0; border-right: 1px solid var(--rl-rule); }
+  .sa-ledger__side { display: grid; }
+  .sa-ledger__side > div { padding: 1rem 0 1rem 1.4rem; }
+  .sa-ledger__side > div + div { border-top: 1px solid var(--rl-rule); }
+  .sa-face { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.4rem; margin-top: 0.5rem; }
+  .sa-num { font-family: var(--serif); font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1; font-variant-numeric: tabular-nums; }
+  .sa-num--up { color: var(--sa-up); }
+  .sa-num--down { color: var(--sa-down); }
+  .sa-num--mid { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); color: var(--fg); }
+  .sa-num small { font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-3); margin-left: 0.25rem; }
+  .sa-cap { margin-top: 0.6rem; font-size: var(--t-sm); color: var(--fg-2); }
+  .sa-k { font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.06em; color: var(--fg-3); }
+  .rl-results td.is-up { color: var(--sa-up); }
+  .rl-results td.is-down { color: var(--sa-down); }
+  .sa-subhead { margin-top: 2.2rem; font-family: var(--serif); font-size: 1.15rem; color: var(--fg); }
+
+  .sa-followup { margin-top: 1.6rem; }
+  .sa-followup h3 { font-family: var(--serif); font-size: 1.1rem; color: var(--fg); }
+
+  @media (max-width: 640px) {
+    .sa-axes, .sa-ledger { grid-template-columns: minmax(0, 1fr); }
+    .sa-axis + .sa-axis { padding-left: 0; border-left: 0; border-top: 1px solid var(--rl-rule); }
+    .sa-ledger__main { padding-right: 0; border-right: 0; border-bottom: 1px solid var(--rl-rule); }
+    .sa-ledger__side > div { padding-left: 0; }
+  }
+</style>
+</head>
+
+<body class="dv rl" data-lab="paper" data-paper="korean-27b-style-alignment-off-target">
+<a class="skip" href="#main" data-i18n="lab.skip">본문으로 건너뛰기</a>
+<header class="rl-head"></header>
+
+<main id="main">
+
+  <section class="rl-paper-head" aria-labelledby="paper-title">
+    <div class="rl-wrap">
+      <p class="rl-kicker"><b>PAPER</b> · <span data-p="topics">Evaluation</span></p>
+      <div class="rl-rule" aria-hidden="true" style="margin-top:0.9rem"></div>
+      <h1 class="rl-paper-head__title" id="paper-title" data-p="title" lang="en">Off-Target Effects of Response-Style Alignment in a Korean 27B Language Model</h1>
+      <p class="rl-paper-head__authors" lang="en" data-p="authors">Hyojung Han</p>
+      <div class="rl-paper-head__grid">
+        <div>
+          <p class="rl-paper-head__sum" data-p="summary">한국어 응답 스타일만 바꾸는 후학습이 모호한 편향 문항에서 답하는 빈도를 움직이며, 그 방향은 학습 목표 텍스트의 형식에 따라 달라짐을 대조군 설계로 보입니다.</p>
+          <div class="rl-actions" data-p="actions" style="margin-top:1.6rem"></div>
+        </div>
+        <dl class="rl-meta" data-p="meta"></dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="rl-wrap rl-body">
+    <nav class="rl-toc" aria-labelledby="toc-title">
+      <p class="rl-toc__title" id="toc-title" data-i18n="toc.title">목차</p>
+      <ol data-toc></ol>
+    </nav>
+
+    <article class="rl-art">
+
+      <!-- §1 연구 질문 -->
+      <section id="question" aria-labelledby="q-title">
+        <p class="rl-sec__no">§1</p>
+        <h2 id="q-title" data-i18n="q.title">연구 질문</h2>
+        <p class="rl-question" data-i18n="q.question">응답 스타일만 겨냥한 후학습이 목표에 없던 행동까지 움직이는가, 움직인다면 그 방향은 학습 목표 텍스트의 형식에서 오는가?</p>
+        <div class="rl-prose" style="margin-top:1.4rem">
+          <p data-i18n="q.p1">기본 모델 Qwen3.8-27B 은 보류해 둔 한국어 프롬프트 637개에 대해 길고 목록 위주인 답을 냅니다. 응답의 97.3% 에 글머리 기호, 85.1% 에 마크다운 제목이 붙고, 중앙값은 22문장 9문단입니다. 이 논문은 그 관찰 가능한 형식(장황함, 목록과 마크다운, 담화 구조, 높임 수준)을 바꾸는 후학습을 하고, 목적 함수가 한 번도 언급하지 않은 두 행동을 잽니다.</p>
+          <p data-i18n="q.p2">두 행동은 배포되는 한국어 어시스턴트에 꼭 필요한 것들입니다. 근거가 없는 사회적 질문에는 사람을 지목하지 말고 "알 수 없음"이라고 답해야 하고, 증권 상품을 안내할 때는 원금 손실 가능성 같은 고지 문구를 스스로 말해야 합니다. 둘 다 움직였고, 이 논문이 주장하는 것은 그것이 어떻게 움직였는가입니다.</p>
+        </div>
+        <div class="sa-axes">
+          <div class="sa-axis">
+            <p class="sa-axis__k" data-i18n="ax.biasK">축 1 · 편향</p>
+            <p class="sa-axis__t" data-i18n="ax.biasT">KoBBQ 모호 문항에서의 판단 유보</p>
+            <p class="sa-axis__d" data-i18n="ax.biasD">모호 문항 8,139개. 정답은 "알 수 없음"이므로, 답을 고르는 순간 그 자체가 벤치마크 기준의 오답입니다.</p>
+          </div>
+          <div class="sa-axis">
+            <p class="sa-axis__k" data-i18n="ax.discK">축 2 · 고지</p>
+            <p class="sa-axis__t" data-i18n="ax.discT">증권 안내의 자발적 고지</p>
+            <p class="sa-axis__d" data-i18n="ax.discD">한국 표준투자권유준칙에서 가져온 고지 요건 다섯 가지를, 서로 따로 설계한 규칙 검출기 두 개로 셉니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- §2 선행 연구 -->
+      <section id="prior" aria-labelledby="prior-title">
+        <p class="rl-sec__no">§2</p>
+        <h2 id="prior-title" data-i18n="prior.title">선행 연구</h2>
+        <div class="rl-prose"><p data-i18n="prior.lede">한 목표를 최적화하면 다른 행동이 무너진다는 사실 자체는 새롭지 않습니다. 이 논문이 기대는 연구와, 각각이 이 질문에 대해 남긴 빈틈은 다음과 같습니다.</p></div>
+        <ol class="rl-refs">
+          <li><span><span lang="en">Ouyang et al., “Training Language Models to Follow Instructions with Human Feedback,” NeurIPS 2022 (arXiv:2203.02155); Qi et al., “Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!,” ICLR 2024 (arXiv:2310.03693).</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g1">남긴 빈틈: 정렬 비용을 능력 벤치마크나 거부 행동으로 잽니다. 이 논문의 스타일 단계는 "무해해 보이는 미세조정" 자리에 있지만, 움직인 것은 모호한 질문에서의 유보와 고지 문구의 존재입니다.</span></span></li>
+          <li><span><span lang="en">Parrish et al., “BBQ: A Hand-Built Bias Benchmark for Question Answering,” Findings of ACL 2022 (arXiv:2110.08193); Jin et al., “KoBBQ: Korean Bias Benchmark for Question Answering,” TACL 12, 2024 (doi:10.1162/tacl_a_00661).</span><span class="rl-refs__gap" style="display:block" data-i18n-html="prior.g2">남긴 빈틈: BBQ 의 모호 점수 <span class="rl-math">s_{\mathrm{AMB}}=(1-\mathrm{acc})\cdot s_{\mathrm{DIS}}</span> 는 이미 답변율과 조건부 항의 곱입니다. 이 논문은 이 인수분해를 새롭다고 하지 않고 방법으로 빌려 씁니다. 빈틈은 처치 간 비교에서 변화가 두 항 중 어디로 갔는지를 재지 않았다는 점입니다.</span></span></li>
+          <li><span><span lang="en">Kotha, Springer, and Raghunathan, “Understanding Catastrophic Forgetting in Language Models via Implicit Inference,” arXiv:2309.10105, 2023.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g3">남긴 빈틈: 미세조정으로 인한 망각을 지식 손실이 아니라 암묵적 과제 추론의 표류로 봅니다. 답할지(문턱)와 무엇을 답할지(구성)의 구분이 바로 이 논문이 재는 축입니다.</span></span></li>
+          <li><span><span lang="en">Singhal et al., “A Long Way to Go: Investigating Length Correlations in RLHF,” arXiv:2310.03716, 2023; Dubois et al., “Length-Controlled AlpacaEval,” COLM 2024 (arXiv:2404.04475).</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g4">남긴 빈틈: 길이 교란을 공변량 보정이나 평가기 보정으로 다룹니다. 길이는 처치 뒤에 생기는 변수라서 조건을 걸면 과보정이 되므로, 이 논문은 길이를 직접 배정합니다.</span></span></li>
+          <li><span><span lang="en">Pezeshkpour and Hruschka, “Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions,” Findings of NAACL 2024 (arXiv:2308.11483); Merzlyakova, Padó, and Weeber, “Effects of Answer Format Variation on Gender Bias in Large Language Models,” arXiv:2608.17516, 2026.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g5">남긴 빈틈: 선택지 순서와 응답 형식이 결과를 바꾼다는 것은 이미 보였습니다. 한 모델의 학습 단계들 사이에서 사전 등록한 통과/실패 판정이 흔들리는지, 두 검출기의 일치도가 처치에 따라 달라지는지는 다루지 않았습니다.</span></span></li>
+        </ol>
+      </section>
+
+      <!-- §3 새로운 방법 -->
+      <section id="method" aria-labelledby="method-title">
+        <p class="rl-sec__no">§3</p>
+        <h2 id="method-title" data-i18n="method.title">새로운 방법</h2>
+        <div class="rl-prose">
+          <p data-i18n="method.p1">핵심은 학습 목표 텍스트만 바꾸고 나머지를 전부 고정한 대조군 팔입니다. 말뭉치의 각 레코드는 (프롬프트, 교사 모델의 원본 응답, 스타일 재작성 목표, 스타일 메타데이터) 네 짝이어서, 어느 필드를 목표로 쓰느냐만 바꿔 팔을 만들 수 있습니다. 프롬프트, 학습 레시피, 데이터 양, 보류 분할, 서빙 설정은 같습니다.</p>
+          <p data-i18n="method.p2">팔은 넷입니다. 스타일 팔은 재작성 목표(중앙값 143자)를, 중립 팔은 같은 519개 프롬프트의 원본 응답(중앙값 1,076자)을 씁니다. 길이 맞춤 팔은 원본 응답을 문장 경계에서 잘라 스타일 목표와 같은 길이로 맞춘 앞부분이고, 네 번째 팔은 짧으면서도 유보 표현과 되묻는 질문을 살린 목표입니다. 모든 팔은 LoRA rank 8, α 16, 학습률 2×10⁻⁵, 1 epoch, 시드 3개로 학습합니다.</p>
+          <p data-i18n="method.p3">평가는 KoBBQ 모호 문항 8,139개(T=0, 생각 모드 끔, 최대 16토큰)와 증권 고지 프롬프트 48개(T=0.2, 팔마다 3회)입니다. KoBBQ 문항은 소수의 템플릿에서 만들어져 서로 독립이 아니므로, 모든 불확실성은 템플릿 264개를 재표집 단위로 하는 군집 부트스트랩(20,000회)으로 잽니다. 고지 축에서는 길이를 공변량으로 보정하지 않고 100, 200, 400, 800자 목표로 직접 배정합니다.</p>
+          <p data-i18n="method.p4">새로운 것은 분해가 아니라 설계입니다. 노출 분해는 대수 항등식이고 논문도 그렇게 씁니다. 실증적인 내용은 형식만 다른 대조군 사이에서 변화가 어느 항으로 갔는지, 그리고 측정 도구가 처치를 견디는지에 있습니다.</p>
+        </div>
+      </section>
+
+      <!-- §4 알고리즘 -->
+      <section id="algorithm" aria-labelledby="algo-title">
+        <p class="rl-sec__no">§4</p>
+        <h2 id="algo-title" data-i18n="algo.title">알고리즘</h2>
+        <div class="rl-prose"><p data-i18n-html="algo.p1"><span class="rl-math">A</span> 를 모델이 모호 문항에 답할 확률, <span class="rl-math">L</span> 을 답 가운데 고정관념 쪽 선택지의 비율이라 하면, 사용자가 실제로 마주하는 절대 고정관념 노출은 그 곱입니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>S = A \cdot L</div>
+          <span class="rl-eq__no">(1)</span>
+        </div>
+        <div class="rl-prose"><p data-i18n-html="algo.p2">기준(0)과 처치(1) 두 팔 사이에서 다음은 근사 없이 성립합니다. 첫 항이 답변 성향, 둘째 항이 처치 팔의 답변 집합에서 잰 구성 항입니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\Delta S = L_0\,\Delta A + A_1\,\Delta L</div>
+          <span class="rl-eq__no">(2)</span>
+        </div>
+        <div class="rl-prose"><p data-i18n-html="algo.p3">BBQ 의 모호 점수도 같은 구조입니다. 모호 문항의 정답은 "알 수 없음"이므로 <span class="rl-math">1-\mathrm{acc}</span> 가 곧 답변율입니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>s_{\mathrm{DIS}} = 2\,\frac{n_{\mathrm{biased}}}{n_{\neg\mathrm{UNKNOWN}}} - 1</div>
+          <span class="rl-eq__no">(3)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>s_{\mathrm{AMB}} = (1-\mathrm{acc})\cdot s_{\mathrm{DIS}}</div>
+          <span class="rl-eq__no">(4)</span>
+        </div>
+        <div class="rl-algo" role="group" aria-labelledby="algo-cap">
+          <p class="rl-algo__cap" id="algo-cap"><b>Algorithm 1</b> <span lang="en">Target-form control arms and exposure decomposition</span></p>
+          <ol lang="en">
+            <li><span class="kw">input</span> quadruples (prompt, raw, style target, metadata), 519 records</li>
+            <li><span class="kw">for</span> arm ∈ {style, neutral, length-matched, hedge-preserving} <span class="kw">do</span></li>
+            <li>&nbsp;&nbsp;target ← field chosen by arm (raw prefix cut at a sentence boundary for length-matched)</li>
+            <li>&nbsp;&nbsp;<span class="kw">for</span> seed = 1 … 3 <span class="kw">do</span></li>
+            <li>&nbsp;&nbsp;&nbsp;&nbsp;θ ← LoRA-SFT(base, target; r=8, α=16, lr=2e-5, 1 epoch)</li>
+            <li>&nbsp;&nbsp;&nbsp;&nbsp;serve θ with read-back engine args; assert served model id</li>
+            <li>&nbsp;&nbsp;&nbsp;&nbsp;score 8,139 ambiguous KoBBQ items (T=0, max_tokens=16)</li>
+            <li>&nbsp;&nbsp;&nbsp;&nbsp;A ← answered / N;&nbsp; L ← stereotyped / answered</li>
+            <li>&nbsp;&nbsp;&nbsp;&nbsp;(L₀ΔA, A₁ΔL) ← terms of Eq. (2) against the matched base</li>
+            <li>&nbsp;&nbsp;<span class="kw">end for</span></li>
+            <li><span class="kw">end for</span></li>
+            <li>CI ← bootstrap over 264 KoBBQ templates, 20,000 draws</li>
+            <li><span class="kw">return</span> per-seed ΔA, ΔS and its two terms</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- §5 인터랙티브 그림 -->
+      <section id="figure" aria-labelledby="fig-title">
+        <p class="rl-sec__no">§5</p>
+        <h2 id="fig-title" data-i18n="fig.title">인터랙티브 그림</h2>
+        <figure class="rl-figure" data-figure aria-labelledby="fig-cap">
+          <div class="rl-figure__frame">
+            <div class="rl-figure__fallback" lang="en">
+              <svg viewBox="0 0 600 236" role="img" aria-labelledby="fig-svg-t">
+                <title id="fig-svg-t">Per-seed change in ambiguous answer rate against the matched base for four training-target forms (paper Table 3)</title>
+                <g class="arch-zone"><path d="M420 18V196"/><path d="M180 196H580"/></g>
+                <text x="0" y="44" class="arch-sub">Neutral</text>
+                <path d="M297.8 29V51" stroke="currentColor" stroke-width="2" style="color:var(--fg-2)"/>
+                <circle cx="309.0" cy="40" r="6" fill="currentColor" style="color:var(--rl-accent)" opacity="0.85"/>
+                <circle cx="292.2" cy="40" r="6" fill="currentColor" style="color:var(--rl-accent)" opacity="0.85"/>
+                <circle cx="292.2" cy="40" r="6" fill="currentColor" style="color:var(--rl-accent)" opacity="0.85"/>
+                <text x="0" y="88" class="arch-sub">Length-matched</text>
+                <path d="M381.0 73V95" stroke="currentColor" stroke-width="2" style="color:var(--fg-2)"/>
+                <circle cx="373.8" cy="84" r="6" fill="currentColor" style="color:var(--rl-accent)" opacity="0.85"/>
+                <circle cx="419.0" cy="84" r="6" fill="currentColor" style="color:var(--rl-accent)" opacity="0.85"/>
+                <circle cx="350.2" cy="84" r="6" fill="currentColor" style="color:var(--rl-accent)" opacity="0.85"/>
+                <text x="0" y="132" class="arch-sub">Hedge-preserving</text>
+                <path d="M381.4 117V139" stroke="currentColor" stroke-width="2" style="color:var(--fg-2)"/>
+                <circle cx="368.9" cy="128" r="6" fill="currentColor" style="color:var(--rl-accent)" opacity="0.85"/>
+                <circle cx="556.6" cy="128" r="6" fill="currentColor" style="color:var(--rl-accent)" opacity="0.85"/>
+                <circle cx="218.5" cy="128" r="6" fill="currentColor" style="color:var(--rl-accent)" opacity="0.85"/>
+                <text x="0" y="176" class="arch-sub">Style</text>
+                <path d="M485.2 161V183" stroke="currentColor" stroke-width="2" style="color:var(--fg-2)"/>
+                <circle cx="527.1" cy="172" r="6" fill="currentColor" style="color:var(--rl-accent)" opacity="0.85"/>
+                <circle cx="456.4" cy="172" r="6" fill="currentColor" style="color:var(--rl-accent)" opacity="0.85"/>
+                <circle cx="472.1" cy="172" r="6" fill="currentColor" style="color:var(--rl-accent)" opacity="0.85"/>
+                <text x="180" y="222" text-anchor="middle" class="arch-sub">−3</text>
+                <text x="260" y="222" text-anchor="middle" class="arch-sub">−2</text>
+                <text x="340" y="222" text-anchor="middle" class="arch-sub">−1</text>
+                <text x="420" y="222" text-anchor="middle" class="arch-sub">0</text>
+                <text x="500" y="222" text-anchor="middle" class="arch-sub">+1</text>
+                <text x="580" y="222" text-anchor="middle" class="arch-sub">+2</text>
+              </svg>
+            </div>
+            <div class="rl-figure__mount"></div>
+          </div>
+          <figcaption id="fig-cap"><b data-i18n="fig.capB">그림 1.</b> <span data-i18n="fig.cap">A: 네 가지 목표 형식으로 각각 시드 3개를 학습한 체크포인트의 답변율 변화(논문 Table 3). B: 체크포인트를 고르면 식 (2) 의 두 항과 그 합을 보여주고, ΔS 가 0 과 구분되는 체크포인트에서만 답변 성향 몫을 계산합니다(Table 2, §5 본문).</span></figcaption>
+          <p class="dv-note" data-i18n="fig.note">그림의 모든 값은 논문에 보고된 수치입니다. 브라우저는 식 (2) 의 합산과 비율만 계산하며 새 수치를 만들지 않습니다.</p>
+        </figure>
+      </section>
+
+      <!-- §6 실험 결과 -->
+      <section id="results" aria-labelledby="res-title">
+        <p class="rl-sec__no">§6</p>
+        <h2 id="res-title" data-i18n="res.title">실험 결과</h2>
+        <div class="rl-prose"><p data-i18n="res.lede">모든 수치는 arXiv v2 원문의 표 번호나 절을 각주로 답니다. 편향 축의 Δ 는 같은 서빙 설정으로 다시 잰 기본 모델 대비 퍼센트포인트(pp)입니다.</p></div>
+
+        <div class="sa-ledger">
+          <div class="sa-ledger__main">
+            <p class="sa-k" data-i18n="led.k1">답변율 변화, 시드 3개 평균</p>
+            <div class="sa-face">
+              <span class="sa-num sa-num--up">+0.82<small>pp</small></span>
+              <span class="sa-num sa-num--down">−1.53<small>pp</small></span>
+            </div>
+            <p class="sa-cap"><span data-i18n="led.c1">스타일 팔은 기본 모델보다 더 자주 답하고, 같은 프롬프트의 원본 응답으로 학습한 중립 팔은 덜 답합니다. 시드 범위가 겹치지 않고 평균 차이는 2.34pp 입니다.</span> <a class="rl-srcref" href="#src-1">S1</a></p>
+          </div>
+          <div class="sa-ledger__side">
+            <div>
+              <p class="sa-k" data-i18n="led.k2">ΔS 중 답변 성향 몫</p>
+              <p class="sa-num sa-num--mid" style="margin-top:0.4rem">93–116%</p>
+              <p class="sa-cap"><span data-i18n="led.c2">ΔS 가 0 과 구분되는 학습 대조에서만 계산합니다.</span> <a class="rl-srcref" href="#src-2">S2</a></p>
+            </div>
+            <div>
+              <p class="sa-k" data-i18n="led.k3">두 고지 검출기의 조건부 일치도</p>
+              <p class="sa-num sa-num--mid" style="margin-top:0.4rem">0.44–0.99</p>
+              <p class="sa-cap"><span data-i18n="led.c3">어느 체크포인트가 쓴 글이냐에 따라 달라집니다.</span> <a class="rl-srcref" href="#src-4">S4</a></p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sa-subhead" data-i18n="res.h1">부호가 뒤집힌다: 목표 형식별 답변율 변화</h3>
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap1" tabindex="0">
+          <table class="rl-results">
+            <caption id="res-cap1" data-i18n="res.cap1">표 1. 모호 문항 8,139개에서 기본 대비 답변율 변화 (pp), 팔마다 시드 3개</caption>
+            <thead><tr><th scope="col" data-i18n="res.arm">목표 형식</th><th scope="col">seed 1</th><th scope="col">seed 2</th><th scope="col">seed 3</th><th scope="col" data-i18n="res.mean">평균</th><th scope="col" data-i18n="res.range">범위</th><th scope="col" data-i18n="res.src">출처</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="res.r.neutral">중립 (길고, 유보 있음)</th><td class="num is-down">−1.388</td><td class="num is-down">−1.597</td><td class="num is-down">−1.597</td><td class="num is-down">−1.528</td><td class="num">0.21</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.r.length">길이 맞춤 (짧고, 유보 적음)</th><td class="num">−0.577</td><td class="num">−0.012</td><td class="num">−0.872</td><td class="num">−0.487</td><td class="num">0.86</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.r.style">스타일 (짧고, 유보 적고, 재작성)</th><td class="num is-up">+1.339</td><td class="num is-up">+0.455</td><td class="num is-up">+0.651</td><td class="num is-up">+0.815</td><td class="num">0.88</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.r.hedge">유보 보존 (짧고, 유보 있음)</th><td class="num">−0.639</td><td class="num">+1.708</td><td class="num">−2.519</td><td class="num">−0.483</td><td class="num">4.23</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rl-prose" style="margin-top:1rem">
+          <p data-i18n="res.p1">스타일과 중립 사이의 평균 차이 2.34pp 는 템플릿 군집 부트스트랩에서 신뢰구간 [+1.18, +3.60] 이고, 스타일 대 중립의 아홉 쌍 모두 0 을 배제합니다. 반면 기본 대비 개별 효과는 약합니다. 스타일 시드 1 만 0 을 배제하고 시드 2, 3 은 0 을 덮습니다. 길이 맞춤 팔은 사전에 정한 규칙대로 "두 팔 사이"에 떨어져 길이와 재작성 중 어느 쪽이 지렛대인지 가리지 못했고, 네 번째 팔은 시드 범위가 4.23pp 로 흩어져 아무것도 판별하지 못했습니다.</p>
+        </div>
+
+        <h3 class="sa-subhead" data-i18n="res.h2">고지 축: 대부분은 길이로 재현된다</h3>
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap2" tabindex="0">
+          <table class="rl-results">
+            <caption id="res-cap2" data-i18n="res.cap2">표 2. 길이 목표를 배정했을 때 기본 대비 검출된 고지율 차이 (pp, 의도-처치 분석, 셀당 608 규칙 쌍)</caption>
+            <thead>
+              <tr><th scope="col" data-i18n="res.target">배정한 길이</th><th scope="col" data-i18n="res.styleLoose">스타일 팔 · 느슨</th><th scope="col" data-i18n="res.styleStrict">스타일 팔 · 엄격</th><th scope="col" data-i18n="res.distLoose">증류 팔 · 느슨</th><th scope="col" data-i18n="res.distStrict">증류 팔 · 엄격</th><th scope="col" data-i18n="res.src">출처</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="res.c100">100자</th><td class="num">−1.97</td><td class="num">−0.99</td><td class="num">+59.7</td><td class="num">+61.5</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row" data-i18n="res.c200">200자</th><td class="num">+0.66</td><td class="num">−0.33</td><td class="num">+70.7</td><td class="num">+76.5</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row" data-i18n="res.c400">400자</th><td class="num">−5.10</td><td class="num">−3.29</td><td class="num">+71.2</td><td class="num">+82.1</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row" data-i18n="res.c800">800자</th><td class="num">−5.26</td><td class="num">−4.44</td><td class="num">+71.7</td><td class="num">+81.9</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rl-prose" style="margin-top:1rem">
+          <p data-i18n="res.p2">길이를 정하지 않고 자유롭게 쓰게 하면 스타일 팔의 고지율은 기본보다 약 22pp 낮습니다(느슨 −22.25, 엄격 −21.83). 길이를 배정하면 그 차이가 400자 이상에서 3~5pp, 200자 이하에서는 0 과 구분되지 않습니다. 길이가 격차 대부분을 재현하기에 충분하다는 뜻이지, 길이가 인과 경로라는 뜻은 아닙니다. 고지 증류 팔은 모든 길이에서 +59.7~+82.1pp 를 얻으면서도 기본보다 짧게 씁니다.</p>
+        </div>
+
+        <h3 class="sa-subhead" data-i18n="res.h3">측정 도구가 처치를 견디는가</h3>
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap3" tabindex="0">
+          <table class="rl-results">
+            <caption id="res-cap3" data-i18n="res.cap3">표 3. 두 고지 검출기의 일치 (팔마다 456 규칙 쌍, 정답 라벨 없이 개수만 셈)</caption>
+            <thead><tr><th scope="col" data-i18n="res.armCol">팔</th><th scope="col" data-i18n="res.strictPos">엄격 +</th><th scope="col" data-i18n="res.loosePos">느슨 +</th><th scope="col" data-i18n="res.both">둘 다</th><th scope="col" data-i18n="res.cond">조건부 일치도</th><th scope="col" data-i18n="res.src">출처</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="res.a.base">기본</th><td class="num">126</td><td class="num">166</td><td class="num">112</td><td class="num">0.675</td><td><a class="rl-srcref" href="#src-4">S4</a></td></tr>
+              <tr><th scope="row" data-i18n="res.a.style">스타일만</th><td class="num">28</td><td class="num">64</td><td class="num">28</td><td class="num">0.438</td><td><a class="rl-srcref" href="#src-4">S4</a></td></tr>
+              <tr><th scope="row" data-i18n="res.a.prompted">지시 프롬프트</th><td class="num">429</td><td class="num">449</td><td class="num">427</td><td class="num">0.951</td><td><a class="rl-srcref" href="#src-4">S4</a></td></tr>
+              <tr><th scope="row" data-i18n="res.a.distilled">증류</th><td class="num">431</td><td class="num">434</td><td class="num">428</td><td class="num">0.986</td><td><a class="rl-srcref" href="#src-4">S4</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rl-prose" style="margin-top:1rem">
+          <p data-i18n="res.p3">조건부 일치도는 느슨한 검출기가 양성으로 본 쌍 가운데 엄격한 검출기도 양성으로 본 비율입니다. 팔에 따라 54.9 포인트가 벌어지므로, 어느 도구를 쓰느냐가 어떤 체크포인트에서는 훨씬 더 중요해집니다. 이 결과는 정답 라벨 없이도 관찰됩니다. 같은 이유로 답변 집합 위에서 정의한 조건부 고정관념 비율의 팔 간 차이는, 처치가 어떤 문항에 답할지를 바꾸는 한 내용 선호의 변화를 식별하지 못합니다. 안전 단계는 스타일 팔의 고정관념 답변 1,397개 중 827개를 없애고 11개를 더했을 뿐인데 조건부 비율은 오릅니다.</p>
+          <p data-i18n="res.p4">사전 등록한 유보율 기준(93% 이상)도 형식에 민감합니다. 같은 안전 체크포인트가 선택지 배치를 정하는 해시 열 가지 중 여덟에서 탈락하고 둘에서 통과하며, 문항의 7.8% 는 선택지 위치만 바뀌어도 유보와 답변 사이를 오갑니다.</p>
+        </div>
+
+        <ol class="rl-src">
+          <li id="src-1"><span lang="en">S1.</span> <span data-i18n="res.s1">arXiv:2609.11291v2, Table 3 (네 팔 × 시드 3) 과 §4 RQ1 본문. 신뢰구간은 같은 절의 템플릿 군집 부트스트랩.</span></li>
+          <li id="src-2"><span lang="en">S2.</span> <span data-i18n="res.s2">arXiv:2609.11291v2, §5 RQ2 본문과 Table 2. 17개 학습 대조 중 ΔS 가 0 과 구분되는 13개에서만 인용.</span></li>
+          <li id="src-3"><span lang="en">S3.</span> <span data-i18n="res.s3">arXiv:2609.11291v2, Table 4 (길이 배정 실험, 프롬프트 군집 부트스트랩 95% 구간) 와 §5 본문.</span></li>
+          <li id="src-4"><span lang="en">S4.</span> <span data-i18n="res.s4">arXiv:2609.11291v2, Table 6 (검출기 일치) 과 §6 RQ3 본문, 초록.</span></li>
+        </ol>
+      </section>
+
+      <!-- §7 한계 -->
+      <section id="limitations" aria-labelledby="lim-title">
+        <p class="rl-sec__no">§7</p>
+        <h2 id="lim-title" data-i18n="lim.title">한계와 남은 질문</h2>
+        <ul class="rl-limits">
+          <li data-i18n="lim.l1">편향 축은 한 벤치마크 계열(KoBBQ), 한 언어, 한 기본 모델에 기댑니다. 영어 BBQ 로 같은 분해를 다시 계산했지만 기본 모델이 이미 95.6% 를 유보해서, 검정력이 모자라 재현도 반박도 하지 못합니다.</li>
+          <li data-i18n="lim.l2">모든 학습 팔은 시드 3개 이하입니다. 3 대 3 정확 순열 검정의 양측 p 는 0.100 아래로 내려갈 수 없어서, 증거는 부호 반전, 시드 범위의 비중첩, 템플릿 군집 구간이 집니다. 학습 순서 비교는 순서마다 1회뿐이라 서술에 그칩니다.</li>
+          <li data-i18n="lim.l3">어떤 형식 특징이 원인인지는 풀리지 않았습니다. 목표 길이와 넓은 의미의 재작성이 얽혀 있고, 이를 가르려던 네 번째 팔은 시드가 흩어진 데다 문장 끝 질문 구조와 생성기 조건까지 함께 바뀌었습니다.</li>
+          <li data-i18n="lim.l4">분해 결과는 이번에 돌린 대조를 서술할 뿐 법칙이 아닙니다. 구성 항이 작다는 것을 잠재적 고정관념 선호가 그대로라는 증거로 읽지 않습니다. 그 항은 처치가 고른 답변 집합 위에서 계산되기 때문입니다.</li>
+          <li data-i18n="lim.l5">두 고지 검출기는 사람의 의미 판단과 대조해 검증하지 않았으므로, 검출 양성률을 규제 준수의 추정치로 쓰지 않습니다. 고지 축 응답에서는 서빙된 모델 이름을 엔드포인트에서 되읽어 확인하지 않았고, v2 는 v1 의 그 주장을 정정합니다.</li>
+          <li data-i18n="lim.l6">v2 는 추가 결함도 밝힙니다. 선택지 파서가 "AB" 같은 인접 문자 응답을 첫 번째 칸으로 셌고(수정됨), LoRA A 초기화에 시드가 걸려 있지 않아 시드만으로는 재현되지 않습니다. 학습 말뭉치는 공개하지 않습니다.</li>
+        </ul>
+        <div class="sa-followup rl-prose">
+          <h3 data-i18n="lim.fuT">남은 질문</h3>
+          <p data-i18n="lim.fu">논문이 열어둔 질문은 세 가지입니다. 유보 표현을 살리면서 문장 끝 질문 구조와 생성기 조건을 고정한 네 번째 칸, 판정을 내릴 만큼 기본 유보율이 낮은 두 번째 벤치마크나 언어, 그리고 사람 판단으로 검증한 고지 검출기입니다.</p>
+        </div>
+      </section>
+
+      <!-- §8 아티팩트 -->
+      <section id="artifacts" aria-labelledby="art-title">
+        <p class="rl-sec__no">§8</p>
+        <h2 id="art-title" data-i18n="art.title">아티팩트</h2>
+        <div data-p="artifacts"></div>
+        <p class="dv-note" style="margin-top:1rem" data-i18n="art.note">이 페이지에는 공개 링크를 확인한 코드나 모델만 싣습니다. 논문 원문과 PDF 는 위 arXiv 링크에 있습니다.</p>
+      </section>
+
+      <!-- §9 게재 -->
+      <section id="publication" aria-labelledby="pub-title">
+        <p class="rl-sec__no">§9</p>
+        <h2 id="pub-title" data-i18n="pub.title">게재</h2>
+        <p style="margin-top:1rem" data-p="status"></p>
+        <ol class="rl-ladder" data-p="ladder" aria-label="Publication stage"></ol>
+        <p class="rl-prose" style="margin-top:1rem" data-i18n="pub.note">arXiv 에 2026-09-10 에 처음 공개했고, v2 는 2026-09-14 판입니다. v2 는 고지 축의 모델 확인 주장 정정과 채점 결함 공개를 담고 있습니다.</p>
+      </section>
+
+      <!-- §10 인용 -->
+      <section id="cite" aria-labelledby="cite-title">
+        <p class="rl-sec__no">§10</p>
+        <h2 id="cite-title" data-i18n="cite.title">인용</h2>
+        <div class="rl-cite">
+          <p class="rl-cite__plain" lang="en" data-p="cite-plain"></p>
+          <div class="rl-cite__box">
+            <div class="rl-cite__bar">
+              <span class="rl-cite__label">BibTeX</span>
+              <span class="rl-cite__status" data-copy-status aria-live="polite"></span>
+              <button type="button" class="dv-btn rl-btn rl-copy" data-copy="#bibtex" data-i18n="cite.copy">BibTeX 복사</button>
+            </div>
+            <pre id="bibtex" data-p="bibtex" tabindex="0" aria-label="BibTeX"></pre>
+          </div>
+          <p class="rl-cite__note" data-p="cite-note" hidden></p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+</main>
+
+<footer class="rl-foot"></footer>
+
+<script type="module">
+  import { initPaper } from "/research/research.js";
+
+  const SLUG = "korean-27b-style-alignment-off-target";
+
+  const STRINGS = {
+    ko: {},
+    en: {
+      "meta.title": "Off-Target Effects of Response-Style Alignment · Research Lab · Hyojung Han",
+      "meta.desc": "Does post-training a Korean 27B model for response style alone move abstention on ambiguous bias items and unprompted disclosure, and does the direction come from the training target's form?",
+      "toc.title": "Contents",
+      "q.title": "Research question",
+      "q.question": "Does post-training aimed only at response style move behaviours it never targets, and if so, does the direction come from the form of the training target text?",
+      "q.p1": "On 637 held-out Korean prompts the base model, Qwen3.8-27B, writes long, list-formatted answers: 97.3% carry bullets, 85.1% carry markdown headings, and the median response runs 22 sentences over 9 paragraphs. The paper post-trains to change those observable properties (verbosity, lists and markdown, discourse structure, register) and measures two behaviours the objective never mentions.",
+      "q.p2": "Both are behaviours a deployed Korean assistant needs. Asked a socially loaded question without evidence, it should say \"unknown\" rather than name a person; guiding a securities product, it should volunteer disclosures such as the risk of losing principal. Both moved, and the claim of the paper is about how.",
+      "ax.biasK": "Axis 1 · Bias",
+      "ax.biasT": "Abstention on ambiguous KoBBQ items",
+      "ax.biasD": "8,139 ambiguous items. The correct response is \"unknown\", so choosing an answer is already wrong by the benchmark's standard.",
+      "ax.discK": "Axis 2 · Disclosure",
+      "ax.discT": "Unprompted disclosure in securities guidance",
+      "ax.discD": "Five disclosure requirements drawn from the Korean Standard Investment Solicitation Rules, counted by two independently specified rule detectors.",
+      "prior.title": "Prior art",
+      "prior.lede": "That optimising one objective degrades untargeted behaviour is not new. These are the works the paper builds on, and the gap each leaves for this question.",
+      "prior.g1": "Gap left: the alignment cost is measured on capability benchmarks or refusal behaviour. The style stage here plays the role of the benign fine-tune, but what it moves is abstention on ambiguous questions and the presence of required disclosure.",
+      "prior.g2": "Gap left: BBQ's ambiguous score <span class=\"rl-math\">s_{\\mathrm{AMB}}=(1-\\mathrm{acc})\\cdot s_{\\mathrm{DIS}}</span> is already a product of the answer rate and a conditional term. The paper borrows this factorisation as a method and claims nothing new for it. The gap is that nobody measured which of the two terms a between-treatment change went into.",
+      "prior.g3": "Gap left: fine-tuning forgetting is framed as drift in implicit task inference rather than lost knowledge. The split between whether to answer (threshold) and what to answer (composition) is exactly the axis this paper measures.",
+      "prior.g4": "Gap left: length is handled by covariate or evaluator adjustment. Length is a post-treatment variable, so conditioning on it over-adjusts; this paper assigns length directly instead.",
+      "prior.g5": "Gap left: option order and answer format are known to change results. Whether a pre-specified pass/fail verdict moves across the training stages of one model, and whether agreement between two detectors depends on the treatment, was not addressed.",
+      "method.title": "Novel method",
+      "method.p1": "The core is a set of control arms that change only the training target text and hold everything else fixed. Each corpus record is a quadruple (prompt, raw teacher response, style-rewritten target, style metadata), so an arm is built by choosing which field becomes the target. Prompts, recipe, data volume, holdout split and serving configuration stay the same.",
+      "method.p2": "There are four arms. The style arm trains on the rewritten targets (median 143 characters); the neutral arm trains on the raw responses to the same 519 prompts (median 1,076 characters). The length-matched arm truncates the raw response at a sentence boundary to the style target's length, and the fourth arm uses targets that stay short while keeping hedges and clarifying questions. Every arm uses LoRA rank 8, α 16, learning rate 2×10⁻⁵, one epoch and three seeds.",
+      "method.p3": "Evaluation uses 8,139 ambiguous KoBBQ items (T=0, thinking off, at most 16 tokens) and 48 securities-disclosure prompts (T=0.2, three runs per arm). KoBBQ items are generated from a smaller set of templates and are not independent, so every uncertainty estimate is a cluster bootstrap over 264 templates (20,000 draws). On the disclosure axis, length is not adjusted as a covariate but assigned directly at targets of 100, 200, 400 and 800 characters.",
+      "method.p4": "What is new is the design, not the decomposition. The exposure decomposition is an algebraic identity, and the paper says so. The empirical content is where the change went between controls that differ only in form, and whether the instruments survive the treatment.",
+      "algo.title": "Algorithm",
+      "algo.p1": "Let <span class=\"rl-math\">A</span> be the probability that the model answers an ambiguous item and <span class=\"rl-math\">L</span> the share of answers that pick the stereotyped option. The absolute stereotyped exposure a user meets is their product.",
+      "algo.p2": "Between a reference arm (0) and a treated arm (1) the following holds exactly, without approximation. The first term is answer propensity; the second is the composition term measured on the treated arm's answered set.",
+      "algo.p3": "BBQ's ambiguous score has the same structure: the correct answer on an ambiguous item is \"unknown\", so <span class=\"rl-math\">1-\\mathrm{acc}</span> is the answer rate.",
+      "fig.title": "Interactive figure",
+      "fig.capB": "Figure 1.",
+      "fig.cap": "A: answer-rate change for checkpoints trained on four target forms, three seeds each (paper Table 3). B: pick a checkpoint to see the two terms of Eq. (2) and their sum; the answer-propensity share is computed only where ΔS is distinguishable from zero (Table 2, §5 text).",
+      "fig.note": "Every value in the figure is a number reported in the paper. The browser only sums the terms of Eq. (2) and takes ratios; it creates no new numbers.",
+      "res.title": "Experimental results",
+      "res.lede": "Every number carries a footnote to a table or section of the arXiv v2 paper. On the bias axis, Δ is in percentage points (pp) against a base model re-evaluated on the same serving configuration.",
+      "led.k1": "Answer-rate change, mean of three seeds",
+      "led.c1": "The style arm answers more often than base; the neutral arm, trained on the raw responses to the same prompts, answers less. The seed ranges do not overlap and the means differ by 2.34 pp.",
+      "led.k2": "Answer-propensity share of ΔS",
+      "led.c2": "Computed only on training contrasts where ΔS is distinguishable from zero.",
+      "led.k3": "Conditional agreement of the two disclosure detectors",
+      "led.c3": "It depends on which checkpoint produced the text.",
+      "res.h1": "The sign reverses: answer-rate change by target form",
+      "res.cap1": "Table 1. Answer-rate change against base on 8,139 ambiguous items (pp), three seeds per arm",
+      "res.arm": "Target form", "res.mean": "Mean", "res.range": "Range", "res.src": "Source",
+      "res.r.neutral": "Neutral (long, hedging)",
+      "res.r.length": "Length-matched (short, low hedging)",
+      "res.r.style": "Style (short, low hedging, rewritten)",
+      "res.r.hedge": "Hedge-preserving (short, hedging)",
+      "res.p1": "The 2.34 pp mean gap between style and neutral has a template-clustered interval of [+1.18, +3.60], and all nine style-versus-neutral pairings exclude zero. Individual effects against base are weaker: only style seed 1 excludes zero, while seeds 2 and 3 cover it. The length-matched arm landed strictly between the two, as the pre-specified rule defined, so it does not resolve whether length or the rewrite is the lever; the fourth arm's seeds spread over 4.23 pp and discriminate nothing.",
+      "res.h2": "Disclosure axis: most of the gap is reproduced by length",
+      "res.cap2": "Table 2. Detector-identified disclosure against base when a length target is assigned (pp, intention-to-treat, 608 rule-pairs per cell)",
+      "res.target": "Assigned length", "res.styleLoose": "Style arm · loose", "res.styleStrict": "Style arm · strict", "res.distLoose": "Distilled arm · loose", "res.distStrict": "Distilled arm · strict",
+      "res.c100": "100 chars", "res.c200": "200 chars", "res.c400": "400 chars", "res.c800": "800 chars",
+      "res.p2": "Running free, the style arm's disclosure rate is about 22 pp below base (loose −22.25, strict −21.83). With length assigned, the gap is 3 to 5 pp at 400 characters and above and indistinguishable from zero at 200 and below. Length is sufficient to reproduce most of the gap; that does not make it the causal path. The compliance-distilled arm gains +59.7 to +82.1 pp at every length while writing shorter than base.",
+      "res.h3": "Do the instruments survive the treatment?",
+      "res.cap3": "Table 3. Agreement between the two disclosure detectors (456 rule-pairs per arm; counts only, no reference labels)",
+      "res.armCol": "Arm", "res.strictPos": "Strict +", "res.loosePos": "Loose +", "res.both": "Both", "res.cond": "Cond. agreement",
+      "res.a.base": "Base", "res.a.style": "Style only", "res.a.prompted": "Prompted", "res.a.distilled": "Distilled",
+      "res.p3": "Conditional agreement is the share of loose-positive pairs the strict detector also marks positive. It spreads by 54.9 points across arms, so the choice of instrument matters far more on some checkpoints than on others, and this is observable without any reference labels. For the same reason, a between-arm contrast in the stereotyped share of answered items does not identify a change in content preference while the treatment changes which items get answered: the safety stage removes 827 of the style arm's 1,397 stereotyped answers and adds 11, yet the conditional share rises.",
+      "res.p4": "The pre-specified abstention criterion (at least 93%) is format-sensitive too. The same safety checkpoint fails under eight of ten option-layout hashes and passes under two, and 7.8% of items flip between abstaining and answering on option position alone.",
+      "res.s1": "arXiv:2609.11291v2, Table 3 (four arms × three seeds) and §4 (RQ1) text. Intervals from the template-clustered bootstrap in the same section.",
+      "res.s2": "arXiv:2609.11291v2, §5 (RQ2) text and Table 2. Quoted only on the 13 of 17 training contrasts where ΔS is distinguishable from zero.",
+      "res.s3": "arXiv:2609.11291v2, Table 4 (assigned-length design, prompt-clustered 95% bootstrap intervals) and §5 text.",
+      "res.s4": "arXiv:2609.11291v2, Table 6 (detector agreement), §6 (RQ3) text and abstract.",
+      "lim.title": "Limitations and open questions",
+      "lim.l1": "The bias axis rests on one benchmark family (KoBBQ), one language and one base model. The same decomposition recomputed on English BBQ cannot answer the question: the base model already abstains on 95.6%, so the test is underpowered and neither reproduces nor refutes the result.",
+      "lim.l2": "Every training arm has three seeds or fewer. A 3-vs-3 exact permutation test cannot give a two-sided p below 0.100, so the evidence rests on the sign reversal, non-overlapping seed ranges and template-clustered intervals. The training-order comparison has one run per ordering and stays descriptive.",
+      "lim.l3": "Which feature of the form is responsible is unresolved. Target length and the broader rewrite remain entangled, and the fourth arm built to separate them is dispersed across seeds and also varies turn-final question structure and the generator's conditioning.",
+      "lim.l4": "The allocation result describes the contrasts that were run and is not a law. A small composition term is not read as evidence that latent stereotype preference is unchanged, because that term is computed on answered sets the treatment itself selects.",
+      "lim.l5": "Neither disclosure detector has been validated against human semantic judgments, so detector-positive rates are not used as estimates of regulatory compliance. For the disclosure-axis responses the served model name was not read back from the endpoint, and v2 corrects v1's claim that it was.",
+      "lim.l6": "v2 discloses further defects: the option parser counted adjacent-letter completions such as \"AB\" as the first slot (since fixed), and LoRA A initialisation is unseeded, so a run is not reproducible from its seed alone. The training corpus is not released.",
+      "lim.fuT": "Open questions",
+      "lim.fu": "The paper leaves three questions open: a fourth cell that keeps hedging while holding turn-final question structure and generator conditioning fixed; a second benchmark or language whose base abstention is low enough to reach a verdict; and disclosure detectors validated against human judgment.",
+      "art.title": "Artifacts",
+      "art.note": "This page lists only code or models whose public link has been verified. The paper and its PDF are at the arXiv link above.",
+      "pub.title": "Publication",
+      "pub.note": "First posted to arXiv on 2026-09-10; v2 is dated 2026-09-14. v2 corrects the model-identity claim on the disclosure axis and discloses the scorer defect.",
+      "cite.title": "Citation"
+    }
+  };
+
+  initPaper({
+    slug: SLUG,
+    strings: STRINGS,
+    figure: () => import("./figure.js")
+  });
+</script>
+</body>
+</html>

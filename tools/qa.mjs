@@ -1,7 +1,7 @@
 /* 렌더 품질 게이트. 실제 브라우저로 띄워서 확인한다 (코드 읽기로 대체 금지).
    사용: node tools/qa.mjs [baseURL]   기본값 http://127.0.0.1:4173 */
 
-import { chromium, devices } from "playwright";
+import { launch, devices } from "./pw.mjs";
 import { mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const BASE = process.argv[2] || "http://127.0.0.1:4173";
@@ -13,7 +13,7 @@ const warn = (m) => console.log("  ⚠ " + m);
 const ok = (m) => console.log("  ✓ " + m);
 const bad = (m) => { fails.push(m); console.log("  ✗ " + m); };
 
-const browser = await chromium.launch();
+const browser = await launch();
 
 async function run(name, ctxOpts, shots) {
   const ctx = await browser.newContext(ctxOpts);
@@ -31,7 +31,11 @@ async function run(name, ctxOpts, shots) {
   // --- 콘텐츠가 실제로 렌더됐는가 ---
   const counts = await page.evaluate(() => ({
     stats: document.querySelectorAll(".stat").length,
-    layers: document.querySelectorAll(".layer").length,
+    divisions: document.querySelectorAll("#stack .atlas-row").length,
+    universe: document.querySelectorAll(".uni-index .uni-link").length,
+    proof: document.querySelectorAll("#proof .proof-item").length,
+    systems: document.querySelectorAll("#systems .sys-row").length,
+    archTiers: new Set([...document.querySelectorAll("#architecture .hub-arch__wide .ha-label")].map((n) => n.textContent)).size,
     cards: document.querySelectorAll(".card").length,
     tl: document.querySelectorAll(".tl-item").length,
     sgroups: document.querySelectorAll(".sgroup").length,
@@ -41,7 +45,7 @@ async function run(name, ctxOpts, shots) {
     sceneReady: document.getElementById("scene")?.classList.contains("ready"),
     h1: document.querySelector("h1")?.textContent?.trim().slice(0, 40)
   }));
-  const expect = { stats: 4, layers: 5, cards: 14, tl: 6, sgroups: 7, slist: 5, contact: 3 };
+  const expect = { stats: 3, divisions: 16, universe: 16, proof: 4, systems: 4, archTiers: 5, cards: 14, tl: 6, sgroups: 7, slist: 5, contact: 3 };
   for (const [k, v] of Object.entries(expect)) {
     counts[k] === v ? ok(`${k} = ${v}`) : bad(`${k} = ${counts[k]} (기대 ${v})`);
   }
@@ -83,7 +87,7 @@ async function run(name, ctxOpts, shots) {
     };
     const bgL = lum(getComputedStyle(document.body).backgroundColor);
     let min = 99, who = "";
-    [...document.querySelectorAll(".lede, .card-sum, .layer-body, .tl-note, .qa dd, .muted")]
+    [...document.querySelectorAll(".lede, .card-sum, .proof-item__d, .sys-row__d, .atlas-row__tag, .uni-link__n, .tl-note, .qa dd, .muted")]
       .slice(0, 30)
       .forEach((e) => {
         const l = lum(getComputedStyle(e).color);
@@ -468,6 +472,10 @@ function searchIndexGate() {
     ? ok(`데모 색인 ${n("demo")} = 매니페스트 ${demos.length}`)
     : bad(`데모 색인 ${n("demo")} ≠ 매니페스트 ${demos.length} — 인덱스가 낡았다`);
 
+  n("division") === 16
+    ? ok(`디비전 색인 ${n("division")} = 16`)
+    : bad(`디비전 색인 ${n("division")} ≠ 16 — python3 tools/build_search_index.py`);
+
   const noTitle = idx.docs.filter((d) => !d.t || !d.t.trim()).length;
   noTitle === 0 ? ok(`색인 ${idx.docs.length}건 전부 제목 있음`) : bad(`제목 없는 색인 ${noTitle}건`);
   const kb = Buffer.byteLength(JSON.stringify(idx)) / 1024;
@@ -606,7 +614,83 @@ async function numberParity() {
 }
 await numberParity();
 
+/* ---- 허브 → 디비전, 이전/다음 체인 ----
+   레지스트리(divisions.js)가 정본이다. 허브가 16개 전부를 가리키는지, 각 디비전의 이전/다음이
+   레지스트리 순서대로 끊김 없이 순환하는지 실제 렌더된 DOM 에서 읽는다. */
+const { DIVISIONS, neighbors } = await import("../assets/js/divisions.js");
+async function divisionLinksGate() {
+  console.log("\n[division-links]");
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  const want = DIVISIONS.map((d) => d.slug);
+  for (const [path, en] of [["/index.html", false], ["/index.html?lang=en", true]]) {
+    await page.goto(BASE + path, { waitUntil: "networkidle", timeout: 45000 });
+    const hrefs = await page.evaluate(() =>
+      [...document.querySelectorAll('a[href*="/d/"]')].map((a) => new URL(a.href).pathname + new URL(a.href).search));
+    const got = new Set(hrefs.map((h) => (h.match(/^\/d\/([^/]+)\//) || [])[1]).filter(Boolean));
+    const missing = want.filter((s) => !got.has(s));
+    const stray = [...got].filter((s) => !want.includes(s));
+    missing.length === 0 && stray.length === 0
+      ? ok(`허브${en ? "(en)" : ""} → 디비전 링크 16/16`)
+      : bad(`허브${en ? "(en)" : ""} 링크 누락 [${missing.join(",")}] 미등록 [${stray.join(",")}]`);
+    if (en) {
+      const noLang = hrefs.filter((h) => /^\/d\//.test(h) && !h.includes("lang=en"));
+      noLang.length === 0 ? ok("허브(en) 디비전 링크가 ?lang=en 유지") : bad(`허브(en) lang 누락 ${noLang.length}건`);
+    }
+  }
+  const status = await Promise.all(want.map((s) => ctx.request.get(`${BASE}/d/${s}/`).then((r) => [s, r.status()])));
+  const dead = status.filter(([, c]) => c !== 200);
+  dead.length === 0 ? ok("디비전 16개 200") : bad(`디비전 응답 실패 ${dead.map(([s, c]) => `${s}:${c}`).join(" ")}`);
+
+  const broken = [];
+  for (const d of DIVISIONS) {
+    await page.goto(`${BASE}/d/${d.slug}/`, { waitUntil: "load", timeout: 45000 });
+    await page.waitForSelector(".dv-pager a", { timeout: 10000 }).catch(() => {});
+    const pager = await page.evaluate(() =>
+      [...document.querySelectorAll(".dv-pager a")].map((a) => new URL(a.href).pathname));
+    const { prev, next } = neighbors(d.slug);
+    const exp = [`/d/${prev.slug}/`, `/d/${next.slug}/`];
+    if (pager.length !== 2 || pager[0] !== exp[0] || pager[1] !== exp[1]) broken.push(`${d.slug}: ${pager.join(" ")} ≠ ${exp.join(" ")}`);
+  }
+  broken.length === 0 ? ok("이전/다음 체인 16개 순환 일치") : bad(`이전/다음 불일치 ${broken.slice(0, 4).join(" | ")}`);
+  await ctx.close();
+}
+await divisionLinksGate();
+
 await browser.close();
+
+/* ---- 디비전 페이지 16개 ----
+   각 페이지는 tools/qa-divisions.mjs 가 9개 실행(폭·언어·WebGL 차단·모션 줄이기)으로 검사한다.
+   별도 프로세스로 4개씩 돌린다. QA_SKIP_DIVISIONS=1 이면 건너뛴다(허브만 빠르게 볼 때). */
+async function divisionPagesGate() {
+  console.log("\n[division-pages]");
+  if (process.env.QA_SKIP_DIVISIONS === "1") { warn("QA_SKIP_DIVISIONS=1 — 디비전 페이지 검사 생략"); return; }
+  const { spawn } = await import("node:child_process");
+  const u = new URL(BASE);
+  const one = (slug) => new Promise((res) => {
+    const ch = spawn(process.execPath, ["tools/qa-divisions.mjs", slug, "--host", u.hostname, "--port", u.port || "80"],
+      { stdio: ["ignore", "pipe", "ignore"] });
+    let out = "";
+    ch.stdout.on("data", (b) => (out += b));
+    ch.on("close", (code) => {
+      let sum = null;
+      try { sum = JSON.parse(out); } catch (_) {}
+      res({ slug, code, sum });
+    });
+  });
+  const queue = DIVISIONS.map((d) => d.slug);
+  const results = [];
+  const worker = async () => { while (queue.length) results.push(await one(queue.shift())); };
+  await Promise.all(Array.from({ length: 4 }, worker));
+  for (const d of DIVISIONS) {
+    const r = results.find((x) => x.slug === d.slug);
+    const s = r?.sum;
+    s && r.code === 0
+      ? ok(`${d.slug} (${s.checks} checks)`)
+      : bad(`${d.slug}: ${s ? s.failures.slice(0, 2).join(" | ") : `exit ${r?.code}, 요약 없음`}`);
+  }
+}
+await divisionPagesGate();
 
 console.log("\n" + "=".repeat(52));
 if (fails.length) {

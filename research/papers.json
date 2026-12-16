@@ -1,0 +1,346 @@
+{
+  "schema": 1,
+  "updated": "2026-12-15",
+  "papers": [
+    {
+      "slug": "beyond-bitwidth-blackwell",
+      "title": "Beyond Bitwidth: Deployment-Constrained Mixed-Precision Quantization for Multilingual LLM Inference on NVIDIA Blackwell",
+      "authors": [
+        "Hyojung Han"
+      ],
+      "arxiv_id": "2611.21974",
+      "doi": "10.48550/arXiv.2611.21974",
+      "first_public": "2026-11-16",
+      "latest_version": "v1",
+      "status": "preprint",
+      "venue": "arXiv preprint (cs.IR)",
+      "url": "https://arxiv.org/abs/2611.21974",
+      "pdf": "https://arxiv.org/pdf/2611.21974",
+      "topics": [
+        "efficiency"
+      ],
+      "summary": {
+        "ko": "8B 모델의 저비트 양자화를 정확도, 지원 커널 실행, 메모리와 지연 한도라는 배포 조건 아래에서 평가하고, 사전등록한 게이트를 모두 통과하는 혼합 정밀도 구성을 찾습니다.",
+        "en": "Evaluates low-bit quantization of an 8B model under deployment conditions (accuracy, supported-kernel execution, memory and latency limits) and finds a mixed-precision configuration that passes every pre-registered gate."
+      },
+      "code": [],
+      "models": [],
+      "page": false,
+      "bibtex": "@misc{han2026bitwidthdeploymentconstrainedmixedprecisionquantization,\n  title={Beyond Bitwidth: Deployment-Constrained Mixed-Precision Quantization for Multilingual LLM Inference on NVIDIA Blackwell},\n  author={Hyojung Han},\n  year={2026},\n  eprint={2611.21974},\n  archivePrefix={arXiv},\n  primaryClass={cs.IR},\n  url={https://arxiv.org/abs/2611.21974}\n}"
+    },
+    {
+      "slug": "rf-fingerprint-what-it-identifies",
+      "title": "What Does an RF Fingerprint Identify? A Cross-Corpus Evaluation of Hardware-Family-Associated and Unit-Level Signal",
+      "authors": [
+        "Hyojung Han"
+      ],
+      "arxiv_id": "2611.14835",
+      "doi": "10.48550/arXiv.2611.14835",
+      "first_public": "2026-11-10",
+      "latest_version": "v1",
+      "status": "preprint",
+      "venue": "arXiv preprint (cs.CR)",
+      "url": "https://arxiv.org/abs/2611.14835",
+      "pdf": "https://arxiv.org/pdf/2611.14835",
+      "topics": [
+        "evaluation"
+      ],
+      "summary": {
+        "ko": "RF 지문 벤치마크가 개별 기기를 구분하는지, 하드웨어 계열을 구분하는지를 크기를 맞춘 무작위 그룹과 비교해 여러 코퍼스에서 따져 봅니다.",
+        "en": "Asks whether RF fingerprinting benchmarks separate individual units or hardware families, by comparing real hardware groupings with size-matched random groupings across several corpora."
+      },
+      "code": [],
+      "models": [],
+      "page": false,
+      "bibtex": "@misc{han2026doesrffingerprintidentify,\n  title={What Does an RF Fingerprint Identify? A Cross-Corpus Evaluation of Hardware-Family-Associated and Unit-Level Signal},\n  author={Hyojung Han},\n  year={2026},\n  eprint={2611.14835},\n  archivePrefix={arXiv},\n  primaryClass={cs.CR},\n  url={https://arxiv.org/abs/2611.14835}\n}"
+    },
+    {
+      "slug": "answer-decodability-not-decision",
+      "title": "When Answer Decodability Is Not a Decision: Separating Final-Answer and Imminent-Emission Signals in Chain-of-Thought",
+      "authors": [
+        "Hyojung Han",
+        "Jongmin Kim",
+        "Seung-Hun Jeon"
+      ],
+      "arxiv_id": "2611.11892",
+      "doi": "10.48550/arXiv.2611.11892",
+      "first_public": "2026-11-09",
+      "latest_version": "v1",
+      "status": "preprint",
+      "venue": "arXiv preprint (cs.LG)",
+      "url": "https://arxiv.org/abs/2611.11892",
+      "pdf": "https://arxiv.org/pdf/2611.11892",
+      "topics": [
+        "reasoning",
+        "evaluation"
+      ],
+      "summary": {
+        "ko": "사고 사슬 은닉 상태에서 답이 읽힌다고 모델이 이미 결정했다고 볼 수는 없습니다. 곧 출력할 후보와 최종 답을 같은 위치에서 따로 읽는 탐침 통제법을 제안합니다.",
+        "en": "Reading an answer from chain-of-thought hidden states does not by itself show the model has decided. Proposes a probing control that reads the imminent mention and the final answer separately at the same positions."
+      },
+      "code": [],
+      "models": [],
+      "page": false,
+      "bibtex": "@misc{han2026answerdecodabilitydecisionseparating,\n  title={When Answer Decodability Is Not a Decision: Separating Final-Answer and Imminent-Emission Signals in Chain-of-Thought},\n  author={Hyojung Han and Jongmin Kim and Seung-Hun Jeon},\n  year={2026},\n  eprint={2611.11892},\n  archivePrefix={arXiv},\n  primaryClass={cs.LG},\n  url={https://arxiv.org/abs/2611.11892}\n}"
+    },
+    {
+      "slug": "chaincheck-evidence-sufficiency",
+      "title": "ChainCheck: Near-Perfect Evidence-Sufficiency Scores Can Conceal Sensitivity to Construction Artifacts -- Paired Conditional Contrasts that Expose an Evaluation Confound",
+      "authors": [
+        "Hyojung Han",
+        "Ryangkyung Kang",
+        "Youngeun Kim",
+        "Seung-Hun Jeon"
+      ],
+      "arxiv_id": "2611.11965",
+      "doi": "10.48550/arXiv.2611.11965",
+      "first_public": "2026-11-09",
+      "latest_version": "v1",
+      "status": "preprint",
+      "venue": "arXiv preprint (cs.AI)",
+      "url": "https://arxiv.org/abs/2611.11965",
+      "pdf": "https://arxiv.org/pdf/2611.11965",
+      "topics": [
+        "evaluation",
+        "reasoning"
+      ],
+      "summary": {
+        "ko": "근거 충분성 벤치마크의 높은 점수가 다단계 추론이 아니라 편집 흔적에 대한 민감도일 수 있음을, 인공물만 쓰는 기준선과 짝지은 대조로 드러내는 평가 타당성 감사입니다.",
+        "en": "An evaluation-validity audit showing that near-perfect evidence-sufficiency scores can reflect sensitivity to editing artifacts rather than multi-hop reasoning, using paired contrasts with artifact-only baselines."
+      },
+      "code": [],
+      "models": [],
+      "page": false,
+      "bibtex": "@misc{han2026chainchecknearperfectevidencesufficiencyscores,\n  title={ChainCheck: Near-Perfect Evidence-Sufficiency Scores Can Conceal Sensitivity to Construction Artifacts -- Paired Conditional Contrasts that Expose an Evaluation Confound},\n  author={Hyojung Han and Ryangkyung Kang and Youngeun Kim and Seung-Hun Jeon},\n  year={2026},\n  eprint={2611.11965},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2611.11965}\n}"
+    },
+    {
+      "slug": "ptq-calibration-dose-abstention",
+      "title": "When PTQ Calibration Helps or Hurts: Dose-Driven Collapse and Validation-Gated Abstention in Quantized Text Embedders",
+      "authors": [
+        "Hyojung Han",
+        "Ryangkyung Kang",
+        "Youngeun Kim",
+        "Seung-Hun Jeon"
+      ],
+      "arxiv_id": "2610.27397",
+      "doi": "10.48550/arXiv.2610.27397",
+      "first_public": "2026-10-19",
+      "latest_version": "v1",
+      "status": "preprint",
+      "venue": "arXiv preprint (cs.AI)",
+      "url": "https://arxiv.org/abs/2610.27397",
+      "pdf": "https://arxiv.org/pdf/2610.27397",
+      "topics": [
+        "efficiency",
+        "retrieval"
+      ],
+      "summary": {
+        "ko": "양자화 임베더의 보정이 득이 될지 붕괴로 갈지는 업데이트의 크기가 주로 정한다는 것을 보이고, 검증 구간이 기준선을 넘을 때만 보정본을 채택하는 사전등록 규칙을 시험합니다.",
+        "en": "Shows that whether calibrating a quantized embedder helps or collapses it depends mainly on the size of the update, and tests a pre-registered rule that adopts a calibrated checkpoint only when a validation interval clears the baseline."
+      },
+      "code": [],
+      "models": [],
+      "page": false,
+      "bibtex": "@misc{han2026ptqcalibrationhelpshurts,\n  title={When PTQ Calibration Helps or Hurts: Dose-Driven Collapse and Validation-Gated Abstention in Quantized Text Embedders},\n  author={Hyojung Han and Ryangkyung Kang and Youngeun Kim and Seung-Hun Jeon},\n  year={2026},\n  eprint={2610.27397},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2610.27397}\n}"
+    },
+    {
+      "slug": "counterfactual-gate-support-decomposition",
+      "title": "Counterfactual Gate-Support Decomposition: Separating Selection from Redistribution in Training-Data Filtering",
+      "authors": [
+        "Hyojung Han",
+        "Jongmin Kim",
+        "Seung-Hun Jeon"
+      ],
+      "arxiv_id": "2610.19343",
+      "doi": "10.48550/arXiv.2610.19343",
+      "first_public": "2026-10-14",
+      "latest_version": "v1",
+      "status": "preprint",
+      "venue": "arXiv preprint (cs.LG)",
+      "url": "https://arxiv.org/abs/2610.19343",
+      "pdf": "https://arxiv.org/pdf/2610.19343",
+      "topics": [
+        "evaluation",
+        "retrieval"
+      ],
+      "summary": {
+        "ko": "학습 데이터 품질 필터의 효과를 영역 안의 선별과 영역 사이의 재분배로 나누는 예산 일치 4-arm 설계와, 그 설계를 만들 수 없는 조건을 함께 제시합니다.",
+        "en": "A budget-matched four-arm design that splits a training-data quality gate's effect into within-region selection and between-region redistribution, and states when that design cannot be constructed."
+      },
+      "code": [],
+      "models": [],
+      "page": false,
+      "bibtex": "@misc{han2026counterfactualgatesupportdecompositionseparating,\n  title={Counterfactual Gate-Support Decomposition: Separating Selection from Redistribution in Training-Data Filtering},\n  author={Hyojung Han and Jongmin Kim and Seung-Hun Jeon},\n  year={2026},\n  eprint={2610.19343},\n  archivePrefix={arXiv},\n  primaryClass={cs.LG},\n  url={https://arxiv.org/abs/2610.19343}\n}"
+    },
+    {
+      "slug": "enterprise-policy-learned-vs-reasoned",
+      "title": "When Should Enterprise Policy Decisions Be Learned, and When Should They Be Reasoned?",
+      "authors": [
+        "Hyojung Han",
+        "Ryangkyung Kang",
+        "Youngeun Kim",
+        "Seung-Hun Jeon"
+      ],
+      "arxiv_id": "2610.17643",
+      "doi": "10.48550/arXiv.2610.17643",
+      "first_public": "2026-10-13",
+      "latest_version": "v1",
+      "status": "preprint",
+      "venue": "arXiv preprint (cs.AI)",
+      "url": "https://arxiv.org/abs/2610.17643",
+      "pdf": "https://arxiv.org/pdf/2610.17643",
+      "topics": [
+        "agents",
+        "reasoning"
+      ],
+      "summary": {
+        "ko": "문서화된 정책 아래 행동을 고르는 기업 에이전트에서, 그 결정을 학습으로 맡길지 추론 시점의 사고로 맡길지를 출력 형식과 추론 여부의 요인 설계로 비교합니다.",
+        "en": "For an enterprise agent choosing actions under a written policy, a factorial study of when the decision should be learned and when it should be reasoned at test time, including the effect of the output interface."
+      },
+      "code": [],
+      "models": [],
+      "page": false,
+      "bibtex": "@misc{han2026enterprisepolicydecisionslearned,\n  title={When Should Enterprise Policy Decisions Be Learned, and When Should They Be Reasoned?},\n  author={Hyojung Han and Ryangkyung Kang and Youngeun Kim and Seung-Hun Jeon},\n  year={2026},\n  eprint={2610.17643},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2610.17643}\n}"
+    },
+    {
+      "slug": "quantize-by-drift",
+      "title": "Quantize by Drift: Label-Free Mixed-Precision Post-Training Quantization for Text Embedders",
+      "authors": [
+        "Hyojung Han",
+        "Jongmin Kim",
+        "Seung-Hun Jeon"
+      ],
+      "arxiv_id": "2610.09227",
+      "doi": "10.48550/arXiv.2610.09227",
+      "first_public": "2026-10-06",
+      "latest_version": "v1",
+      "status": "preprint",
+      "venue": "arXiv preprint (cs.IR)",
+      "url": "https://arxiv.org/abs/2610.09227",
+      "pdf": "https://arxiv.org/pdf/2610.09227",
+      "topics": [
+        "efficiency",
+        "retrieval"
+      ],
+      "summary": {
+        "ko": "관련성 라벨 없이, 양자화로 생기는 임베딩 표류만으로 모듈별 민감도를 재어 임베더의 혼합 정밀도 비트를 배분하는 방법입니다. 가설은 봉인된 모델에서 사전등록으로 확인했습니다.",
+        "en": "Allocates mixed-precision bits for text embedders from quantization-induced embedding drift alone, with no relevance labels, and tests a pre-registered hypothesis on embedders sealed until the method was frozen."
+      },
+      "code": [],
+      "models": [],
+      "page": false,
+      "bibtex": "@misc{han2026quantizedriftlabelfreemixedprecision,\n  title={Quantize by Drift: Label-Free Mixed-Precision Post-Training Quantization for Text Embedders},\n  author={Hyojung Han and Jongmin Kim and Seung-Hun Jeon},\n  year={2026},\n  eprint={2610.09227},\n  archivePrefix={arXiv},\n  primaryClass={cs.IR},\n  url={https://arxiv.org/abs/2610.09227}\n}"
+    },
+    {
+      "slug": "ondevice-intent-3mib",
+      "title": "On-Device Commercial Intent Retrieval Under Size, Latency, and Privacy Constraints: A 3 MiB Retrieval System with Typed Egress Boundaries",
+      "authors": [
+        "Hyojung Han"
+      ],
+      "arxiv_id": "2610.00170",
+      "doi": "10.48550/arXiv.2610.00170",
+      "first_public": "2026-09-16",
+      "latest_version": "v1",
+      "status": "preprint",
+      "venue": "arXiv preprint (cs.IR)",
+      "url": "https://arxiv.org/abs/2610.00170",
+      "pdf": "https://arxiv.org/pdf/2610.00170",
+      "topics": [
+        "retrieval",
+        "efficiency"
+      ],
+      "summary": {
+        "ko": "3 MiB 이하 용량, 짧은 지연, 원문을 기기 밖으로 내보내지 않는 조건을 미리 고정하고 기기 안에서 상업적 의도를 추론하는 검색 시스템과 그 대가를 측정합니다.",
+        "en": "An on-device retrieval system that infers commercial intent under budgets fixed in advance (payload under 3 MiB, low latency, no raw text leaving the device), with measurements of where those limits cost accuracy."
+      },
+      "code": [
+        {
+          "label": "Measurement ledgers and gates",
+          "url": "https://github.com/hyojunguy/ondevice-intent-evidence"
+        }
+      ],
+      "models": [],
+      "page": false,
+      "bibtex": "@misc{han2026ondevicecommercialintentretrieval,\n  title={On-Device Commercial Intent Retrieval Under Size, Latency, and Privacy Constraints: A 3 MiB Retrieval System with Typed Egress Boundaries},\n  author={Hyojung Han},\n  year={2026},\n  eprint={2610.00170},\n  archivePrefix={arXiv},\n  primaryClass={cs.IR},\n  url={https://arxiv.org/abs/2610.00170}\n}"
+    },
+    {
+      "slug": "ptq-breaks-text-embedders",
+      "title": "Where Post-Training Quantization Breaks Text Embedders: A Measured Map Across Four Embedder Families",
+      "authors": [
+        "Hyojung Han"
+      ],
+      "arxiv_id": "2609.16391",
+      "doi": "10.48550/arXiv.2609.16391",
+      "first_public": "2026-09-14",
+      "latest_version": "v1",
+      "status": "preprint",
+      "venue": "arXiv preprint (cs.IR)",
+      "url": "https://arxiv.org/abs/2609.16391",
+      "pdf": "https://arxiv.org/pdf/2609.16391",
+      "topics": [
+        "efficiency",
+        "retrieval"
+      ],
+      "summary": {
+        "ko": "LLM에서 나온 가중치 양자화 경험칙이 검색 임베더에도 통하는지 네 계열에서 비트 폭과 모듈별로 측정한 지도입니다. 그대로 옮겨지지 않는다는 결과입니다.",
+        "en": "A measured map of whether weight-only quantization heuristics from LLMs carry over to retrieval embedders, across four families, bit widths and modules. They do not transfer as is."
+      },
+      "code": [],
+      "models": [],
+      "page": false,
+      "bibtex": "@misc{han2026posttrainingquantizationbreakstext,\n  title={Where Post-Training Quantization Breaks Text Embedders: A Measured Map Across Four Embedder Families},\n  author={Hyojung Han},\n  year={2026},\n  eprint={2609.16391},\n  archivePrefix={arXiv},\n  primaryClass={cs.IR},\n  url={https://arxiv.org/abs/2609.16391}\n}"
+    },
+    {
+      "slug": "metric-construction-coupling-dialect",
+      "title": "Metric-Construction Coupling Inflates Measured Synthetic Dialect Recovery",
+      "authors": [
+        "Hyojung Han"
+      ],
+      "arxiv_id": "2610.00164",
+      "doi": "10.48550/arXiv.2610.00164",
+      "first_public": "2026-09-14",
+      "latest_version": "v1",
+      "status": "preprint",
+      "venue": "arXiv preprint (cs.CL)",
+      "url": "https://arxiv.org/abs/2610.00164",
+      "pdf": "https://arxiv.org/pdf/2610.00164",
+      "topics": [
+        "evaluation"
+      ],
+      "summary": {
+        "ko": "규칙 기반 합성 방언 데이터의 효과를 잴 때 평가 어휘가 합성 규칙과 겹치면 회복률이 부풀려진다는 것을 보이고, 그 겹침을 재는 지표를 제안합니다.",
+        "en": "Shows that measured recovery from rule-based synthetic dialect data is inflated when the evaluation inventory overlaps what the rules can emit, and proposes a metric for that overlap."
+      },
+      "code": [],
+      "models": [],
+      "page": false,
+      "bibtex": "@misc{han2026metricconstructioncouplinginflatesmeasured,\n  title={Metric-Construction Coupling Inflates Measured Synthetic Dialect Recovery},\n  author={Hyojung Han},\n  year={2026},\n  eprint={2610.00164},\n  archivePrefix={arXiv},\n  primaryClass={cs.CL},\n  url={https://arxiv.org/abs/2610.00164}\n}"
+    },
+    {
+      "slug": "korean-27b-style-alignment-off-target",
+      "title": "Off-Target Effects of Response-Style Alignment in a Korean 27B Language Model",
+      "authors": [
+        "Hyojung Han"
+      ],
+      "arxiv_id": "2609.11291",
+      "doi": "10.48550/arXiv.2609.11291",
+      "first_public": "2026-09-10",
+      "latest_version": "v2",
+      "status": "preprint",
+      "venue": "arXiv preprint (cs.AI)",
+      "url": "https://arxiv.org/abs/2609.11291",
+      "pdf": "https://arxiv.org/pdf/2609.11291",
+      "topics": [
+        "evaluation"
+      ],
+      "summary": {
+        "ko": "한국어 응답 스타일만 바꾸는 후학습이 모호한 편향 문항에서 답하는 빈도를 움직이며, 그 방향은 학습 목표 텍스트의 형식에 따라 달라짐을 대조군 설계로 보입니다.",
+        "en": "Post-training a Korean 27B model for response style alone shifts how often it answers ambiguous bias items, and matched control arms show the direction depends on the form of the training target."
+      },
+      "code": [],
+      "models": [],
+      "page": false,
+      "bibtex": "@misc{han2026offtargeteffectsresponsestylealignment,\n  title={Off-Target Effects of Response-Style Alignment in a Korean 27B Language Model},\n  author={Hyojung Han},\n  year={2026},\n  eprint={2609.11291},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2609.11291}\n}"
+    }
+  ]
+}

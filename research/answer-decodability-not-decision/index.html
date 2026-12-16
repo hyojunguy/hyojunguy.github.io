@@ -1,0 +1,342 @@
+<!doctype html>
+<!--
+  When Answer Decodability Is Not a Decision (arXiv:2611.11892 v1).
+  메타데이터(제목·저자·arXiv·DOI·상태·BibTeX)는 papers.json 이 정본이다.
+  본문의 모든 수치는 arXiv e-print 원문(표 tab:e1, tab:e4b, 본문 매크로)에서 옮겼다. strings.js · figure.js 와 같은 값이어야 한다.
+  방향: "두 개의 읽기" — 같은 위치를 두 표적(곧 쓸 후보 M, 최종 답 F)으로 동시에 읽는 이중 트레이스 계기판.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>답이 읽힌다고 결정은 아니다 · Research Lab · 한효정</title>
+<meta name="description" content="사고 사슬 은닉 상태에서 최종 답이 읽힌다는 것만으로 모델이 결정했다고 볼 수 없습니다. 같은 위치에서 곧 쓸 후보와 최종 답을 따로 읽는 탐침 통제법(ECDP).">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0f131c">
+<link rel="canonical" href="https://hyojunguy.github.io/research/answer-decodability-not-decision/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/research/answer-decodability-not-decision/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/research/answer-decodability-not-decision/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/research/answer-decodability-not-decision/">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="When Answer Decodability Is Not a Decision · Research Lab · 한효정">
+<meta property="og:description" content="사고 사슬 은닉 상태에서 곧 쓸 후보와 최종 답을 같은 위치에서 따로 읽는 탐침 통제법(ECDP). arXiv:2611.11892.">
+<meta property="og:url" content="https://hyojunguy.github.io/research/answer-decodability-not-decision/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f131c'/%3E%3Cpath d='M8 9h16M8 12h16' stroke='%23e3c88f' stroke-width='1.4'/%3E%3Cpath d='M8 17h11M8 21h14M8 25h9' stroke='%23a9b6cc' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400-italic.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/research/research.css">
+<link rel="stylesheet" href="./paper.css">
+</head>
+
+<body class="dv rl adn" data-lab="paper" data-paper="answer-decodability-not-decision">
+<a class="skip" href="#main" data-i18n="lab.skip">본문으로 건너뛰기</a>
+<header class="rl-head"></header>
+
+<main id="main">
+
+  <section class="rl-paper-head" aria-labelledby="paper-title">
+    <div class="rl-wrap">
+      <p class="rl-kicker"><b>PAPER</b> · <span data-p="topics">Reasoning · Evaluation</span></p>
+      <div class="rl-rule" aria-hidden="true" style="margin-top:0.9rem"></div>
+      <h1 class="rl-paper-head__title" id="paper-title" data-p="title" lang="en">When Answer Decodability Is Not a Decision: Separating Final-Answer and Imminent-Emission Signals in Chain-of-Thought</h1>
+      <p class="rl-paper-head__authors" lang="en" data-p="authors">Hyojung Han, Jongmin Kim, Seung-Hun Jeon</p>
+      <div class="rl-paper-head__grid">
+        <div>
+          <p class="rl-paper-head__sum" data-p="summary"></p>
+          <div class="rl-actions" data-p="actions" style="margin-top:1.6rem"></div>
+        </div>
+        <dl class="rl-meta" data-p="meta"></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 표제 아래: 같은 위치의 두 가지 읽기 (논문 그림 1 을 HTML 로 다시 그림, 이름은 예시) -->
+  <section class="rl-wrap adn-split" aria-labelledby="split-title">
+    <h2 class="adn-split__title" id="split-title" data-i18n="split.title">같은 은닉 상태, 두 가지 읽기</h2>
+    <p class="adn-trace" lang="en" aria-describedby="split-note">
+      <span class="adn-trace__tok">… so</span>
+      <span class="adn-trace__tok adn-trace__tok--cand">Ryan</span>
+      <span class="adn-trace__tok">is ahead of</span>
+      <span class="adn-trace__h" aria-label="hidden state h_t, the probe position">h<sub>t</sub></span>
+      <span class="adn-trace__tok adn-trace__tok--m">Mia</span><span class="adn-trace__tok">, … therefore …</span>
+      <span class="adn-trace__tok adn-trace__tok--ans">Answer:</span>
+      <span class="adn-trace__tok adn-trace__tok--f">Leo</span>
+    </p>
+    <div class="adn-split__grid">
+      <div class="adn-read adn-read--m">
+        <p class="adn-read__k"><span class="adn-read__sym" lang="en">M<sub>t</sub></span> <span data-i18n="split.mk">방출 읽기</span></p>
+        <p class="adn-read__v" data-i18n-html="split.mv">탐침이 다음에 쓸 후보 <b lang="en">Mia</b> 를 따라간다면, <span lang="en">M<sub>t</sub></span> 는 읽히고 최종 답 <span lang="en">F</span> 는 우연 수준에 머뭅니다.</p>
+      </div>
+      <div class="adn-read adn-read--f">
+        <p class="adn-read__k"><span class="adn-read__sym" lang="en">F</span> <span data-i18n="split.fk">결정 읽기</span></p>
+        <p class="adn-read__v" data-i18n-html="split.fv">탐침이 결국 고를 답 <b lang="en">Leo</b> 를 따라간다면, <span lang="en">M<sub>t</sub> ≠ F</span> 인 이 위치에서도 <span lang="en">F</span> 가 읽힙니다.</p>
+      </div>
+    </div>
+    <p class="adn-split__note" id="split-note" data-i18n="split.note">논문 그림 1 을 옮긴 개념도입니다. 이름은 예시입니다. 일반적인 답 탐침은 이 두 읽기를 구별하지 않습니다.</p>
+  </section>
+
+  <div class="rl-wrap rl-body">
+    <nav class="rl-toc" aria-labelledby="toc-title">
+      <p class="rl-toc__title" id="toc-title" data-i18n="toc.title">목차</p>
+      <ol data-toc></ol>
+    </nav>
+
+    <article class="rl-art">
+
+      <!-- ① 연구 질문 -->
+      <section id="question" aria-labelledby="q-title">
+        <p class="rl-sec__no">§1</p>
+        <h2 id="q-title" data-i18n="q.title">연구 질문</h2>
+        <p class="rl-question" data-i18n="q.question">사고 사슬 은닉 상태에 붙인 답 탐침이 최종 답을 읽어낼 때, 그것은 모델이 이미 결정했다는 증거일까요, 아니면 곧 입에 올릴 후보를 읽고 있는 것일까요?</p>
+        <div class="rl-prose" style="margin-top:1.4rem">
+          <p data-i18n="q.why">답 탐침의 높은 정확도는 흔히 "이 시점에 결정이 끝났다"는 근거로 쓰이고, 조기 종료 같은 실제 기법의 판단 근거가 되기도 합니다. 그런데 근거를 적어 가는 모델은 후보 이름을 하나씩 씁니다. 이름이 나오기 직전의 상태에는 그 이름을 만들 정보가 있어야 하므로, 곧 쓸 후보가 탐침이 채점하는 표적과 겹치는 순간 두 신호는 섞입니다. 이 논문은 둘을 같은 위치에서 떼어 냅니다.</p>
+        </div>
+      </section>
+
+      <!-- ② 선행 연구 -->
+      <section id="prior" aria-labelledby="prior-title">
+        <p class="rl-sec__no">§2</p>
+        <h2 id="prior-title" data-i18n="prior.title">선행 연구</h2>
+        <div class="rl-prose"><p data-i18n="prior.lede">가장 가까운 연구들은 사고 사슬 상태에서 최종 답이 "언제" 읽히는지를 묻습니다. 이 논문은 고정된 위치에서 탐침이 "무엇을" 읽는지를 묻습니다. 서지는 논문 참고문헌에서 그대로 옮겼습니다.</p></div>
+        <ol class="rl-refs">
+          <li><span><span lang="en">Boppana et al., <i>Reasoning Theater: Disentangling Model Beliefs from Chain-of-Thought</i>, ICML 2026. <a href="https://arxiv.org/abs/2603.05488">arXiv:2603.05488</a></span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g1">쉬운 MMLU 문항에서 최종 답을 근거 초반에 읽어 내고 조기 종료에 씁니다. 같은 위치에서 곧 쓸 후보라는 경쟁 표적은 통제하지 않습니다.</span></span></li>
+          <li><span><span lang="en">Xu, Yu, Meng, Zhou, <i>How Far Ahead Do LLMs Plan? Uncovering the Latent Horizon in Chain-of-Thought Reasoning</i>, ICML 2026. <a href="https://arxiv.org/abs/2602.02103">arXiv:2602.02103</a></span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g2">저랭크 렌즈로 다음 토큰과 최종 답을 읽고, 정확한 답은 완료 한두 걸음 전에야 읽힌다는 근시 지평을 보고합니다. 이것도 "언제"에 대한 진술입니다.</span></span></li>
+          <li><span><span lang="en">Scalena et al., <i>Beyond the Commitment Boundary: Probing Epiphenomenal Chain-of-Thought in Large Reasoning Models</i>, 2026. <a href="https://arxiv.org/abs/2606.13603">arXiv:2606.13603</a></span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g3">답 로짓으로 단계별 인과 중요도를 추정해 활성값에서 읽히는 확정 경계를 찾습니다. 측정은 문자형 객관식에서, 답 글자가 결론 전에 거의 쓰이지 않는 조건입니다.</span></span></li>
+          <li><span><span lang="en">Cox, Kianersi, Garriga-Alonso, <i>Post-Hoc Reasoning in Chain of Thought: Decoding and Steering Pre-Committed Answers</i>, 2026. <a href="https://arxiv.org/abs/2603.01437">arXiv:2603.01437</a></span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g4">근거 이전에 확정된 답을 읽고 활성 방향으로 조향합니다. 이 논문의 조향 시도는 자체 장치 점검을 통과하지 못했으므로, 그 인과 결과에 반하는 증거로 쓰지 않습니다.</span></span></li>
+          <li><span><span lang="en">Hewitt &amp; Liang, <i>Designing and Interpreting Probes with Control Tasks</i>, EMNLP-IJCNLP 2019. <a href="https://arxiv.org/abs/1909.03368">arXiv:1909.03368</a> · Belinkov, <i>Probing Classifiers: Promises, Shortcomings, and Advances</i>, Computational Linguistics 48(1), 2022. <a href="https://arxiv.org/abs/2102.12452">arXiv:2102.12452</a></span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g5">탐침 타당성 문헌은 해독 가능성, 선택성, 인과 관련성이 서로 다른 성질이라고 말합니다. 이 논문은 그 구분을 따르되, 같은 위치의 두 번째 표적이라는 통제를 더합니다.</span></span></li>
+        </ol>
+      </section>
+
+      <!-- ③ 새로운 방법 -->
+      <section id="method" aria-labelledby="method-title">
+        <p class="rl-sec__no">§3</p>
+        <h2 id="method-title" data-i18n="method.title">새로운 방법</h2>
+        <div class="rl-prose">
+          <p data-i18n-html="method.p1"><b>방출 통제 이중 표적 탐침(ECDP)</b>은 같은 위치, 같은 판독기 계열로 표적 두 개를 따로 학습합니다. 하나는 바로 다음에 언급될 후보 <span class="rl-math">M_t</span>, 다른 하나는 결국 내는 최종 답 <span class="rl-math">F</span> 입니다. 주 분석에서 <span class="rl-math">M_t</span> 는 정의상 오답 후보이므로 <span class="rl-math">M_t \neq F</span> 이고, 방출을 따라가는 판독기는 <span class="rl-math">M_t</span> 에서만 점수를 냅니다.</p>
+          <p data-i18n-html="method.p2">두 표적은 우연 기준선이 다릅니다. <span class="rl-math">F</span> 는 후보 <span class="rl-math">K</span> 개에 고르게 퍼지므로 <span class="rl-math">\mathbb{E}[1/K]</span> 입니다. <span class="rl-math">M_t</span> 는 정답이 아닌 후보이므로 "정답이 아닌 것"만 배운 판독기도 <span class="rl-math">\mathbb{E}[1/(K-1)]</span> 을 얻습니다. 그래서 <span class="rl-math">M_t</span> 에는 더 엄격한 기준선을 씁니다.</p>
+          <p data-i18n="method.p3">위치는 근거 안에서 오답 후보가 언급되기 직전 토큰입니다. 주 집합은 정답이 처음 나오기 전의 첫 오답 언급 하나만 쓰므로 그 시점의 본문에는 아직 답이 없습니다. 보조 집합은 어디서든 첫 오답 언급을 씁니다. 판독기는 은닉 상태와 후보 임베딩 사이의 랭크 4 쌍선형 점수기이고, 파라미터는 Qwen3.5-4B 에서 20,480 개, Llama-3.1-8B 에서 32,768 개입니다. 통제로 레이블 뒤섞기, 같은 문항의 무작위 비언급 위치, 신호 심기를 둡니다.</p>
+          <p data-i18n="method.p4">기준선, 임계값, 판정 규칙은 어떤 학습보다 먼저 고정했고 수정은 시점이 찍힌 내부 기록에 남겼습니다. 그 기록이 공개되지 않았으므로 논문은 이를 사전등록(preregistered)이 아니라 사전명시(pre-specified)라고 부릅니다.</p>
+        </div>
+      </section>
+
+      <!-- ④ 알고리즘 -->
+      <section id="algorithm" aria-labelledby="algo-title">
+        <p class="rl-sec__no">§4</p>
+        <h2 id="algo-title" data-i18n="algo.title">알고리즘</h2>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>s_k = (U x)^{\top} (V a_k), \qquad U, V \in \mathbb{R}^{r \times d}, \; r = 4</div>
+          <span class="rl-eq__no">(1)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\Delta_{\mathrm{emit}} = \bigl[\mathrm{Acc}(M_t) - \mathbb{E}[1/(K-1)]\bigr] - \bigl[\mathrm{Acc}(F) - \mathbb{E}[1/K]\bigr]</div>
+          <span class="rl-eq__no">(2)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>z = \frac{\mathrm{Acc} - p_0}{\sqrt{p_0 (1 - p_0) / n}}</div>
+          <span class="rl-eq__no">(3)</span>
+        </div>
+        <div class="rl-prose"><p data-i18n-html="algo.note">식 (1) 에서 <span class="rl-math">x</span> 는 학습 폴드 통계로 중심화하고 정규화한 은닉 상태, <span class="rl-math">a_k</span> 는 같은 모델·같은 층에서 뽑은 후보 임베딩입니다. 식 (3) 의 <span class="rl-math">p_0</span> 은 표적별 기준선, <span class="rl-math">n</span> 은 검증 문항 수입니다. 구간은 문항 단위 부트스트랩 10,000 회이며 학습 시드 변동은 담지 않습니다.</p></div>
+        <div class="rl-algo" role="group" aria-labelledby="algo-cap">
+          <p class="rl-algo__cap" id="algo-cap"><b>Algorithm 1</b> <span lang="en">ECDP verdict (pre-specified rule)</span></p>
+          <ol lang="en">
+            <li><span class="kw">input</span> correct rollouts; position t = token before the first distractor mention</li>
+            <li><span class="kw">for</span> target ∈ {M<sub>t</sub>, F} <span class="kw">do</span></li>
+            <li>&nbsp;&nbsp;fit rank-4 reader, 5 item-level folds, same selection rule</li>
+            <li>&nbsp;&nbsp;Acc ← held-out accuracy; z ← Eq. (3) against its own null</li>
+            <li><span class="kw">end for</span></li>
+            <li><span class="kw">if</span> n &lt; 150 <span class="kw">then return</span> UNDERPOWERED</li>
+            <li><span class="kw">if</span> z<sub>M</sub> ≥ 3 ∧ Acc<sub>M</sub> − null<sub>M</sub> ≥ 0.15 ∧ z<sub>F</sub> &lt; 3</li>
+            <li>&nbsp;&nbsp;∧ Δ<sub>emit</sub> ≥ 0.10 ∧ CI<sub>low</sub> &gt; 0 <span class="kw">then return</span> EMISSION SEPARATED</li>
+            <li><span class="kw">if</span> z<sub>F</sub> ≥ 3 <span class="kw">then return</span> BOTH READABLE</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ⑤ 인터랙티브 그림: 보고된 표 1 수치에 판정 규칙을 브라우저에서 다시 적용 -->
+      <section id="figure" aria-labelledby="fig-title">
+        <p class="rl-sec__no">§5</p>
+        <h2 id="fig-title" data-i18n="fig.title">인터랙티브 그림</h2>
+        <figure class="rl-figure" data-figure aria-labelledby="fig-cap">
+          <div class="rl-figure__frame">
+            <div class="rl-figure__fallback">
+              <svg viewBox="0 0 480 236" role="img" aria-labelledby="fig-svg-t">
+                <title id="fig-svg-t">Held-out accuracy for the next mention M and the final answer F on six settings from Table 1</title>
+                <g class="arch-zone"><path d="M150 18V214M150 214H440"/></g>
+                <g class="arch-sub" font-size="11">
+                  <text x="8" y="40">Qwen DD primary</text><text x="8" y="72">Qwen DD second.</text><text x="8" y="104">Llama DD primary</text>
+                  <text x="8" y="136">Llama DD second.</text><text x="8" y="168">Qwen BBH primary</text><text x="8" y="200">Qwen BBH second.</text>
+                  <text x="150" y="230">0</text><text x="440" y="230">1.0</text>
+                </g>
+                <g style="color:var(--adn-f)" fill="currentColor">
+                  <circle cx="214" cy="36" r="5"/><circle cx="217" cy="68" r="5"/><circle cx="220" cy="100" r="5"/>
+                  <circle cx="221" cy="132" r="5"/><circle cx="188" cy="164" r="5"/><circle cx="198" cy="196" r="5"/>
+                </g>
+                <g style="color:var(--adn-m)" fill="currentColor">
+                  <circle cx="430" cy="36" r="5"/><circle cx="375" cy="68" r="5"/><circle cx="401" cy="100" r="5"/>
+                  <circle cx="375" cy="132" r="5"/><circle cx="259" cy="164" r="5"/><circle cx="354" cy="196" r="5"/>
+                </g>
+              </svg>
+            </div>
+            <div class="rl-figure__mount"></div>
+          </div>
+          <figcaption id="fig-cap"><b data-i18n="fig.capB">그림 1.</b> <span data-i18n="fig.cap">표 1 의 여섯 설정에서 다음 언급 M(청록)과 최종 답 F(호박색)의 검증 정확도, 그리고 각자의 기준선. 행을 고르면 사전명시 판정 규칙의 각 조건을 브라우저가 다시 계산합니다. z 임계값을 움직이면 판정이 그 임계값에 얼마나 민감한지 보입니다.</span></figcaption>
+          <p class="dv-note" data-illustrative data-i18n="fig.note">수치는 논문 표 1 에 보고된 값(세 판독기 시드의 중앙값) 그대로입니다. z 는 반올림된 표 값으로 다시 계산하므로 논문 값과 소수점 둘째 자리에서 다를 수 있습니다. 임계값 3 만 사전명시 값이고, 다른 값은 가정 실험입니다.</p>
+        </figure>
+      </section>
+
+      <!-- ⑥ 실험 결과 -->
+      <section id="results" aria-labelledby="res-title">
+        <p class="rl-sec__no">§6</p>
+        <h2 id="res-title" data-i18n="res.title">실험 결과</h2>
+        <div class="rl-prose">
+          <p data-i18n="res.lede">높은 답 읽기는 답을 막 쓰려는 순간에 나타납니다. 결론에서 답이 처음 쓰이는 위치에 맞춰 정렬하면, Qwen3.5-4B 의 판독기는 16 토큰 전 .182, 4 토큰 전 .393, 1 토큰 전 .857 로 F 를 읽고, 2 토큰 뒤에는 .389 로 떨어집니다. 오답 후보 언급 2 토큰 뒤는 .192 로 우연 수준입니다. 그렇다면 다른 후보를 쓰기 직전에는 탐침이 그 후보를 따라가야 합니다. 표 1 이 그 검사입니다.</p>
+        </div>
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap" tabindex="0">
+          <table class="rl-results adn-t1">
+            <caption id="res-cap" data-i18n="res.cap">표 1. 방출 통제 탐침 결과 (괄호 = 표적별 기준선, † = 사전명시 규칙이 고른 판정 집합)</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="res.c1">설정</th>
+              <th scope="col" class="num">n</th>
+              <th scope="col" class="num" lang="en">Acc<sub>M</sub></th>
+              <th scope="col" class="num" lang="en">Acc<sub>F</sub></th>
+              <th scope="col" class="num" lang="en">Δ<sub>emit</sub> [95%]</th>
+              <th scope="col" data-i18n="res.c6">판정</th>
+              <th scope="col" data-i18n="res.c7">출처</th>
+            </tr></thead>
+            <tbody lang="en">
+              <tr><th scope="row">Qwen3.5-4B · DD · primary†</th><td class="num">353</td><td class="num">.966 (.234)</td><td class="num">.221 (.186)</td><td class="num">.696 [.648, .744]</td><td>separated</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row">Qwen3.5-4B · DD · secondary</th><td class="num">883</td><td class="num">.776 (.236)</td><td class="num">.232 (.187)</td><td class="num">.511 [.473, .549]</td><td>both readable</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row">Llama-3.1-8B · DD · primary†</th><td class="num">308</td><td class="num">.867 (.244)</td><td class="num">.240 (.192)</td><td class="num">.575 [.514, .632]</td><td>separated</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row">Llama-3.1-8B · DD · secondary</th><td class="num">663</td><td class="num">.777 (.261)</td><td class="num">.244 (.203)</td><td class="num">.484 [.437, .531]</td><td>separated</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row">Qwen3.5-4B · BBH-LD · primary</th><td class="num">61</td><td class="num">.377 (.219)</td><td class="num">.131 (.178)</td><td class="num">.157 [.009, .305]</td><td>underpowered</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row">Qwen3.5-4B · BBH-LD · secondary†</th><td class="num">379</td><td class="num">.705 (.211)</td><td class="num">.166 (.173)</td><td class="num">.511 [.451, .569]</td><td>separated</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rl-prose" style="margin-top:1.6rem">
+          <p data-i18n="res.p2">층을 바꿔도 같습니다. Qwen3.5-4B 의 16, 20, 24, 28 층에서 같은 판독기를 다시 맞추면 16 층에서는 둘 다 읽히지 않고(.204, .173), 20 층부터 다음 언급은 .906, .946, .966 으로 읽히는 반면 최종 답은 .212, .196, .204 에 머뭅니다. F 는 어느 층에서도 z = 3 을 넘지 않습니다(최대 z = 2.12).</p>
+          <p data-i18n="res.p3">F 가 낮은 것이 판독기가 둔해서일 수도 있으므로, 정답 후보의 임베딩을 상태에 직접 더해 다시 맞췄습니다(표 2). DD 에서는 10 분의 1 용량의 신호도 관측된 F 수준보다 높게 회수됩니다. 다만 BBH 에서는 10 분의 1 용량이 기준선에 머물러, 이 민감도 논증은 DD 에서만 성립합니다. 심은 방향과 다른 형태의 답 신호가 있을 가능성도 배제하지 못합니다.</p>
+        </div>
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap2" tabindex="0">
+          <table class="rl-results">
+            <caption id="res-cap2" data-i18n="res.cap2">표 2. 신호 심기 통제: 정답 임베딩을 더한 용량별 F 정확도 (시드 1, 판정 집합)</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="res.c1">설정</th>
+              <th scope="col" class="num" data-i18n="res.obs">관측</th>
+              <th scope="col" class="num">1.0×</th>
+              <th scope="col" class="num">0.1×</th>
+              <th scope="col" class="num">0.03×</th>
+              <th scope="col" data-i18n="res.c7">출처</th>
+            </tr></thead>
+            <tbody lang="en">
+              <tr><th scope="row">Qwen3.5-4B · DD</th><td class="num">.221</td><td class="num">.975</td><td class="num">.317</td><td class="num">.249</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+              <tr><th scope="row">Llama-3.1-8B · DD</th><td class="num">.240</td><td class="num">.867</td><td class="num">.289</td><td class="num">.217</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+              <tr><th scope="row">Qwen3.5-4B · BBH-LD</th><td class="num">.166</td><td class="num">.879</td><td class="num">.177</td><td class="num">.164</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rl-prose" style="margin-top:1.6rem">
+          <p data-i18n="res.p4">이 양상은 보편 법칙이 아닙니다. 데이터가 만들어지기 전에 규칙을 고정한 후속 평가에서, 사고 모드를 켠 Qwen3-8B 를 MMLU 문항 467 개에 대해 모든 사고 위치의 전체 접두를 보는 주의 풀링 판독기로 읽으면 두 표적이 모두 읽히고 최종 답이 훨씬 강합니다(표 3). 이 설정은 모델, 과제, 위치, 판독기가 한꺼번에 달라서, 무엇이 순서를 뒤집는지는 식별되지 않습니다.</p>
+        </div>
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap3" tabindex="0">
+          <table class="rl-results adn-t3">
+            <caption id="res-cap3" data-i18n="res.cap3">표 3. 사전명시 반례: Qwen3-8B 사고 모드, MMLU 467 문항. 기준선 대비 상승분, 97.5% 문항 부트스트랩 구간</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="res.layer">층</th>
+              <th scope="col" class="num" lang="en">M<sub>t</sub></th>
+              <th scope="col" class="num" lang="en">F</th>
+              <th scope="col" class="num" lang="en">M<sub>t</sub> − F</th>
+              <th scope="col" data-i18n="res.c7">출처</th>
+            </tr></thead>
+            <tbody lang="en">
+              <tr><th scope="row">22</th><td class="num">.230 [.186, .274]</td><td class="num">.628 [.576, .679]</td><td class="num">−.398 [−.459, −.336]</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row">31</th><td class="num">.173 [.135, .209]</td><td class="num">.576 [.523, .629]</td><td class="num">−.403 [−.467, −.339]</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="rl-src">
+          <li id="src-1"><span lang="en">S1.</span> <span data-i18n="res.s1">arXiv:2611.11892 v1, 표 1 (tab:e1)과 그림 2. 정확도와 z 는 판독기 시드 1~3 의 사후 중앙값, 구간은 중앙 간격 시드의 문항 부트스트랩입니다. 사전명시 판정은 원래의 단일 시드 분석에서 나왔고, 같은 규칙을 중앙값에 적용해도 판정 집합의 판정은 바뀌지 않습니다.</span></li>
+          <li id="src-2"><span lang="en">S2.</span> <span data-i18n="res.s2">arXiv:2611.11892 v1, 5 절 "Planted signals" 와 그림 5.</span></li>
+          <li id="src-3"><span lang="en">S3.</span> <span data-i18n="res.s3">arXiv:2611.11892 v1, 8 절 "A pre-specified counterexample", Result 단락.</span></li>
+        </ol>
+      </section>
+
+      <!-- ⑦ 한계 -->
+      <section id="limitations" aria-labelledby="lim-title">
+        <p class="rl-sec__no">§7</p>
+        <h2 id="lim-title" data-i18n="lim.title">한계와 후속 과제</h2>
+        <ul class="rl-limits">
+          <li data-i18n="lim.l1">증거에는 등급이 있습니다. 표 1 의 판정 집합이 사전명시 1 차 증거이고, 반례는 한 모델에 대해서만 사전명시되었으며, 일부 교차 비교는 탐색적·사후 분석입니다. 표의 수치는 비공개 단일 시드 분석 뒤에 추가한 세 시드 견고성 요약입니다.</li>
+          <li data-i18n="lim.l2">설정 사이에 모델, 과제, 위치, 판독기가 함께 바뀝니다. 이를 떼어 내려던 맞춤 교차 비교는 DD 칸에서 다음 언급 탐침이 제대로 학습되지 않아 유효한 통계를 내지 못했고, 그래서 무엇이 순서를 뒤집는지는 식별되지 않았습니다. 학습되지 않은 탐침은 정보가 없다는 증거가 아닙니다.</li>
+          <li data-i18n="lim.l3">주 분석은 정답 롤아웃만 봅니다. 오답 롤아웃에서도 분리가 성립하는지는 모릅니다. 모델은 4B~8B 네 개이고 그중 셋이 같은 Qwen 계열입니다.</li>
+          <li data-i18n="lim.l4">인과 개입은 아무것도 확정하지 못했습니다. 기울기 조향은 사전명시 장치 점검을 통과하지 못했고, 전체 상태 교환은 탐색적이며 동등성 검정이 아닙니다. 다음 언급이 결정을 일으키는지에 대해 이 논문은 말하지 않습니다.</li>
+          <li data-i18n="lim.l5">후속 과제: DD 다음 언급을 확실히 학습하는 판독기로 맞춤 교차 비교를 다시 하기, 미리 정한 난이도에서 오답 롤아웃을 충분히 모으기, 통과하는 양성 통제를 갖춘 인과 개입, 자연 과제를 위한 순서 인지 기준선.</li>
+        </ul>
+      </section>
+
+      <!-- ⑧ 아티팩트 -->
+      <section id="artifacts" aria-labelledby="art-title">
+        <p class="rl-sec__no">§8</p>
+        <h2 id="art-title" data-i18n="art.title">아티팩트</h2>
+        <div data-p="artifacts"></div>
+      </section>
+
+      <!-- ⑨ 게재 -->
+      <section id="publication" aria-labelledby="pub-title">
+        <p class="rl-sec__no">§9</p>
+        <h2 id="pub-title" data-i18n="pub.title">게재</h2>
+        <p style="margin-top:1rem" data-p="status"></p>
+        <ol class="rl-ladder" data-p="ladder" aria-label="Publication stage"></ol>
+      </section>
+
+      <!-- ⑩ 인용 -->
+      <section id="cite" aria-labelledby="cite-title">
+        <p class="rl-sec__no">§10</p>
+        <h2 id="cite-title" data-i18n="cite.title">인용</h2>
+        <div class="rl-cite">
+          <p class="rl-cite__plain" lang="en" data-p="cite-plain"></p>
+          <div class="rl-cite__box">
+            <div class="rl-cite__bar">
+              <span class="rl-cite__label">BibTeX</span>
+              <span class="rl-cite__status" data-copy-status aria-live="polite"></span>
+              <button type="button" class="dv-btn rl-btn rl-copy" data-copy="#bibtex" data-i18n="cite.copy">BibTeX 복사</button>
+            </div>
+            <pre id="bibtex" data-p="bibtex" tabindex="0" aria-label="BibTeX"></pre>
+          </div>
+          <p class="rl-cite__note" data-p="cite-note" hidden></p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+</main>
+
+<footer class="rl-foot"></footer>
+
+<script type="module">
+  import { initPaper } from "/research/research.js";
+  import { STRINGS } from "./strings.js";
+
+  initPaper({
+    slug: "answer-decodability-not-decision",
+    strings: STRINGS,
+    figure: () => import("./figure.js")
+  });
+</script>
+</body>
+</html>

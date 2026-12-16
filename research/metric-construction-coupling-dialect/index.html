@@ -1,0 +1,423 @@
+<!doctype html>
+<!--
+  논문 페이지: Metric-Construction Coupling Inflates Measured Synthetic Dialect Recovery (arXiv:2610.00164 v1)
+  메타데이터(제목·저자·arXiv·DOI·상태·아티팩트·BibTeX)는 research/papers.json 이 정본이다.
+  본문 수치는 전부 arXiv e-print 원문(v1)의 표·본문에서 옮겼고, 각 수치 옆 각주가 출처 표/절을 가리킨다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Metric-Construction Coupling · Research Lab · 한효정</title>
+<meta name="description" content="규칙 기반 합성 방언 데이터의 회복률은 평가 어휘가 합성 규칙과 겹칠수록 부풀려진다. 겹침을 재는 MCC 지표와 구성 분리 개입 실험.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0f131c">
+<link rel="canonical" href="https://hyojunguy.github.io/research/metric-construction-coupling-dialect/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/research/metric-construction-coupling-dialect/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/research/metric-construction-coupling-dialect/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/research/metric-construction-coupling-dialect/">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Metric-Construction Coupling · Research Lab · 한효정">
+<meta property="og:description" content="규칙 기반 합성 방언 데이터의 회복률은 평가 어휘가 합성 규칙과 겹칠수록 부풀려진다.">
+<meta property="og:url" content="https://hyojunguy.github.io/research/metric-construction-coupling-dialect/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f131c'/%3E%3Cpath d='M8 9h16M8 12h16' stroke='%23e3c88f' stroke-width='1.4'/%3E%3Cpath d='M8 17h11M8 21h14M8 25h9' stroke='%23a9b6cc' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400-italic.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/research/research.css">
+<link rel="stylesheet" href="./paper.css">
+</head>
+
+<body class="dv rl" data-lab="paper" data-paper="metric-construction-coupling-dialect">
+<a class="skip" href="#main" data-i18n="lab.skip">본문으로 건너뛰기</a>
+<header class="rl-head"></header>
+
+<main id="main">
+
+  <section class="rl-paper-head" aria-labelledby="paper-title">
+    <div class="rl-wrap">
+      <p class="rl-kicker"><b>PAPER</b> · <span data-p="topics">Topic</span></p>
+      <div class="rl-rule" aria-hidden="true" style="margin-top:0.9rem"></div>
+      <h1 class="rl-paper-head__title" id="paper-title" data-p="title">Metric-Construction Coupling Inflates Measured Synthetic Dialect Recovery</h1>
+      <p class="rl-paper-head__authors" lang="en" data-p="authors">Hyojung Han</p>
+      <div class="rl-paper-head__grid">
+        <div>
+          <p class="rl-paper-head__sum" data-p="summary"></p>
+          <div class="rl-actions" data-p="actions" style="margin-top:1.6rem"></div>
+        </div>
+        <dl class="rl-meta" data-p="meta"></dl>
+      </div>
+      <!-- 표제부 인포 스트립: 같은 개입, 두 계열의 지표 (표 3 의 SK5 → SK12-D9b) -->
+      <div class="mc-strip" role="group" aria-labelledby="mc-strip-cap">
+        <p class="mc-strip__cap" id="mc-strip-cap" data-i18n="strip.cap">같은 학습 개입(마커 20% 를 합성 규칙에서 제외), 두 가지 눈금</p>
+        <div class="mc-strip__cols">
+          <div class="mc-strip__col mc-strip__col--coupled">
+            <p class="mc-strip__k" data-i18n="strip.k1">마커 지표 · 방언성 회복률</p>
+            <p class="mc-strip__v"><span class="num">91.8%</span> <span class="mc-strip__arrow" aria-hidden="true">→</span> <b class="num">8.1%</b></p>
+          </div>
+          <div class="mc-strip__col mc-strip__col--indep">
+            <p class="mc-strip__k" data-i18n="strip.k2">파이프라인 독립 · 이해 회복률</p>
+            <p class="mc-strip__v"><span class="num">64.2%</span> <span class="mc-strip__arrow" aria-hidden="true">→</span> <b class="num">67.6%</b></p>
+          </div>
+        </div>
+        <p class="mc-strip__src"><a class="rl-srcref" href="#src-3">S3</a> <span data-i18n="strip.src">8,600 예제로 크기를 맞춘 비교. 논문 표 tab:disjoint-result.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rl-wrap rl-body">
+    <nav class="rl-toc" aria-labelledby="toc-title">
+      <p class="rl-toc__title" id="toc-title" data-i18n="toc.title">목차</p>
+      <ol data-toc></ol>
+    </nav>
+
+    <article class="rl-art">
+
+      <!-- ① 연구 질문 -->
+      <section id="question" aria-labelledby="q-title">
+        <p class="rl-sec__no">§1</p>
+        <h2 id="q-title" data-i18n="q.title">연구 질문</h2>
+        <p class="rl-question" data-i18n="q.question">규칙 기반 합성 데이터는 실제 방언 데이터로 학습했을 때 얻는 향상의 몇 %를 되찾는가? 그리고 그 회복률을 합성 파이프라인과 무관하게 잴 수 있는가?</p>
+        <div class="rl-prose" style="margin-top:1.4rem">
+          <p data-i18n="q.why">한국어 방언 코퍼스는 존재하지만 재배포할 수 없습니다. 학습한 가중치는 공개할 수 있어도, 제3자가 같은 데이터로 학습과 평가를 재현할 수는 없습니다. 그래서 규칙으로 방언 문장을 합성하는 방법이 흔히 쓰이는데, 합성이 실제 데이터 효과를 얼마나 대신하는지를 능력별로 나눠 보고한 연구는 드뭅니다.</p>
+          <p data-i18n="q.why2">이 논문의 중심 발견은 회복률 수치 자체가 아니라 그 구조입니다. 회복률은 능력 축마다 크게 다르고, 생성 축에서는 평가 자원이 합성 파이프라인과 독립인지에 따라 답이 바뀝니다. 독립이 아닐 때 합성 데이터는 자신이 대신하려던 실제 데이터를 넘어서는 것처럼 보입니다. 논문은 이것을 결과가 아니라 측정 실패로 다루고, 탐지하는 방법을 보입니다.</p>
+        </div>
+      </section>
+
+      <!-- ② 선행 연구 -->
+      <section id="prior" aria-labelledby="prior-title">
+        <p class="rl-sec__no">§2</p>
+        <h2 id="prior-title" data-i18n="prior.title">선행 연구</h2>
+        <div class="rl-prose"><p data-i18n="prior.lede">가장 가까운 선행 연구와 각각이 남긴 빈틈입니다. 서지는 논문의 참고문헌에서 그대로 옮겼습니다.</p></div>
+        <ol class="rl-refs">
+          <li><span><span lang="en">Ziems et al., <a href="https://aclanthology.org/2022.acl-long.258/" rel="noopener" target="_blank">VALUE: Understanding Dialect Disparity in NLU</a>, ACL 2022.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g1">검증된 형태통사 자질로 표준 영어를 변환해 방언 격차를 정량화했습니다. 합성이 실제 데이터 효과를 몇 % 회복하는지는 다루지 않습니다.</span></span></li>
+          <li><span><span lang="en">Ziems et al., <a href="https://aclanthology.org/2023.acl-long.44/" rel="noopener" target="_blank">Multi-VALUE: A Framework for Cross-Dialectal English NLP</a>, ACL 2023.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g2">eWAVE 검증 등급으로 여러 영어 변종에 확장했습니다. 이 논문의 순도→등급 매핑이 이 관행을 따릅니다. 평가 어휘가 규칙이 낼 수 있는 어휘와 겹치는지는 검사하지 않습니다.</span></span></li>
+          <li><span><span lang="en">Liu et al., <a href="https://aclanthology.org/2023.emnlp-main.850/" rel="noopener" target="_blank">DADA: Dialect Adaptation via Dynamic Aggregation of Linguistic Rules</a>, EMNLP 2023.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g3">규칙별 어댑터를 조합합니다. 마찬가지로 능력 축별 회복률과 평가-구성 겹침은 보고하지 않습니다.</span></span></li>
+          <li><span><span lang="en">Park et al., <a href="https://aclanthology.org/2026.lrec-1.256/" rel="noopener" target="_blank">Steering LLMs toward Korean Local Speech: Iterative Refinement Framework for Faithful Dialect Translation</a>, LREC 2026.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g4">가장 가까운 설정입니다. n-gram 지표가 원문 복사에 보상한다는 평가 왜곡을 찾고 대체 지표를 제안했습니다. 이 논문의 실패 양상은 다릅니다. 복사 보상이 아니라 합성 규칙과 채점기가 자질 어휘를 공유하는 결합이며, 대체 지표를 내는 대신 그 결합을 직접 조작합니다.</span></span></li>
+          <li><span><span lang="en">Pauli et al., <a href="https://aclanthology.org/2025.findings-emnlp.1175/" rel="noopener" target="_blank">Mind the Style Gap: Meta-Evaluation of Style and Attribute Transfer Metrics</a>, Findings of EMNLP 2025.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g5">테스트 데이터의 성질이 지표의 겉보기 타당성을 부풀릴 수 있음을 보였습니다. 이 논문은 사람 판단과 대조하는 메타 평가 대신, 합성 어휘와 채점 어휘의 포함 관계를 조작해 용량-반응을 잽니다.</span></span></li>
+        </ol>
+        <div class="rl-prose"><p data-i18n="prior.sep">세 가지 실패를 구분합니다. 오염은 평가 문항이 학습 데이터에 노출되는 것이고, 주석 인공물은 데이터셋의 의도치 않은 규칙성입니다. 여기서 보고하는 결합은 둘 다 아닙니다. 문항은 새지 않았고 주석자가 지름길을 만든 것도 아닌데, 평가의 자질 어휘가 학습 데이터를 만든 파이프라인과 공유되어 지표가 부풀려집니다.</p></div>
+      </section>
+
+      <!-- ③ 새로운 방법 -->
+      <section id="method" aria-labelledby="method-title">
+        <p class="rl-sec__no">§3</p>
+        <h2 id="method-title" data-i18n="method.title">새로운 방법</h2>
+        <div class="rl-prose">
+          <p data-i18n="method.p1">핵심은 회복률을 하나의 숫자로 내지 않고, 그 숫자를 만든 평가 자원이 합성 파이프라인에 얼마나 노출되어 있는지를 함께 재는 것입니다.</p>
+          <p data-i18n-html="method.p2"><b>KoDialectBench.</b> 강원·경상·전라·충청·제주 5개 지역 각 200문항, 총 1,000문항을 세 축으로 채점합니다. T1 이해(방언→표준, chrF), T2 식별(5지선다 지역 정확도), T3 생성(표준→지정 지역 방언). T3 은 마커 사전 계열(방언성, 지역 일치)과 참조 계열(사람이 쓴 방언 문장 대비 chrF)을 끝까지 분리합니다. 원문 데이터를 재배포할 수 없으므로 문항 식별자 해시와 채점 코드만 배포하고, 사용자가 자기 라이선스 사본에서 같은 문항을 재구성합니다.</p>
+          <p data-i18n-html="method.p3"><b>대조군을 고정한 회복률.</b> 모든 학습 조건이 같은 기반 모델(Qwen3.8-27B, bf16)과 같은 LoRA 설정에서 출발합니다. 실제 병렬 데이터 8,600개로 학습한 arm R 이 기준이고, 회복률은 식 (1) 처럼 기반 모델 대비 향상을 arm R 의 향상으로 나눈 값입니다. 수치는 모두 세 번 반복의 중앙값입니다.</p>
+          <p data-i18n-html="method.p4"><b>분리성 검사.</b> 변환 규칙이 낼 수 있는 모든 방언 형태(어휘 변이와 어미 변이의 합집합)를 열거하고, 채점 사전에서 그 형태를 지웠습니다. 다섯 지역 모두에서 남는 것이 없었습니다. 채점 사전이 합성기가 낼 수 있는 형태의 부분집합이라는 뜻입니다(아래 그림).</p>
+          <p data-i18n-html="method.p5"><b>구성 단계 개입.</b> 합성 <em>이전에</em> 마커 어휘를 나눕니다. 지역·빈도·순도로 층화한 80% 만 변환 규칙에 주고, 나머지 20% 는 채점에만 씁니다. 학습 크기(8,600), 과제·지역 구성, 원문 문체, 학습 레시피를 맞춘 SK12-D9b 가 주 비교 조건입니다. 정확 일치 기준으로는 분리됐지만 어미 일치로 채점기가 발화하는 잔여 겹침이 8,600 개 중 239 개(2.78%) 남았고, 논문은 이를 지우지 않고 보고합니다.</p>
+          <p data-i18n-html="method.p6"><b>MCC.</b> 분리성 검사는 이분법입니다. 결합이 어떻게 커지는지 보기 위해 평가 어휘 중 합성 어휘에 포함된 비율을 <span class="rl-math">\mathrm{MCC}</span> 로 정의하고(식 2·3), 평가 어휘 크기는 고정한 채 겹침 비율만 바꿔 저장된 생성물을 다시 채점합니다. 모델은 다시 학습하지 않습니다.</p>
+        </div>
+
+        <figure class="mc-contain" aria-labelledby="contain-cap">
+          <div class="mc-contain__scroll" role="region" aria-labelledby="contain-cap" tabindex="0">
+          <svg viewBox="0 0 640 228" role="img" aria-labelledby="contain-t contain-d">
+            <title id="contain-t">Scoring markers nested inside the forms the rules can emit, per region</title>
+            <desc id="contain-d">Gangwon 8,802 of 10,020; Gyeongsang 4,450 of 5,765; Jeolla 2,752 of 4,082; Chungcheong 1,991 of 3,263; Jeju 12,790 of 13,913. Held-out remainder is 0 in every region.</desc>
+            <g class="mc-contain__rows">
+              <g transform="translate(0 18)">
+                <text x="0" y="16" class="mc-contain__name">Gangwon</text>
+                <rect x="120" y="0" width="216.1" height="24" class="mc-contain__emit"/>
+                <rect x="120" y="6" width="189.8" height="12" class="mc-contain__score"/>
+                <text x="348" y="16" class="mc-contain__num">8,802 ⊂ 10,020 · 0</text>
+              </g>
+              <g transform="translate(0 58)">
+                <text x="0" y="16" class="mc-contain__name">Gyeongsang</text>
+                <rect x="120" y="0" width="124.3" height="24" class="mc-contain__emit"/>
+                <rect x="120" y="6" width="96.0" height="12" class="mc-contain__score"/>
+                <text x="256" y="16" class="mc-contain__num">4,450 ⊂ 5,765 · 0</text>
+              </g>
+              <g transform="translate(0 98)">
+                <text x="0" y="16" class="mc-contain__name">Jeolla</text>
+                <rect x="120" y="0" width="88.0" height="24" class="mc-contain__emit"/>
+                <rect x="120" y="6" width="59.3" height="12" class="mc-contain__score"/>
+                <text x="220" y="16" class="mc-contain__num">2,752 ⊂ 4,082 · 0</text>
+              </g>
+              <g transform="translate(0 138)">
+                <text x="0" y="16" class="mc-contain__name">Chungcheong</text>
+                <rect x="120" y="0" width="70.4" height="24" class="mc-contain__emit"/>
+                <rect x="120" y="6" width="42.9" height="12" class="mc-contain__score"/>
+                <text x="202" y="16" class="mc-contain__num">1,991 ⊂ 3,263 · 0</text>
+              </g>
+              <g transform="translate(0 178)">
+                <text x="0" y="16" class="mc-contain__name">Jeju</text>
+                <rect x="120" y="0" width="300" height="24" class="mc-contain__emit"/>
+                <rect x="120" y="6" width="275.8" height="12" class="mc-contain__score"/>
+                <text x="432" y="16" class="mc-contain__num">12,790 ⊂ 13,913 · 0</text>
+              </g>
+            </g>
+          </svg>
+          </div>
+          <figcaption id="contain-cap"><b data-i18n="contain.capB">그림 A.</b> <span data-i18n="contain.cap">안쪽 막대는 채점 마커 수, 바깥 막대는 변환 규칙이 낼 수 있는 형태 수입니다. 마지막 숫자는 규칙이 낼 수 있는 형태를 지운 뒤 남는 채점 마커 수이며 다섯 지역 모두 0 입니다.</span> <a class="rl-srcref" href="#src-2">S2</a></figcaption>
+          <ul class="mc-key" aria-hidden="true">
+            <li><i class="mc-key__sw mc-key__sw--emit"></i><span data-i18n="contain.k1">규칙이 낼 수 있는 형태</span></li>
+            <li><i class="mc-key__sw mc-key__sw--score"></i><span data-i18n="contain.k2">채점 마커</span></li>
+          </ul>
+        </figure>
+      </section>
+
+      <!-- ④ 알고리즘 -->
+      <section id="algorithm" aria-labelledby="algo-title">
+        <p class="rl-sec__no">§4</p>
+        <h2 id="algo-title" data-i18n="algo.title">알고리즘</h2>
+        <div class="rl-prose"><p data-i18n="algo.lede">회복률은 기반 모델 대비 향상을 실제 데이터 조건의 향상으로 나눈 값이고, 능력 축마다 따로 냅니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\mathrm{Recovery}(\text{arm}) = \frac{s(\text{arm}) - s(\text{base})}{s(\text{arm R}) - s(\text{base})}</div>
+          <span class="rl-eq__no">(1)</span>
+        </div>
+        <div class="rl-prose"><p data-i18n-html="algo.mcc">결합의 정도는 평가 어휘 <span class="rl-math">V_{\text{eval}}</span> 가 규칙이 낼 수 있는 형태 <span class="rl-math">V_{\text{construct}}</span> 에 포함되는 비율입니다. 빈도 가중판은 벤치마크에서의 출현 빈도 <span class="rl-math">f(v)</span> 로 가중합니다. 공개 채점 사전은 다섯 지역 모두 <span class="rl-math">\mathrm{MCC}=1.000</span> 입니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\mathrm{MCC}=\frac{|V_{\text{eval}}\cap V_{\text{construct}}|}{|V_{\text{eval}}|}</div>
+          <span class="rl-eq__no">(2)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\mathrm{MCC}_w=\frac{\sum_{v\in V_{\text{eval}}\cap V_{\text{construct}}} f(v)}{\sum_{v\in V_{\text{eval}}} f(v)}</div>
+          <span class="rl-eq__no">(3)</span>
+        </div>
+        <div class="rl-algo" role="group" aria-labelledby="algo-cap">
+          <p class="rl-algo__cap" id="algo-cap"><b>Algorithm 1</b> <span lang="en">MCC overlap sweep (paper §6.4)</span></p>
+          <ol lang="en">
+            <li><span class="kw">input</span> stored generations of base, arm R, SK4; V_construct; test-split forms</li>
+            <li><span class="kw">for</span> c ∈ {0, 0.25, 0.5, 0.75, 1} <span class="kw">do</span></li>
+            <li>&nbsp;&nbsp;<span class="kw">for</span> s = 1 … 200 <span class="kw">do</span></li>
+            <li>&nbsp;&nbsp;&nbsp;&nbsp;V_eval ← 1,168 forms per region: share c from inside V_construct, rest from outside</li>
+            <li>&nbsp;&nbsp;&nbsp;&nbsp;rescore dialectness (exact match); r_s ← Recovery(SK4) by Eq. (1)</li>
+            <li>&nbsp;&nbsp;<span class="kw">end for</span></li>
+            <li>&nbsp;&nbsp;report median r, 2.5–97.5 pct over s; fix median evaluator,</li>
+            <li>&nbsp;&nbsp;bootstrap items (2,000 draws, arms paired) for the arm R − base gap</li>
+            <li><span class="kw">end for</span> &nbsp;<span class="mc-cmt">// no arm is retrained; only the evaluator changes</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ⑤ 인터랙티브 그림 -->
+      <section id="figure" aria-labelledby="fig-title">
+        <p class="rl-sec__no">§5</p>
+        <h2 id="fig-title" data-i18n="fig.title">인터랙티브 그림</h2>
+        <figure class="rl-figure" data-figure aria-labelledby="fig-cap">
+          <div class="rl-figure__frame">
+            <div class="rl-figure__fallback">
+              <div class="rl-results-wrap" role="region" aria-labelledby="fb-cap" tabindex="0">
+                <table class="rl-results">
+                  <caption id="fb-cap" lang="en">MCC sweep, dialectness (paper Table tab:mcc)</caption>
+                  <thead><tr><th scope="col">MCC</th><th scope="col">MCC_w</th><th scope="col" lang="en">arm R − base</th><th scope="col" lang="en">SK4 recovery [2.5–97.5 pct]</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row" class="num">0.00</th><td class="num">0.00</td><td class="num">+0.0146</td><td class="num">−54.8% [−191.4, 9.5]</td></tr>
+                    <tr><th scope="row" class="num">0.25</th><td class="num">0.37</td><td class="num">+0.0213</td><td class="num">−0.9% [−70.4, 40.9]</td></tr>
+                    <tr><th scope="row" class="num">0.50</th><td class="num">0.64</td><td class="num">+0.0281</td><td class="num">32.8% [−7.9, 63.9]</td></tr>
+                    <tr><th scope="row" class="num">0.75</th><td class="num">0.84</td><td class="num">+0.0356</td><td class="num">58.6% [30.2, 79.6]</td></tr>
+                    <tr><th scope="row" class="num">1.00</th><td class="num">1.00</td><td class="num">+0.0448</td><td class="num">84.8% [73.7, 96.8]</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="rl-figure__mount"></div>
+          </div>
+          <figcaption id="fig-cap"><b data-i18n="fig.capB">그림 1.</b> <span data-i18n="fig.cap">평가 어휘가 합성 어휘와 겹치는 비율(MCC)을 움직여 보세요. 모델과 생성물은 그대로이고 평가 어휘만 바뀝니다. 왼쪽은 합성 조건 SK4 의 방언성 회복률(200 개 평가 어휘의 중앙값과 2.5–97.5 백분위), 오른쪽은 평가기가 실제 데이터 조건과 기반 모델을 가르는 폭입니다. 겹침이 줄면 폭이 약 3 배 좁아지고, 그 폭으로 나누는 회복률이 불안정해집니다.</span></figcaption>
+          <p class="dv-note" data-i18n="fig.note">그림의 모든 값은 논문 표 tab:mcc 의 보고 수치를 그대로 다시 그린 것입니다. 브라우저에서 새로 계산하거나 보간한 값은 없습니다.</p>
+        </figure>
+      </section>
+
+      <!-- ⑥ 실험 결과 -->
+      <section id="results" aria-labelledby="res-title">
+        <p class="rl-sec__no">§6</p>
+        <h2 id="res-title" data-i18n="res.title">실험 결과</h2>
+        <div class="rl-prose">
+          <p data-i18n="res.lede">표의 모든 수치는 arXiv v1 원문의 표에서 옮겼습니다. 표 1 은 원점수이고, 회복률은 식 (1) 로 계산한 논문 보고값입니다.</p>
+          <p data-i18n-html="res.axis"><b>회복률은 축마다 다릅니다.</b> 가장 좋은 합성 조건 SK4(26,600 예제)는 지역 식별에서 실제 데이터 향상의 91.2%, 이해에서 63.7%, 참조 기반 생성에서 72.4% 를 회복합니다. 같은 생성을 마커 지표로 재면 방언성 92.3%, 지역 일치 119.3% 로, 후자는 실제 데이터 기준을 넘습니다. <a class="rl-srcref" href="#src-1">S1</a></p>
+          <p data-i18n-html="res.disj"><b>구성 단계 개입.</b> 크기를 맞춘 SK12-D9b 에서 마커 지표(보류한 20% 어휘로 채점) 회복률은 방언성 91.8%→8.1%, 지역 일치 101.9%→25.6% 로 76–84 포인트 떨어집니다. 파이프라인 독립 지표 셋은 오히려 +3.3, +2.0, +2.3 포인트 움직였고, 관측된 SK5–SK6 시드 차이(6.2, 2.0, 4.9 포인트)를 넘지 않습니다. 따로 뽑은 SK11-D9 에서도 8.4%, 28.1% 로 재현됩니다. <a class="rl-srcref" href="#src-3">S3</a></p>
+          <p data-i18n-html="res.mcc"><b>MCC 스윕.</b> 평가 어휘만 바꿨을 때 SK4 의 방언성 회복률 중앙값은 MCC=0 에서 −54.8%, MCC=1 에서 84.8% 로 단조 증가하고, 양 끝의 백분위 구간은 겹치지 않습니다. MCC 유형 비율과 빈도 가중 비율은 부풀림과 각각 r=0.841, r=0.854 로 상관하며, 논문은 어느 쪽이 더 낫다고 주장하지 않습니다. <a class="rl-srcref" href="#src-4">S4</a></p>
+        </div>
+
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap" tabindex="0">
+          <table class="rl-results mc-table">
+            <caption id="res-cap" data-i18n="res.cap">표 1. KoDialectBench v0 원점수 (세 번 반복의 중앙값). † 마커 사전 계열, ‡ 의미 보존 가드레일 (회복률 계산에서 제외)</caption>
+            <thead><tr><th scope="col" data-i18n="res.c0">지표</th><th scope="col">base</th><th scope="col">SK5</th><th scope="col">SK6</th><th scope="col">SK4</th><th scope="col">SK11-D9</th><th scope="col">SK10-M</th><th scope="col">arm R</th><th scope="col" data-i18n="res.csrc">출처</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" lang="en">T1 chrF</th><td class="num">50.69</td><td class="num">69.61</td><td class="num">71.44</td><td class="num">69.45</td><td class="num">69.47</td><td class="num">69.80</td><td class="num"><b>80.14</b></td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" lang="en">T1 exact match (%)</th><td class="num">2.2</td><td class="num">11.7</td><td class="num">11.8</td><td class="num">11.6</td><td class="num">10.7</td><td class="num">11.0</td><td class="num"><b>24.7</b></td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" lang="en">T2 accuracy (%)</th><td class="num">24.7</td><td class="num">63.7</td><td class="num">64.8</td><td class="num">74.6</td><td class="num">64.1</td><td class="num">58.1</td><td class="num"><b>79.4</b></td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr class="mc-row--coupled"><th scope="row" lang="en">T3 dialectness †</th><td class="num">0.0337</td><td class="num">0.1145</td><td class="num">0.1136</td><td class="num">0.1329</td><td class="num">0.0822</td><td class="num">0.1136</td><td class="num">0.1412</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr class="mc-row--coupled"><th scope="row" lang="en">T3 region match †</th><td class="num">0.1025</td><td class="num">0.5889</td><td class="num">0.5543</td><td class="num">0.6879</td><td class="num">0.5012</td><td class="num">0.5847</td><td class="num">0.5934</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr class="mc-row--coupled"><th scope="row" lang="en">T3 ADI2 †</th><td class="num">0.0118</td><td class="num">0.0852</td><td class="num">0.0800</td><td class="num">0.1114</td><td class="num">0.0619</td><td class="num">0.0840</td><td class="num">0.1065</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" lang="en">T3 chrF vs. reference</th><td class="num">45.19</td><td class="num">58.10</td><td class="num">57.17</td><td class="num">58.97</td><td class="num">58.15</td><td class="num">57.94</td><td class="num"><b>64.21</b></td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" lang="en">T3 meaning chrF ‡</th><td class="num">68.72</td><td class="num">80.94</td><td class="num">81.43</td><td class="num">79.46</td><td class="num">85.40</td><td class="num">81.56</td><td class="num">75.78</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rl-results-wrap" role="region" aria-labelledby="res2-cap" tabindex="0">
+          <table class="rl-results mc-table">
+            <caption id="res2-cap" data-i18n="res.cap2">표 2. 구성 단계 개입의 회복률. 마커 열은 보류한 20% 어휘로 채점했으므로 같은 조건이라도 표 1 기반 수치와 다릅니다.</caption>
+            <thead>
+              <tr><th scope="col" data-i18n="res.d0">조건</th><th scope="col" class="mc-th--coupled" data-i18n="res.d1">방언성 †</th><th scope="col" class="mc-th--coupled" data-i18n="res.d2">지역 일치 †</th><th scope="col" class="mc-th--indep" data-i18n="res.d3">이해</th><th scope="col" class="mc-th--indep" data-i18n="res.d4">식별</th><th scope="col" class="mc-th--indep" data-i18n="res.d5">생성 참조</th><th scope="col" data-i18n="res.csrc">출처</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" lang="en">SK5 (coupled, 8,600)</th><td class="num">91.8%</td><td class="num">101.9%</td><td class="num">64.2%</td><td class="num">71.3%</td><td class="num">67.9%</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr class="mc-row--primary"><th scope="row" lang="en"><b>SK12-D9b</b> (disjoint, 8,600)</th><td class="num"><b>8.1%</b></td><td class="num"><b>25.6%</b></td><td class="num">67.6%</td><td class="num">73.3%</td><td class="num">70.2%</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row" lang="en">SK11-D9 (disjoint, 8,758)</th><td class="num">8.4%</td><td class="num">28.1%</td><td class="num">63.8%</td><td class="num">72.0%</td><td class="num">68.1%</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row" lang="en">SK10-M (disjoint pool, 8,590 updates)</th><td class="num">28.1%</td><td class="num">47.5%</td><td class="num">64.9%</td><td class="num">61.1%</td><td class="num">67.0%</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row" lang="en">SK4 (coupled, 26,600)</th><td class="num">109.5%</td><td class="num">122.3%</td><td class="num">63.7%</td><td class="num">91.2%</td><td class="num">72.4%</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ol class="rl-src">
+          <li id="src-1"><span lang="en">S1.</span> <span data-i18n="res.s1">arXiv:2610.00164 v1, 표 tab:main 과 그림 fig:axis, fig:coupling (§6.1–6.2).</span></li>
+          <li id="src-2"><span lang="en">S2.</span> <span data-i18n="res.s2">arXiv:2610.00164 v1, 표 tab:disjoint (분리성 검사, §6.2).</span></li>
+          <li id="src-3"><span lang="en">S3.</span> <span data-i18n="res.s3">arXiv:2610.00164 v1, 표 tab:disjoint-result 와 그림 fig:disjoint (§6.3).</span></li>
+          <li id="src-4"><span lang="en">S4.</span> <span data-i18n="res.s4">arXiv:2610.00164 v1, 표 tab:mcc 와 그림 fig:mcc (§6.4).</span></li>
+        </ol>
+      </section>
+
+      <!-- ⑦ 한계 -->
+      <section id="limitations" aria-labelledby="lim-title">
+        <p class="rl-sec__no">§7</p>
+        <h2 id="lim-title" data-i18n="lim.title">한계와 후속 연구</h2>
+        <ul class="rl-limits">
+          <li data-i18n="lim.l1">외부에서 가져온, 구성과 독립이면서 변별력도 강한 평가기가 아직 없습니다. 분리된 평가기는 만들 수 있지만 MCC=0 에서 실제 데이터와 기반 모델을 가르는 폭이 MCC=1 보다 약 3 배 좁아, 그 위에서 계산한 회복률은 훨씬 불안정합니다. 이 말뭉치 밖의 자원(예: 출판된 방언 사전)으로 평가기를 만드는 것이 논문이 가리키는 가장 중요한 후속 과제입니다.</li>
+          <li data-i18n="lim.l2">각 분리 조건은 학습 1 회입니다. 분리 조건 안의 시드 쌍(SK7-D/SK9-D)은 26,861 규모라 8,600 규모 주 비교의 시드 기준은 일부 빌려온 것입니다. SK12-D9b 의 시드 반복이 이 빈틈을 닫습니다.</li>
+          <li data-i18n="lim.l3">주 비교 조건은 크기·구성·문체·레시피를 맞췄지만 원문 문장은 66.2% 만 공유합니다. 따라서 완전히 분리된 인과 추정이 아니라 직접 개입 증거입니다.</li>
+          <li data-i18n="lim.l4">모든 조건이 1 에폭이라 26,600 조건은 업데이트 수도 약 3 배입니다. 데이터 양과 연산량이 섞여 있으며, 스텝을 맞춘 대조군이 필요합니다.</li>
+          <li data-i18n="lim.l5">두 생성 지표 모두 불완전합니다. 마커 계열은 파이프라인과 결합되어 있고, 단일 참조 chrF 는 정당한 방언 변이를 깎습니다. 사람 평가는 하지 않았습니다. 결과는 Qwen3.8-27B 한 모델, 단일 턴 학습에 한정됩니다.</li>
+        </ul>
+      </section>
+
+      <!-- ⑧ 아티팩트 -->
+      <section id="artifacts" aria-labelledby="art-title">
+        <p class="rl-sec__no">§8</p>
+        <h2 id="art-title" data-i18n="art.title">아티팩트</h2>
+        <div data-p="artifacts"></div>
+        <p class="dv-note mc-roadmap"><span class="mc-badge" data-i18n="art.badge">Roadmap</span> <span data-i18n="art.note">논문은 KoDialectBench(식별자 해시와 채점 코드), arm R 과 SK4 체크포인트, 주 개입의 두 LoRA 어댑터를 공개하고 링크는 게재 확정 후 제공한다고 밝힙니다. 공개 링크가 생기기 전까지 이 칸은 비워 둡니다. 학습 세트와 마커 사전은 라이선스 경계 때문에 공개하지 않습니다.</span></p>
+      </section>
+
+      <!-- ⑨ 게재 -->
+      <section id="publication" aria-labelledby="pub-title">
+        <p class="rl-sec__no">§9</p>
+        <h2 id="pub-title" data-i18n="pub.title">게재</h2>
+        <p style="margin-top:1rem" data-p="status"></p>
+        <ol class="rl-ladder" data-p="ladder" aria-label="Publication stage"></ol>
+      </section>
+
+      <!-- ⑩ 인용 -->
+      <section id="cite" aria-labelledby="cite-title">
+        <p class="rl-sec__no">§10</p>
+        <h2 id="cite-title" data-i18n="cite.title">인용</h2>
+        <div class="rl-cite">
+          <p class="rl-cite__plain" lang="en" data-p="cite-plain"></p>
+          <div class="rl-cite__box">
+            <div class="rl-cite__bar">
+              <span class="rl-cite__label">BibTeX</span>
+              <span class="rl-cite__status" data-copy-status aria-live="polite"></span>
+              <button type="button" class="dv-btn rl-btn rl-copy" data-copy="#bibtex" data-i18n="cite.copy">BibTeX 복사</button>
+            </div>
+            <pre id="bibtex" data-p="bibtex" tabindex="0" aria-label="BibTeX"></pre>
+          </div>
+          <p class="rl-cite__note" data-p="cite-note" hidden></p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+</main>
+
+<footer class="rl-foot"></footer>
+
+<script type="module">
+  import { initPaper } from "/research/research.js";
+
+  const SLUG = "metric-construction-coupling-dialect";
+
+  const STRINGS = {
+    ko: {},
+    en: {
+      "meta.title": "Metric-Construction Coupling · Research Lab · Hyojung Han",
+      "meta.desc": "Measured recovery from rule-based synthetic dialect data is inflated when the evaluation inventory overlaps what the rules can emit. MCC, a coverage statistic, and a construction-disjoint intervention.",
+      "strip.cap": "One training intervention (20% of markers withheld from the rules), read on two scales",
+      "strip.k1": "Marker metric · dialectness recovery",
+      "strip.k2": "Pipeline-independent · comprehension recovery",
+      "strip.src": "Size-matched comparison at 8,600 examples. Paper table tab:disjoint-result.",
+      "toc.title": "Contents",
+      "q.title": "Research question",
+      "q.question": "How much of the gain from real dialect supervision does rule-based synthetic data recover? And can that recovery be measured independently of the synthesis pipeline?",
+      "q.why": "Korean dialect corpora exist but cannot be redistributed. Trained weights may be released, but a third party cannot reproduce training or evaluation from the same data. Rule-based synthesis is the common response, yet few studies report how much of the real-data effect synthesis replaces, broken down by ability.",
+      "q.why2": "The central finding is not the recovery figure but its structure. Recovery differs sharply by ability axis, and on the generation axis the answer depends on whether the evaluation resource is independent of the synthesis pipeline. When it is not, synthetic supervision appears to surpass the real data it was meant to substitute for. The paper treats this as a measurement failure rather than a result, and shows how to detect it.",
+      "prior.title": "Prior art",
+      "prior.lede": "The closest prior work and the gap each leaves. Bibliographic data is copied from the paper's reference list.",
+      "prior.g1": "Quantified dialect disparity by transforming Standard American English with attested morphosyntactic features. Does not ask what fraction of the real-data gain synthesis recovers.",
+      "prior.g2": "Extended this across many English varieties with eWAVE attestation tiers; this paper's purity-to-tier mapping follows that practice. Does not check whether the evaluation inventory overlaps the inventory the rules can emit.",
+      "prior.g3": "Composes feature-specific adapters. Likewise reports neither per-axis recovery nor evaluation-construction overlap.",
+      "prior.g4": "The closest setting. Identifies an evaluation distortion in which n-gram metrics reward copying the source, and proposes replacement measures. This paper's failure mode is different: not copy reward but feature-inventory coupling between the synthesis rules and the scorer, which it manipulates directly instead of proposing a replacement metric.",
+      "prior.g5": "Shows that properties of the test data can inflate a metric's apparent validity. Rather than meta-evaluating against human judgement, this paper manipulates the containment between the synthesis and scoring inventories and measures the dose-response.",
+      "prior.sep": "Three failures are kept apart. Contamination exposes evaluation items to training; annotation artifacts are unintended regularities in a dataset. The coupling reported here is neither. No item leaks and no annotator introduced a shortcut, yet the metric is inflated because the evaluation's feature inventory is shared with the pipeline that produced the training data.",
+      "method.title": "Novel method",
+      "method.p1": "The core move is to refuse a single recovery number, and to measure, alongside it, how exposed the evaluation resource behind that number is to the synthesis pipeline.",
+      "method.p2": "<b>KoDialectBench.</b> 1,000 items, 200 for each of Gangwon, Gyeongsang, Jeolla, Chungcheong and Jeju, scored on three axes: T1 comprehension (dialect to standard, chrF), T2 identification (five-way region accuracy), T3 generation (standard to a target region's dialect). T3 keeps a marker-lexicon family (dialectness, region match) strictly apart from a reference family (chrF against the human dialect sentence). Because the source data cannot be redistributed, only item-identifier hashes and scoring code are released, and users reconstruct the same items from their own licensed copy.",
+      "method.p3": "<b>Recovery with a fixed control.</b> Every arm starts from the same base model (Qwen3.8-27B, bf16) with identical LoRA settings. Arm R, trained on 8,600 real parallel examples, is the reference, and recovery is the gain over base divided by arm R's gain, as in Eq. (1). Every number is the median of three repeats.",
+      "method.p4": "<b>Disjointness test.</b> Enumerate every dialect form the transformation rules can emit (the union of lexical and suffix variants) and remove those forms from the scoring lexicon. Nothing remains in any of the five regions. The scoring lexicon is a subset of what the synthesizer can produce (figure below).",
+      "method.p5": "<b>Construction-time intervention.</b> Split the marker inventory <em>before</em> synthesis: a stratified 80% (by region, frequency and purity) drives the rules, and the held-out 20% is used only for scoring. SK12-D9b, matched on training size (8,600), task-by-region composition, source register and recipe, is the primary comparison. The split is disjoint by exact form, but suffix matches still fire the scorer in 239 of 8,600 targets (2.78%); the paper reports this residual rather than claiming it away.",
+      "method.p6": "<b>MCC.</b> The disjointness test is binary. To see how coupling scales, define <span class=\"rl-math\">\\mathrm{MCC}</span> as the share of the evaluation inventory contained in the emittable inventory (Eqs. 2 and 3), hold evaluator size fixed, vary only that share, and rescore the stored generations. No model is retrained.",
+      "contain.capB": "Figure A.",
+      "contain.cap": "Inner bars count scoring markers; outer bars count forms the transformation rules can emit. The last number is the scoring markers left after removing every emittable form: 0 in all five regions.",
+      "contain.k1": "Forms the rules can emit",
+      "contain.k2": "Scoring markers",
+      "algo.title": "Algorithm",
+      "algo.lede": "Recovery is the gain over base divided by the real-data arm's gain, reported separately per ability axis.",
+      "algo.mcc": "Coupling is the share of the evaluation inventory <span class=\"rl-math\">V_{\\text{eval}}</span> contained in the forms the rules can emit, <span class=\"rl-math\">V_{\\text{construct}}</span>. The weighted variant weights each form by its benchmark frequency <span class=\"rl-math\">f(v)</span>. The released scoring lexicon has <span class=\"rl-math\">\\mathrm{MCC}=1.000</span> in all five regions.",
+      "fig.title": "Interactive figure",
+      "fig.capB": "Figure 1.",
+      "fig.cap": "Move the overlap between the evaluation and synthesis inventories (MCC). Models and generations are fixed; only the evaluation inventory changes. Left: dialectness recovery of the synthetic arm SK4 (median and 2.5–97.5 percentile over 200 evaluator inventories). Right: how far the evaluator separates the real-data arm from base. As overlap falls the margin narrows about threefold, and the recovery ratio that divides by it becomes unstable.",
+      "fig.note": "Every value in this figure is re-plotted as reported in the paper's table tab:mcc. Nothing is recomputed or interpolated in the browser.",
+      "res.title": "Experimental results",
+      "res.lede": "Every number is copied from the tables of the arXiv v1 source. Table 1 holds raw scores; recovery figures are the paper's reported values from Eq. (1).",
+      "res.axis": "<b>Recovery differs by axis.</b> The best synthetic arm, SK4 (26,600 examples), recovers 91.2% of the real-data gain on region identification, 63.7% on comprehension and 72.4% on reference-based generation. Scored with the marker metrics, the same generations reach 92.3% on dialectness and 119.3% on region match, the latter above the real-data reference. <a class=\"rl-srcref\" href=\"#src-1\">S1</a>",
+      "res.disj": "<b>Construction-time intervention.</b> In the size-matched SK12-D9b, marker recovery (scored on the held-out 20% inventory) falls from 91.8% to 8.1% on dialectness and from 101.9% to 25.6% on region match, a 76–84 point drop. The three pipeline-independent measures moved by +3.3, +2.0 and +2.3 points instead, no larger than the observed SK5–SK6 seed differences (6.2, 2.0 and 4.9 points). An independently sampled SK11-D9 reproduces it at 8.4% and 28.1%. <a class=\"rl-srcref\" href=\"#src-3\">S3</a>",
+      "res.mcc": "<b>MCC sweep.</b> Changing only the evaluation inventory moves SK4's median dialectness recovery monotonically from −54.8% at MCC=0 to 84.8% at MCC=1, with non-overlapping percentile ranges at the endpoints. Type and frequency-weighted coverage correlate with the inflation at r=0.841 and r=0.854; the paper does not claim either is the better diagnostic. <a class=\"rl-srcref\" href=\"#src-4\">S4</a>",
+      "res.cap": "Table 1. KoDialectBench v0 raw scores (median of three repeats). † marker-lexicon family, ‡ meaning-preservation guardrail (excluded from recovery)",
+      "res.c0": "Metric",
+      "res.csrc": "Source",
+      "res.cap2": "Table 2. Recovery under the construction-time intervention. Marker columns are scored on the held-out 20% inventory, so the same arm carries a different marker figure than in Table 1.",
+      "res.d0": "Arm", "res.d1": "Dialectness †", "res.d2": "Region match †", "res.d3": "Compr.", "res.d4": "Ident.", "res.d5": "Gen. ref",
+      "res.s1": "arXiv:2610.00164 v1, table tab:main and figures fig:axis, fig:coupling (§6.1–6.2).",
+      "res.s2": "arXiv:2610.00164 v1, table tab:disjoint (disjointness test, §6.2).",
+      "res.s3": "arXiv:2610.00164 v1, table tab:disjoint-result and figure fig:disjoint (§6.3).",
+      "res.s4": "arXiv:2610.00164 v1, table tab:mcc and figure fig:mcc (§6.4).",
+      "lim.title": "Limitations and follow-up",
+      "lim.l1": "There is still no externally sourced evaluator that is both construction-independent and strongly discriminating. Decoupled evaluators can be built, but at MCC=0 their real-versus-base margin is about three times smaller than at MCC=1, so recovery computed on them is much less stable. Building one from a resource outside this corpus, such as a published dialect dictionary, is the most important follow-up the paper points to.",
+      "lim.l2": "Each disjoint arm is a single training run. The seed pair inside the disjoint condition (SK7-D/SK9-D) is at 26,861 examples, so the seed reference for the 8,600-example primary comparison is partly borrowed. A seed replicate of SK12-D9b would close this.",
+      "lim.l3": "The primary arms are matched on size, composition, register and recipe, but share only 66.2% of their source sentences. This is direct intervention evidence, not a fully isolated causal estimate.",
+      "lim.l4": "Every arm trains one epoch, so the 26,600-example arm also takes about three times the updates. Data quantity and compute are confounded; a step-matched control would separate them.",
+      "lim.l5": "Both generation metrics are imperfect: the marker family is coupled to the pipeline, and single-reference chrF penalises legitimate dialect variation. No human evaluation was run. Results cover one model, Qwen3.8-27B, with single-turn training.",
+      "art.title": "Artifacts",
+      "art.badge": "Roadmap",
+      "art.note": "The paper states that KoDialectBench (identifier hashes and scoring code), the arm R and SK4 checkpoints, and the two LoRA adapters of the primary intervention will be released, with links provided upon acceptance. This slot stays empty until public links exist. Training sets and the marker lexicon are withheld because of the licence boundary.",
+      "pub.title": "Publication",
+      "cite.title": "Citation"
+    }
+  };
+
+  initPaper({
+    slug: SLUG,
+    strings: STRINGS,
+    figure: () => import("./figure.js")
+  });
+</script>
+</body>
+</html>

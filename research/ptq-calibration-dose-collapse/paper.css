@@ -1,0 +1,125 @@
+/* ==========================================================================
+   PTQ 보정의 용량과 게이트 — 페이지 레이어 (research.css 다음에 로드)
+   방향: 투약 설명서. 보정을 "용량이 있는 개입"으로 읽게 만드는 굵은 괘선의
+   성분표를 표제 아래 두고, 결과는 게이트 전후를 마주 보는 막대로 적는다.
+   해(害)는 따뜻한 적색 하나, 게이트는 황동 하나만 의미색으로 쓴다.
+   색은 토큰만, 애니메이션은 transform / opacity 만.
+   ========================================================================== */
+
+body.pcd {
+  --pcd-harm: oklch(74% 0.16 28);
+  --pcd-gain: var(--ok);
+  --pcd-gate: var(--rl-accent);
+  --pcd-cos:  var(--cy);
+  --pcd-rule-heavy: 6px;
+  --pcd-bar-h: 10px;
+}
+
+.pcd-vh {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- 성분표 (표제 아래) ---------- */
+.pcd-facts { margin-block: clamp(1.8rem, 1rem + 2.4vw, 3rem) 0; }
+.pcd-facts__panel {
+  border: 2px solid var(--fg-2);
+  padding: clamp(0.9rem, 0.6rem + 1vw, 1.4rem) clamp(1rem, 0.6rem + 1.6vw, 1.8rem) clamp(1rem, 0.6rem + 1vw, 1.4rem);
+  background: var(--rl-paper-2);
+}
+.pcd-facts__title {
+  margin: 0; padding-bottom: 0.5rem;
+  font-family: var(--serif); font-weight: 600; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.3rem);
+  line-height: 1.05; letter-spacing: -0.01em; color: var(--fg);
+  border-bottom: var(--pcd-rule-heavy) solid var(--fg-2);
+}
+.pcd-facts__list { margin: 0; padding: 0; display: grid; }
+.pcd-fact {
+  display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) auto;
+  gap: 0.3rem clamp(0.8rem, 0.4rem + 1.2vw, 1.6rem); align-items: baseline;
+  padding: 0.85rem 0; border-bottom: 1px solid var(--rl-rule-strong);
+}
+.pcd-fact:last-child { border-bottom: 0; padding-bottom: 0.2rem; }
+.pcd-fact[data-k="warn"] { border-bottom-width: 3px; border-bottom-color: var(--fg-2); }
+.pcd-fact dt {
+  font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--fg-2); font-weight: 500;
+}
+.pcd-fact dd { margin: 0; font-size: var(--t-sm); line-height: 1.6; color: var(--fg); }
+.pcd-fact__src { font-family: var(--mono); font-size: var(--t-2xs); color: var(--fg-3); white-space: nowrap; }
+.pcd-fact__num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pcd-fact[data-k="warn"] dt, .pcd-fact[data-k="warn"] .pcd-fact__num { color: var(--pcd-harm); }
+.pcd-fact[data-k="use"] .pcd-fact__num { color: var(--pcd-gain); }
+.pcd-fact[data-k="dir"] dt, .pcd-fact[data-k="obs"] .pcd-fact__num { color: var(--pcd-gate); }
+@media (max-width: 719px) {
+  .pcd-fact { grid-template-columns: minmax(0, 1fr); }
+  .pcd-fact__src { white-space: normal; }
+}
+
+/* ---------- 방법 사양 ---------- */
+.pcd-spec { margin: 1.6rem 0 0; border-top: 2px solid var(--rl-rule-strong); }
+.pcd-spec__row {
+  display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  gap: 0.3rem clamp(0.8rem, 0.4rem + 1.4vw, 1.8rem); padding: 0.9rem 0; border-bottom: 1px solid var(--rl-rule);
+}
+.pcd-spec__row dt { font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.08em; color: var(--fg-3); text-transform: uppercase; }
+.pcd-spec__row dd { margin: 0; font-size: var(--t-sm); line-height: 1.7; color: var(--fg-2); }
+@media (max-width: 599px) { .pcd-spec__row { grid-template-columns: minmax(0, 1fr); } }
+
+/* 두 질문: 용량 / 게이트 */
+.pcd-two { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 0; }
+@media (min-width: 720px) { .pcd-two { grid-template-columns: 1fr 1fr; } }
+.pcd-two li {
+  padding: 1rem 1.2rem 1.1rem 0; border-top: 2px solid var(--rl-rule-strong); display: grid; gap: 0.35rem; align-content: start;
+}
+@media (min-width: 720px) { .pcd-two li + li { padding-left: 1.2rem; border-left: 1px solid var(--rl-rule); } }
+.pcd-two__k { font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--pcd-gate); }
+.pcd-two__q { font-family: var(--serif); font-size: clamp(1.15rem, 0.95rem + 0.7vw, 1.4rem); line-height: 1.3; color: var(--fg); }
+.pcd-two__a { font-size: var(--t-sm); line-height: 1.6; color: var(--fg-2); }
+
+/* ---------- 결과 표 공통 ---------- */
+.pcd-tbl td.num, .pcd-tbl th.num { font-variant-numeric: tabular-nums; }
+.pcd-neg { color: var(--pcd-harm); }
+.pcd-pos { color: var(--pcd-gain); }
+.pcd-mid { color: var(--fg-2); }
+
+/* ---------- 게이트 성적표: 게이트 전후 막대 ---------- */
+.pcd-gate { margin-top: 1.6rem; }
+.pcd-gate__bars {
+  display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: center; column-gap: 0; row-gap: 0.18rem; min-width: 13rem;
+}
+.pcd-gate__axis { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; background: var(--fg-2); }
+.pcd-bar {
+  display: block; height: var(--pcd-bar-h);
+  transform: scaleX(var(--s, 0));
+  transition: transform var(--dur-slow) var(--ease);
+}
+.pcd-bar--un { grid-column: 1; grid-row: 1; transform-origin: 100% 50%; background: var(--pcd-harm); }
+.pcd-bar--un[data-sign="pos"] { grid-column: 3; transform-origin: 0 50%; background: var(--pcd-gain); }
+.pcd-bar--g { grid-column: 3; grid-row: 2; transform-origin: 0 50%; background: transparent; box-shadow: inset 0 0 0 2px var(--pcd-gate); }
+.rl-js [data-reveal]:not(.is-in) .pcd-bar { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) {
+  .pcd-bar { transition: none; }
+  .rl-js [data-reveal]:not(.is-in) .pcd-bar { transform: scaleX(var(--s, 0)); }
+}
+body[data-motion="reduced"] .pcd-bar { transition: none; }
+body[data-motion="reduced"] [data-reveal] .pcd-bar { transform: scaleX(var(--s, 0)); }
+
+.pcd-gate__key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 0.9rem 0 0; padding: 0; list-style: none;
+  font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-2); }
+.pcd-gate__key li::before { content: ""; display: inline-block; width: 1.2rem; height: var(--pcd-bar-h); margin-right: 0.5rem; vertical-align: -1px; }
+.pcd-gate__key li[data-s="un"]::before { background: var(--pcd-harm); }
+.pcd-gate__key li[data-s="g"]::before { box-shadow: inset 0 0 0 2px var(--pcd-gate); }
+
+/* 점수 네 개 */
+.pcd-score { margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); border-top: var(--pcd-rule-heavy) solid var(--fg-2); }
+.pcd-score div { padding: 0.9rem 1rem 1rem 0; border-bottom: 1px solid var(--rl-rule); }
+.pcd-score dt { font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-3); }
+.pcd-score dd { margin: 0.35rem 0 0; }
+.pcd-score__v { display: block; font-family: var(--serif); font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1; color: var(--fg); font-variant-numeric: tabular-nums; }
+.pcd-score__s { display: block; margin-top: 0.4rem; font-size: var(--t-xs); line-height: 1.5; color: var(--fg-2); }
+.pcd-score div[data-k="harm"] .pcd-score__v { color: var(--pcd-gate); }
+
+/* 식 아래 주석 */
+.pcd-eqnote { margin-top: 0.4rem; font-size: var(--t-xs); color: var(--fg-3); }

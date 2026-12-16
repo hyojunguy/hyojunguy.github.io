@@ -1,0 +1,457 @@
+<!doctype html>
+<!--
+  논문 페이지: Counterfactual Gate-Support Decomposition (arXiv 2610.19343).
+  메타데이터(제목·저자·arXiv·DOI·상태·BibTeX)는 papers.json 이 정본이다.
+  본문 수치는 전부 arXiv 원문(표 1 tab:verdict, 표 2 tab:math, 본문 절)에서 옮겼고 각주로 출처를 단다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Counterfactual Gate-Support Decomposition · Research Lab · 한효정</title>
+<meta name="description" content="학습 데이터 품질 게이트의 효과를 영역 안 선별과 영역 사이 재분배로 나누는 예산 일치 2×2 설계, 그리고 그 설계를 만들 수 없는 조건.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0f131c">
+<link rel="canonical" href="https://hyojunguy.github.io/research/counterfactual-gate-support-decomposition/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/research/counterfactual-gate-support-decomposition/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/research/counterfactual-gate-support-decomposition/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/research/counterfactual-gate-support-decomposition/">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Counterfactual Gate-Support Decomposition · Research Lab · 한효정">
+<meta property="og:description" content="학습 데이터 품질 게이트의 효과를 영역 안 선별과 영역 사이 재분배로 나누는 예산 일치 2×2 설계.">
+<meta property="og:url" content="https://hyojunguy.github.io/research/counterfactual-gate-support-decomposition/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f131c'/%3E%3Cpath d='M8 9h16M8 12h16' stroke='%23e3c88f' stroke-width='1.4'/%3E%3Cpath d='M8 17h11M8 21h14M8 25h9' stroke='%23a9b6cc' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400-italic.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/research/research.css">
+<link rel="stylesheet" href="./paper.css">
+</head>
+
+<body class="dv rl" data-lab="paper" data-paper="counterfactual-gate-support-decomposition">
+<a class="skip" href="#main" data-i18n="lab.skip">본문으로 건너뛰기</a>
+<header class="rl-head"></header>
+
+<main id="main">
+
+  <section class="rl-paper-head" aria-labelledby="paper-title">
+    <div class="rl-wrap">
+      <p class="rl-kicker"><b>PAPER</b> · <span data-p="topics">Topic</span></p>
+      <div class="rl-rule" aria-hidden="true" style="margin-top:0.9rem"></div>
+      <h1 class="rl-paper-head__title" id="paper-title" data-p="title">Counterfactual Gate-Support Decomposition</h1>
+      <p class="rl-paper-head__authors" lang="en" data-p="authors">Hyojung Han, Jongmin Kim, Seung-Hun Jeon</p>
+      <div class="rl-paper-head__grid">
+        <div>
+          <p class="rl-paper-head__sum" data-p="summary">학습 데이터 품질 게이트의 효과를 영역 안 선별과 영역 사이 재분배로 나눕니다.</p>
+          <div class="rl-actions" data-p="actions" style="margin-top:1.6rem"></div>
+        </div>
+        <dl class="rl-meta" data-p="meta"></dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="rl-wrap rl-body">
+    <nav class="rl-toc" aria-labelledby="toc-title">
+      <p class="rl-toc__title" id="toc-title" data-i18n="toc.title">목차</p>
+      <ol data-toc></ol>
+    </nav>
+
+    <article class="rl-art">
+
+      <!-- ① 연구 질문 -->
+      <section id="question" aria-labelledby="q-title">
+        <p class="rl-sec__no">§1</p>
+        <h2 id="q-title" data-i18n="q.title">연구 질문</h2>
+        <p class="rl-question" data-i18n="q.question">품질 게이트가 낸 이득은 영역 안에서 더 나은 예제를 고른 덕분입니까, 아니면 영역 사이의 학습 비중을 옮긴 덕분입니까?</p>
+        <div class="rl-prose" style="margin-top:1.4rem">
+          <p data-i18n="q.why1">학습 데이터 게이트의 효과는 보통 같은 크기의 무작위 부분집합과 비교해서 보고합니다. 그런데 게이트는 나쁜 예제만 지우지 않습니다. 코퍼스의 40%를 지우는 게이트가 한 주제에서는 5%를, 다른 주제에서는 95%를 지울 수 있습니다. 그러면 비교 결과에는 선별 효과와 재분배 효과가 함께 들어 있고, 비교만으로는 어느 쪽을 본 것인지 알 수 없습니다.</p>
+          <p data-i18n="q.why2">둘은 다른 처방을 가리킵니다. 이득이 영역 안 선별에서 왔다면 선별 규칙을 고쳐야 하고, 재분배에서 왔다면 게이트는 우연한 커리큘럼으로 동작한 것이니 혼합 비율을 명시적으로 제어하는 편이 더 직접적입니다. 두 효과의 부호가 반대라면 게이트를 조일수록 성능이 떨어지는, 총합만 봐서는 설명할 수 없는 일이 생깁니다.</p>
+        </div>
+      </section>
+
+      <!-- ② 선행 연구 -->
+      <section id="prior" aria-labelledby="prior-title">
+        <p class="rl-sec__no">§2</p>
+        <h2 id="prior-title" data-i18n="prior.title">선행 연구</h2>
+        <div class="rl-prose"><p data-i18n="prior.lede">네 갈래의 연구가 이 질문 주변에 있습니다. 각각이 남긴 빈틈이 이 논문의 출발점입니다. 서지는 논문의 참고문헌에서 그대로 옮겼습니다.</p></div>
+        <ol class="rl-refs">
+          <li><span><span lang="en">Sorscher, Geirhos, Shekhar, Ganguli, Morcos. <i>Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning.</i> NeurIPS 2022. <a href="https://arxiv.org/abs/2206.14486" rel="noopener">arXiv:2206.14486</a> · Gadre et al. <i>DataComp: In Search of the Next Generation of Multimodal Datasets.</i> NeurIPS 2023 Datasets and Benchmarks. <a href="https://arxiv.org/abs/2304.14108" rel="noopener">arXiv:2304.14108</a></span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g1">남긴 빈틈: 어떤 예제를 남길지 더 나은 규칙을 제안하는 처방형 연구입니다. 이미 정해진 게이트의 이득이 어디서 왔는지는 나누지 않습니다. CGSD는 진단형이고 규칙을 주어진 것으로 받습니다.</span></span></li>
+          <li><span><span lang="en">Xie, Pham, Dong, Du, Liu, Lu, Liang, Le, Ma, Yu. <i>DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining.</i> NeurIPS 2023. <a href="https://arxiv.org/abs/2305.10429" rel="noopener">arXiv:2305.10429</a></span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g2">남긴 빈틈: 어떤 예제를 골랐는지와 무관하게 혼합 비율 자체가 성능을 바꾼다는 것을 보였습니다. 바로 그 때문에, 비율을 의도 없이 바꾸는 필터의 효과는 해석하기 어렵습니다.</span></span></li>
+          <li><span><span lang="en">Koh, Liang. <i>Understanding Black-box Predictions via Influence Functions.</i> ICML 2017. <a href="https://arxiv.org/abs/1703.04730" rel="noopener">arXiv:1703.04730</a></span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g3">남긴 빈틈: 성능을 개별 학습 예제에 귀속하고 보통 재학습하지 않습니다. CGSD는 반대 방향으로, 의도적으로 구성한 풀에 재학습해 효과를 예제가 아니라 두 메커니즘에 귀속합니다. 그래서 점수 함수가 불투명한 게이트에도 쓸 수 있습니다.</span></span></li>
+          <li><span><span lang="en">Oaxaca. <i>Male-Female Wage Differentials in Urban Labor Markets.</i> International Economic Review 14(3):693–709, 1973 · Rosenbaum, Rubin. <i>The Central Role of the Propensity Score in Observational Studies for Causal Effects.</i> Biometrika 70(1):41–55, 1983.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g4">남긴 빈틈: 구성 차이와 수익 차이를 나누는 분해, 그리고 어떤 단위도 공급할 수 없는 대조는 추정할 수 없다는 양성성(positivity) 조건의 원형입니다. 유한한 학습 풀에서 토큰 예산을 고정한 채 그 대조군을 실제로 조립할 수 있는지는 다루지 않습니다.</span></span></li>
+        </ol>
+      </section>
+
+      <!-- ③ 새로운 방법 -->
+      <section id="method" aria-labelledby="method-title">
+        <p class="rl-sec__no">§3</p>
+        <h2 id="method-title" data-i18n="method.title">새로운 방법</h2>
+        <div class="rl-prose">
+          <p data-i18n="method.p1">CGSD(Counterfactual Gate–Support Decomposition)는 모형 가정 없이 구성으로 답합니다. 원천 풀, 게이트 이전 텍스트로 정한 영역(support) 분할, 학습 토큰 예산을 고정하고, 두 요인을 교차한 네 학습 세트를 같은 예산으로 만듭니다. 칸들은 바꾸려는 요인 하나만 다릅니다.</p>
+          <p data-i18n="method.p2">2×2 요인 항등식 자체는 새롭지 않다고 논문이 먼저 밝힙니다. 기여는 그 대조를 유한한 학습 풀과 고정된 토큰 노출에서 실제로 작동하게 만든 것, 그리고 항등식이 요구하는 칸을 아예 만들 수 없는 경우를 특징지은 것입니다.</p>
+          <p data-i18n="method.p3">영역 라벨은 반드시 게이트 이전 입력에서만 계산합니다. 게이트가 만든 것에서 라벨을 가져오면 재분배 항이 처치로 정의되어 분해가 순환합니다. 실제로 저자들의 파이프라인에서 가장 손쉬운 라벨이 게이트 출력이었고, 그것을 썼다면 게이트의 탈락 사유가 곧 영역이 되었을 것입니다.</p>
+        </div>
+
+        <figure class="cg-arms" aria-labelledby="arms-cap">
+          <div class="cg-arms__grid">
+            <div class="cg-arms__corner" data-i18n="arms.corner">적격성 ↓ · 영역 비중 →</div>
+            <div class="cg-arms__col"><b data-i18n="arms.c0">원천 비중</b><span class="rl-math">p_c = T_c / T</span></div>
+            <div class="cg-arms__col"><b data-i18n="arms.c1">게이트가 만든 비중</b><span class="rl-math">p^G_c = E_c / \textstyle\sum_{c'} E_{c'}</span></div>
+
+            <div class="cg-arms__row"><b data-i18n="arms.r0">제한 없음</b><span data-i18n="arms.r0d">전체 풀</span></div>
+            <div class="cg-arms__cell"><p class="cg-arms__name"><span class="rl-math">D_{00}</span></p><p class="cg-arms__desc" data-i18n="arms.d00">기준선. 원천 분포 그대로.</p></div>
+            <div class="cg-arms__cell"><p class="cg-arms__name"><span class="rl-math">D_{01}</span></p><p class="cg-arms__desc" data-i18n="arms.d01">비중만 게이트처럼 옮긴 칸.</p></div>
+
+            <div class="cg-arms__row"><b data-i18n="arms.r1">게이트 통과분</b><span data-i18n="arms.r1d">적격 예제만</span></div>
+            <div class="cg-arms__cell"><p class="cg-arms__name"><span class="rl-math">D_{10}</span></p><p class="cg-arms__desc" data-i18n="arms.d10">선별만 하고 비중은 원천 그대로.</p></div>
+            <div class="cg-arms__cell cg-arms__cell--gate"><p class="cg-arms__name"><span class="rl-math">D_{11}</span></p><p class="cg-arms__desc" data-i18n="arms.d11">실제 게이트를 통과한 학습 세트.</p></div>
+          </div>
+          <figcaption class="cg-arms__cap" id="arms-cap" data-i18n-html="arms.cap"><b>네 칸, 같은 토큰 예산.</b> 다섯 번째 칸 <span class="rl-math">R</span> 은 영역 통제 없이 예산만 맞춘 무작위 부분집합으로, 흔히 쓰는 “게이트 대 무작위” 비교의 기준선입니다. 분해에는 쓰지 않고 영역 통제의 효과를 따로 보이는 데만 씁니다.</figcaption>
+        </figure>
+
+        <div class="cg-arrows">
+          <p><span class="cg-arrows__k cg-arrows__k--e">E</span><span data-i18n-html="arrows.e"><span class="rl-math">D_{00} \to D_{10}</span>. 영역 분포를 고정한 채 적격 예제로 제한한 효과. 이름을 “품질”이라 붙이지 않습니다. 라벨 정확도·길이·형식이 모두 이 안에 섞여 있습니다.</span></p>
+          <p><span class="cg-arrows__k cg-arrows__k--s">S</span><span data-i18n-html="arrows.s"><span class="rl-math">D_{00} \to D_{01}</span>. 예제 적격성은 그대로 두고 영역 비중만 게이트가 만든 비중으로 옮긴 효과.</span></p>
+          <p><span class="cg-arrows__k cg-arrows__k--i">I</span><span data-i18n="arrows.i">두 요인이 함께 바뀔 때만 생기는 나머지. 세 항의 합은 반복마다 정확히 총효과와 같습니다.</span></p>
+        </div>
+
+        <div class="rl-prose" style="margin-top:2rem">
+          <p data-i18n="method.p4">정확한 분해의 대가는 칸이 실제로 존재해야 한다는 것입니다. 논문의 주된 방법론적 발견은 이 존재가 사소한 문제가 아니라는 점입니다. 칸을 만들 수 없는 이유는 네 가지이고, 처방이 서로 다른 방향을 가리킵니다.</p>
+        </div>
+        <ol class="cg-fail">
+          <li><span class="cg-fail__k" data-i18n="fail.k1">질량 부족 (mass)</span><span class="cg-fail__v" data-i18n-html="fail.v1">어떤 영역이 자기 몫을 채울 적격 토큰이 없습니다 (<span class="rl-math">M &lt; 0</span>).<span class="cg-fail__fix">예산을 낮추면 고쳐집니다.</span></span></li>
+          <li><span class="cg-fail__k" data-i18n="fail.k2">소멸 (extinction)</span><span class="cg-fail__v" data-i18n-html="fail.v2">어떤 영역의 적격 질량이 0입니다 (<span class="rl-math">e_c = 0</span>).<span class="cg-fail__fix">어떤 예산도 고치지 못합니다. 확장 설계와 소멸 대조 X<sub>B</sub> 로 넘어갑니다.</span></span></li>
+          <li><span class="cg-fail__k" data-i18n="fail.k3">조립 불가 (granularity)</span><span class="cg-fail__v" data-i18n-html="fail.v3">예제는 쪼갤 수 없고, 주어진 예제 크기로는 영역별 할당량을 허용오차 안에 채울 수 없습니다 (<span class="rl-math">G &lt; 0</span>).<span class="cg-fail__fix">풀의 성질입니다. 예산에 단조롭지 않아서 예산을 낮춘다고 고쳐지지 않습니다.</span></span></li>
+          <li><span class="cg-fail__k" data-i18n="fail.k4">패커 실패 (packer)</span><span class="cg-fail__v" data-i18n-html="fail.v4">조립이 존재하는데 알고리즘이 찾지 못합니다.<span class="cg-fail__fix">알고리즘의 성질입니다. 이것을 조립 불가로 읽으면 필요 없는 데이터를 요청하게 됩니다.</span></span></li>
+        </ol>
+        <div class="rl-prose" style="margin-top:1.6rem">
+          <p data-i18n="method.p5">결과를 읽기 전에 생성기와 추정기를 층별로 검증합니다. 적격 마스크를 같은 비율의 무작위 마스크로 바꾼 위약(placebo) 반복 200회로 성분마다 귀무 밴드 δ(절댓값의 95번째 백분위수)를 보정하고, δ 를 그 값이 측정된 설정(언어, 분할 크기, 예산, 홀드아웃 크기, 시드, 게이트 정체와 실현 통과율, 엔드포인트, 생성기 소스 해시)의 서명에 묶어서 서명이 정확히 맞을 때만 판정을 붙입니다. 이 검사는 처음에 저자들 자신의 이전 결과에서 발동했고, 그 판정은 철회 후 재보정되었습니다.</p>
+        </div>
+      </section>
+
+      <!-- ④ 알고리즘 -->
+      <section id="algorithm" aria-labelledby="algo-title">
+        <p class="rl-sec__no">§4</p>
+        <h2 id="algo-title" data-i18n="algo.title">알고리즘</h2>
+        <div class="rl-prose"><p data-i18n-html="algo.p1">예제마다 토큰 수 <span class="rl-math">t_i</span>, 게이트 판정 <span class="rl-math">g_i \in \{0,1\}</span>, 게이트 이전 영역 라벨 <span class="rl-math">z_i = \Pi(x_i)</span> 가 있습니다. 영역 <span class="rl-math">c</span> 의 적격률은 <span class="rl-math">e_c = E_c / T_c</span> 입니다. <span class="rl-math">Y(\cdot)</span> 는 그 칸으로 학습한 모델의 하류 지표입니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>E = Y(D_{10}) - Y(D_{00}),\quad S = Y(D_{01}) - Y(D_{00}),\quad I = Y(D_{11}) - Y(D_{10}) - Y(D_{01}) + Y(D_{00})</div>
+          <span class="rl-eq__no">(1)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\Delta_G = Y(D_{11}) - Y(D_{00}) = E + S + I</div>
+          <span class="rl-eq__no">(2)</span>
+        </div>
+        <div class="rl-prose"><p data-i18n="algo.p2">식 (2)는 기댓값이 아니라 구성에 의해 반복마다 정확히 성립합니다. 다음은 칸이 존재하기 위한 두 독립 조건입니다. 질량 조건은 원천 비중을 적격 풀 안에서 지킬 수 있는지 묻습니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>M(B,\Pi) = \min_c e_c - B/T</div>
+          <span class="rl-eq__no">(3)</span>
+        </div>
+        <div class="rl-prose"><p data-i18n-html="algo.p3">조립 조건은 칸마다 따로 봅니다. <span class="rl-math">\mathcal{A}_{a,c}</span> 는 적격성 수준 <span class="rl-math">a</span> 가 허용하는 예제로 영역 <span class="rl-math">c</span> 에서 만들 수 있는 토큰 합의 집합이고, <span class="rl-math">b^{(s)}_c = B\,p^{(s)}_c</span> 는 목표량, <span class="rl-math">\tau</span> 는 예산 허용오차입니다. 목표를 넘기면 영역 매칭이 깨지므로 생성기는 넘기지 않고, <span class="rl-math">Q</span> 는 음이 아닌 부족분의 합입니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>Q_{as}(B) = \sum_c \Big( b^{(s)}_c - \max\{x \in \mathcal{A}_{a,c} : x \le b^{(s)}_c\} \Big),\qquad G_{as}(B,\Pi;\tau) = \tau B - Q_{as}(B)</div>
+          <span class="rl-eq__no">(4)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\mathcal{F}_\Pi = \{\, B > 0 : M(B,\Pi) \ge 0 \ \wedge\ G_{\min}(B,\Pi;\tau) \ge 0 \,\},\qquad G_{\min} = \min_{a,s} G_{as}</div>
+          <span class="rl-eq__no">(5)</span>
+        </div>
+        <div class="rl-prose"><p data-i18n="algo.p4">총 예산 허용오차가 실현된 영역 분포의 이탈을 허용한다면 약한 보장일 것입니다. 보조정리는 넘침 금지 아래에서 둘이 독립된 약속이 아님을 보입니다. τ = 0.5% 이면 이탈 상한은 0.503% 입니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\operatorname{TV}(\tilde p, p^{(s)}) \le \frac{\tau}{1-\tau}</div>
+          <span class="rl-eq__no">(6)</span>
+        </div>
+        <div class="rl-prose"><p data-i18n-html="algo.p5">양의 질량과 0의 적격률을 가진 영역이 있으면 영역 보존 적격 칸 <span class="rl-math">D_{10}</span> 은 어떤 양의 예산에서도 만들 수 없습니다(명제). 그때는 살아남은 영역 집합 <span class="rl-math">A</span> 위에서 분해하고, 소멸 대조 <span class="rl-math">X_B</span> 를 반드시 함께 보고합니다. 빼면 추정 대상이 <span class="rl-math">\Delta_{G\mid A}</span> 로 조용히 바뀝니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\Delta_G = X_B + E_A + S_A + I_A,\qquad X_B = Y(D^{A}_{00}) - Y(D^{\mathrm{all}}_{00})</div>
+          <span class="rl-eq__no">(7)</span>
+        </div>
+        <div class="rl-algo" role="group" aria-labelledby="algo-cap">
+          <p class="rl-algo__cap" id="algo-cap"><b>Algorithm 1</b> <span lang="en">CGSD audit (summarised from the paper's Sections 3 to 6)</span></p>
+          <ol lang="en">
+            <li><span class="kw">input</span> pool D, pre-gate partition Π, budget B, tolerance τ, null band δ with its signature</li>
+            <li>compute e_c, p_c, p^G_c for every support c</li>
+            <li><span class="kw">if</span> some c has p_c &gt; 0 and e_c = 0 <span class="kw">then</span> use the extended design, Eq. (7); X_B is mandatory</li>
+            <li><span class="kw">if</span> M(B, Π) &lt; 0 <span class="kw">then return</span> MASS (lower B)</li>
+            <li><span class="kw">for each</span> arm (a, s) <span class="kw">do</span></li>
+            <li>&nbsp;&nbsp;A_{a,c} ← exact bitset subset-sum; <span class="kw">if</span> G_as &lt; 0 <span class="kw">then return</span> GRANULARITY</li>
+            <li>&nbsp;&nbsp;assemble per support, never overshoot; <span class="kw">if</span> no assembly found <span class="kw">then return</span> PACKER</li>
+            <li><span class="kw">end for</span></li>
+            <li>train one model per arm for every (selection seed, training seed); compute E, S, I per replicate</li>
+            <li><span class="kw">if</span> signature(run) ≠ signature(δ) <span class="kw">then</span> attach no verdict</li>
+            <li>component resolved ⇔ |mean| &gt; δ; also report whether CI_lower &gt; δ_upper</li>
+            <li><span class="kw">return</span> decomposition | constructible but underpowered | not constructible, and which</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ⑤ 인터랙티브 그림 -->
+      <section id="figure" aria-labelledby="fig-title">
+        <p class="rl-sec__no">§5</p>
+        <h2 id="fig-title" data-i18n="fig.title">인터랙티브 그림</h2>
+        <figure class="rl-figure" data-figure aria-labelledby="fig-cap">
+          <div class="rl-figure__frame">
+            <div class="rl-figure__fallback">
+<svg class="cg-static" viewBox="0 0 640 262" role="img" aria-labelledby="fig-svg-t"><title id="fig-svg-t">Korean-English verifier gate: E +29.7 [26.8, 32.9] clears its null band of 14; S and I stay inside their bands; total +29.2 (static, from Table 1)</title>
+<rect x="41.8" y="29" width="368.4" height="34" class="cgfig__bandhi"/><rect x="74.3" y="29" width="303.4" height="34" class="cgfig__band"/>
+<rect x="139.3" y="75" width="173.4" height="34" class="cgfig__bandhi"/><rect x="161" y="75" width="130.0" height="34" class="cgfig__band"/>
+<rect x="106.8" y="121" width="238.4" height="34" class="cgfig__bandhi"/><rect x="150.2" y="121" width="151.6" height="34" class="cgfig__band"/>
+<line x1="226" x2="226" y1="22" y2="230" class="cgfig__zero"/><line x1="96" x2="616" y1="230" y2="230" class="cgfig__base"/><line x1="18" x2="616" y1="167" y2="167" class="cgfig__sep"/>
+<text x="117.7" y="248" text-anchor="middle" class="cgfig__lbl">−10</text><text x="226" y="248" text-anchor="middle" class="cgfig__lbl">0</text><text x="334.3" y="248" text-anchor="middle" class="cgfig__lbl">+10</text><text x="442.7" y="248" text-anchor="middle" class="cgfig__lbl">+20</text><text x="551" y="248" text-anchor="middle" class="cgfig__lbl">+30</text>
+<text x="616" y="258" text-anchor="end" class="cgfig__lbl">holdout items</text>
+<text x="18" y="51" class="cgfig__k">E</text><rect x="516.3" y="44.5" width="66.1" height="3" class="cgfig__ci"/><circle cx="547.8" cy="46" r="6.5" class="cgfig__m cgfig__m--interval"/><text x="616" y="36" text-anchor="end" class="cgfig__val">+29.7 [+26.8, +32.9] · δ 14</text>
+<text x="18" y="97" class="cgfig__k">S</text><rect x="201.1" y="90.5" width="48.7" height="3" class="cgfig__ci"/><rect x="220.5" y="86.5" width="11" height="11" class="cgfig__m cgfig__m--none"/><text x="616" y="82" text-anchor="end" class="cgfig__val">0.0 [−2.3, +2.2] · δ 6</text>
+<text x="18" y="143" class="cgfig__k">I</text><rect x="184.8" y="136.5" width="72.6" height="3" class="cgfig__ci"/><rect x="215.1" y="132.5" width="11" height="11" class="cgfig__m cgfig__m--none"/><text x="616" y="128" text-anchor="end" class="cgfig__val">−0.5 [−3.8, +2.9] · δ 7</text>
+<text x="18" y="201" class="cgfig__k">ΔG</text><rect x="508.8" y="194.5" width="70.4" height="3" class="cgfig__ci"/><path d="M542.3 188.5L549.8 196L542.3 203.5L534.8 196Z" class="cgfig__m cgfig__m--total"/><text x="616" y="186" text-anchor="end" class="cgfig__val">+29.2 [+26.1, +32.6]</text>
+</svg>
+            </div>
+            <div class="rl-figure__mount"></div>
+          </div>
+          <figcaption id="fig-cap"><b data-i18n="fig.capB">그림 1.</b> <span data-i18n="fig.cap">논문 표 1의 값을 다시 그린 숲 그림입니다. 패널을 바꾸면 성분별 평균과 95% 계층 부트스트랩 구간, 그 지점에서 보정한 귀무 밴드(진한 띠 = ±δ, 옅은 띠 = δ 구간의 상한)가 함께 바뀝니다. 표시 모양은 논문의 사전 판정 규칙을 브라우저에서 다시 계산한 결과입니다. 아래 슬라이더는 식 (6)의 상한을 계산합니다.</span></figcaption>
+          <p class="dv-note" data-i18n="fig.note">새 측정이 아닙니다. 수치는 arXiv 2610.19343 표 1에서 그대로 옮겼습니다. 패널마다 홀드아웃 크기가 달라(한-영 3,914문항, 한-일 1,465문항) 문항 수를 패널 사이에 비교할 수 없습니다.</p>
+        </figure>
+      </section>
+
+      <!-- ⑥ 실험 결과 -->
+      <section id="results" aria-labelledby="res-title">
+        <p class="rl-sec__no">§6</p>
+        <h2 id="res-title" data-i18n="res.title">실험 결과</h2>
+        <div class="rl-prose">
+          <p data-i18n="res.lede">설정: 한국어 질의를 상품 분류 말단 노드로 매핑하는 검색 과제입니다. 영역은 게이트 이전 질의의 고정 임베딩에 k-means(K = 8)로 정하고, 하류 모델은 정적 임베딩 검색기, 지표는 홀드아웃 top-1 말단 정확도(문항 수)입니다. 언어마다 선택 시드 10 × 학습 시드 3, 구간은 그 중첩 구조에 대한 계층 부트스트랩입니다. 모든 수치에 출처를 답니다.</p>
+        </div>
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap" tabindex="0">
+          <table class="rl-results">
+            <caption id="res-cap" data-i18n="res.cap">표 1. 주 운영점에서의 분해 (홀드아웃 문항 수)</caption>
+            <thead><tr><th scope="col" data-i18n="res.c1">설정</th><th scope="col" data-i18n="res.c2">성분</th><th scope="col" data-i18n="res.c3">평균</th><th scope="col">95% CI</th><th scope="col">n+/n−/n0</th><th scope="col" data-i18n="res.c6">δ [구간]</th><th scope="col" data-i18n="res.c7">근거</th><th scope="col" data-i18n="res.c8">출처</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="res.en">한-영 · 검증기</th><td>E</td><td class="num">+29.7</td><td class="num">[+26.8, +32.9]</td><td class="num">30/0/0</td><td class="num">14.0 [13, 17]</td><td data-i18n="res.pi">점 + 구간</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.en2">한-영 · 검증기</th><td>S</td><td class="num">−0.0</td><td class="num">[−2.3, +2.2]</td><td class="num">13/15/2</td><td class="num">6.0 [5, 8]</td><td>—</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.en3">한-영 · 검증기</th><td>I</td><td class="num">−0.5</td><td class="num">[−3.8, +2.9]</td><td class="num">16/13/1</td><td class="num">7.0 [6, 11]</td><td>—</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.en4">한-영 · 검증기</th><td>ΔG</td><td class="num">+29.2</td><td class="num">[+26.1, +32.6]</td><td class="num">30/0/0</td><td>—</td><td>—</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.ja">한-일 · 검증기</th><td>E</td><td class="num">+5.6</td><td class="num">[+3.9, +7.3]</td><td class="num">30/0/0</td><td class="num">5.0 [4, 6]</td><td data-i18n="res.po">점만 (경계)</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.ja2">한-일 · 검증기</th><td>S</td><td class="num">−0.2</td><td class="num">[−0.8, +0.5]</td><td class="num">9/13/8</td><td class="num">2.0 [2, 3]</td><td>—</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.ja3">한-일 · 검증기</th><td>I</td><td class="num">−0.2</td><td class="num">[−1.6, +1.0]</td><td class="num">13/13/4</td><td class="num">3.0 [2, 3]</td><td>—</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.ja4">한-일 · 검증기</th><td>ΔG</td><td class="num">+5.2</td><td class="num">[+4.0, +6.4]</td><td class="num">30/0/0</td><td>—</td><td>—</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.cf">한-영 · 확신도</th><td>E</td><td class="num">+27.3</td><td class="num">[+24.4, +30.3]</td><td class="num">9/0/0</td><td class="num">14.0 [13, 16]</td><td data-i18n="res.pi2">점 + 구간</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.cf2">한-영 · 확신도</th><td>S</td><td class="num">+0.1</td><td class="num">[−4.1, +3.4]</td><td class="num">5/3/1</td><td class="num">6.0 [5, 8]</td><td>—</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.cf3">한-영 · 확신도</th><td>I</td><td class="num">−2.7</td><td class="num">[−7.0, +1.6]</td><td class="num">4/5/0</td><td class="num">8.1 [7, 10]</td><td>—</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.cf4">한-영 · 확신도</th><td>ΔG</td><td class="num">+24.8</td><td class="num">[+21.0, +27.6]</td><td class="num">9/0/0</td><td>—</td><td>—</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rl-prose" style="margin-top:1.6rem">
+          <p data-i18n="res.p1">두 언어 모두에서 보정된 귀무 밴드를 넘는 성분은 영역 내 선별 E 하나뿐입니다. 한-영 E 는 사전 규칙(평균 &gt; δ)과 더 보수적인 구간 진단(효과 구간 하한 26.8 &gt; δ 구간 상한 17)을 모두 통과합니다. 한-일 E 는 평균 5.6 이 δ 5.0 을 넘지만 δ 의 구간 [4, 6] 안에 있어, 논문은 이를 같은 종류의 검출로 제시하지 않고 경계 판정으로 둡니다. 재분배 S 와 상호작용 I 는 이 검정력에서 해상되지 않았고, 이것은 0이라는 진술이 아닙니다.</p>
+          <p data-i18n="res.p2">메커니즘이 전혀 다른 두 번째 게이트(생성기 확신도 0.75 이상, 통과율 60.3% 대 검증기 47.9%)를 자체 위약 200회로 보정해 다시 돌려도 같은 성분이 효과를 가져갑니다(E +27.3, 9/9 양수). 통과율이 달라 두 게이트의 효과 크기를 비교하지는 않습니다.</p>
+        </div>
+
+        <ol class="cg-fail" aria-label="Additional findings">
+          <li><span class="cg-fail__k" data-i18n="res.k1">분할 민감도</span><span class="cg-fail__v"><span data-i18n="res.v1">K = 4, 8, 16 에서 E = +16.0, +16.1, +9.8 문항으로 양수를 유지하고 재분배로 옮겨 가지 않습니다. 같은 반복에서 K16 − K8 쌍대 대조는 E 에서 −6.3 [−12.4, −0.7] 입니다. 분할이 추정 대상의 일부이므로 모든 수치에 K 를 함께 적어야 합니다.</span> <a class="rl-srcref" href="#src-3">S3</a></span></li>
+          <li><span class="cg-fail__k" data-i18n="res.k2">수학 게이트: 소멸</span><span class="cg-fail__v"><span data-i18n="res.v2">네 영역 중 둘의 적격률이 0이고, 토큰의 6.1%(행의 9.0%)를 차지합니다. 명제대로 일반 설계는 모든 예산에서 정의되지 않으며, B 를 T 의 0.1% 까지 낮춰도 그렇습니다.</span> <a class="rl-srcref" href="#src-2">S2</a></span></li>
+          <li><span class="cg-fail__k" data-i18n="res.k3">수학 게이트: 좁은 띠</span><span class="cg-fail__v"><span data-i18n="res.v3">사전 등록 예산 B = 1,989 에서 전체 원천 칸의 G = −3 으로 조립이 불가능합니다. 50 토큰 낮춘 B = 1,939 에서는 G = +0.7 로 다섯 칸이 모두 허용오차 안에 조립됩니다(최대 편차 0.46%). 인증된 54개 예산과 사전 등록 예산을 모두 시도하면 55개 중 49개가 조립되고, 실패 6개는 GRANULARITY 1개와 PACKER 5개로 분류 예측대로 갈립니다. 이 풀에서는 학습하지 않습니다.</span> <a class="rl-srcref" href="#src-2">S2</a></span></li>
+          <li><span class="cg-fail__k" data-i18n="res.k4">텍스트-SQL 풀 5개</span><span class="cg-fail__v"><span data-i18n="res.v4">균일 격자 2,795개 예산을 훑으면 4개 풀은 실현 가능 영역이 비어 있습니다. 나머지 1개(99행)는 B/T ∈ [0.309, 0.643] 에서 조건을 통과한 86개 예산 중 68개(79%)가 조립됩니다. 그 차이는 풀이 아니라 알고리즘의 성질로 따로 보고합니다.</span> <a class="rl-srcref" href="#src-4">S4</a></span></li>
+          <li><span class="cg-fail__k" data-i18n="res.k5">추정기 검증</span><span class="cg-fail__v"><span data-i18n="res.v5">정답을 아는 해석적 결과에서 언어당 10개 설정 × 300회 반복으로 편향 |bias| ≤ 0.18 문항, 95% 구간의 실제 포함률 0.927–0.960 (60개 성분-설정)을 확인했습니다.</span> <a class="rl-srcref" href="#src-5">S5</a></span></li>
+        </ol>
+
+        <div class="rl-results-wrap" role="region" aria-labelledby="res2-cap" tabindex="0" style="margin-top:2rem">
+          <table class="rl-results">
+            <caption id="res2-cap" data-i18n="res2.cap">표 2. 게이트를 거친 수학 풀의 영역 구조</caption>
+            <thead><tr><th scope="col" data-i18n="res2.c1">영역</th><th scope="col" data-i18n="res2.c2">행</th><th scope="col" data-i18n="res2.c3">토큰</th><th scope="col">e<sub>c</sub></th><th scope="col" data-i18n="res2.c5">상태</th><th scope="col" data-i18n="res2.c6">출처</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" lang="en"><code>poly_derivative</code></th><td class="num">7</td><td class="num">188</td><td class="num">0.000</td><td data-i18n="res2.ext">소멸</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+              <tr><th scope="row" lang="en"><code>poly_expand</code></th><td class="num">44</td><td class="num">1,573</td><td class="num">1.000</td><td data-i18n="res2.surv">생존</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+              <tr><th scope="row" lang="en"><code>rational_calc</code></th><td class="num">2</td><td class="num">50</td><td class="num">0.000</td><td data-i18n="res2.ext2">소멸</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+              <tr><th scope="row" lang="en"><code>series_sum</code></th><td class="num">47</td><td class="num">2,104</td><td class="num">0.621</td><td data-i18n="res2.surv2">생존</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ol class="rl-src">
+          <li id="src-1"><span lang="en">S1.</span> <span data-i18n="res.s1">arXiv 2610.19343 표 1(분해 판정표)과 그림 2. 확신도 게이트는 같은 표의 세 번째 패널.</span></li>
+          <li id="src-2"><span lang="en">S2.</span> <span data-i18n="res.s2">arXiv 2610.19343 표 2와 8절(Feasibility audits) 본문.</span></li>
+          <li id="src-3"><span lang="en">S3.</span> <span data-i18n="res.s3">arXiv 2610.19343 7절의 Partition sensitivity 단락. 이 실행은 선택 시드 3개를 씁니다.</span></li>
+          <li id="src-4"><span lang="en">S4.</span> <span data-i18n="res.s4">arXiv 2610.19343 8절 본문(텍스트-SQL 풀).</span></li>
+          <li id="src-5"><span lang="en">S5.</span> <span data-i18n="res.s5">arXiv 2610.19343 6절(Validation before use)의 Known-effect recovery 단락.</span></li>
+        </ol>
+      </section>
+
+      <!-- ⑦ 한계 -->
+      <section id="limitations" aria-labelledby="lim-title">
+        <p class="rl-sec__no">§7</p>
+        <h2 id="lim-title" data-i18n="lim.title">한계와 후속 연구</h2>
+        <ul class="rl-limits">
+          <li data-i18n="lim.l1">게이트 두 종류와 언어 두 개를 다뤘지만 백본 하나, 엔드포인트 하나, 데이터 계열 하나입니다. 게이트와 언어에 걸친 재현이지 도메인 일반성의 증명이 아닙니다.</li>
+          <li data-i18n="lim.l2">두 번째 게이트는 설계상 검정력이 낮습니다(선택 시드 3개 대 10개).</li>
+          <li data-i18n="lim.l3">이 연구의 동기였던 “같은 게이트가 검색에는 도움, 수학에는 해가 된다”는 주장은 입증되지 않았습니다. 수학 쪽 결과는 부정 결과가 아니라 실현 가능성 결과입니다.</li>
+          <li data-i18n="lim.l4">해상되지 않은 성분은 검정력에 대한 진술이지 0에 대한 진술이 아닙니다. 한-일 귀무 밴드는 측정 단위 1문항에 대해 2문항입니다.</li>
+          <li data-i18n="lim.l5">E 의 메커니즘은 해석하지 않았습니다. 실현 가능 영역은 매칭 계약(τ, 넘침 금지, 영역 간 보상 금지)에 상대적이며, 실패를 본 뒤 계약을 바꾸는 것은 허용하지 않습니다.</li>
+        </ul>
+        <div class="rl-prose" style="margin-top:1.4rem">
+          <p data-i18n="lim.f1">후속 과제는 방법이 아니라 데이터입니다. 검색 칸 하나가 95,162 토큰으로 학습하는데 수학 풀 전체는 3,915 토큰(24배 차이)이고, 그 규모에서 성분을 추정하면 어떤 결론도 담을 만큼 넓은 구간이 나옵니다. 생성형 모델의 정답률 같은 다른 엔드포인트로 옮기려면 판정 전에 귀무 밴드를 다시 보정해야 합니다.</p>
+        </div>
+      </section>
+
+      <!-- ⑧ 아티팩트 -->
+      <section id="artifacts" aria-labelledby="art-title">
+        <p class="rl-sec__no">§8</p>
+        <h2 id="art-title" data-i18n="art.title">아티팩트</h2>
+        <div data-p="artifacts"></div>
+      </section>
+
+      <!-- ⑨ 게재 -->
+      <section id="publication" aria-labelledby="pub-title">
+        <p class="rl-sec__no">§9</p>
+        <h2 id="pub-title" data-i18n="pub.title">게재</h2>
+        <p style="margin-top:1rem" data-p="status"></p>
+        <ol class="rl-ladder" data-p="ladder" aria-label="Publication stage"></ol>
+      </section>
+
+      <!-- ⑩ 인용 -->
+      <section id="cite" aria-labelledby="cite-title">
+        <p class="rl-sec__no">§10</p>
+        <h2 id="cite-title" data-i18n="cite.title">인용</h2>
+        <div class="rl-cite">
+          <p class="rl-cite__plain" lang="en" data-p="cite-plain"></p>
+          <div class="rl-cite__box">
+            <div class="rl-cite__bar">
+              <span class="rl-cite__label">BibTeX</span>
+              <span class="rl-cite__status" data-copy-status aria-live="polite"></span>
+              <button type="button" class="dv-btn rl-btn rl-copy" data-copy="#bibtex" data-i18n="cite.copy">BibTeX 복사</button>
+            </div>
+            <pre id="bibtex" data-p="bibtex" tabindex="0" aria-label="BibTeX"></pre>
+          </div>
+          <p class="rl-cite__note" data-p="cite-note" hidden></p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+</main>
+
+<footer class="rl-foot"></footer>
+
+<script type="module">
+  import { initPaper } from "/research/research.js";
+
+  const SLUG = "counterfactual-gate-support-decomposition";
+
+  const STRINGS = {
+    ko: {
+      "artifacts.empty": "이 페이지에 연결된 공개 코드나 모델 링크는 없습니다. 구현 저장소 안내는 arXiv 논문의 Availability 절에 있습니다."
+    },
+    en: {
+      "meta.title": "Counterfactual Gate-Support Decomposition · Research Lab · Hyojung Han",
+      "meta.desc": "A budget-matched 2×2 design that splits a training-data quality gate's effect into within-support selection and between-support redistribution, and the conditions under which that design cannot be built.",
+      "artifacts.empty": "No public code or model link is attached to this page. The arXiv paper's Availability section describes the implementation repository.",
+      "toc.title": "Contents",
+      "q.title": "Research question",
+      "q.question": "Is the gain from a quality gate due to choosing better examples within each region, or to moving training mass between regions?",
+      "q.why1": "The effect of a training-data gate is usually reported against a random subset of the same size. But a gate does not only remove bad examples. A gate that removes 40% of a corpus may remove 5% of one topic and 95% of another. The comparison then contains a selection effect and a redistribution effect, and cannot say which one it saw.",
+      "q.why2": "The two point at different levers. If the gain is within-support selection, the selection rule is what to improve. If redistribution dominates, the gate is acting as an accidental curriculum, and explicit mixture control is the more direct tool. If the two have opposite signs, tightening the gate can make things worse in a way the aggregate number cannot explain.",
+      "prior.title": "Prior art",
+      "prior.lede": "Four strands of work surround this question. The gap each leaves is where the paper starts. Bibliographic data is copied from the paper's reference list.",
+      "prior.g1": "Gap left: these are prescriptive; they propose a better rule for which examples to keep. They do not split where a given gate's gain came from. CGSD is diagnostic and takes the rule as given.",
+      "prior.g2": "Gap left: it shows that mixture proportions change performance independently of which examples are chosen. That is exactly why a filter that moves the mixture unintentionally is hard to interpret.",
+      "prior.g3": "Gap left: it attributes performance to individual training examples, usually without retraining. CGSD goes the other way, retraining on deliberately constructed pools to attribute an effect to two mechanisms rather than to examples, so it also works on a gate whose scoring function is opaque.",
+      "prior.g4": "Gap left: these are the prototypes for splitting a gap into composition and returns, and for the positivity requirement that a contrast no unit can supply is not estimable. They do not ask whether the counterfactual arms can actually be assembled from a finite training pool at a fixed token budget.",
+      "method.title": "Novel method",
+      "method.p1": "CGSD (Counterfactual Gate–Support Decomposition) answers by construction, with no modelling assumption. Fix a source pool, a support partition computed on pre-gate text, and a training token budget, then build four training sets that cross two factors at the same budget. The arms differ only in the factor being varied.",
+      "method.p2": "The paper states up front that the 2×2 factorial identity itself is not new. The contribution is making that contrast operational for finite training pools under fixed token exposure, and characterizing when the arms the identity requires cannot be built at all.",
+      "method.p3": "The support label must be computed from the pre-gate input only. If it came from anything the gate produces, the redistribution term would be defined by the treatment and the decomposition would be circular. In the authors' own pipeline the most convenient label was a gate output; using it would have made the gate's failure reason its own support.",
+      "arms.corner": "eligibility ↓ · support share →",
+      "arms.c0": "Source share",
+      "arms.c1": "Gate-induced share",
+      "arms.r0": "Unrestricted",
+      "arms.r0d": "whole pool",
+      "arms.r1": "Gate-eligible",
+      "arms.r1d": "eligible examples only",
+      "arms.d00": "Baseline. Source distribution as is.",
+      "arms.d01": "Only the shares move, as the gate would.",
+      "arms.d10": "Selection only; shares stay at source.",
+      "arms.d11": "The training set the real gate produces.",
+      "arms.cap": "<b>Four arms, one token budget.</b> A fifth arm <span class=\"rl-math\">R</span> is a random subset matched on budget only, with no support control: the baseline a plain “gate versus random” comparison uses. It is not part of the decomposition and only shows the effect of imposing support control.",
+      "arrows.e": "<span class=\"rl-math\">D_{00} \\to D_{10}</span>. The effect of restricting to eligible examples while holding the support distribution fixed. It is not called “quality”: label correctness, length and formatting all live inside it.",
+      "arrows.s": "<span class=\"rl-math\">D_{00} \\to D_{01}</span>. Eligibility unchanged; only the support shares move to the gate-induced shares.",
+      "arrows.i": "The remainder that appears only when both factors change together. The three terms sum exactly to the total effect in every replicate.",
+      "method.p4": "The price of an exact decomposition is that the arms have to exist. The paper's main methodological finding is that existence is not a technicality. It fails in four ways, and their fixes point in different directions.",
+      "fail.k1": "Mass",
+      "fail.v1": "Some support lacks the eligible tokens to fill its share (<span class=\"rl-math\">M &lt; 0</span>).<span class=\"cg-fail__fix\">A smaller budget fixes it.</span>",
+      "fail.k2": "Extinction",
+      "fail.v2": "Some support has zero eligible mass (<span class=\"rl-math\">e_c = 0</span>).<span class=\"cg-fail__fix\">No budget fixes it. Move to the extended design and the extinction contrast X<sub>B</sub>.</span>",
+      "fail.k3": "Granularity",
+      "fail.v3": "Examples are indivisible, and the available sizes cannot fill the per-support quotas within tolerance (<span class=\"rl-math\">G &lt; 0</span>).<span class=\"cg-fail__fix\">A property of the pool. Not monotone in the budget, so lowering it does not reliably help.</span>",
+      "fail.k4": "Packer",
+      "fail.v4": "An assembly exists but the algorithm does not find it.<span class=\"cg-fail__fix\">A property of the algorithm. Reading it as granularity leads to requesting data that is not needed.</span>",
+      "method.p5": "Before any result is read, the constructor and the estimator are validated in layers. Replacing eligibility with a random mask of the same rate over 200 placebo replicates calibrates a null band δ per component (95th percentile of the absolute value). Each δ is bound to a signature of the configuration it was measured on (locale, partition size, budget, holdout size, seeds, gate identity and realized pass rate, endpoint, constructor source hash), and a verdict is attached only when the signature matches exactly. The check first fired on the authors' own earlier results; those labels were withdrawn and recalibrated.",
+      "algo.title": "Algorithm",
+      "algo.p1": "Each example carries a token count <span class=\"rl-math\">t_i</span>, a gate verdict <span class=\"rl-math\">g_i \\in \\{0,1\\}</span> and a pre-gate support label <span class=\"rl-math\">z_i = \\Pi(x_i)</span>. The eligibility rate of support <span class=\"rl-math\">c</span> is <span class=\"rl-math\">e_c = E_c / T_c</span>. <span class=\"rl-math\">Y(\\cdot)</span> is the downstream metric of a model trained on an arm.",
+      "algo.p2": "Eq. (2) holds exactly in every replicate, by construction rather than in expectation. Next come two independent conditions for the arms to exist. The mass condition asks whether the source share can be kept inside the eligible pool.",
+      "algo.p3": "Assembly is checked per arm. <span class=\"rl-math\">\\mathcal{A}_{a,c}</span> is the set of token sums attainable in support <span class=\"rl-math\">c</span> from the examples eligibility level <span class=\"rl-math\">a</span> admits, <span class=\"rl-math\">b^{(s)}_c = B\\,p^{(s)}_c</span> is the target, and <span class=\"rl-math\">\\tau</span> is the budget tolerance. Overshooting a target would break the support match, so the constructor never overshoots and <span class=\"rl-math\">Q</span> is a sum of non-negative shortfalls.",
+      "algo.p4": "A tolerance on the total budget would be a weak guarantee if it let the realized support distribution drift. The lemma shows that under no-overshoot the two are not separate promises: at τ = 0.5% the drift bound is 0.503%.",
+      "algo.p5": "If a support has positive mass and zero eligibility, the support-preserving eligible arm <span class=\"rl-math\">D_{10}</span> cannot be built at any positive budget (proposition). The decomposition then runs over the surviving supports <span class=\"rl-math\">A</span>, and the extinction contrast <span class=\"rl-math\">X_B</span> must be reported with it. Dropping it silently changes the estimand to <span class=\"rl-math\">\\Delta_{G\\mid A}</span>.",
+      "fig.title": "Interactive figure",
+      "fig.capB": "Figure 1.",
+      "fig.cap": "A forest plot re-drawn from Table 1 of the paper. Switching panels moves each component's mean and 95% hierarchical-bootstrap interval together with the null band calibrated at that operating point (dark band = ±δ, light band = upper end of δ's own interval). Marker shapes are the paper's pre-specified decision rule recomputed in the browser. The slider below evaluates the bound in Eq. (6).",
+      "fig.note": "Not a new measurement. Values are copied from Table 1 of arXiv 2610.19343. Holdout sizes differ by panel (3,914 items for ko-en, 1,465 for ko-ja), so item counts are not comparable across panels.",
+      "res.title": "Experimental results",
+      "res.lede": "Setup: retrieval that maps Korean queries to a leaf of a product taxonomy. Support is k-means (K = 8) on frozen embeddings of the pre-gate query; the downstream model is a static-embedding retriever and the endpoint is top-1 leaf accuracy on a holdout split, in items. Each locale runs 10 selection seeds × 3 training seeds, and intervals are hierarchical bootstraps over that nesting. Every number carries a source.",
+      "res.cap": "Table 1. Decomposition at the primary operating point (holdout items)",
+      "res.c1": "Setting", "res.c2": "Component", "res.c3": "Mean", "res.c6": "δ [interval]", "res.c7": "Evidence", "res.c8": "Source",
+      "res.en": "ko-en · verifier", "res.en2": "ko-en · verifier", "res.en3": "ko-en · verifier", "res.en4": "ko-en · verifier",
+      "res.ja": "ko-ja · verifier", "res.ja2": "ko-ja · verifier", "res.ja3": "ko-ja · verifier", "res.ja4": "ko-ja · verifier",
+      "res.cf": "ko-en · confidence", "res.cf2": "ko-en · confidence", "res.cf3": "ko-en · confidence", "res.cf4": "ko-en · confidence",
+      "res.pi": "point + interval", "res.pi2": "point + interval", "res.po": "point only (marginal)",
+      "res.p1": "In both locales the only component that clears its calibrated null band is within-support selection E. ko-en E passes the pre-specified rule (mean > δ) and the more conservative interval diagnostic (effect lower bound 26.8 > upper end of δ's interval, 17). ko-ja E has a mean of 5.6 against δ = 5.0, but inside δ's own interval [4, 6]; the paper keeps it as a marginal verdict and does not present it as the same kind of detection. Redistribution S and interaction I are unresolved at this power, which is not a statement that they are zero.",
+      "res.p2": "A second gate built on a different principle (generator confidence ≥ 0.75, pass rate 60.3% against the verifier's 47.9%), calibrated against its own 200 placebo replicates, puts the effect in the same component (E +27.3, 9/9 positive). Because the pass rates differ, the two gates' effect sizes are not compared.",
+      "res.k1": "Partition sensitivity",
+      "res.v1": "At K = 4, 8, 16, E stays positive at +16.0, +16.1, +9.8 items, with no shift into redistribution. A paired contrast on the same replicates gives K16 − K8 of −6.3 [−12.4, −0.7] for E. The partition is part of the estimand, so K has to be reported with every number.",
+      "res.k2": "Math gate: extinction",
+      "res.v2": "Two of four supports have zero eligibility, holding 6.1% of tokens (9.0% of rows). As the proposition says, the ordinary design is undefined at every budget, confirmed down to B = 0.1% of T.",
+      "res.k3": "Math gate: narrow bands",
+      "res.v3": "At the pre-registered budget B = 1,989 the full-source arm has G = −3, so no assembly exists. At B = 1,939, 50 tokens lower, G = +0.7 and all five arms build within tolerance (worst deviation 0.46%). Attempting the 54 certified budgets plus the pre-registered one, 49 of 55 build, and the six failures split exactly as the taxonomy predicts: one GRANULARITY and five PACKER. The authors do not train on this pool.",
+      "res.k4": "Five text-to-SQL pools",
+      "res.v4": "Scanning a uniform grid of 2,795 budgets, four pools have an empty feasible region. The fifth (99 rows) builds at 68 of 86 certified budgets (79%) for B/T ∈ [0.309, 0.643]. That gap is reported as a property of the algorithm, separately from the pool's own limit.",
+      "res.k5": "Estimator validation",
+      "res.v5": "On an analytic outcome with known truth, 10 settings × 300 replicates per locale gave |bias| ≤ 0.18 items and empirical coverage of the nominal 95% intervals of 0.927–0.960 over 60 component-settings.",
+      "res2.cap": "Table 2. Support structure of the gated mathematics pool",
+      "res2.c1": "Support", "res2.c2": "Rows", "res2.c3": "Tokens", "res2.c5": "Status", "res2.c6": "Source",
+      "res2.ext": "extinct", "res2.ext2": "extinct", "res2.surv": "surviving", "res2.surv2": "surviving",
+      "res.s1": "arXiv 2610.19343 Table 1 (decomposition verdicts) and Figure 2. The confidence gate is the third panel of the same table.",
+      "res.s2": "arXiv 2610.19343 Table 2 and Section 8 (Feasibility audits).",
+      "res.s3": "arXiv 2610.19343 Section 7, paragraph “Partition sensitivity”. These runs use three selection seeds.",
+      "res.s4": "arXiv 2610.19343 Section 8 text (text-to-SQL pools).",
+      "res.s5": "arXiv 2610.19343 Section 6 (Validation before use), paragraph “Known-effect recovery”.",
+      "lim.title": "Limitations and follow-up",
+      "lim.l1": "Two gate families and two locales, but one backbone, one endpoint and one data family. This is replication across gates and languages, not a demonstration of domain generality.",
+      "lim.l2": "The second gate is lower powered by design (3 selection seeds against 10).",
+      "lim.l3": "The motivating claim, that the same gate helps retrieval and hurts mathematics, is not established. The mathematics side is a feasibility result, not a negative one.",
+      "lim.l4": "Unresolved components are statements about power, not about zero. The ko-ja null band is 2 items against a 1-item measurement grain.",
+      "lim.l5": "The mechanism of E is not interpreted. The feasible region is relative to the matching contract (τ, no overshoot, no cross-support compensation), and changing the contract after seeing a failure is out of bounds.",
+      "lim.f1": "What follows waits on data, not on method. One retrieval arm trains on 95,162 tokens while the whole mathematics pool is 3,915 tokens (a 24× gap), and a component estimate at that scale would carry an interval wide enough to hold any conclusion. Moving to another endpoint, such as answer correctness of a generative model, requires recalibrating the null band before any verdict.",
+      "art.title": "Artifacts",
+      "pub.title": "Publication",
+      "cite.title": "Citation"
+    }
+  };
+
+  initPaper({
+    slug: SLUG,
+    strings: STRINGS,
+    figure: () => import("./figure.js")
+  });
+</script>
+</body>
+</html>

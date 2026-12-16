@@ -1,0 +1,845 @@
+<!doctype html>
+<!--
+  Oreum: 개인 AI 컨슈머 회사 페이지. company-kit 위에 얹는다 (/d/_company-template 참고).
+  브랜드 Oreum 은 작업명이다. Jarvis 는 내부 멀티 에이전트 실행 엔진 이름으로만 쓴다.
+  상태 배지는 증거 감사(2026-12-15) 기준. 계획은 Vision. 경쟁 비교의 오른쪽 열은 개발 목표이지 우위 주장이 아니다.
+  갤러리는 media/ 의 실제 캡처만 쓴다 (manifest.json 참고).
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oreum · 나를 이해하는 개인 AI · 한효정</title>
+<meta name="description" content="Oreum 은 나를 이해하고, 기억하고, 나를 대신해 행동하는 개인 AI 를 만드는 컨슈머 AI 회사입니다. 컴패니언, 기억, 실행 세 축과 내부 실행 엔진 Jarvis.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#17110e">
+<link rel="canonical" href="https://hyojunguy.github.io/d/personal-ai/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/d/personal-ai/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/d/personal-ai/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/d/personal-ai/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Oreum · Your AI. Your World. Your Life.">
+<meta property="og:description" content="나를 이해하고, 기억하고, 나를 대신해 행동하는 개인 AI.">
+<meta property="og:url" content="https://hyojunguy.github.io/d/personal-ai/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317110e'/%3E%3Cpath d='M5 24 Q16 4 27 24Z' fill='%23f2a98a'/%3E%3Ccircle cx='16' cy='17' r='3' fill='%2317110e'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/d/personal-ai/page.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body class="dv co" data-division="personal-ai" data-co-type="editorial">
+<a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
+
+<header class="dv-head"></header>
+<nav class="co-nav" aria-label="회사 섹션"></nav>
+
+<main id="main">
+
+  <!-- 01 개요 -->
+  <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
+    <div class="dv-hero">
+      <div class="dv-stage" aria-hidden="true">
+        <div class="dv-fallback pa-hero-fb">
+          <svg viewBox="0 0 400 400">
+            <circle cx="200" cy="200" r="150" class="pa-fb-orbit"/>
+            <circle cx="200" cy="200" r="104" class="pa-fb-orbit"/>
+            <circle cx="200" cy="200" r="64" class="pa-fb-world"/>
+            <circle cx="350" cy="200" r="9" class="pa-fb-sat"/>
+            <circle cx="126" cy="110" r="8" class="pa-fb-sat pa-fb-sat--2"/>
+            <circle cx="200" cy="96" r="7" class="pa-fb-sat pa-fb-sat--3"/>
+          </svg>
+        </div>
+        <canvas class="dv-canvas"></canvas>
+      </div>
+      <div class="dv-hero__copy">
+        <p class="dv-kicker">
+          <span data-i18n="hero.kicker">Consumer AI · 개인 AI 회사</span>
+        </p>
+        <h1 class="dv-title" id="dv-title" data-dv="name">Oreum</h1>
+        <p class="dv-tag pa-tag" lang="en" data-dv="tag">Your AI. Your World. Your Life.</p>
+        <p class="lede" data-i18n="hero.lede">나를 이해하고, 기억하고, 나를 대신해 행동하는 개인 AI. 대화 상대로 곁에 있다가, 맡긴 일은 여러 에이전트가 나눠 끝내고, 되돌릴 수 없는 일 앞에서는 반드시 먼저 묻습니다.</p>
+        <div class="dv-hero__actions">
+          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">캐릭터에게 말 걸기</a>
+          <a class="dv-btn" href="#products" data-i18n="hero.cta2">제품 보기</a>
+        </div>
+        <p class="pa-brandnote" data-i18n="hero.note">Oreum 은 작업 중인 브랜드명입니다. Jarvis 는 그 뒤에서 일하는 내부 멀티 에이전트 실행 엔진의 이름입니다.</p>
+      </div>
+    </div>
+
+    <div class="co-glance">
+      <p class="co-glance__mission" data-i18n-html="ov.mission">개발자 도구가 아니라 <em>한 사람의 생활</em>을 위한 AI. 기억은 내 것이고, 행동은 내가 허락한 만큼만.</p>
+      <ol class="pa-pillars" aria-label="세 축" data-i18n-attr="aria-label:ov.pillars">
+        <li class="pa-pillar" data-k="companion">
+          <span class="pa-pillar__n" aria-hidden="true">I</span>
+          <h3 class="pa-pillar__t">Companion</h3>
+          <p class="pa-pillar__d" data-i18n="ov.p1">표정과 목소리가 있는 캐릭터. 내 이야기를 기억하고 다음 대화로 잇습니다.</p>
+          <p class="pa-pillar__s" data-i18n="ov.p1s">Working prototype</p>
+        </li>
+        <li class="pa-pillar" data-k="intelligence">
+          <span class="pa-pillar__n" aria-hidden="true">II</span>
+          <h3 class="pa-pillar__t">Intelligence</h3>
+          <p class="pa-pillar__d" data-i18n="ov.p2">조사, 문서, 가계 점검처럼 머리를 쓰는 일. 결과마다 근거를 붙입니다.</p>
+          <p class="pa-pillar__s" data-i18n="ov.p2s">Working prototype · owner use</p>
+        </li>
+        <li class="pa-pillar" data-k="execution">
+          <span class="pa-pillar__n" aria-hidden="true">III</span>
+          <h3 class="pa-pillar__t">Execution</h3>
+          <p class="pa-pillar__d" data-i18n="ov.p3">예약과 주문처럼 손을 쓰는 일. 항목마다 승인을 받고, 결과는 완료·실패·확인 안 됨으로 나눠 보고합니다.</p>
+          <p class="pa-pillar__s" data-i18n="ov.p3s">Working prototype · simulation only</p>
+        </li>
+      </ol>
+      <div data-co-statusmix></div>
+      <dl class="co-facts">
+        <div><dt data-i18n="ov.k1">고객</dt><dd data-i18n="ov.v1">개인과 가족. 기업이 아니라 한 사람</dd></div>
+        <div><dt data-i18n="ov.k2">만나는 곳</dt><dd data-i18n="ov.v2">앱 · 웹 · 음성 (목표 형태)</dd></div>
+        <div><dt data-i18n="ov.k3">실행 엔진</dt><dd data-i18n="ov.v3">Jarvis · 계획, 실행, 검증 분리</dd></div>
+        <div><dt data-i18n="ov.k4">기반</dt><dd data-i18n="ov.v4">20년 이상의 엔지니어링 경험</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 02 제품 -->
+  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">제품 라인업</h2>
+        <p class="dv-sec__lede" data-i18n="prod.lede">열 개 제품의 상태는 2026년 12월 증거 감사 결과 그대로입니다. 공개되어 쓰이는 것(Shipped), 돌아가는 프로토타입(만든 사람만 쓰는 것 포함), 만드는 중인 것, 아직 비전인 것을 나눠 봅니다.</p>
+      </header>
+      <div data-co-lineup>
+        <ul class="co-lineup__list">
+          <li class="co-product" id="p-companion" data-status="prototype" data-co-tier="flagship">
+            <p class="co-product__k">Flagship · Companion</p>
+            <h3 class="co-product__name">Oreum Companion</h3>
+            <p class="co-product__what" data-i18n="prod.p1">말 걸면 표정으로 반응하고, 목소리로 답하고, 관계를 기억하는 3D 캐릭터 앱. 브라우저에서 그리는 실시간 캐릭터, VRM 아바타 입 모양 동기화, 캐릭터별 관계·기억 패널, 동의 없이는 열리지 않는 영상 기반 캐릭터 만들기까지 돌아갑니다.</p>
+            <ul class="co-product__specs">
+              <li data-i18n="prod.p1s1">모델·키 없이도 끝까지 도는 스텁 모드</li>
+              <li data-i18n="prod.p1s2">동의 확인은 화면과 서버 양쪽에서</li>
+              <li data-i18n="prod.p1s3">학습한 캐릭터 모델은 아직 기본 모델을 넘지 못함</li>
+            </ul>
+          </li>
+          <li class="co-product" id="p-memory" data-status="prototype">
+            <span class="co-product__no">02</span>
+            <div><p class="co-product__k">Memory</p><h3 class="co-product__name">Personal Memory</h3></div>
+            <p class="co-product__what" data-i18n="prod.p2">뜨거움·따뜻함·차가움으로 나눈 계층 기억과, 에이전트별로 범위를 정해 주는 접근 권한. 기억 계층은 만든 사람이 매일 쓰고 있고, 에이전트 범위 제어는 시험으로 고정된 프로토타입입니다.</p>
+          </li>
+          <li class="co-product" id="p-voice" data-status="dev">
+            <span class="co-product__no">03</span>
+            <div><p class="co-product__k">Voice</p><h3 class="co-product__name">Voice Companion</h3></div>
+            <p class="co-product__what" data-i18n="prod.p3">끼어들 수 있는 양방향 음성 대화. 장치 없는 엔진과 안전 시험은 통과했고, 실제 기기 실행은 아직입니다.</p>
+          </li>
+          <li class="co-product" id="p-agent" data-status="prototype">
+            <span class="co-product__no">04</span>
+            <div><p class="co-product__k">Execution</p><h3 class="co-product__name">Personal Agent</h3></div>
+            <p class="co-product__what" data-i18n="prod.p4">한 문장 심부름을 하위 과업으로 나눠 병렬로 처리합니다. 장소 확인 전화, 친구 시간 조율, 장바구니까지. 지금은 시뮬레이션 세계에서만 돌고 실제 전화·결제·발신 경로가 없습니다.</p>
+          </li>
+          <li class="co-product" id="p-research" data-status="prototype">
+            <span class="co-product__no">05</span>
+            <div><p class="co-product__k">Intelligence</p><h3 class="co-product__name">AI Researcher</h3></div>
+            <p class="co-product__what" data-i18n="prod.p5">논문과 자료를 매일 모아 요약하는 조사 파이프라인. 만든 사람이 직접 쓰는 도구로 돌고 있고, 소비자용 화면은 아직 없습니다.</p>
+          </li>
+          <li class="co-product" id="p-ceo" data-status="prototype">
+            <span class="co-product__no">06</span>
+            <div><p class="co-product__k">Decisions</p><h3 class="co-product__name">Personal CEO</h3></div>
+            <p class="co-product__what" data-i18n="prod.p6">돈과 시간에 관한 결정을 근거와 함께 정리하는 개인용 의사결정 보조. 만든 사람이 개인적으로 쓰고 있으며 공개 데모는 없습니다.</p>
+          </li>
+          <li class="co-product" id="p-computer" data-status="prototype">
+            <span class="co-product__no">07</span>
+            <div><p class="co-product__k">Computer use</p><h3 class="co-product__name">Computer Agent</h3></div>
+            <p class="co-product__what" data-i18n="prod.p7">브라우저를 사람처럼 조작합니다. 계획·실행·검증을 나눠 세션 만료와 재로그인을 넘기고, 확정 직전에 멈춰 승인을 받습니다. 시험용 로컬 사이트에서 검증했습니다.</p>
+          </li>
+          <li class="co-product" id="p-market" data-status="vision">
+            <span class="co-product__no">08</span>
+            <div><p class="co-product__k">Ecosystem</p><h3 class="co-product__name">Agent Marketplace</h3></div>
+            <p class="co-product__what" data-i18n="prod.p8">누구나 만든 에이전트 기술을 골라 내 AI 에 붙이는 장터. 지금 있는 것은 내부용 스킬 라우터뿐입니다.</p>
+          </li>
+          <li class="co-product" id="p-cloud" data-status="vision">
+            <span class="co-product__no">09</span>
+            <div><p class="co-product__k">Infrastructure</p><h3 class="co-product__name">Personal Cloud</h3></div>
+            <p class="co-product__what" data-i18n="prod.p9">내 기억과 에이전트가 내 소유의 공간에서 도는 개인 클라우드. 아직 제품이 없습니다.</p>
+          </li>
+          <li class="co-product" id="p-family" data-status="shipped">
+            <span class="co-product__no">10</span>
+            <div><p class="co-product__k">Family</p><h3 class="co-product__name">Family AI</h3></div>
+            <p class="co-product__what" data-i18n="prod.p10">공개되어 쓰이는 조각은 가족여행 플래너 하나입니다. 도시별 여행안, 예산 대비 비용, 지도 위 동선. 가족 공용 기억과 일정은 비전입니다.</p>
+            <span class="co-product__st"><span class="dv-badge" data-status="shipped" data-i18n="prod.p10b">Shipped · 여행 플래너만</span></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 솔루션: 산업 대신 삶의 장면 -->
+  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">삶의 장면별 솔루션</h2>
+        <p class="dv-sec__lede" data-i18n="sol.lede">산업 대신 사람의 하루로 나눕니다. 오른쪽 결과는 제품 목표이며 측정한 성과가 아닙니다.</p>
+      </header>
+      <div class="co-solutions" data-co-switcher>
+        <section class="co-sol" data-co-industry="worker" data-co-default>
+          <h3 class="co-sol__name" data-i18n="sol.a">바쁜 직장인</h3>
+          <p class="co-sol__problem" data-i18n="sol.ap">하루 중 가장 비싼 시간은 일 사이사이의 잡무입니다. 회의 자료 찾기, 예약 전화, 답장 미루기.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">맡기면 끝까지 해 주되, 마음대로 보내거나 결제하지는 않을 것</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">조사·문서 에이전트와 승인 게이트가 있는 실행 에이전트</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">한 문장으로 맡기고, 승인 몇 번으로 끝나는 하루</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-agent">Personal Agent</a></li><li><a href="#p-research">AI Researcher</a></li><li><a href="#p-computer">Computer Agent</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="family">
+          <h3 class="co-sol__name" data-i18n="sol.b">가족</h3>
+          <p class="co-sol__problem" data-i18n="sol.bp">주말 나들이 하나에도 장소, 예약, 예산, 모두의 일정이 얽힙니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">여러 사람의 시간과 돈을 한 번에 맞추기</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">여행 플래너, 나들이 묶음 실행, 예산 점검</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">계획부터 예약 초안까지 한 화면에서, 결제는 사람이</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-family">Family AI</a></li><li><a href="#p-agent">Personal Agent</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="alone">
+          <h3 class="co-sol__name" data-i18n="sol.c">혼자 사는 사람</h3>
+          <p class="co-sol__problem" data-i18n="sol.cp">말을 걸 상대가 있다는 것, 그리고 그 상대가 지난 이야기를 기억한다는 것.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">대화가 쌓여도 사생활은 내 통제 아래</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">캐릭터 컴패니언, 음성 대화, 범위가 정해진 기억</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">어제를 기억하는 대화, 지우라면 정말 지워지는 기억</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-companion">Oreum Companion</a></li><li><a href="#p-voice">Voice Companion</a></li><li><a href="#p-memory">Personal Memory</a></li></ul>
+        </section>
+        <section class="co-sol" data-co-industry="money">
+          <h3 class="co-sol__name" data-i18n="sol.d">돈과 결정</h3>
+          <p class="co-sol__problem" data-i18n="sol.dp">지출과 투자는 감보다 근거로 정해야 하는데, 근거를 모으는 데 시간이 듭니다.</p>
+          <dl class="co-sol__grid">
+            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.dc">숫자를 모으고, 규칙을 지켰는지 스스로 점검하기</dd></div>
+            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.dd">가계 점검 에이전트와 의사결정 보조</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.do">결정마다 근거가 남는 개인 장부. 실제 거래는 사람이</dd></div>
+          </dl>
+          <ul class="co-sol__uses"><li><a href="#p-ceo">Personal CEO</a></li><li><a href="#p-research">AI Researcher</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 기술 -->
+  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">자체 기술</h2>
+        <p class="dv-sec__lede" data-i18n="tech.lede">개인 AI 가 믿을 만해지려면 똑똑함보다 먼저 멈출 줄 알아야 합니다. 네 가지 기술이 그 일을 합니다. 코드는 단순화한 의사코드입니다.</p>
+      </header>
+      <article class="co-tech" id="t-engine">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T1 · Jarvis engine</p>
+          <h3 class="co-tech__t" data-i18n="tech.t1">계획, 실행, 검증을 나눈 실행 엔진</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t1p">에이전트가 "다 했다"고 말하는 것과 실제로 된 것은 다릅니다. Jarvis 는 계획하는 쪽, 손을 움직이는 쪽, 결과를 확인하는 쪽을 나누고, 보고서는 확인한 기록에서만 만듭니다. 상태는 디스크에 남아 프로세스가 재시작돼도 이어집니다.</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t1a">요청을 하위 과업으로 나누고 각각 임대(lease)를 건다</li>
+            <li data-i18n="tech.t1b">실행 결과마다 근거 기록을 남긴다</li>
+            <li data-i18n="tech.t1c">검증자가 근거로 완료·실패·확인 안 됨을 판정한다</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>왜 중요한가.</b> 사용자에게 가는 보고가 에이전트의 자기 평가가 아니라 기록에서 나옵니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">verify.py · simplified</figcaption>
+<pre><code><span class="tk-k">def</span> close(task, evidence):
+    <span class="tk-c"># the report comes from evidence,</span>
+    <span class="tk-c"># never from the agent's own claim</span>
+    <span class="tk-k">if not</span> evidence:
+        <span class="tk-k">return</span> <span class="tk-s">"unconfirmed"</span>
+    <span class="tk-k">return</span> <span class="tk-s">"done"</span> <span class="tk-k">if</span> task.check(evidence) <span class="tk-k">else</span> <span class="tk-s">"failed"</span></code></pre>
+        </figure>
+      </article>
+      <article class="co-tech" id="t-approval">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T2 · Approval gate</p>
+          <h3 class="co-tech__t" data-i18n="tech.t2">애매하면 승인이 아니다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t2p">되돌릴 수 없는 행동은 항목마다 사람의 승인을 받습니다. 음성에서는 더 엄격합니다. "응, 아니, 잠깐만" 같은 대답은 승인으로 치지 않고 다시 묻고, 승인 토큰은 한 번 쓰면 끝입니다. 말을 끊어도 이미 실행된 일은 취소된 척하지 않습니다.</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t2a">정책이 허용 목록 밖의 결제 주소를 먼저 막는다</li>
+            <li data-i18n="tech.t2b">애매한 대답은 다시 묻는다</li>
+            <li data-i18n="tech.t2c">장치 오류는 승인 0건으로 끝난다</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>검증.</b> 이 규칙들은 시험으로 고정되어 있습니다. 벤치마크의 음성 시험 17개를 보세요.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">approve.py · pseudocode</figcaption>
+<pre><code><span class="tk-k">def</span> approve(utterance, token):
+    <span class="tk-k">if</span> token.used <span class="tk-k">or</span> token.expired:
+        <span class="tk-k">return</span> DENY
+    intent = parse_yes_no(utterance)
+    <span class="tk-c"># "yeah, no, wait" -&gt; UNCLEAR</span>
+    <span class="tk-k">if</span> intent <span class="tk-k">is not</span> YES:
+        <span class="tk-k">return</span> ASK_AGAIN
+    token.used = <span class="tk-k">True</span>
+    <span class="tk-k">return</span> ALLOW</code></pre>
+        </figure>
+      </article>
+      <article class="co-tech" id="t-memory">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T3 · Scoped memory</p>
+          <h3 class="co-tech__t" data-i18n="tech.t3">기억은 범위로 빌려준다</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t3p">개인 AI 의 기억은 가장 민감한 데이터입니다. 에이전트는 기억 전체가 아니라 맡은 일에 필요한 범위만 빌립니다. 위임은 범위를 좁힐 수만 있고, 부모 권한을 거두면 자식도 닫히며, 잊으라고 하면 실제로 지웁니다.</p>
+          <ol class="co-algo">
+            <li data-i18n="tech.t3a">계층 기억: 자주 쓰는 것은 가까이, 오래된 것은 멀리</li>
+            <li data-i18n="tech.t3b">범위 밖 읽기는 거부하고 감사 기록에 남긴다</li>
+            <li data-i18n="tech.t3c">감사 기록 변조를 탐지한다</li>
+          </ol>
+          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>검증.</b> 접근 제어 시험 15개가 통과합니다. 계층 기억은 계층 기억 설계 위에 직접 만들었습니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">grants.py · simplified</figcaption>
+<pre><code><span class="tk-k">def</span> delegate(parent, scope):
+    <span class="tk-c"># delegation can only narrow</span>
+    <span class="tk-k">if not</span> scope &lt;= parent.scope:
+        <span class="tk-k">raise</span> ScopeWidening(scope)
+    <span class="tk-k">return</span> Grant(scope, parent=parent)
+
+<span class="tk-k">def</span> forget(item):
+    store.delete(item)      <span class="tk-c"># real deletion</span>
+    audit.append(<span class="tk-s">"forget"</span>, item.id)</code></pre>
+        </figure>
+      </article>
+      <article class="co-tech" id="t-character">
+        <header class="co-tech__head">
+          <p class="co-tech__k">T4 · Character runtime</p>
+          <h3 class="co-tech__t" data-i18n="tech.t4">원격 에셋 없이 그리는 캐릭터</h3>
+        </header>
+        <div class="co-tech__body">
+          <p data-i18n="tech.t4p">캐릭터는 영상을 스트리밍하지 않고 기기에서 코드로 그립니다. 표정은 에이전트 상태를 따라 바뀌고(대기, 생각, 말하기, 완료), WebGL 이 없으면 정적 캐릭터로 내려갑니다. 모든 외부 연결은 실제/스텁 짝으로 만들어 모델과 키 없이도 끝까지 돌릴 수 있습니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t4w"><b>솔직하게.</b> 우리가 미세 조정한 캐릭터 대화 모델은 아직 프롬프트만 준 기본 모델을 이기지 못했습니다. 원인 분석은 연구 섹션에 있습니다.</p>
+        </div>
+        <figure class="co-callout">
+          <figcaption class="co-callout__cap">character.js · simplified</figcaption>
+<pre><code><span class="tk-k">const</span> FACE = { idle: <span class="tk-s">"soft"</span>, thinking: <span class="tk-s">"look-up"</span>,
+               talking: <span class="tk-s">"open"</span>, done: <span class="tk-s">"smile"</span> };
+agent.on(<span class="tk-s">"state"</span>, (s) =&gt;
+  character.face(FACE[s] ?? <span class="tk-s">"soft"</span>));
+<span class="tk-k">if</span> (!hasWebGL()) mountStaticCharacter(stage);</code></pre>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 아키텍처 -->
+  <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">아키텍처</h2>
+        <p class="dv-sec__lede" data-i18n="arch.lede">사용자는 캐릭터와만 이야기합니다. 그 뒤에서 Jarvis 가 일을 나누고, 정책과 승인이 바깥 세상으로 나가는 문을 지킵니다. 점선은 계획입니다.</p>
+      </header>
+      <div class="co-arch dv-sec__body">
+        <figure class="dv-arch">
+          <div class="dv-arch__canvas">
+            <svg viewBox="0 0 760 360" role="img" aria-labelledby="arch-svg-t">
+              <title id="arch-svg-t">User talks to the companion character; the Jarvis engine plans, runs and verifies agents; a policy and approval gate guards the outside world; scoped memory sits beside; personal cloud and phone calls are planned</title>
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
+              <rect x="10" y="12" width="740" height="336" rx="10" class="arch-zone"/>
+              <text x="26" y="34" class="arch-zone-label">OREUM</text>
+              <rect x="28" y="130" width="118" height="80" rx="6" class="arch-box"/>
+              <text x="42" y="162" class="arch-label">You</text><text x="42" y="184" class="arch-sub">text · voice</text>
+              <rect x="176" y="118" width="140" height="104" rx="6" class="arch-box arch-box--accent"/>
+              <text x="190" y="150" class="arch-label">Companion</text><text x="190" y="172" class="arch-sub">character</text><text x="190" y="192" class="arch-sub">conversation</text>
+              <rect x="346" y="56" width="176" height="228" rx="6" class="arch-box arch-box--accent"/>
+              <text x="360" y="88" class="arch-label">Jarvis engine</text><text x="360" y="112" class="arch-sub">planner</text><text x="360" y="132" class="arch-sub">actor</text><text x="360" y="152" class="arch-sub">verifier</text><text x="360" y="180" class="arch-sub">durable state</text><text x="360" y="200" class="arch-sub">lease · fencing</text>
+              <rect x="286" y="300" width="236" height="36" rx="6" class="arch-box"/>
+              <text x="300" y="323" class="arch-sub">scoped memory · grants · audit</text>
+              <rect x="552" y="56" width="180" height="96" rx="6" class="arch-box"/>
+              <text x="566" y="86" class="arch-label">Agents</text><text x="566" y="106" class="arch-sub">research · document</text><text x="566" y="124" class="arch-sub">booking · finance</text><text x="566" y="142" class="arch-sub">browser</text>
+              <rect x="552" y="172" width="180" height="56" rx="6" class="arch-box arch-box--accent"/>
+              <text x="566" y="198" class="arch-label">Policy + approval</text><text x="566" y="216" class="arch-sub">per-item, fail-closed</text>
+              <rect x="552" y="246" width="84" height="56" rx="6" class="arch-box"/>
+              <text x="562" y="272" class="arch-sub">web</text><text x="562" y="290" class="arch-sub">connectors</text>
+              <rect x="648" y="246" width="84" height="56" rx="6" class="arch-box arch-box--muted"/>
+              <text x="658" y="272" class="arch-sub">phone</text><text x="658" y="290" class="arch-sub">cloud</text>
+              <path d="M146 170H174" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M316 170H344" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M522 104H550" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M642 152V170" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M600 228V244" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M690 228V244" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+              <path d="M434 284V298" class="arch-edge" marker-end="url(#arr)"/>
+            </svg>
+          </div>
+          <figcaption data-i18n="arch.cap">요청은 캐릭터를 거쳐 Jarvis 엔진으로 갑니다. 에이전트가 바깥 세상에 손을 대려면 정책과 승인을 지나야 하고, 기억은 범위 단위로만 빌려 줍니다.</figcaption>
+        </figure>
+        <ul class="co-legend">
+          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">핵심 자체 기술</span><span class="co-legend__d" data-i18n="arch.l1d">캐릭터, 엔진, 승인 게이트</span></li>
+          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">구성 요소</span><span class="co-legend__d" data-i18n="arch.l2d">에이전트, 기억, 웹 연결</span></li>
+          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">계획</span><span class="co-legend__d" data-i18n="arch.l3d">실제 전화 경로와 개인 클라우드</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 체험관 -->
+  <section class="dv-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">체험관</h2>
+        <p class="dv-sec__lede" data-i18n="xp.lede">캐릭터에게 부탁해 보세요. 뒤에서 에이전트들이 나타나 각자 일을 하고, 캐릭터가 결과를 전해 줍니다. 결과는 모두 예시 데이터이고 아무것도 실제로 예약·발송·결제되지 않습니다.</p>
+      </header>
+      <div class="co-xp pa-xp" data-co-xp>
+        <div class="co-xp__stage">
+          <span class="co-xp__badge" data-i18n="xp.badge">Simulation</span>
+          <p class="pa-bubble" data-pa-bubble aria-live="polite" data-i18n="xp.hello">안녕하세요, 저는 mori 예요. 무엇을 도와드릴까요?</p>
+          <div class="co-xp__fallback" aria-hidden="true">
+            <svg viewBox="0 0 400 300">
+              <g class="pa-fb-agents">
+                <g data-pa-agent="research"><circle cx="70" cy="70" r="20" class="pa-fb-agent"/><text x="70" y="112" class="pa-fb-label">research</text></g>
+                <g data-pa-agent="booking"><rect x="132" y="34" width="36" height="36" rx="6" class="pa-fb-agent"/><text x="150" y="88" class="pa-fb-label">booking</text></g>
+                <g data-pa-agent="document"><rect x="234" y="34" width="30" height="38" rx="3" class="pa-fb-agent"/><text x="249" y="88" class="pa-fb-label">document</text></g>
+                <g data-pa-agent="finance"><path d="M330 50l20 20-20 20-20-20z" class="pa-fb-agent"/><text x="330" y="112" class="pa-fb-label">finance</text></g>
+              </g>
+              <ellipse cx="200" cy="262" rx="62" ry="10" class="pa-fb-shadow"/>
+              <rect x="160" y="196" width="80" height="66" rx="34" class="pa-fb-body"/>
+              <ellipse cx="200" cy="160" rx="54" ry="58" class="pa-fb-head"/>
+              <circle cx="182" cy="152" r="12" class="pa-fb-eye"/><circle cx="218" cy="152" r="12" class="pa-fb-eye"/>
+              <circle cx="184" cy="154" r="6" class="pa-fb-pupil"/><circle cx="220" cy="154" r="6" class="pa-fb-pupil"/>
+              <path d="M190 182q10 8 20 0" class="pa-fb-mouth"/>
+              <line x1="200" y1="102" x2="200" y2="86" class="pa-fb-mouth"/><circle cx="200" cy="80" r="7" class="pa-fb-sat"/>
+            </svg>
+          </div>
+          <canvas class="co-xp__canvas" role="img" data-i18n-attr="aria-label:xp.aria" aria-label="캐릭터 mori 뒤로 리서치, 예약, 문서, 가계 에이전트가 나타나 일하는 3D 시뮬레이션"></canvas>
+        </div>
+        <form class="co-xp__panel pa-panel" aria-labelledby="xp-panel-t">
+          <h3 id="xp-panel-t" data-i18n="xp.panel">부탁하기</h3>
+          <div class="pa-ask">
+            <label for="pa-input" class="pa-ask__l" data-i18n="xp.inputL">무엇을 도와드릴까요?</label>
+            <textarea id="pa-input" class="pa-ask__in" rows="2" maxlength="140" data-pa-input data-i18n-attr="placeholder:xp.ph" placeholder="예: 토요일에 가족이랑 갈 만한 곳 찾아서 예약해 줘"></textarea>
+            <div class="pa-ask__row">
+              <button type="button" class="dv-btn dv-btn--accent" data-pa-send data-i18n="xp.send">보내기</button>
+              <button type="button" class="dv-btn" data-pa-voice data-i18n="xp.voice">말로 하기 · 시뮬레이션</button>
+            </div>
+            <p class="pa-ask__voicenote" data-i18n="xp.voiceNote">말로 하기는 마이크를 쓰지 않습니다. 예시 문장이 받아 적히는 모습을 보여 줍니다.</p>
+          </div>
+          <fieldset class="pa-presets">
+            <legend data-i18n="xp.presets">예시 부탁</legend>
+            <button type="button" class="pa-chip" data-pa-preset="outing" data-i18n="xp.s1">주말 가족 나들이</button>
+            <button type="button" class="pa-chip" data-pa-preset="meeting" data-i18n="xp.s2">월요일 회의 준비</button>
+            <button type="button" class="pa-chip" data-pa-preset="money" data-i18n="xp.s3">이번 달 지출 정리</button>
+            <button type="button" class="pa-chip" data-pa-preset="trip" data-i18n="xp.s4">3월 제주 여행</button>
+          </fieldset>
+          <fieldset class="co-ctl">
+            <legend data-i18n="xp.tone">내 캐릭터 색</legend>
+            <div class="co-seg">
+              <label><input type="radio" name="pa-tone" value="mint" data-co-control="tone" checked><span data-i18n="xp.t1">민트</span></label>
+              <label><input type="radio" name="pa-tone" value="peach" data-co-control="tone"><span data-i18n="xp.t2">피치</span></label>
+              <label><input type="radio" name="pa-tone" value="lilac" data-co-control="tone"><span data-i18n="xp.t3">라일락</span></label>
+            </div>
+          </fieldset>
+          <div class="pa-run" data-pa-run hidden>
+            <p class="pa-run__h" data-i18n="xp.work">에이전트 작업</p>
+            <ol class="pa-run__list" data-pa-list aria-live="polite"></ol>
+            <div class="pa-result" data-pa-result hidden>
+              <p class="pa-result__h" data-i18n="xp.result">mori 가 전하는 결과 · 예시 데이터</p>
+              <ul class="pa-result__list" data-pa-rlist></ul>
+            </div>
+            <button type="button" class="dv-btn" data-pa-reset data-i18n="xp.reset">처음으로</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 갤러리 -->
+  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">제품 갤러리</h2>
+        <p class="dv-sec__lede" data-i18n="gal.lede">전부 로컬에서 부작용 없이 실제로 실행한 화면입니다. 나들이 콘솔은 시뮬레이션 전용이고, 장소·친구·전화번호는 시험용 가상 데이터이며 번호와 이름은 가렸습니다. 컴패니언 앱은 모델 없는 스텁 모드라 답변 문장은 자리표시입니다.</p>
+      </header>
+      <ul class="co-gallery">
+        <li class="co-shot" data-co-size="lead" id="g-errand">
+          <figure>
+            <div class="co-shot__frame"><video src="/d/personal-ai/media/outing-errand-run.mp4" poster="/d/personal-ai/media/outing-console-idle.webp" width="1280" height="800" controls muted playsinline preload="none" data-i18n-attr="aria-label:gal.a1" aria-label="한 문장 심부름이 세 하위 과업으로 나뉘어 승인을 거쳐 최종 보고까지 가는 녹화"></video></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c1">Personal Agent · 한 문장에서 최종 보고까지 (Working prototype · simulation)</span>
+              <span class="co-shot__proves" data-i18n="gal.p1">목표 분해, 사람 승인, 근거 기반 보고가 실제 웹 콘솔에서 처음부터 끝까지 이어진다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" id="g-mori">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/personal-ai/media/companion-mori-avatar.webp" width="760" height="960" loading="lazy" decoding="async" alt="코드로 생성한 3D 캐릭터 mori" data-i18n-attr="alt:gal.a2"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c2">mori · 브라우저에서 그리는 캐릭터 (Working prototype)</span>
+              <span class="co-shot__proves" data-i18n="gal.p2">원격 에셋 없이 실시간으로 그려지고 상태에 따라 표정이 바뀐다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" id="g-approval">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/personal-ai/media/outing-batch-approval.webp" width="1280" height="800" loading="lazy" decoding="async" alt="전화할 장소를 고르는 승인 카드" data-i18n-attr="alt:gal.a3"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c3">항목별 승인 (Working prototype · simulation)</span>
+              <span class="co-shot__proves" data-i18n="gal.p3">되돌릴 수 없는 일은 항목마다 사람 승인 없이는 실행되지 않는다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" data-co-size="wide" id="g-report">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/personal-ai/media/outing-final-report.webp" width="1280" height="800" loading="lazy" decoding="async" alt="완료 4, 실패 1, 확인 안 됨 0 으로 나뉜 최종 보고" data-i18n-attr="alt:gal.a4"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c4">최종 보고 · 완료 4 · 실패 1 · 확인 안 됨 0 (Working prototype · simulation)</span>
+              <span class="co-shot__proves" data-i18n="gal.p4">결과가 에이전트의 자기 보고가 아니라 기록된 근거로 분류되고, 장바구니는 담기만 하고 결제하지 않는다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" data-co-size="lead" id="g-companion">
+          <figure>
+            <div class="co-shot__frame"><video src="/d/personal-ai/media/companion-conversation.mp4" poster="/d/personal-ai/media/companion-character-picker.webp" width="1280" height="800" controls muted playsinline preload="none" data-i18n-attr="aria-label:gal.a5" aria-label="게스트로 들어가 캐릭터를 고르고 대화한 뒤 관계 패널을 여는 녹화"></video></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c5">Oreum Companion · 캐릭터 고르기부터 관계 기억까지 (Working prototype)</span>
+              <span class="co-shot__proves" data-i18n="gal.p5">컴패니언 흐름 전체가 실제 브라우저에서 돈다는 것. 스텁 모드라 답변 품질은 보여 주지 않습니다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" id="g-relationship">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/personal-ai/media/companion-relationship-memory.webp" width="1280" height="800" loading="lazy" decoding="async" alt="장면, 호감도, 신뢰도, 최근 에피소드가 보이는 관계 패널" data-i18n-attr="alt:gal.a6"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c6">관계 · 기억 패널 (Working prototype)</span>
+              <span class="co-shot__proves" data-i18n="gal.p6">캐릭터별 관계 상태가 저장되고 다음 방문에 이어진다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" id="g-consent">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/personal-ai/media/companion-video-consent.webp" width="1280" height="800" loading="lazy" decoding="async" alt="동의 확인 전에는 비활성인 영상으로 캐릭터 만들기 버튼" data-i18n-attr="alt:gal.a7"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c7">동의 먼저 (Working prototype)</span>
+              <span class="co-shot__proves" data-i18n="gal.p7">동의가 화면과 서버 양쪽에서 강제된다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" id="g-memory">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/personal-ai/media/memory-access-tests.webp" width="1100" height="562" loading="lazy" decoding="async" alt="기억 접근 제어 시험 15개 통과 출력" data-i18n-attr="alt:gal.a8"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c8">기억 접근 제어 시험 15/15 (Working prototype)</span>
+              <span class="co-shot__proves" data-i18n="gal.p8">기억 격리 규칙이 실행 가능한 시험으로 고정되어 있다는 것. 실제 pytest 출력을 터미널 틀에 렌더했습니다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" id="g-voice">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/personal-ai/media/voice-duplex-tests.webp" width="1100" height="590" loading="lazy" decoding="async" alt="양방향 음성 엔진 시험 17개 통과 출력" data-i18n-attr="alt:gal.a9"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c9">양방향 음성 시험 17/17 (In development)</span>
+              <span class="co-shot__proves" data-i18n="gal.p9">끼어들기, 끊긴 승인, 침묵 처리 같은 음성 안전 규칙이 시험된다는 것. 실제 기기 실행은 아닙니다.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" data-co-size="wide" id="g-policy">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/personal-ai/media/outing-policy-block.webp" width="814" height="248" loading="lazy" decoding="async" alt="허용 목록 밖 결제 페이지를 정책이 막은 보고 줄" data-i18n-attr="alt:gal.a10"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c10">정책 차단은 숨기지 않는다 (Working prototype · simulation)</span>
+              <span class="co-shot__proves" data-i18n="gal.p10">가장 싼 해외 판매처라도 결제 주소가 허용 목록 밖이면 막히고, 보고에 실패로 남는다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" id="g-booking">
+          <figure>
+            <div class="co-shot__frame"><video src="/d/personal-ai/media/browser-booking-approval.mp4" poster="/d/personal-ai/posters/browser-booking-approval.webp" width="1280" height="420" controls muted playsinline preload="none" data-i18n-attr="aria-label:gal.a11" aria-label="실제 브라우저가 시험용 예약 사이트를 조작하는 녹화"></video></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c11">Computer Agent · 확정 전 승인 (Working prototype · simulation)</span>
+              <span class="co-shot__proves" data-i18n="gal.p11">세션 만료와 재로그인을 넘기고 확정 직전에 멈춰 사람 승인을 받는다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" id="g-restart">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/personal-ai/media/outing-restart-recovery.webp" width="848" height="219" loading="lazy" decoding="async" alt="재시작 후 과업 3개가 그대로인 복구 시험" data-i18n-attr="alt:gal.a12"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c12">재시작 복구 (Working prototype)</span>
+              <span class="co-shot__proves" data-i18n="gal.p12">엔진을 디스크에서 다시 열어도 과업 3 → 3, 아무것도 잃지 않는다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot" id="g-family">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/personal-ai/media/family-trip-home.webp" width="1280" height="800" loading="lazy" decoding="async" alt="도시별 여행안과 예산 대비 경비를 보여 주는 가족여행 플래너" data-i18n-attr="alt:gal.a13"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c13">Family AI · 가족여행 플래너 (Shipped)</span>
+              <span class="co-shot__proves" data-i18n="gal.p13">가족이 쓰는 계획 도구가 공개되어 쓰이고 있다는 것.</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 08 벤치마크 -->
+  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">검증 원장</h2>
+        <p class="dv-sec__lede" data-i18n="bm.lede">성능 수치 대신 확인한 것만 적습니다. 지연 시간처럼 회사 밖 환경에서 잰 값이나 아직 다시 재지 않은 값은 싣지 않았습니다.</p>
+      </header>
+      <div class="co-bench">
+        <table class="co-bench__table">
+          <caption data-i18n="bm.cap">측정과 시뮬레이션 기록</caption>
+          <thead><tr><th scope="col" data-i18n="bm.c1">항목</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
+          <tbody>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r1">기억 접근 제어 시험</th>
+              <td class="co-bench__v">15 / 15</td>
+              <td class="co-bench__cond" data-i18n="bm.r1c">pytest · 로컬 · 장치 없음 · 2026-12-15 실행</td>
+              <td class="co-bench__src"><a href="#g-memory" data-i18n="bm.s1">시험 출력 화면</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r2">양방향 음성 안전 시험</th>
+              <td class="co-bench__v">17 / 17</td>
+              <td class="co-bench__cond" data-i18n="bm.r2c">장치 없는 엔진 · 마이크 없음 · 2026-12-15 실행</td>
+              <td class="co-bench__src"><a href="#g-voice" data-i18n="bm.s2">시험 출력 화면</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r3">기억 · 나들이 시험 묶음</th>
+              <td class="co-bench__v">138 / 138</td>
+              <td class="co-bench__cond" data-i18n="bm.r3c">로컬 · 2026-12-15 실행 · 시험 파일 5개: test_memory_access, test_memory_provider_0080, test_memory_scenarios_0092c_attempt2, test_outing_0106, test_pending_scope_0094c</td>
+              <td class="co-bench__src"><span data-i18n="bm.s3">로컬 pytest 출력 · 묶음 전체 캡처는 없음 (첫 파일 15개는 윗줄 화면)</span></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r4">컴패니언 앱 종단 점검</th>
+              <td class="co-bench__v">24 / 24 · UI 8 / 8</td>
+              <td class="co-bench__cond" data-i18n="bm.r4c">스텁 어댑터 · GPU 0 · API 키 0 · 가짜 마이크 Chromium · 2026-08 작업 원장</td>
+              <td class="co-bench__src"><a href="#g-companion" data-i18n="bm.s4">작업 원장 · 컴패니언 녹화</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r5">재시작 복구</th>
+              <td class="co-bench__v" data-i18n="bm.r5v">과업 3 → 3</td>
+              <td class="co-bench__cond" data-i18n="bm.r5c">엔진과 세계를 디스크에서 다시 열기</td>
+              <td class="co-bench__src"><a href="#g-restart" data-i18n="bm.s5">복구 시험 화면</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="measured">
+              <th scope="row" data-i18n="bm.r6">엔진 시험 함수 정의 수</th>
+              <td class="co-bench__v">2,616</td>
+              <td class="co-bench__cond" data-i18n="bm.r6c">2026-11-25 main 의 test 정의를 센 값. 실행해 통과한 수가 아닙니다</td>
+              <td class="co-bench__src"><a href="#t-engine" data-i18n="bm.s6">코드 저장소 집계</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+            <tr data-co-tag="simulated">
+              <th scope="row" data-i18n="bm.r7">나들이 묶음 결과 분류</th>
+              <td class="co-bench__v" data-i18n="bm.r7v">완료 4 · 실패 1 · 확인 안 됨 0</td>
+              <td class="co-bench__cond" data-i18n="bm.r7c">시험용 가상 세계 · 실제 전화·결제 없음</td>
+              <td class="co-bench__src"><a href="#g-report" data-i18n="bm.s7">최종 보고 화면</a></td>
+              <td class="co-bench__tag"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 연구 -->
+  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">연구와 설계 기록</h2>
+        <p class="dv-sec__lede" data-i18n="res.lede">제품을 받치는 설계 결정과 실패 분석. 실패한 실험도 같은 무게로 남깁니다.</p>
+      </header>
+      <ol class="co-research dv-sec__body">
+        <li class="co-paper" data-status="shipped">
+          <p class="co-paper__meta"><time datetime="2026-08-16">2026-08-16</time><span>Postmortem</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t1">미세 조정한 캐릭터 모델이 기본 모델에 진 이유</h3>
+          <p class="co-paper__d" data-i18n="res.d1">원인은 학습과 평가의 프롬프트 불일치였습니다. 고칠 때까지 학습된 캐릭터 모델이 낫다고 말하지 않습니다.</p>
+          <p class="co-paper__links"><a href="#t-character" data-i18n="res.l1">캐릭터 런타임</a></p>
+        </li>
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><time datetime="2026">2026</time><span>Design record</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t2">위임받은 에이전트의 기억 격리</h3>
+          <p class="co-paper__d" data-i18n="res.d2">범위, 권한, 감사, 정정, 저장소를 나눈 설계와, 따로 떼어 둔 반증 시험이 있는 기억 시나리오 벤치.</p>
+          <p class="co-paper__links"><a href="#t-memory" data-i18n="res.l2">범위 기억</a></p>
+        </li>
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><time datetime="2026">2026</time><span>Design record</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t3">완료 · 실패 · 확인 안 됨: 검증으로 쓰는 보고서</h3>
+          <p class="co-paper__d" data-i18n="res.d3">한 문장 심부름을 병렬 하위 과업으로 나누고, 결과 분류를 검증자에게 맡긴 묶음 실행 설계.</p>
+          <p class="co-paper__links"><a href="#t-engine" data-i18n="res.l3">실행 엔진</a></p>
+        </li>
+        <li class="co-paper" data-status="dev">
+          <p class="co-paper__meta"><time datetime="2026">2026</time><span>Design record</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t4">실패하면 닫히는 음성 승인과 양방향 음성 엔진</h3>
+          <p class="co-paper__d" data-i18n="res.d4">장치 없는 스트리밍 엔진(V1)은 통과했고, 실제 기기 하네스(V2)는 1단계 관문을 넘었습니다. 실제 기기 실행은 아직입니다.</p>
+          <p class="co-paper__links"><a href="#t-approval" data-i18n="res.l4">승인 게이트</a></p>
+        </li>
+        <li class="co-paper" data-status="prototype">
+          <p class="co-paper__meta"><time datetime="2026-08">2026-08</time><span>Tech note</span></p>
+          <h3 class="co-paper__t" data-i18n="res.t5">동의 먼저: 영상에서 목소리와 캐릭터 만들기</h3>
+          <p class="co-paper__d" data-i18n="res.d5">본인이거나 동의받은 영상이라는 확인 없이는 서버가 요청을 거부합니다.</p>
+          <p class="co-paper__links"><a href="#g-consent" data-i18n="res.l5">동의 화면</a></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 10 비즈니스 모델 + 경쟁 지형 -->
+  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">비즈니스 모델</h2>
+        <p class="dv-sec__lede" data-i18n="biz.lede">아래는 계획입니다. 아직 가격을 받은 적이 없고, 숫자는 근거가 생기면 씁니다.</p>
+      </header>
+      <div class="co-biz">
+        <ol class="co-biz__flow">
+          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">일을 덜고 싶은 개인과 가족</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f2k">제공</span><span class="co-biz__v" data-i18n="biz.f2">기억하는 캐릭터와 승인으로 움직이는 에이전트</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.f3">무료 대화 + 실행 구독 (계획)</span></li>
+          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">쌓일수록 나를 더 아는 기억, 그리고 신뢰</span></li>
+        </ol>
+        <dl class="co-biz__canvas">
+          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원</dt><dd data-i18n="biz.v1">대화와 캐릭터는 무료로 열고, 에이전트가 실제로 일을 대신하는 실행 기능을 구독으로 받는 구조를 계획합니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k2">가격 구조</dt><dd data-i18n="biz.v2">월 구독 + 실행량 상한. 가족 요금은 비전</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k3">채널</dt><dd data-i18n="biz.v3">모바일 앱과 웹. 캐릭터가 입소문의 얼굴</dd></div>
+          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">리스크와 대응</dt><dd data-i18n="biz.v4">개인 AI 가 잘못 행동하면 신뢰는 한 번에 무너집니다. 그래서 실행은 항목별 승인, 정책 차단, 검증 기반 보고를 기본값으로 두고, 실제 실행 경로는 시뮬레이션에서 충분히 검증한 뒤에 엽니다.</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k5">단위 경제성</dt><dd data-i18n="biz.v5">모델 호출과 실행 비용이 핵심. 캐릭터를 기기에서 그려 영상 스트리밍 비용을 피합니다</dd></div>
+        </dl>
+        <aside class="dv-bench" aria-labelledby="ref-title">
+          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.ref">Reference products</h3>
+          <ul class="dv-bench__list">
+            <li><span class="dv-bench__name">Pickle</span><span class="dv-bench__why" data-i18n="biz.r1">캐릭터와 실행을 한 앱에 묶은 소비자 에이전트의 제품 구조 기준점</span></li>
+          </ul>
+          <p class="dv-bench__caveat"></p>
+        </aside>
+      </div>
+
+      <div class="pa-vs" id="landscape">
+        <header class="pa-vs__head">
+          <h3 class="pa-vs__t" data-i18n="cmp.title">경쟁 지형: 영역별 나란히 보기</h3>
+          <p class="pa-vs__lede" data-i18n="cmp.lede">왼쪽은 Pickle 이 자사 사이트, 도움말, 연구 글, 앱 스토어에 공개한 내용입니다(2026-12-15 확인). 오른쪽은 우리의 제품 목표와 지금 상태입니다.</p>
+          <p class="pa-vs__warn" data-i18n="cmp.warn">오른쪽 열은 개발 목표이지 검증된 우위가 아닙니다. 이 표는 어느 쪽이 낫다고 말하지 않습니다.</p>
+        </header>
+        <table class="pa-vs__table">
+          <caption class="pa-sr" data-i18n="cmp.cap">Pickle 의 공개 내용과 Oreum 의 제품 목표 비교</caption>
+          <thead>
+            <tr><th scope="col" data-i18n="cmp.h1">영역</th><th scope="col" data-i18n="cmp.h2">Pickle 공개 내용</th><th scope="col" data-i18n="cmp.h3">Oreum 제품 목표 · 지금 상태</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-i18n="cmp.a1">캐릭터</th>
+              <td data-i18n-attr="data-k:cmp.h2" data-k="Pickle 공개 내용"><span data-i18n="cmp.p1">세 가지 외형(색 원, 자음 모양 Jaum, 3D Critter). Critter 는 Blender Studio 캐릭터를 CC BY 4.0 으로 쓰고, 영상 대신 리그 값을 스트리밍해 기기에서 그린다고 밝힘.</span></td>
+              <td data-i18n-attr="data-k:cmp.h3" data-k="Oreum 제품 목표"><span data-i18n="cmp.o1">상태에 따라 표정이 바뀌는 자체 캐릭터를 기기에서 그리기. 지금: 프로토타입.</span></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="cmp.a2">대화</th>
+              <td data-i18n-attr="data-k:cmp.h2" data-k="Pickle 공개 내용"><span data-i18n="cmp.p2">텍스트와 음성 통화가 한 대화로 이어짐. 음성은 서버에서 텍스트로 바뀌고 녹음하지 않는다고 안내.</span></td>
+              <td data-i18n-attr="data-k:cmp.h3" data-k="Oreum 제품 목표"><span data-i18n="cmp.o2">끼어들 수 있는 양방향 음성. 지금: 장치 없는 엔진 시험 통과, 실제 기기 실행 전.</span></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="cmp.a3">기억</th>
+              <td data-i18n-attr="data-k:cmp.h2" data-k="Pickle 공개 내용"><span data-i18n="cmp.p3">프로필의 "Bubbles" 에서 기억을 읽고, 고치고, 지울 수 있음.</span></td>
+              <td data-i18n-attr="data-k:cmp.h3" data-k="Oreum 제품 목표"><span data-i18n="cmp.o3">에이전트마다 범위를 빌려주는 기억, 잊기는 실제 삭제. 지금: 시험 15개로 고정된 프로토타입.</span></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="cmp.a4">작업 실행</th>
+              <td data-i18n-attr="data-k:cmp.h2" data-k="Pickle 공개 내용"><span data-i18n="cmp.p4">실제 웹 브라우저로 예약·주문·반품·구독 해지를 하고, 온라인 예약이 없는 곳에는 직접 전화(하루 한도 있음). 앱을 닫아도 작업이 계속됨.</span></td>
+              <td data-i18n-attr="data-k:cmp.h3" data-k="Oreum 제품 목표"><span data-i18n="cmp.o4">항목별 승인과 검증 기반 보고를 거친 실행. 지금: 시뮬레이션 세계에서만, 실제 전화·결제 경로 없음.</span></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="cmp.a5">전문 업무</th>
+              <td data-i18n-attr="data-k:cmp.h2" data-k="Pickle 공개 내용"><span data-i18n="cmp.p5">은행·투자 기록 분석과 행정 서류 작성을 맡길 수 있다고 안내.</span></td>
+              <td data-i18n-attr="data-k:cmp.h3" data-k="Oreum 제품 목표"><span data-i18n="cmp.o5">조사, 문서, 가계 점검 에이전트. 지금: 조사 파이프라인은 직접 사용 중, 소비자 화면 없음.</span></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="cmp.a6">실행 환경</th>
+              <td data-i18n-attr="data-k:cmp.h2" data-k="Pickle 공개 내용"><span data-i18n="cmp.p6">iOS 18 이상, Apple 실리콘 Mac, visionOS, Google Play. 사이트에 Mac·Windows 다운로드 링크.</span></td>
+              <td data-i18n-attr="data-k:cmp.h3" data-k="Oreum 제품 목표"><span data-i18n="cmp.o6">앱·웹에 더해 내 소유 공간에서 도는 개인 클라우드. 지금: 웹 콘솔 프로토타입, 개인 클라우드는 비전.</span></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="cmp.a7">확장성</th>
+              <td data-i18n-attr="data-k:cmp.h2" data-k="Pickle 공개 내용"><span data-i18n="cmp.p7">Google, Microsoft, Slack, Notion, 연락처, 캘린더 등 연결. 친구의 Pickle 과 내가 정한 공유 수준 안에서 대화.</span></td>
+              <td data-i18n-attr="data-k:cmp.h3" data-k="Oreum 제품 목표"><span data-i18n="cmp.o7">누구나 만든 에이전트 기술을 붙이는 장터. 지금: 내부 스킬 라우터뿐, 장터는 비전.</span></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="cmp.a8">개인정보</th>
+              <td data-i18n-attr="data-k:cmp.h2" data-k="Pickle 공개 내용"><span data-i18n="cmp.p8">개인정보 보호 방식을 설명하는 연구 글을 공개. 18세 이상만 쓸 수 있다고 안내.</span></td>
+              <td data-i18n-attr="data-k:cmp.h3" data-k="Oreum 제품 목표"><span data-i18n="cmp.o8">범위 단위 기억 권한, 감사 기록 변조 탐지, 동의 없는 목소리 복제 거부. 지금: 프로토타입.</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="pa-vs__src"><span data-i18n="cmp.src">Pickle 출처 (2026-12-15 확인):</span> <a href="https://pickle.com" rel="noopener">pickle.com</a>, <a href="https://pickle.com/help" rel="noopener">pickle.com/help</a>, <a href="https://pickle.com/how-we-make-critter-act-in-real-time" rel="noopener" data-i18n="cmp.src2">캐릭터 연구 글</a>, <a href="https://pickle.com/how-your-pickle-protects-your-privacy" rel="noopener" data-i18n="cmp.src3">개인정보 연구 글</a>, <a href="https://apps.apple.com/us/app/pickle-your-focus-friend/id6795790129" rel="noopener">App Store</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 로드맵 -->
+  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">로드맵</h2>
+        <p class="dv-sec__lede" data-i18n="road.lede">지금 표식 위는 이미 한 일, 아래는 방향입니다. 날짜는 약속이 아닙니다.</p>
+      </header>
+      <ol class="co-roadmap dv-sec__body">
+        <li class="co-mile" data-status="shipped"><time class="co-mile__when">2026</time><h3 class="co-mile__t" data-i18n="road.t1">가족여행 플래너 공개</h3><p class="co-mile__d" data-i18n="road.d1">Family AI 의 첫 조각. 공개되어 쓰이고 있습니다.</p></li>
+        <li class="co-mile" data-status="prototype"><time class="co-mile__when">2026-08</time><h3 class="co-mile__t" data-i18n="road.t2">컴패니언 앱 프로토타입</h3><p class="co-mile__d" data-i18n="road.d2">3D 아바타, 음성 턴, 관계 기억, 동의 기반 캐릭터 만들기.</p></li>
+        <li class="co-mile" data-status="prototype"><time class="co-mile__when">2026 H2</time><h3 class="co-mile__t" data-i18n="road.t3">나들이 묶음 실행과 기억 격리</h3><p class="co-mile__d" data-i18n="road.d3">한 문장 심부름, 항목별 승인, 검증 기반 보고, 범위 기억. 시뮬레이션에서.</p></li>
+        <li class="co-mile" data-status="dev" data-co-now><time class="co-mile__when">2026-12 →</time><h3 class="co-mile__t" data-i18n="road.t4">실제 기기 음성과 하나의 앱</h3><p class="co-mile__d" data-i18n="road.d4">양방향 음성을 실제 기기에서 돌리고, 컴패니언과 에이전트를 한 소비자 앱으로 합칩니다.</p></li>
+        <li class="co-mile" data-status="vision"><time class="co-mile__when">2027</time><h3 class="co-mile__t" data-i18n="road.t5">에이전트 장터와 가족 AI</h3><p class="co-mile__d" data-i18n="road.d5">외부 에이전트 기술 붙이기, 가족 공용 기억과 일정.</p></li>
+        <li class="co-mile" data-status="vision"><time class="co-mile__when">2027+</time><h3 class="co-mile__t" data-i18n="road.t6">개인 클라우드</h3><p class="co-mile__d" data-i18n="road.d6">내 기억과 에이전트가 내 소유 공간에서 돌게 합니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dv-foot"></footer>
+
+<script type="module">
+  import { initCompany } from "/assets/js/company-kit.js";
+  import { EN } from "/d/personal-ai/strings.js";
+  import { initFlow } from "/d/personal-ai/flow.js";
+
+  const page = initCompany({
+    slug: "personal-ai",
+    strings: { ko: {}, en: EN },
+    division: { name: "Oreum", tag: "Your AI. Your World. Your Life.", kr: "개인 AI · 컴패니언 · 기억 · 실행" },
+    mountScene: () => import("/d/personal-ai/hero-scene.js"),
+    experience: () => import("/d/personal-ai/experience.js")
+  });
+  initFlow({ lang: page.lang, t: page.t });
+</script>
+</body>
+</html>

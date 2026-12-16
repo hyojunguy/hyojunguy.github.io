@@ -1,0 +1,361 @@
+<!doctype html>
+<!--
+  논문 페이지: When PTQ Calibration Helps or Hurts (arXiv:2610.27397).
+  메타데이터 정본은 papers.json 이다. 이 페이지의 PAPER_FALLBACK 은 papers.json 에
+  이 폴더 slug 항목이 들어오기 전까지만 쓰는 대체값이며, 내용은 papers.json 항목과 같다.
+  결과 수치는 전부 arXiv e-print 의 원고(tables/*.tex, 본문)에서 옮겼다. 출처는 각 표 아래 각주.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PTQ 보정이 득이 될 때와 해가 될 때 · Research Lab · 한효정</title>
+<meta name="description" content="양자화 텍스트 임베더의 학습형 PTQ 보정에서 결과를 가르는 것은 업데이트의 용량이고, 검증 구간이 기준선을 넘을 때만 보정본을 채택하는 사전등록 규칙이 해로운 선택을 막았는지를 측정한 논문.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0f131c">
+<link rel="canonical" href="https://hyojunguy.github.io/research/ptq-calibration-dose-collapse/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/research/ptq-calibration-dose-collapse/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/research/ptq-calibration-dose-collapse/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/research/ptq-calibration-dose-collapse/">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="When PTQ Calibration Helps or Hurts · Research Lab · 한효정">
+<meta property="og:description" content="학습형 PTQ 보정은 용량이 있는 개입이다. 용량에 따른 붕괴와 검증 게이트 기반 기권을 세 임베더에서 측정했다.">
+<meta property="og:url" content="https://hyojunguy.github.io/research/ptq-calibration-dose-collapse/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f131c'/%3E%3Cpath d='M8 9h16M8 12h16' stroke='%23e3c88f' stroke-width='1.4'/%3E%3Cpath d='M8 17h11M8 21h14M8 25h9' stroke='%23a9b6cc' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400-italic.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/research/research.css">
+<link rel="stylesheet" href="./paper.css">
+</head>
+
+<body class="dv rl pcd" data-lab="paper" data-paper="ptq-calibration-dose-collapse">
+<a class="skip" href="#main" data-i18n="lab.skip">본문으로 건너뛰기</a>
+<header class="rl-head"></header>
+
+<main id="main">
+
+  <section class="rl-paper-head" aria-labelledby="paper-title">
+    <div class="rl-wrap">
+      <p class="rl-kicker"><b>PAPER</b> · <span data-p="topics">Efficiency · Retrieval</span></p>
+      <div class="rl-rule" aria-hidden="true" style="margin-top:0.9rem"></div>
+      <h1 class="rl-paper-head__title" id="paper-title" data-p="title" lang="en">When PTQ Calibration Helps or Hurts: Dose-Driven Collapse and Validation-Gated Abstention in Quantized Text Embedders</h1>
+      <p class="rl-paper-head__authors" lang="en" data-p="authors">Hyojung Han, Ryangkyung Kang, Youngeun Kim, Seung-Hun Jeon</p>
+      <div class="rl-paper-head__grid">
+        <div>
+          <p class="rl-paper-head__sum" data-p="summary"></p>
+          <div class="rl-actions" data-p="actions" style="margin-top:1.6rem"></div>
+        </div>
+        <dl class="rl-meta" data-p="meta"></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 표제 아래: 보정 성분표 -->
+  <section class="rl-wrap pcd-facts" aria-labelledby="facts-title">
+    <div class="pcd-facts__panel">
+      <h2 class="pcd-facts__title" id="facts-title" data-i18n="facts.title">보정 성분표</h2>
+      <dl class="pcd-facts__list">
+        <div class="pcd-fact" data-k="what">
+          <dt data-i18n="facts.k1">절차</dt>
+          <dd data-i18n="facts.v1">4비트 가중치 양자화기의 스텝 크기(LSQ)만 학습 변수로 두고 Adam 12스텝으로 맞춥니다. 세 임베더, 161회 보정 실행.</dd>
+          <span class="pcd-fact__src">§2</span>
+        </div>
+        <div class="pcd-fact" data-k="use">
+          <dt data-i18n="facts.k2">효과</dt>
+          <dd><span data-i18n="facts.v2">작은 용량에서는 세 모델 모두 좋아집니다. EmbeddingGemma 학습률 1e-4:</span> <span class="pcd-fact__num">+1.47 pp</span></dd>
+          <span class="pcd-fact__src">§3 · Fig. 1</span>
+        </div>
+        <div class="pcd-fact" data-k="warn">
+          <dt data-i18n="facts.k3">경고</dt>
+          <dd><span data-i18n="facts.v3">같은 절차를 학습률 3e-3 으로 돌리면 무너집니다. 레이블을 쓰지 않는 코사인 목적도 같은 용량에서 함께 무너집니다.</span> <span class="pcd-fact__num">−71.53 pp</span></dd>
+          <span class="pcd-fact__src">§3 · Fig. 1, Table 1</span>
+        </div>
+        <div class="pcd-fact" data-k="dir">
+          <dt data-i18n="facts.k4">용법</dt>
+          <dd data-i18n="facts.v4">보정 질의의 25%를 떼어 두고, 질의별 짝 신뢰구간의 하한이 0을 넘는 체크포인트만 받습니다. 넘는 것이 없으면 보정하지 않은 양자화기를 그대로 냅니다.</dd>
+          <span class="pcd-fact__src">§6</span>
+        </div>
+        <div class="pcd-fact" data-k="obs">
+          <dt data-i18n="facts.k5">관측</dt>
+          <dd><span data-i18n="facts.v5">6개 슬레이트 × 5개 조건에서 기준선보다 나쁜 체크포인트를 고른 적이 없습니다. 대신 이득 11건 중 3건을 놓쳤습니다.</span> <span class="pcd-fact__num">0 / 30</span></dd>
+          <span class="pcd-fact__src">§6 · Table 3</span>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="rl-wrap rl-body">
+    <nav class="rl-toc" aria-labelledby="toc-title">
+      <p class="rl-toc__title" id="toc-title" data-i18n="toc.title">목차</p>
+      <ol data-toc></ol>
+    </nav>
+
+    <article class="rl-art">
+
+      <!-- ① 연구 질문 -->
+      <section id="question" aria-labelledby="q-title">
+        <p class="rl-sec__no">§1</p>
+        <h2 id="q-title" data-i18n="q.title">연구 질문</h2>
+        <p class="rl-question" data-i18n="q.question">텍스트 임베더의 학습형 PTQ 보정에서 "얼마나 움직일지"와 "움직일지 말지"를 따로 떼어 볼 수 있는가, 그리고 두 번째 질문은 따로 둔 평가 레이블 없이 결정할 수 있는가?</p>
+        <ol class="pcd-two">
+          <li><span class="pcd-two__k" data-i18n="q.k1">용량</span><span class="pcd-two__q" data-i18n="q.d1">양자화기가 보정 전 출발점에서 얼마나 멀리 움직여야 하나?</span><span class="pcd-two__a" data-i18n="q.a1">보편적인 답은 없습니다. 모델마다 안전한 용량이 다릅니다.</span></li>
+          <li><span class="pcd-two__k" data-i18n="q.k2">게이트</span><span class="pcd-two__q" data-i18n="q.d2">애초에 움직여야 하나, 그리고 평가 레이블을 건드리지 않고 그걸 정할 수 있나?</span><span class="pcd-two__a" data-i18n="q.a2">쓸 수 있는 부분 답이 있습니다. 대가는 놓치는 이득입니다.</span></li>
+        </ol>
+        <div class="rl-prose" style="margin-top:1.4rem">
+          <p data-i18n="q.why1">임베더를 4비트 가중치로 양자화하는 일은 min-max 같은 닫힌 규칙으로 파라미터를 정하면 싸지만, 틀리면 비쌉니다. 배포된 결과물은 문서에 순위를 매기는데, 임베딩 기하가 조금만 어긋나도 재구성 통계는 거의 그대로인 채 결과 목록의 맨 위가 뒤바뀔 수 있기 때문입니다. 학습형 보정은 이 파라미터를 작은 보정 세트에서 경사 하강으로 맞추고, 검색기라면 자연스럽게 검색 관련성 레이블, 곧 랭킹 손실을 감독 신호로 쓰고 싶어집니다.</p>
+          <p data-i18n="q.why2">이 논문은 그 절차가 세 임베더에 실제로 무엇을 하는지를 두 질문이 섞이지 않을 만큼 정밀하게 잽니다. 그 과정에서 자연스럽게 하고 싶은 주장들, 곧 검색 감독이 붕괴의 원인이라거나, 랭킹 목적이 더 안전하다거나, 골라 뽑은 보정 질의가 레이블 효율적이라는 주장은 용량을 맞추고, 슬레이트를 짝짓고, 올바른 단위로 세는 순간 원장이 지지하지 않았습니다.</p>
+        </div>
+      </section>
+
+      <!-- ② 선행 연구 -->
+      <section id="prior" aria-labelledby="prior-title">
+        <p class="rl-sec__no">§2</p>
+        <h2 id="prior-title" data-i18n="prior.title">선행 연구</h2>
+        <div class="rl-prose"><p data-i18n="prior.lede">검색기를 보정할 때 자연스럽게 떠오르는 감독은 검색 관련성 자체, 곧 랭킹 손실입니다. 반면 보정 자체가 언제 해가 되는지는 거의 묻지 않았다고 논문은 적습니다. 서지는 논문 참고문헌에서 그대로 옮겼습니다.</p></div>
+        <ol class="rl-refs">
+          <li><span><span lang="en"><a href="https://arxiv.org/abs/1902.08153" rel="noopener" target="_blank">Learned Step Size Quantization (LSQ)</a> (Esser et al., ICLR 2020)</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g1">이 논문이 쓰는 양자화기 그 자체입니다. 스텝 크기를 경사로 학습하지만, 보정이 언제 해가 되는지는 묻지 않습니다.</span></span></li>
+          <li><span><span lang="en"><a href="https://arxiv.org/abs/1805.06085" rel="noopener" target="_blank">PACT</a> (Choi et al., arXiv 2018)</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g2">클리핑 범위를 학습합니다. (이 사이트의 설명) 원 논문의 평가는 분류 과제 중심이며 순위 기준은 다루지 않습니다.</span></span></li>
+          <li><span><span lang="en"><a href="https://arxiv.org/abs/2004.10568" rel="noopener" target="_blank">AdaRound</a> (Nagel et al., ICML 2020) · <a href="https://arxiv.org/abs/2102.05426" rel="noopener" target="_blank">BRECQ</a> (Li et al., ICLR 2021)</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g3">재구성 오차나 출력 오차를 최적화합니다. 손실이 구조상 유계라서 보정 자체가 해로워지는 경우는 거의 묻지 않았습니다.</span></span></li>
+          <li><span><span lang="en"><a href="https://arxiv.org/abs/2308.13137" rel="noopener" target="_blank">OmniQuant</a> (Shao et al., ICLR 2024)</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g4">대형 언어 모델용으로 클리핑과 변환을 보정하고 퍼플렉서티로 보고합니다. 대상과 지표 모두 검색 임베더가 아닙니다.</span></span></li>
+          <li><span><span lang="en">LambdaRank: Learning to Rank with Nonsmooth Cost Functions (Burges, Ragno, Le, NeurIPS 2007)</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g5">이 논문의 랭킹 목적입니다. 레이블 없는 대조군과 용량을 맞춰 비교하면 붕괴의 원인이 이 감독 신호가 아니라는 것이 드러납니다.</span></span></li>
+          <li><span><span lang="en"><a href="https://arxiv.org/abs/1705.08500" rel="noopener" target="_blank">Selective Classification for Deep Neural Networks</a> (Geifman, El-Yaniv, NeurIPS 2017)</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g6">증거가 약하면 답하지 않는다는 입장입니다. 이 논문은 그 입장을 개별 예측이 아니라 배포 결정에 적용합니다.</span></span></li>
+        </ol>
+        <div class="rl-prose" style="margin-top:1.2rem"><p data-i18n="prior.claim">방법론으로 가장 가까운 친척은 검증 분할을 이용한 조기 종료입니다. 검증 곡선이 평평하면 argmax 가 엉뚱한 곳으로 흘러가는데, 바로 그 실패가 §4 의 신뢰구간 규칙을 만들었습니다.</p></div>
+      </section>
+
+      <!-- ③ 방법 -->
+      <section id="method" aria-labelledby="method-title">
+        <p class="rl-sec__no">§3</p>
+        <h2 id="method-title" data-i18n="method.title">새로운 방법</h2>
+        <div class="rl-prose">
+          <p data-i18n-html="method.p1">새로운 것은 양자화기가 아니라 두 가지 측정 장치입니다. 하나는 보정이 양자화된 <em>함수</em>를 얼마나 움직였는지를 목적과 무관하게 재는 용량 <span class="rl-math">D_{\mathrm{func}}</span>이고, 다른 하나는 보정본을 받을지 말지를 평가 세트 없이 정하는 사전등록 검증 게이트입니다. 목적끼리 비교할 때는 학습률이 아니라 이 용량을 맞춥니다.</p>
+        </div>
+        <dl class="pcd-spec">
+          <div class="pcd-spec__row"><dt data-i18n="method.k1">모델</dt><dd data-i18n="method.v1">e5-base-v2 (BERT 백본, 평균 풀링, "query:/passage:" 접두어), BGE-M3 (XLM-R 백본, CLS 풀링, 접두어 없음), EmbeddingGemma-300m (Gemma 3 디코더 백본, 평균 풀링과 dense 헤드, 작업 접두어).</dd></div>
+          <div class="pcd-spec__row"><dt data-i18n="method.k2">양자화</dt><dd data-i18n="method.v2">모든 선형층을 4비트 가중치로. 학습형 스텝 크기 양자화기(LSQ), 반올림은 straight-through 추정기로 통과. 학습 변수는 양자화기 파라미터뿐입니다.</dd></div>
+          <div class="pcd-spec__row"><dt data-i18n="method.k3">데이터</dt><dd data-i18n="method.v3">BEIR 네 도메인(MS MARCO, FiQA, NFCorpus, SciFact)에서 도메인마다 레이블된 질의 32개, 도메인당 문서 2,000개. 도메인 내 일반화는 보정 질의와 겹치지 않는 도메인당 25개 질의로, 도메인 밖 일반화는 보정에 한 번도 쓰지 않은 ArguAna 와 SciDocs(질의 100개, 문서 2,000개)로 잽니다. TREC-COVID, Climate-FEVER, Quora 는 봉인한 채 평가하지 않았습니다.</dd></div>
+          <div class="pcd-spec__row"><dt data-i18n="method.k4">목적</dt><dd data-i18n="method.v4">검색 감독 목적은 LambdaRank. 다른 설정을 모두 공유하는 레이블 없는 대조군 둘: 양자화 임베딩을 전정밀도 임베딩 쪽으로 당기는 cosine, 가중치를 재구성하는 mse. Adam 12스텝, 학습률 {1e-4, 3e-4, 1e-3, 3e-3}, 대조군이 필요한 용량에 닿지 못할 때만 1e-2 추가.</dd></div>
+          <div class="pcd-spec__row"><dt data-i18n="method.k5">잡음</dt><dd data-i18n="method.v5">잡음 바닥을 빌려 오지 않고 모델과 학습률마다 잽니다. e5 에서 같은 설정 재실행은 0.184 pp, 최적화 시드만 바꾸면 0.192 pp, 보정 슬레이트만 바꾸면 ArguAna 0.66 pp, SciDocs 2.54 pp. 분산의 주된 원천은 최적화기가 아니라 슬레이트입니다. 핵심 비교는 모두 슬레이트 안에서 짝지어 봅니다.</dd></div>
+          <div class="pcd-spec__row"><dt data-i18n="method.k6">사전등록</dt><dd data-i18n="method.v6">선택 규칙, 용량을 맞춘 비교기, 포화 기준, "주장하지 않는 것" 절의 가설은 해당 배치를 돌리기 전에 고정했습니다. 사후 분석은 사후라고 표시합니다. 논문의 모든 수치는 실험 원장에서 코드로 생성됩니다.</dd></div>
+        </dl>
+      </section>
+
+      <!-- ④ 알고리즘 -->
+      <section id="algorithm" aria-labelledby="algo-title">
+        <p class="rl-sec__no">§4</p>
+        <h2 id="algo-title" data-i18n="algo.title">알고리즘</h2>
+        <div class="rl-prose"><p data-i18n-html="algo.lede">용량은 스텝 <span class="rl-math">t</span>에서 보정된 양자화 모델 <span class="rl-math">f_{\theta_t}</span>와 보정 전 양자화 모델 <span class="rl-math">f_{\theta_0}</span>가 보정 질의와 후보 문서에 내놓는 임베딩 사이의 평균 코사인 거리입니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>D_{\mathrm{func}}(t) = \mathbb{E}_{x \in \mathcal{Q} \cup \mathcal{D}} \left[\, 1 - \cos\!\big(f_{\theta_t}(x),\, f_{\theta_0}(x)\big) \right]</div>
+          <span class="rl-eq__no">(1)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\Delta(t) = \text{NDCG@10}(\theta_t) - \text{NDCG@10}(\theta_0) \quad [\text{pp}]</div>
+          <span class="rl-eq__no">(2)</span>
+        </div>
+        <div class="rl-prose"><p data-i18n-html="algo.gate">게이트는 보정 질의의 25%를 검증 분할 <span class="rl-math">\mathcal{V}</span>로 떼어 두고, 매 스텝 질의별 이득 <span class="rl-math">g_q(t)</span>를 계산합니다. 짝 부트스트랩 하한이 0을 넘는 스텝 가운데 평균 이득이 가장 큰 것을 받고, 없으면 기권합니다. 평가용 세트는 이 규칙에 한 번도 들어가지 않습니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>g_q(t) = \text{NDCG@10}_q(\theta_t) - \text{NDCG@10}_q(\theta_0), \qquad q \in \mathcal{V}</div>
+          <span class="rl-eq__no">(3)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\hat{t} = \begin{cases} \arg\max_{t \in A} \bar{g}(t), & A = \{\, t : \mathrm{LB}\big(\bar{g}(t)\big) > 0 \,\} \neq \varnothing \\ 0 \ (\text{abstain}), & \text{otherwise} \end{cases}</div>
+          <span class="rl-eq__no">(4)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\text{regret} = \max_{0 \le t \le T} \Delta(t) - \Delta(\hat{t}), \qquad \Delta(0) = 0</div>
+          <span class="rl-eq__no">(5)</span>
+        </div>
+        <p class="pcd-eqnote" data-i18n="algo.note">원고에는 표시 수식이 없습니다. 식 (1)~(5)는 논문 본문의 정의(§2, §6)를 기호로 옮긴 것입니다.</p>
+        <div class="rl-algo" role="group" aria-labelledby="algo-cap">
+          <p class="rl-algo__cap" id="algo-cap"><b>Algorithm 1</b> <span lang="en">Validation-gated selection (frozen before the multi-slate batch)</span></p>
+          <ol lang="en">
+            <li><span class="kw">input</span> uncalibrated 4-bit model θ₀, calibration queries C, learning rate η, steps T = 12</li>
+            <li>split C → C_opt (75%), V (25%)</li>
+            <li><span class="kw">for</span> t = 1 … T <span class="kw">do</span></li>
+            <li>&nbsp;&nbsp;θ_t ← Adam step on the objective over C_opt  ▷ only quantizer parameters move</li>
+            <li>&nbsp;&nbsp;<span class="kw">for</span> q ∈ V: g_q(t) ← NDCG@10_q(θ_t) − NDCG@10_q(θ₀)  ▷ Eq. (3)</li>
+            <li><span class="kw">end for</span></li>
+            <li>A ← { t : paired-bootstrap lower bound of mean_q g_q(t) &gt; 0 }</li>
+            <li><span class="kw">if</span> A = ∅ <span class="kw">then return</span> θ₀  ▷ abstain, ship the uncalibrated quantizer</li>
+            <li><span class="kw">return</span> θ_t̂ with t̂ = argmax_{t ∈ A} mean_q g_q(t)  ▷ Eq. (4)</li>
+          </ol>
+        </div>
+        <div class="rl-prose" style="margin-top:1.2rem"><p data-i18n="algo.why">이 규칙 이전 판본은 검증 평균의 단순 argmax 였습니다. 최적화 시드 세 개에서 그 argmax 가 한 번 기준선 아래 체크포인트(−3.42 pp, 오라클은 약 +1.7 pp)를 골랐고, 그래서 신뢰구간 규칙으로 바뀌었습니다.</p></div>
+      </section>
+
+      <!-- ⑤ 인터랙티브 그림 -->
+      <section id="figure" aria-labelledby="fig-title">
+        <p class="rl-sec__no">§5</p>
+        <h2 id="fig-title" data-i18n="fig.title">인터랙티브 그림</h2>
+        <figure class="rl-figure" data-figure aria-labelledby="fig-cap">
+          <div class="rl-figure__frame">
+            <div class="rl-figure__fallback">
+              <svg viewBox="0 0 560 300" role="img" aria-labelledby="fig-svg-t">
+                <title id="fig-svg-t">EmbeddingGemma-300m, mean in-domain NDCG@10 change per D_func bin (arXiv:2610.27397 Table 1). Ranking: +0.88, +1.27, +0.09, -3.53, -12.18, -26.09, -71.63. Cosine: +1.19, +1.08, -3.97, -11.77, -13.55, -23.62, -69.52.</title>
+                <g class="arch-zone"><path d="M64 38.1H540"/></g>
+                <g fill="none" stroke-width="2" stroke-linejoin="round">
+                  <polyline points="75.8,34.8 99.3,35.1 134.7,49.3 193.6,71.4 264.3,76.4 358.6,104.9 478.7,234.5" style="stroke:var(--cy)" stroke-dasharray="5 4"/>
+                  <polyline points="75.8,35.6 99.3,34.5 134.7,37.9 193.6,48.1 264.3,72.5 358.6,111.8 478.7,240.5" style="stroke:var(--rl-accent)"/>
+                </g>
+                <text x="56" y="42" text-anchor="end" class="arch-sub">0</text>
+                <text x="56" y="254" text-anchor="end" class="arch-sub">−75</text>
+                <text x="540" y="292" text-anchor="end" class="arch-sub">D_func 0 → 1.01 · EmbeddingGemma-300m (static)</text>
+              </svg>
+            </div>
+            <div class="rl-figure__mount"></div>
+          </div>
+          <figcaption id="fig-cap"><b data-i18n="fig.capB">그림 1.</b> <span data-i18n="fig.cap">용량을 맞춘 비교. 모델과 D_func 구간을 고르면 그 구간에 떨어진 모든 궤적 점의 평균 도메인 내 NDCG@10 변화를 랭킹 목적(실선)과 레이블 없는 코사인 목적(점선)으로 보여줍니다. 수치는 논문 Table 1 을 그대로 옮긴 것이며, 빈 구간은 측정하지 않은 곳입니다.</span></figcaption>
+          <p class="dv-note" data-i18n="fig.honest">실측값 재구성 그림입니다. 브라우저에서 새로 계산한 값은 없습니다. 원고의 Table 1 캡션은 gap 열을 ranking − cosine 이라고 적지만 인쇄된 값은 cosine − ranking 과 같아서, 여기서는 그 이름으로 표시합니다.</p>
+        </figure>
+      </section>
+
+      <!-- ⑥ 실험 결과 -->
+      <section id="results" aria-labelledby="res-title">
+        <p class="rl-sec__no">§6</p>
+        <h2 id="res-title" data-i18n="res.title">실험 결과</h2>
+        <div class="rl-prose"><p data-i18n="res.lede">아래 모든 수치는 arXiv e-print 원고의 표와 본문에서 옮겼습니다. 변화량은 보정 전 양자화 모델(스텝 0) 대비 도메인 내 NDCG@10 의 퍼센트포인트(pp)입니다.</p></div>
+
+        <h3 data-i18n="res.h1">결과 1. 붕괴는 용량 효과이고 검색 감독 탓이 아니다</h3>
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap1" tabindex="0">
+          <table class="rl-results pcd-tbl">
+            <caption id="res-cap1" data-i18n="res.cap1">표 A. 같은 학습률 격자에서의 도메인 내 변화 (LambdaRank, 최적화 시드 3개의 중앙값)</caption>
+            <thead><tr><th scope="col" data-i18n="res.cModel">모델</th><th scope="col" class="num">1e-4</th><th scope="col" class="num">3e-4</th><th scope="col" class="num">1e-3</th><th scope="col" class="num">3e-3</th><th scope="col" data-i18n="res.cSrc">출처</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">EmbeddingGemma-300m</th><td class="num pcd-pos">+1.47</td><td class="num pcd-neg">−6.28</td><td class="num pcd-neg">−30.48</td><td class="num pcd-neg">−71.53</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row">e5-base-v2</th><td class="num pcd-pos">+2.07</td><td class="num pcd-pos">+4.26</td><td class="num pcd-pos">+6.05</td><td class="num pcd-neg">−8.60</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rl-prose" style="margin-top:1rem"><p data-i18n="res.p1">1e-4 에서 도움이 되던 같은 절차가 3e-3 에서는 모델을 망가뜨립니다. e5 도 크기만 다를 뿐 같은 모양입니다. 초기 원고는 이를 "e5 에서는 되고 Gemma 에서는 안 된다"는 구조 차이로 읽었는데, 그것은 통제하지 않은 학습률 비교였습니다. 레이블 없는 코사인 목적을 같은 용량 구간에 놓으면 EmbeddingGemma 최고 용량 구간에서 똑같이 무너집니다(−69.52 대 −71.63 pp). 비교기는 7개 구간에서 not_retrieval_specific 을 냈습니다. 가중치 재구성(mse) 대조군은 가장 큰 학습률에서도 D_func 0.107 에서 멈추는데, 이는 안전의 증거가 아니라 그 용량에 닿지 못하는 목적이라는 뜻입니다.</p></div>
+
+        <h3 data-i18n="res.h2">결과 2. 목적 민감도는 모델마다 다르다</h3>
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap2" tabindex="0">
+          <table class="rl-results pcd-tbl">
+            <caption id="res-cap2" data-i18n="res.cap2">표 B. 용량을 맞춘 짝 슬레이트 비교 (랭킹 − 코사인, 슬레이트 3개)</caption>
+            <thead><tr><th scope="col" data-i18n="res.cModel">모델</th><th scope="col" data-i18n="res.cCells">셀 (D 근사)</th><th scope="col" class="num" data-i18n="res.cPer">슬레이트별 Δ</th><th scope="col" class="num" data-i18n="res.cMean">평균 ± SD</th><th scope="col" class="num">95% t-CI</th><th scope="col" data-i18n="res.cSrc">출처</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">e5-base-v2</th><td>rank 3e-3 / cos 1e-2 (≈0.15)</td><td class="num">+16.98 / +9.16 / +16.35</td><td class="num pcd-pos">+14.16 ± 4.34</td><td class="num pcd-pos">[+3.37, +24.96]</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+              <tr><th scope="row">BGE-M3</th><td>rank 1e-3 / cos 3e-3 (≈0.21)</td><td class="num">−3.14 / −0.70 / −0.35</td><td class="num pcd-mid">−1.40 ± 1.52</td><td class="num pcd-mid">[−5.18, +2.38]</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rl-prose" style="margin-top:1rem"><p data-i18n="res.p2">e5 에서는 용량을 맞춘 상태에서 랭킹 보정이 코사인 보정보다 확실히 강건하고 구간이 0에서 떨어져 있습니다. BGE-M3 는 방향이 반대지만 구간이 0을 넓게 품어 결론이 나지 않습니다. 단일 슬레이트 비교기는 BGE-M3 에 retrieval_specific 을 냈지만 논문은 짝 다중 슬레이트 결과를 그 위에 둡니다. 순서가 모델에 따라 뒤집힌다고도, 어느 목적이 일반적으로 더 안전하다고도 주장하지 않습니다.</p></div>
+
+        <h3 data-i18n="res.h3">결과 3. 거리는 손상을 설명하지만 충분 통계량은 아니다</h3>
+        <div class="rl-prose"><p data-i18n="res.p3">모델 안에서 손상은 D_func 에 대해 단조입니다. 그러나 "성능은 D_func 만의 함수"라는 사전등록 강한 형태는 기각됐습니다. e5 에서 같은 D_func 대역에 다른 학습률로 도달한 궤적은 보정 검증 NDCG@10 이 최대 1.61 pp 다르고, 이는 재실행 잡음의 약 9배입니다. 측정 문제도 아닙니다. 무너지는 EmbeddingGemma 설정을 시드 5개로 반복하면 D_func 0.686, 표준편차 0.0227(3.3%)입니다.</p></div>
+
+        <h3 data-i18n="res.h4">결과 4. 게이트를 건 선택</h3>
+        <div class="rl-results-wrap pcd-gate" role="region" aria-labelledby="res-cap3" tabindex="0" data-reveal>
+          <table class="rl-results pcd-tbl">
+            <caption id="res-cap3" data-i18n="res.cap3">표 C. 6개 슬레이트 성적표 (평균 ± SD, 기권은 0으로 계산)</caption>
+            <thead><tr><th scope="col" data-i18n="res.cArm">조건</th><th scope="col" class="num" data-i18n="res.cUn">게이트 없음 (최종)</th><th scope="col" class="num" data-i18n="res.cG">게이트 Δ</th><th scope="col" data-i18n="res.cBar">전후</th><th scope="col" class="num" data-i18n="res.cAb">기권</th><th scope="col" class="num" data-i18n="res.cReg">regret</th><th scope="col" data-i18n="res.cSrc">출처</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Gemma 1e-4</th><td class="num pcd-pos">+1.5 ± 1.4</td><td class="num">+0.78 ± 0.90</td><td><span class="pcd-gate__bars" aria-hidden="true"><span class="pcd-bar pcd-bar--un" data-sign="pos" style="--s:0.047"></span><span class="pcd-gate__axis"></span><span class="pcd-bar pcd-bar--g" style="--s:0.024"></span></span></td><td class="num">3/6</td><td class="num">1.12</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row">Gemma 3e-4</th><td class="num pcd-neg">−11.2 ± 2.2</td><td class="num">+0.66 ± 1.05</td><td><span class="pcd-gate__bars" aria-hidden="true"><span class="pcd-bar pcd-bar--un" style="--s:0.350"></span><span class="pcd-gate__axis"></span><span class="pcd-bar pcd-bar--g" style="--s:0.021"></span></span></td><td class="num">4/6</td><td class="num">1.33</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row">Gemma 1e-3</th><td class="num pcd-neg">−31.9 ± 3.5</td><td class="num">+0.18 ± 0.43</td><td><span class="pcd-gate__bars" aria-hidden="true"><span class="pcd-bar pcd-bar--un" style="--s:0.997"></span><span class="pcd-gate__axis"></span><span class="pcd-bar pcd-bar--g" style="--s:0.006"></span></span></td><td class="num">5/6</td><td class="num">0.63</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row">e5 1e-3</th><td class="num pcd-pos">+6.6 ± 1.7</td><td class="num">+5.53 ± 2.92</td><td><span class="pcd-gate__bars" aria-hidden="true"><span class="pcd-bar pcd-bar--un" data-sign="pos" style="--s:0.206"></span><span class="pcd-gate__axis"></span><span class="pcd-bar pcd-bar--g" style="--s:0.173"></span></span></td><td class="num">1/6</td><td class="num">2.33</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row">e5 3e-3</th><td class="num pcd-neg">−7.0 ± 4.5</td><td class="num">+5.29 ± 2.73</td><td><span class="pcd-gate__bars" aria-hidden="true"><span class="pcd-bar pcd-bar--un" style="--s:0.219"></span><span class="pcd-gate__axis"></span><span class="pcd-bar pcd-bar--g" style="--s:0.165"></span></span></td><td class="num">1/6</td><td class="num">2.17</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+            </tbody>
+          </table>
+          <ul class="pcd-gate__key">
+            <li data-s="un" data-i18n="res.keyUn">게이트 없음, 스텝 12 (음수는 왼쪽, 양수는 오른쪽)</li>
+            <li data-s="g" data-i18n="res.keyG">게이트가 고른 체크포인트</li>
+          </ul>
+        </div>
+        <dl class="pcd-score">
+          <div data-k="harm"><dt data-i18n="res.sk1">해로운 선택</dt><dd><span class="pcd-score__v">0 / 30</span><span class="pcd-score__s" data-i18n="res.sv1">슬레이트 단위로 보면 6번 중 0번. 단측 95% 상한은 약 39%로, "확률이 0에 가깝다"가 아니라 "관측되지 않았다"입니다.</span></dd></div>
+          <div data-k="opp"><dt data-i18n="res.sk2">지킨 이득</dt><dd><span class="pcd-score__v">8 / 11</span><span class="pcd-score__s" data-i18n="res.sv2">기권 14/30. 한 e5 슬레이트에서는 두 조건 모두 기권해 11.13 pp 를 놓쳤습니다.</span></dd></div>
+          <div data-k="regret"><dt data-i18n="res.sk3">평균 오라클 regret</dt><dd><span class="pcd-score__v">1.52 pp</span><span class="pcd-score__s" data-i18n="res.sv3">SD 2.66, 슬레이트 군집 부트스트랩 95% [0.59, 2.76].</span></dd></div>
+          <div data-k="prereg"><dt data-i18n="res.sk4">사전등록 harm_prevention</dt><dd><span class="pcd-score__v">0.56</span><span class="pcd-score__s" data-i18n="res.sv4">최종 스텝이 무너진 조건에서의 기권만 셉니다. 규칙이 점점 일찍 멈추는 쪽을 택해 낮게 나왔고, 바꾸지 않고 실현 결과 옆에 둡니다.</span></dd></div>
+        </dl>
+        <div class="rl-prose" style="margin-top:1.4rem"><p data-i18n="res.p4">검증 장치도 보고합니다. 보정한 모든 체크포인트를 INT4 정수 코드로 내보내 시뮬레이션 경로와 비트 단위로 대조했고, e5 는 73개 층 85,524,480개 가중치, EmbeddingGemma 는 168개 층 101,449,728개 가중치에서 불일치가 0이었습니다. e5 에서 LambdaRank 이득은 레이블을 섞은 대조군 50개를 모두 넘었습니다(무작위화 p = 0.0196).</p></div>
+
+        <ol class="rl-src">
+          <li id="src-1"><span lang="en">S1.</span> <span data-i18n="res.s1">arXiv:2610.27397 §3 본문과 Fig. 1 (학습률별 중앙값), Table 1 (용량 구간 비교).</span></li>
+          <li id="src-2"><span lang="en">S2.</span> <span data-i18n="res.s2">arXiv:2610.27397 Table 2 (짝 슬레이트, 단계 일치 비교, 캘리퍼 0.02) 와 §4.</span></li>
+          <li id="src-3"><span lang="en">S3.</span> <span data-i18n="res.s3">arXiv:2610.27397 Table 3 (6개 슬레이트 성적표) 와 §6, Fig. 2. 검증 장치 수치는 §7.</span></li>
+        </ol>
+      </section>
+
+      <!-- ⑦ 한계 -->
+      <section id="limitations" aria-labelledby="lim-title">
+        <p class="rl-sec__no">§7</p>
+        <h2 id="lim-title" data-i18n="lim.title">한계와 후속 과제</h2>
+        <ul class="rl-limits">
+          <li data-i18n="lim.l1">용량은 충분 통계량이 아닙니다. 같은 용량이라도 경로에 따라 최대 1.61 pp 가 갈리고, 그 메커니즘은 찾지 않았습니다. 업데이트 방향, 목적의 기하, 표현 기하, 곡률, 양자화기 파라미터화가 모두 후보로 남아 있습니다.</li>
+          <li data-i18n="lim.l2">BGE-M3 에서 두 목적의 순서는 결론이 나지 않았고, BGE-M3 는 무너지는 용량까지 밀어 보지 않았습니다. "어떤 모델이든 충분히 밀면 무너진다"는 이 논문이 지지하는 주장이 아닙니다.</li>
+          <li data-i18n="lim.l3">레이블 효율 주장은 하지 않습니다. 골라 뽑는 선택기가 후보 풀 전체의 레이블을 읽어서, 선택한 128개 질의가 실제로 접근한 레이블은 1,024개였습니다(무작위 512개와의 차이 +0.0004 NDCG, Welch 95% CI [−0.037, +0.038]). 사전등록 여유폭 0.2 NDCG 는 어떤 그럴듯한 효과보다 넓은 명세 결함으로 기록했습니다.</li>
+          <li data-i18n="lim.l4">게이트는 공짜 개선이 아니라 안전과 기회의 거래입니다. 기권 한 번이 11.13 pp 를 버렸고, EmbeddingGemma 의 작은 이득(+2.38 pp)은 레이블을 섞은 대조군의 꼬리(최댓값 +2.70 pp) 안에 있습니다.</li>
+          <li data-i18n="lim.l5">평가 규모가 작습니다. 도메인 밖 평가는 데이터셋마다 질의 100개, 문서 2,000개라 절대 NDCG 는 내세우지 않습니다. 봉인한 세 데이터셋은 동결 이후 한 번의 평가를 위해 남겨 두었고, 이 판본은 아직 그 평가를 하지 않았습니다.</li>
+          <li data-i18n="lim.l6">후속 과제(논문에 적힌 것): 실현된 해로운 선택 비율을 1차 안전 지표로 사전등록하는 확인 연구, 봉인 데이터셋의 단일 평가. 경로 잔차의 메커니즘은 논문이 탐색을 시작하지 않은 열린 질문으로 남겨 두었습니다.</li>
+        </ul>
+      </section>
+
+      <!-- ⑧ 아티팩트 -->
+      <section id="artifacts" aria-labelledby="art-title">
+        <p class="rl-sec__no">§8</p>
+        <h2 id="art-title" data-i18n="art.title">아티팩트</h2>
+        <div data-p="artifacts"></div>
+      </section>
+
+      <!-- ⑨ 게재 -->
+      <section id="publication" aria-labelledby="pub-title">
+        <p class="rl-sec__no">§9</p>
+        <h2 id="pub-title" data-i18n="pub.title">게재</h2>
+        <p style="margin-top:1rem" data-p="status"></p>
+        <ol class="rl-ladder" data-p="ladder" aria-label="Publication stage"></ol>
+      </section>
+
+      <!-- ⑩ 인용 -->
+      <section id="cite" aria-labelledby="cite-title">
+        <p class="rl-sec__no">§10</p>
+        <h2 id="cite-title" data-i18n="cite.title">인용</h2>
+        <div class="rl-cite">
+          <p class="rl-cite__plain" lang="en" data-p="cite-plain"></p>
+          <div class="rl-cite__box">
+            <div class="rl-cite__bar">
+              <span class="rl-cite__label">BibTeX</span>
+              <span class="rl-cite__status" data-copy-status aria-live="polite"></span>
+              <button type="button" class="dv-btn rl-btn rl-copy" data-copy="#bibtex" data-i18n="cite.copy">BibTeX 복사</button>
+            </div>
+            <pre id="bibtex" data-p="bibtex" tabindex="0" aria-label="BibTeX"></pre>
+          </div>
+          <p class="rl-cite__note" data-p="cite-note" hidden></p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+</main>
+
+<footer class="rl-foot"></footer>
+
+<script type="module">
+  import { initPaper } from "/research/research.js";
+  import { STRINGS, PAPER_FALLBACK } from "./strings.js";
+
+  initPaper({
+    slug: "ptq-calibration-dose-collapse",
+    strings: STRINGS,
+    figure: () => import("./figure.js"),
+    paper: PAPER_FALLBACK
+  });
+</script>
+</body>
+</html>

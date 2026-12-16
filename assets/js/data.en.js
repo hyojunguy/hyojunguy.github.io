@@ -5,91 +5,131 @@
 export const profile = {
   name: "Hyojung Han",
   nameEn: "한효정",
-  role: "AI Systems Engineer",
-  /* 국문은 두 줄인데 영문은 네 줄로 흘러 마지막 줄에 단어 하나만 남았다.
-     의미(한 사람이 전 구간)를 지키면서 줄여 세 줄로 맞춘다. */
-  tagline: "From research to deployment, one engineer",
-  grad: "one engineer",
+  role: "AI Systems Architect · Researcher · Engineering Lead",
+  eyebrow: "HYOJUNGUY TECHNOLOGY STUDIO / INDEPENDENT ENGINEERING & RESEARCH",
+  positioning: "20+ Years of Engineering Experience",
+  tagline: "Engineering the Future of Entire Industries.",
+  grad: "Entire Industries.",
+  sub: "From fundamental science to autonomous enterprises.",
   lead:
-    "Since 2007 I have built recognition engines and machine learning platforms at Daum, " +
-    "Samsung Electronics and Toss without a break. At ThakiCloud I now design three platforms: " +
-    "inference, training and agents.",
-  sub:
-    "I do not stop at tuning a model. I build the training and inference infrastructure it runs on, " +
-    "the cloud platform above that, and the product people actually pay for.",
-  photo: { webp: "assets/img/profile-960.webp", jpg: "assets/img/profile-960.jpg", alt: "Hyojung Han" },
+    "I design and build the whole path: from fundamental algorithms and mathematics, through models and runtimes, " +
+    "up to enterprises that operate themselves. This is a technology map, not a résumé. " +
+    "Sixteen technology divisions interlock on one architecture.",
+  metaTitle: "Hyojung Han · AI Systems Architect — Engineering the Future of Entire Industries",
+  metaDesc:
+    "The technology studio of Hyojung Han, building recognition engines, machine learning platforms and AI infrastructure since 2007. " +
+    "From fundamental science to autonomous enterprises: twenty-two technology divisions on one architecture.",
+  photo: { webp: "assets/img/profile-480.webp", jpg: "assets/img/profile-480.jpg", alt: "Hyojung Han" },
   location: "Seoul, Korea",
-  email: "hyojunguy@gmail.com",
   education: "M.S. Computer Science, Yonsei University, 2007",
-  current: { org: "ThakiCloud", where: "Yeoksam, Seoul", since: "2025.04" }
+  current: { org: "ThakiCloud", where: "Seoul", since: "2025.04" }
 };
 
 export const stats = [
-  { value: "19", unit: "yrs", label: "Building since 2007, no gaps" },
-  { value: "1,704", unit: "posts", label: "Published across a Korean and English tech blog" },
-  { value: "174", unit: "repos", label: "Built and maintained personally" },
-  { value: "42", unit: "systems", label: "Finished builds with measured results" }
+  { value: "20+", unit: "", label: "Years of Engineering · since 2007" },
+  { value: "12", unit: "", label: "arXiv Papers" },
+  { value: "22", unit: "", label: "Technology Divisions" },
+  { value: "3", unit: "", label: "Patents" }
 ];
 
-export const layers = [
-  {
-    id: "product",
-    depth: 0,
-    tag: "L5",
-    title: "Product · Users",
-    line: "I ship things people actually use",
-    body:
-      "I ran a generative AI content app myself and grew it to 50,000 paying users and 400M KRW in " +
-      "cumulative revenue. It shipped to Japan, Taiwan and Hong Kong. The validation was paid checkout, not a deck.",
-    keys: ["Product definition", "Full-stack build", "International launch", "Monetization"]
+export const hub = {
+  careerH2: "Since 2007, from recognition engines to AI platforms",
+  explore: "Explore the 22 divisions",
+  contactBtn: "Get in touch",
+  universe: {
+    label: "Technology universe — 22 divisions in 5 groups",
+    idleKicker: "TECHNOLOGY UNIVERSE",
+    idle: "Hover a node or focus the list below to read a division. Click or press Enter to open it.",
+    indexTitle: "Jump to a division",
+    fallbackNote: "Where 3D is unavailable, a static map and this list stand in."
   },
-  {
-    id: "platform",
-    depth: 1,
-    tag: "L4",
-    title: "Cloud Platform",
-    line: "I lay the ground several teams share",
-    body:
-      "I put a Kubernetes-based ML platform on Samsung's internal cloud and cut model deployment from days to hours. " +
-      "At ThakiCloud I design three pillars: inference, training and agent automation. " +
-      "On the agent side I engineer the harness, the loops and the graphs myself.",
-    keys: ["Kubernetes", "Multi-tenancy", "GPU scheduling", "Agent harness", "GitOps"]
+  proof: {
+    eyebrow: "Proof of Independent Business Capability",
+    h2: "Four businesses one engineer can stand up end to end",
+    lede:
+      "Four independent businesses. Understanding the domain rules, designing the operating flow, " +
+      "and making it actually run with agents and optimization engines are all one person's job.",
+    note:
+      "These descriptions are each business's design scope. Feature status (shipped, prototype, in development, roadmap) " +
+      "is labeled separately on each division page.",
+    proves: "What it proves",
+    open: "Open division"
   },
-  {
-    id: "infra",
-    depth: 2,
-    tag: "L3",
-    title: "Training · Inference Infrastructure",
-    line: "I make models actually run",
-    body:
-      "I stand up and tune fine-tuning pipelines and serving stacks. I quantize with NVFP4 and W4A16 and " +
-      "compress MoE models to fit more work on the same GPU. Speech and video models go on the same way.",
-    keys: ["vLLM · Dynamo", "SFT · DPO · GRPO", "NVFP4 quantization", "TTS · STT · VLM", "CUDA"]
+  systems: {
+    eyebrow: "Large-Scale System Design",
+    h2: "Large-scale system design",
+    lede:
+      "Systems where scale and reliability come first: live video, radio signals, security operations, many clouds. " +
+      "The design is about how the parts are split and where failure is stopped.",
+    scope: "Design scope"
   },
-  {
-    id: "model",
-    depth: 3,
-    tag: "L2",
-    title: "Models · Algorithms",
-    line: "When it matters, I write the engine",
-    body:
-      "I built face, music and object recognition engines from scratch with no external API. " +
-      "I designed indexing that identifies 3 million songs in real time and matches 7 million images instantly.",
-    keys: ["Computer vision", "Generative models", "Search · indexing", "Optimization theory"]
+  divisions: {
+    eyebrow: "Technology Universe",
+    h2: "22 technology divisions",
+    lede:
+      "Four groups, rising from infrastructure through enterprise operations and core science to revenue and company value. " +
+      "Every division has its own address and its own 3D world.",
+    flagship: "Independent business",
+    system: "System design"
   },
-  {
-    id: "research",
-    depth: 4,
-    tag: "L1",
-    title: "Research · Fast Implementation",
-    line: "I widen the fields I already know, much faster",
-    body:
-      "I take domains I have worked in for years and extend them with agents straight into implementation. " +
-      "That is how 174 repositories came to exist, 42 of them finished builds with measurements attached. " +
-      "I report results as they came out, without dressing them up.",
-    keys: ["Agent-driven research", "Rapid prototyping", "Honest measurement", "Reproducibility"]
+  arch: {
+    eyebrow: "Independent Technology Architecture",
+    h2: "Independent technology architecture",
+    lede:
+      "The products differ, the floors beneath them do not. An execution engine owns state, approval, verification and " +
+      "long-term memory; intelligence engines, a runtime and core engineering hold it up.",
+    caption:
+      "A design architecture. Implementation status per component is labeled on each division page.",
+    tiers: [
+      { key: "products", label: "Products", sub: "What customers touch",
+        items: ["CompanyOS", "Merchant AI", "Scheduler", "Security", "Voice AI", "GEO", "Revenue AI", "Valuation"] },
+      { key: "engine", label: "Execution Engine", sub: "Independent Business Execution Engine",
+        items: ["Execution", "State", "Approval", "Verification", "Long-term memory"] },
+      { key: "intel", label: "Intelligence Engines", sub: "Shared model capabilities",
+        items: ["LLM", "Voice", "Vision", "Search", "Recommendation", "Optimization"] },
+      { key: "runtime", label: "Independent Runtime", sub: "Own hardware or any API",
+        items: ["Local AI", "API", "GPU", "Model gateway", "Data"] },
+      { key: "core", label: "Core Engineering & Research", sub: "What everything rests on",
+        items: ["Algorithms", "Mathematics", "Systems", "Physics"] }
+    ]
+  },
+  flagship: ["personal-ai", "agent-companyos", "platAid-geo", "optimization-os"],
+  showcase: ["video-vision", "communication-systems", "autonomous-soc", "armada-cloud"],
+  copy: {
+    "agent-companyos": {
+      d: "An operating system for a company, designed so agents carry tax, accounting and HR work while people only approve and decide. Every action passes through a state record, an approval and a verification gate.",
+      proves: "Turning dense regulatory rules into code and approval flows"
+    },
+    "platAid-geo": {
+      d: "A GEO (generative engine optimization) service that measures how AI search answers about a brand, then fixes content and structure so the brand ends up inside the answer.",
+      proves: "A product loop that starts with measurement and ends in marketing outcomes"
+    },
+    "personal-ai": {
+      d: "A personal AI assistant that ties calendar, mail, notes and files together on-device and surfaces the next task before you ask. Jarvis is the engine underneath; data stays on the user\'s device by design.",
+      proves: "Orchestration that turns hundreds of personal skills into one assistant flow"
+    },
+    "optimization-os": {
+      d: "Solves tangled assignment problems such as rosters, dispatch and production schedules with mathematical optimization. A language model turns requests into constraints; the solver produces the answer.",
+      proves: "Redesigning, as a general product, the approach that cut a two-week roster to five minutes at Toss"
+    },
+    "video-vision": {
+      d: "A video operations system that ingests many camera streams, understands scenes with vision-language models and keeps incidents as searchable records.",
+      scope: ["Stream ingest", "Edge inference", "Event records", "Video search"]
+    },
+    "communication-systems": {
+      d: "A communications and RF system that splits transmitter, channel and receiver so the signal chain runs on commodity servers, and generalizes signal fingerprints with learning.",
+      scope: ["RF fingerprints", "Channel models", "Receiver chain", "GPU signal processing"]
+    },
+    "autonomous-soc": {
+      d: "Autonomous security operations: when an alert fires, an agent gathers logs and asset context and investigates first, and any response runs only after human approval.",
+      scope: ["Alert triage", "Investigation agent", "Approved response", "Audit trail"]
+    },
+    "armada-cloud": {
+      d: "A multi-cloud AI platform that schedules and deploys across clouds and on-premises GPUs as one fleet.",
+      scope: ["Multi-cluster scheduling", "GPU queues", "GitOps delivery", "Model gateway"]
+    }
   }
-];
+};
 
 export const work = [
   {
@@ -320,9 +360,9 @@ export const work = [
     tags: ["Optimization", "Operations automation"]
   },
   {
-    id: "samsung-mlplatform",
+    id: "electronics-mlplatform",
     era: "2017 — 2018",
-    org: "Samsung Electronics",
+    org: "Global electronics company",
     title: "Machine learning platform on the internal cloud",
     summary: "An organization that took days to deploy a model started doing it in hours.",
     problem:
@@ -339,9 +379,9 @@ export const work = [
     featured: true
   },
   {
-    id: "samsung-vran", fold: true,
+    id: "electronics-vran", fold: true,
     era: "2019 — 2020",
-    org: "Samsung Electronics Networks",
+    org: "Global electronics company · Networks",
     title: "5G vRAN GPU automation and statistical analysis",
     summary: "I caught the problems that surfaced in an early 5G launch by designing UDP log analysis.",
     problem:
@@ -357,9 +397,9 @@ export const work = [
     tags: ["GPU", "5G", "Global collaboration"]
   },
   {
-    id: "samsung-music",
+    id: "electronics-music",
     era: "2014 — 2015",
-    org: "Samsung Research",
+    org: "Global electronics company · Research",
     title: "Real-time music recognition across 3 million songs",
     summary: "I built the fingerprinting engine in house, with no external API.",
     problem:
@@ -369,7 +409,7 @@ export const work = [
       "then built the Android app and the metadata management UI on top.",
     result:
       "More than 3 million songs recognized in real time. Removing the external API dependency fixed both cost and " +
-      "reliability, and the work reached the final round of the Samsung Electronics paper award.",
+      "reliability, and the work reached the final round of the company paper award.",
     metrics: [
       { k: "Index size", v: "3M+ songs" },
       { k: "Internal recognition", v: "Paper award finalist" }
@@ -402,7 +442,7 @@ export const timeline = [
     period: "2025.04 — present",
     org: "ThakiCloud",
     role: "AI platform definition, architecture and leadership",
-    where: "Yeoksam, Seoul",
+    where: "Seoul",
     note: "Building three platform pillars, inference, training and agents, and leading the team.",
     accent: true
   },
@@ -422,9 +462,9 @@ export const timeline = [
   },
   {
     period: "2011.09 — 2020.12",
-    org: "Samsung Electronics",
+    org: "Global electronics company",
     role: "Senior Software Engineer · ML Researcher · Development Manager",
-    where: "Suwon",
+    where: "Gyeonggi",
     note: "Built the ML platform, 5G vRAN GPU work, music recognition and unified search, and shaped technical direction."
   },
   {
@@ -454,18 +494,18 @@ export const strategy = {
       note: "Proposed an execution roadmap that treated retention and new acquisition as one problem, and folded in the feedback."
     },
     {
-      org: "Samsung Electronics",
+      org: "Global electronics company",
       title: "n-Screen cloud service strategy",
       note: "Designed and presented a content continuity structure linking phone, TV and tablet. (2011)"
     },
     {
-      org: "Samsung Electronics",
+      org: "Global electronics company",
       title: "Platform transition strategy",
-      note: "Analyzed the limits of a Bada OS centered strategy and proposed moving to Android with ChatON as a platform. (2012)"
+      note: "Analyzed the limits of a strategy centered on an in-house mobile OS and proposed moving to Android with the messenger as a platform. (2012)"
     },
     {
-      org: "Samsung Electronics",
-      title: "C-Lab first cohort reviewer · Samsung Venture Investment advisor",
+      org: "Global electronics company",
+      title: "In-house venture program first cohort reviewer · venture investment advisor",
       note: "Assessed early ideas for market viability and feasibility. Received several proposal awards."
     },
     {
@@ -563,15 +603,15 @@ export const contact = {
     "<strong>In the end, what I enjoy most is researching new technology, building it myself, and seeing the moment it creates real value.</strong>"
   ],
   links: [
-    { label: "hyojunguy@gmail.com", url: "mailto:hyojunguy@gmail.com", kind: "mail" },
+    { label: "Contact · request résumé", url: "resume.html?lang=en", kind: "primary" },
     { label: "GitHub", url: "https://github.com/hyojunguy", kind: "github" },
     { label: "Experiment log", url: "https://2icorp.github.io/papers.html", kind: "link" }
   ],
   resume: {
     title: "Resume",
-    note: "My résumé is not public. Request it by email and I will send the PDF.",
+    note: "My résumé is not public. Request it on the request page and I will send the PDF.",
     items: [
-      { label: "Request résumé", sub: "Email", url: "resume.html?lang=en" }
+      { label: "Request résumé", sub: "Request page", url: "resume.html?lang=en" }
     ]
   }
 };
@@ -611,7 +651,7 @@ export const reels = [
   { n: "14", slug: "14-devtool", fold: true, cat: "Developer tooling", palette: "azure", ready: true, dur: "0:27",
     blurb: "The floor that makes everything else fast. Templates, checkers, documentation, authoring tools." },
   { n: "15", slug: "15-career", fold: true, cat: "Career archive", palette: "crimson", ready: true, dur: "0:53",
-    blurb: "From founding 2i back through Toss, Samsung Electronics and Daum. Twenty years of screens moving again." }
+    blurb: "From founding 2i back through Toss, a global electronics company and Daum. Twenty years of screens moving again." }
 ];
 
 /* Now — output of the last two months. Figures measured 2026-10-23 (arXiv API, Hugging Face API). */
@@ -619,10 +659,14 @@ export const now = {
   eyebrow: "Now · Sep–Oct 2026",
   h2: "What I am building now",
   lede: "I build models on top of the platform, publish them as papers, and put them to work as agents. Here is what the last two months produced.",
-  papersTitle: "8 arXiv papers",
-  papersNote: "Submitted Sep–Oct 2026 · 4 single-author, 4 with ThakiCloud co-authors · dates are arXiv v1 submission (IDs follow the listing month)",
+  papersTitle: "12 arXiv papers",
+  papersNote: "Submitted Sep–Nov 2026 · 6 single-author, 6 co-authored · dates are arXiv v1 submission (IDs follow the listing month)",
   papersMore: "Show the other 6",
   papers: [
+    { id: "2611.21974", date: "11.16", t: "Beyond Bitwidth: Deployment-Constrained Mixed-Precision Quantization for Multilingual LLM Inference on NVIDIA Blackwell", d: "Evaluates low-bit quantization of an 8B model under deployment conditions (accuracy, supported-kernel execution, memory and latency limits) and finds a mixed-precision configuration that passes every pre-registered gate." },
+    { id: "2611.14835", date: "11.10", t: "What Does an RF Fingerprint Identify? A Cross-Corpus Evaluation of Hardware-Family-Associated and Unit-Level Signal", d: "Asks whether RF fingerprinting benchmarks separate individual units or hardware families, by comparing real hardware groupings with size-matched random groupings across several corpora." },
+    { id: "2611.11892", date: "11.09", t: "When Answer Decodability Is Not a Decision: Separating Final-Answer and Imminent-Emission Signals in Chain-of-Thought", d: "Reading an answer from chain-of-thought hidden states does not by itself show the model has decided." },
+    { id: "2611.11965", date: "11.09", t: "ChainCheck: Near-Perfect Evidence-Sufficiency Scores Can Conceal Sensitivity to Construction Artifacts -- Paired Conditional Contrasts that Expose an Evaluation Confound", d: "An evaluation-validity audit showing that near-perfect evidence-sufficiency scores can reflect sensitivity to editing artifacts rather than multi-hop reasoning, using paired contrasts with artifact-only baselines." },
     { id: "2610.27397", date: "10.19", t: "When PTQ Calibration Helps or Hurts", d: "Measures where calibration data collapses a quantized embedder, and gates around it." },
     { id: "2610.19343", date: "10.14", t: "Counterfactual Gate-Support Decomposition", d: "Splits a data filter's effect into selection and redistribution." },
     { id: "2610.17643", date: "10.13", lead: true, r: "On a 300-item benchmark with hidden answers, reasoning raises action accuracy by 17.3 points", t: "When Should Enterprise Policy Decisions Be Learned, and When Should They Be Reasoned?", d: "An empirical rule for learning versus reasoning enterprise policy decisions." },
@@ -645,7 +689,7 @@ export const now = {
   ],
   foldReels: "Show 7 more reels",
   foldWork: "Show earlier work",
-  proof: "8 arXiv papers · 124 public models on Hugging Face · vLLM RFC and PR",
+  proof: "12 arXiv papers · 124 public models on Hugging Face · vLLM RFC and PR",
   play: "Play video",
   subs: "English subtitles"
 };

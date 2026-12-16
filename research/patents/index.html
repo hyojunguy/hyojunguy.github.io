@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patents · Research Lab · 한효정</title>
+<meta name="description" content="HYOJUNGUY RESEARCH LAB 특허 목록. 공개된 출원과 등록, 미공개 출원은 제목만 표시합니다.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0f131c">
+<link rel="canonical" href="https://hyojunguy.github.io/research/patents/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/research/patents/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/research/patents/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/research/patents/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Patents · Research Lab · 한효정">
+<meta property="og:description" content="HYOJUNGUY RESEARCH LAB 특허 목록.">
+<meta property="og:url" content="https://hyojunguy.github.io/research/patents/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f131c'/%3E%3Cpath d='M8 9h16M8 12h16' stroke='%23e3c88f' stroke-width='1.4'/%3E%3Cpath d='M8 17h11M8 21h14M8 25h9' stroke='%23a9b6cc' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400-italic.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/research/research.css">
+</head>
+
+<body class="dv rl" data-lab="patents">
+<a class="skip" href="#main" data-i18n="lab.skip">본문으로 건너뛰기</a>
+<header class="rl-head"></header>
+
+<main id="main">
+  <section class="rl-mast" aria-labelledby="pat-title">
+    <div class="rl-wrap">
+      <div class="rl-mast__top">
+        <p class="rl-kicker"><b>HYOJUNGUY RESEARCH LAB</b></p>
+        <p class="rl-kicker"><span data-i18n="pat.updated">목록 갱신</span> <span data-updated>—</span></p>
+      </div>
+      <div class="rl-rule" aria-hidden="true"></div>
+      <h1 class="rl-mast__title" id="pat-title" data-i18n="pat.title">특허</h1>
+      <div class="rl-mast__grid">
+        <p class="rl-mast__lede" data-i18n="pat.lede">엔지니어로 일하며 발명해 특허로 출원한 것들의 등록부입니다. 공개되지 않은 출원은 공개 전까지 제목만 적고 관할, 번호, 날짜를 싣지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rl-sec" aria-labelledby="reg-title" data-patents-wrap>
+    <div class="rl-wrap">
+      <p class="rl-sec__no">Register</p>
+      <h2 class="rl-sec__title" id="reg-title" data-i18n="pat.reg">등록부</h2>
+      <div style="margin-top:2rem">
+        <table class="dv-ledger rl-patents">
+          <caption data-i18n="pat.caption">특허 등록부</caption>
+          <thead><tr>
+            <th scope="col">#</th>
+            <th scope="col" data-i18n="pat.colTitle">제목</th>
+            <th scope="col" data-i18n="patent.colJur">관할</th>
+            <th scope="col" data-i18n="patent.colNo">번호</th>
+            <th scope="col" data-i18n="patent.colDate">일자</th>
+            <th scope="col" data-i18n="pat.colSt">상태</th>
+          </tr></thead>
+          <tbody data-patents></tbody>
+        </table>
+        <p class="rl-empty rl-papers__empty" data-i18n="pat.empty">공개할 수 있는 특허 정보를 정리하고 있습니다. 공개 공보가 나오는 대로 이 등록부에 올립니다.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rl-foot"></footer>
+
+<script type="module">
+  import { initPatents } from "/research/research.js";
+  initPatents({
+    strings: {
+      ko: {},
+      en: {
+        "meta.title": "Patents · Research Lab · Hyojung Han",
+        "meta.desc": "Patent register of HYOJUNGUY RESEARCH LAB. Unpublished applications show their title only.",
+        "pat.updated": "Register updated",
+        "pat.title": "Patents",
+        "pat.lede": "A register of inventions from my engineering work that were filed as patents. Applications not yet published show only their title; jurisdiction, number and date stay off the page until publication.",
+        "pat.reg": "Register",
+        "pat.caption": "Patent register",
+        "pat.colTitle": "Title",
+        "pat.colSt": "Status",
+        "pat.empty": "Patent information that can be made public is still being organized. Entries are added as soon as their official publication appears."
+      }
+    }
+  });
+</script>
+</body>
+</html>

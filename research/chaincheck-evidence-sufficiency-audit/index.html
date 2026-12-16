@@ -1,0 +1,407 @@
+<!doctype html>
+<!--
+  논문 페이지: ChainCheck (arXiv:2611.11965 v1).
+  메타데이터 정본은 papers.json. 이 폴더 slug(chaincheck-evidence-sufficiency-audit)가 papers.json 에 아직 없으므로
+  같은 공개 메타데이터를 PAPER_META 로 넘긴다 (papers.json 에 같은 slug 가 생기면 그쪽이 우선한다).
+  본문 수치는 전부 arXiv e-print 원문(main.tex + numbers.tex)의 표·본문 값이며, 각주로 표 번호를 단다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChainCheck · Research Lab · 한효정</title>
+<meta name="description" content="편집으로 만든 근거 충분성 벤치마크에서 거의 완벽한 점수가 다단계 추론이 아니라 구성 흔적에 대한 민감도일 수 있음을 짝지은 조건부 대조로 드러내는 평가 타당성 감사.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0f131c">
+<link rel="canonical" href="https://hyojunguy.github.io/research/chaincheck-evidence-sufficiency-audit/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/research/chaincheck-evidence-sufficiency-audit/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/research/chaincheck-evidence-sufficiency-audit/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/research/chaincheck-evidence-sufficiency-audit/">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="ChainCheck · Research Lab · 한효정">
+<meta property="og:description" content="편집으로 만든 근거 충분성 벤치마크에서 거의 완벽한 점수가 구성 흔적에 대한 민감도일 수 있음을 드러내는 평가 타당성 감사.">
+<meta property="og:url" content="https://hyojunguy.github.io/research/chaincheck-evidence-sufficiency-audit/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f131c'/%3E%3Cpath d='M8 9h16M8 12h16' stroke='%23e3c88f' stroke-width='1.4'/%3E%3Cpath d='M8 17h11M8 21h14M8 25h9' stroke='%23a9b6cc' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400-italic.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/research/research.css">
+<link rel="stylesheet" href="./paper.css">
+</head>
+
+<body class="dv rl" data-lab="paper" data-paper="chaincheck-evidence-sufficiency-audit">
+<a class="skip" href="#main" data-i18n="lab.skip">본문으로 건너뛰기</a>
+<header class="rl-head"></header>
+
+<main id="main">
+
+  <section class="rl-paper-head" aria-labelledby="paper-title">
+    <div class="rl-wrap">
+      <p class="rl-kicker"><b>PAPER</b> · <span data-p="topics">Evaluation</span></p>
+      <div class="rl-rule" aria-hidden="true" style="margin-top:0.9rem"></div>
+      <h1 class="rl-paper-head__title" id="paper-title" data-p="title">ChainCheck</h1>
+      <p class="rl-paper-head__authors" lang="en" data-p="authors">Hyojung Han, Ryangkyung Kang, Youngeun Kim, Seung-Hun Jeon</p>
+      <div class="rl-paper-head__grid">
+        <div>
+          <p class="rl-paper-head__sum" data-p="summary">편집으로 만든 근거 충분성 벤치마크의 감사.</p>
+          <div class="rl-actions" data-p="actions" style="margin-top:1.6rem"></div>
+        </div>
+        <dl class="rl-meta" data-p="meta"></dl>
+      </div>
+
+      <!-- 표제부 장치: 반사실 셀 행렬과 인공물 기준선 세 줄 -->
+      <div class="cc-lede">
+        <figure class="cc-cells" aria-labelledby="cells-cap">
+          <table class="cc-cells__grid">
+            <caption id="cells-cap" data-i18n="cells.cap">반사실 셀. 네 칸 중 세 칸만 만들 수 있다.</caption>
+            <thead>
+              <tr><td></td><th scope="col" data-i18n="cells.noEdit">편집 흔적 없음</th><th scope="col" data-i18n="cells.edit">편집 흔적 있음</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="cc-cells__alive" data-i18n="cells.alive">사슬 살아 있음</th>
+                <td class="cc-cell cc-cell--a"><b>A</b> <span data-i18n="cells.a">원래 지문 집합</span></td>
+                <td class="cc-cell cc-cell--b"><b>B</b> <span data-i18n="cells.b">두 지문 모두 X→Y 일관 교체</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="cc-cells__broken" data-i18n="cells.broken">사슬 끊김</th>
+                <td class="cc-cell cc-cell--c"><b>C</b> <span data-i18n="cells.c">편집 없이 끊긴 사슬: 만들 수 없음</span></td>
+                <td class="cc-cell cc-cell--d"><b>D</b> <span data-i18n="cells.d">뒤 홉 지문만 X→Y 교체</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <ol class="cc-proof" aria-label="Headline numbers">
+          <li>
+            <span class="cc-proof__v">0.997</span>
+            <span class="cc-proof__k" data-i18n="proof.k1">사슬을 읽지 않는 언어모델 점수기(AB2)의 명목 AUC. 평가 대상 시스템은 0.732–0.998.</span>
+            <a class="rl-srcref" href="#src-6">S6</a>
+          </li>
+          <li>
+            <span class="cc-proof__v">0.500</span>
+            <span class="cc-proof__k" data-i18n="proof.k2">문자열 하나만 비교하는 기준선(AB3)의 CS4. 이 통계량의 최댓값이며, 11개 시스템은 0.308–0.484.</span>
+            <a class="rl-srcref" href="#src-6">S6</a>
+          </li>
+          <li>
+            <span class="cc-proof__v">[−0.007, +0.042]</span>
+            <span class="cc-proof__k" data-i18n="proof.k3">독립 HotpotQA 2,276쌍에서 기준 판정기의 선택도 구간. 0을 포함하므로 사전 지정 패턴은 재현되지 않았다.</span>
+            <a class="rl-srcref" href="#src-5">S5</a>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="rl-wrap rl-body">
+    <nav class="rl-toc" aria-labelledby="toc-title">
+      <p class="rl-toc__title" id="toc-title" data-i18n="toc.title">목차</p>
+      <ol data-toc></ol>
+    </nav>
+
+    <article class="rl-art">
+
+      <!-- ① 연구 질문 -->
+      <section id="question" aria-labelledby="q-title">
+        <p class="rl-sec__no">§1</p>
+        <h2 id="q-title" data-i18n="q.title">연구 질문</h2>
+        <p class="rl-question" data-i18n="q.question">텍스트를 편집해 부정 예시를 만든 근거 충분성 벤치마크에서, 거의 완벽한 점수는 모델이 추론 사슬을 따라간다는 증거인가, 아니면 편집이 남긴 흔적만으로도 설명되는가?</p>
+        <div class="rl-prose" style="margin-top:1.4rem">
+          <p data-i18n="q.why">충분성 벤치마크에는 양성과 닮았지만 근거 사슬이 끊긴 지문 집합이 필요하고, 그것을 만드는 모든 방법이 흔적을 남깁니다. 지문을 지우면 질의 관련도가 떨어져 표면 분류기가 정답을 맞히고, 다리 개체를 바꾸면 매끄러운 문장 속에 낯선 개체가 들어가 언어모델이 사슬을 따라가지 않고도 편집을 알아챕니다. 보통 보고하는 쌍 AUC 하나는 이 두 행동을 섞고, 여러 시스템이 천장 근처에 몰리면 순위를 가를 여지도 남기지 않습니다.</p>
+          <p data-i18n="q.origin">이 프로토콜은 실패에서 나왔습니다. 구조화된 근거 판독기와 단일 층 프로브를 비교하려고 사전 지정한 게이트가, 프로브가 이미 천장에 있어서 떨어졌습니다. 검정을 읽기 전에 덧붙인 대조군이 프로브 점수의 상당 부분이 편집 탐지라는 것을 보여 주었고, 그 대조군을 정식 절차로 만든 것이 ChainCheck 입니다.</p>
+        </div>
+      </section>
+
+      <!-- ② 선행 연구 -->
+      <section id="prior" aria-labelledby="prior-title">
+        <p class="rl-sec__no">§2</p>
+        <h2 id="prior-title" data-i18n="prior.title">선행 연구</h2>
+        <div class="rl-prose"><p data-i18n="prior.lede">반사실 편집은 다단계 추론 평가의 도구로 이미 쓰입니다. 가까운 연구들은 편집을 지름길을 없애는 수단으로 쓰고, ChainCheck 는 그 편집 자체가 새 지름길이 되는지를 묻습니다. 서지는 논문의 참고문헌을 그대로 옮겼습니다.</p></div>
+        <ol class="rl-refs">
+          <li><span><span lang="en">Roewer-Després, Feng, Zhu, Rudzicz. <a href="https://arxiv.org/abs/2406.02804" rel="noopener" target="_blank">ACCORD: Closing the Commonsense Measurability Gap</a>. NAACL 2025.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g1">통제된 다단계 반-사실로 추론에 필요한 것을 통제한다. 추론 개입에 따라붙는 구성 인공물은 통제하지 않는다.</span></span></li>
+          <li><span><span lang="en">Yun, Kwon, Kim. <a href="https://arxiv.org/abs/2607.10562" rel="noopener" target="_blank">CRiT-QA: Evaluating Multi-hop Reasoning with Counterfactual Chains and Distractor Traps</a>. LREC 2026.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g2">반사실 개체로 지름길을 없앤다. 편집은 있되 정답 표지가 바뀌지 않는 칸이 없어, 편집 자체에 대한 반응을 따로 재지 못한다.</span></span></li>
+          <li><span><span lang="en">Wu, Yang, Wang, Okumura, Zhang. <a href="https://arxiv.org/abs/2402.11924" rel="noopener" target="_blank">CofCA: A Step-Wise Counterfactual Multi-hop QA Benchmark</a>. arXiv 2024.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g3">단계별 반사실 질문을 만든다. 반사실 구성이 남기는 흔적은 측정 대상이 아니다.</span></span></li>
+          <li><span><span lang="en">Qiu, Han, Huang. <a href="https://arxiv.org/abs/2605.03534" rel="noopener" target="_blank">SURE-RAG: Sufficiency and Uncertainty-Aware Evidence Verification for Selective Retrieval-Augmented Generation</a>. arXiv 2026.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g4">인공물을 의식한 절차로 제안한 충분성 검증기를 검증한다. 어떤 점수기에든 붙일 수 있는, 사슬이 살아 있는 편집 대조 칸은 없다.</span></span></li>
+          <li><span><span lang="en">Du. <a href="https://arxiv.org/abs/2608.08944" rel="noopener" target="_blank">What Would Fix This RAG Failure? Auditing Counterfactual Response with Paired Evidence Interventions</a>. arXiv 2026.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g5">교차 설계가 닮았지만 감사 대상은 생성된 응답이다. ChainCheck 의 대상은 평가 그 자체다.</span></span></li>
+          <li><span><span lang="en">Hewitt, Liang. <a href="https://arxiv.org/abs/1909.03368" rel="noopener" target="_blank">Designing and Interpreting Probes with Control Tasks</a>. EMNLP-IJCNLP 2019.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g6">프로브 정확도가 관심 속성과 무관한 이유로 높을 수 있음을 대조 과제로 드러낸다. 편집만 있는 칸 B 가 충분성 판독기에 같은 역할을 한다.</span></span></li>
+        </ol>
+      </section>
+
+      <!-- ③ 새로운 방법 -->
+      <section id="method" aria-labelledby="method-title">
+        <p class="rl-sec__no">§3</p>
+        <h2 id="method-title" data-i18n="method.title">새로운 방법</h2>
+        <div class="rl-prose">
+          <p data-i18n="method.p1">ChainCheck 는 더 어려운 벤치마크를 제안하지 않습니다. 보통 점수 옆에 사슬 효과, 편집 효과, 사슬 선택도를 함께 보고하는 감사 절차이고, 셋 다 검증된 개입에서 기계적으로 표지가 정해지는 쌍 위의 짝지은 조건부 대조입니다. 평가 대상 시스템은 측정의 주체가 아니라 대상이며, 여기서 새로 제안하는 시스템은 없습니다.</p>
+          <p data-i18n-html="method.p2">D 는 뒤 홉 지문에서만 다리 개체 <span class="rl-math">X</span> 를 <span class="rl-math">Y</span> 로 바꿔 사슬을 끊습니다. B 는 앞뒤 두 지문 모두에서 같은 교체를 해서 사슬은 살아 있지만 편집 흔적이 남습니다. B 와 D 는 뒤 지문이 완전히 같고 앞 지문만 다릅니다. 편집 없이 끊긴 사슬 C 는 개입 없이 만들 수 없으므로 쓰지 않고, 그래서 사슬 효과는 편집이 있는 상태에서 잰 조건부 대조이며 상호작용은 추정할 수 없습니다.</p>
+          <p data-i18n="method.p3">쌍은 결정론적 검증기의 아홉 검사(Q1–Q9)를 모두 통과해야 집계에 들어갑니다. 질의 동일, 지문 위치 동일, 손대지 않은 지문의 바이트 동일, B 와 D 의 뒤 지문 동일, 교체가 정확히 X→Y 인지, 별칭이 겹치지 않는지, 정답 구간 수 동일, 지문별 질의 어휘 서명 동일, 그리고 사슬 그래프가 A·B 에서 살아 있고 D 에서 끊겼는지를 봅니다. MuSiQue 테스트에서 실제 개체 후보 463개 중 125개가 Q8 로 떨어졌는데, B 의 앞 지문 편집이 질의 어휘 서명을 바꾼 경우였습니다. 남겨 두었다면 A 대 B 차이의 일부가 질의 관련도 인공물이 되었을 것입니다.</p>
+          <p data-i18n="method.p4">추가 대조군으로 닫힌 책 분리(지문 없이 답하는 질문 제외), 다리 개체를 토큰 수와 대소문자를 맞춘 가상 이름으로 바꾸는 합성 개체 조건, 지문 순서를 섞어 특징을 다시 뽑는 순서 불변성 점검을 둡니다. 마지막으로 교차 편집 흔적 대조가 지문별로 더해지는 효과를 상쇄하고, 사슬을 전혀 보지 않는 인공물 전용 기준선 네 개를 옆에 놓습니다.</p>
+        </div>
+      </section>
+
+      <!-- ④ 알고리즘 -->
+      <section id="algorithm" aria-labelledby="algo-title">
+        <p class="rl-sec__no">§4</p>
+        <h2 id="algo-title" data-i18n="algo.title">알고리즘</h2>
+        <div class="rl-prose"><p data-i18n="algo.lede">기본 통계량은 받아들인 n 개 레코드 위의 레코드 내 일치 확률(쌍 AUC)이며, 점수의 척도와 보정에 영향받지 않습니다. 나머지는 모두 여기서 파생한 대조입니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\mathrm{AUC}(X>Y)=\frac{1}{n}\sum_{i=1}^{n}\Big[\mathbf{1}(s_{X_i}>s_{Y_i})+\tfrac{1}{2}\,\mathbf{1}(s_{X_i}=s_{Y_i})\Big]</div>
+          <span class="rl-eq__no">(1)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\text{Nominal}=\mathrm{AUC}(A>D),\qquad \mathrm{CE}=\mathrm{AUC}(B>D)-0.5,\qquad \mathrm{EE}=\mathrm{AUC}(A>B)-0.5</div>
+          <span class="rl-eq__no">(2)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\Sigma=\mathrm{CE}-|\mathrm{EE}|</div>
+          <span class="rl-eq__no">(3)</span>
+        </div>
+        <div class="rl-prose"><p data-i18n-html="algo.p2">시스템은 <span class="rl-math">\Sigma</span> 의 95% 쌍 부트스트랩 구간(재표본 2,000회) 하한이 0 보다 크면 그 조각에서 사슬 선택적이라고 부릅니다. AUC 가 비선형이고 C 가 없으므로 명목 점수는 사슬 효과와 편집 효과의 합이 아닙니다. 교차 대조는 앞 지문 <span class="rl-math">e</span> 와 뒤 지문 <span class="rl-math">l</span> 의 다리 개체를 각각 <span class="rl-math">u</span>, <span class="rl-math">v</span> 로 바꾼 칸 <span class="rl-math">(u,v)</span> 를 쓰고, 두 번째 대체 개체 <span class="rl-math">Z</span> 로 네 칸을 만듭니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\mathrm{CS4}=\tfrac{1}{4}\big[W(B>D_{ZY})+W(B>D_{YZ})+W(B_Z>D_{ZY})+W(B_Z>D_{YZ})\big]-0.5</div>
+          <span class="rl-eq__no">(4)</span>
+        </div>
+        <div class="rl-prose"><p data-i18n-html="algo.p3">네 쌍은 각각 지문 하나만 다르고 모든 편집 지문 판본이 사슬이 산 칸과 끊긴 칸에 한 번씩 나오므로, 지문별 점수를 더하는 점수기는 무엇을 보든 <span class="rl-math">\mathrm{CS4}=0</span> 입니다. 문서를 공유하는 레코드는 독립이 아니므로, 묶음 구간이 정보가 있는지는 유효 묶음 수로 판단합니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>K_{\mathrm{eff}}=\frac{\big(\sum_g n_g\big)^2}{\sum_g n_g^2}</div>
+          <span class="rl-eq__no">(5)</span>
+        </div>
+        <div class="rl-algo" role="group" aria-labelledby="algo-cap">
+          <p class="rl-algo__cap" id="algo-cap"><b>Algorithm 1</b> <span lang="en">ChainCheck audit of one scorer s</span></p>
+          <ol lang="en">
+            <li><span class="kw">input</span> provenance records (query, passages, bridge X, earlier e, later l), scorer s</li>
+            <li><span class="kw">for each</span> record <span class="kw">do</span></li>
+            <li>&nbsp;&nbsp;A ← original set; D ← replace X→Y in l; B ← replace X→Y in e and l</li>
+            <li>&nbsp;&nbsp;<span class="kw">if not</span> Q1…Q9(A, B, D) <span class="kw">then</span> discard <span class="cc-cmt">// deterministic validator</span></li>
+            <li>&nbsp;&nbsp;<span class="kw">if</span> backbone answers closed-book <span class="kw">then</span> discard</li>
+            <li><span class="kw">end for</span></li>
+            <li>Nominal, CE, EE, Σ ← Eq. (1)–(3) on s(A), s(B), s(D)</li>
+            <li>CI(Σ) ← 95% percentile pair bootstrap, 2,000 resamples</li>
+            <li><span class="kw">report</span> chain-selective <span class="kw">iff</span> lower(CI(Σ)) &gt; 0</li>
+            <li>crossed: B_Z, D_ZY, D_YZ ← second substitute Z; CS4, EC, PT ← Eq. (4)</li>
+            <li>&nbsp;&nbsp;document-group bootstrap, Bonferroni over the system family</li>
+            <li>&nbsp;&nbsp;<span class="kw">report beside</span> artifact-only baselines AB0–AB3 and K_eff per slice</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ⑤ 인터랙티브 그림 -->
+      <section id="figure" aria-labelledby="fig-title">
+        <p class="rl-sec__no">§5</p>
+        <h2 id="fig-title" data-i18n="fig.title">인터랙티브 그림</h2>
+        <figure class="rl-figure" data-figure aria-labelledby="fig-cap">
+          <div class="rl-figure__frame">
+            <div class="rl-figure__fallback">
+              <svg viewBox="0 0 480 190" role="img" aria-labelledby="fig-svg-t">
+                <title id="fig-svg-t">Crossed control on HotpotQA arm E: CS4 of 11 systems ranges from 0.308 to 0.484, the one-string match AB3 reaches 0.500, additive baselines are 0</title>
+                <g class="cc-fb__axis"><path d="M40 150H460"/><path d="M40 146v8M250 146v8M460 146v8"/></g>
+                <text x="40" y="172" class="cc-fb__t" text-anchor="middle">0</text>
+                <text x="250" y="172" class="cc-fb__t" text-anchor="middle">0.25</text>
+                <text x="460" y="172" class="cc-fb__t" text-anchor="middle">0.5</text>
+                <rect x="298.7" y="62" width="147.8" height="26" class="cc-fb__band"/>
+                <text x="298" y="54" class="cc-fb__t">11 systems: 0.308–0.484</text>
+                <path d="M460 24V150" class="cc-fb__ref"/>
+                <text x="452" y="20" class="cc-fb__t" text-anchor="end">AB3 string match = 0.500</text>
+                <circle cx="40" cy="118" r="6" class="cc-fb__dot"/>
+                <text x="54" y="122" class="cc-fb__t">AB0–AB2 additive = 0</text>
+              </svg>
+            </div>
+            <div class="rl-figure__mount"></div>
+          </div>
+          <figcaption id="fig-cap"><b data-i18n="fig.capB">그림 1.</b> <span data-i18n="fig.cap">논문 보고값을 다시 그린 그림입니다. 조각을 바꾸면 시스템별 사슬 효과(CE)와 편집 효과(EE)가 따로 움직이는 모습과, 선택도 Σ 의 95% 구간이 0 을 넘는지가 보입니다. 행을 고르면 식 (3) 의 계산과 판정이 아래에 나옵니다. 교차 대조 탭은 CS4 와 편집 수 효과 EC 를 인공물 기준선과 나란히 놓습니다.</span></figcaption>
+          <p class="dv-note" data-i18n="fig.note">아래 산식의 뺄셈 말고는 새로 계산한 값이 없습니다. 수치는 arXiv 원문 표 5·6·8 에서 그대로 옮겼고, 학습된 시스템의 Σ 는 세 시드의 중앙값이라 CE − |EE| 와 소수 셋째 자리에서 다를 수 있습니다.</p>
+        </figure>
+      </section>
+
+      <!-- ⑥ 실험 결과 -->
+      <section id="results" aria-labelledby="res-title">
+        <p class="rl-sec__no">§6</p>
+        <h2 id="res-title" data-i18n="res.title">실험 결과</h2>
+        <div class="rl-prose">
+          <p data-i18n="res.lede">여덟 주 시스템은 모두 같은 27B 공개 가중치 백본(Qwen3.8-27B)을 씁니다. M0–M3 는 백본을 고정한 판독기(단일 층 프로브, 층 혼합, 집합 풀링, 집합 어텐션), M4-R·M4-J 는 같은 rank-8 LoRA 예산을 쓰는 적응 시스템, 영점 판정기는 학습하지 않은 한 토큰 예/아니오 확률입니다. 다른 계열의 영점 판정기 네 개를 따로 붙였습니다.</p>
+          <p data-i18n="res.p1">MuSiQue 테스트(탐색)에서 A 대 D 로 학습한 모든 시스템은 사슬이 살아 있는 편집 칸 B 를 거의 부정처럼 다뤘고, 편집 효과가 사슬 효과보다 커서 선택도가 모두 음수였습니다. 영점 판정기만 사슬 선택적이었는데 명목 점수는 가장 낮았습니다. 봉인된 MuSiQue 확인에서 사전 지정한 H1(학습 시스템의 편집 우세)과 H2(판정기의 사슬 선택도)는 기준을 통과했지만, 2WikiMultiHopQA 재현에서 학습 판독기는 편집에도 사슬에도 민감했습니다. 편집 민감도는 재현되었고 편집 우세는 재현되지 않았습니다.</p>
+          <p data-i18n="res.p2">문서 의존성이 이 결론의 무게를 정합니다. MuSiQue 와 2Wiki 는 묶음 구간이 정보를 줄 만큼 독립 문서 묶음이 많지 않았습니다. 쌍마다 별개 묶음인 독립 HotpotQA 2,276쌍(표 1)이 유일하게 확정적인 묶음 판정을 허용하는 집합이었고, 거기서 두 사전 지정 패턴은 모두 재현되지 않았습니다.</p>
+        </div>
+
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap" tabindex="0">
+          <table class="rl-results cc-table">
+            <caption id="res-cap" data-i18n="res.cap">표 1. 독립 HotpotQA 확인 (실제 개체, 닫힌 책 어려움, n = 2,276, 쌍마다 별개 문서 묶음)</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="res.c1">시스템</th>
+              <th scope="col" data-i18n="res.c2">명목</th>
+              <th scope="col" class="cc-th--chain">CE</th>
+              <th scope="col" class="cc-th--edit">EE</th>
+              <th scope="col" data-i18n="res.c5">Σ [95% 구간]</th>
+              <th scope="col" data-i18n="res.c6">출처</th>
+            </tr></thead>
+            <tbody>
+              <tr class="cc-row--neg"><th scope="row" lang="en">M0 single layer</th><td class="num">0.995</td><td class="num">+0.192</td><td class="num">+0.432</td><td class="num">−0.240 [−0.262, −0.216]</td><td><a class="rl-srcref" href="#src-5">S5</a></td></tr>
+              <tr class="cc-row--ref"><th scope="row" lang="en">M0-last (reference)</th><td class="num">0.975</td><td class="num">+0.312</td><td class="num">+0.324</td><td class="num">−0.012 [−0.036, +0.013]</td><td><a class="rl-srcref" href="#src-5">S5</a></td></tr>
+              <tr><th scope="row" lang="en">M1 layer mix</th><td class="num">0.996</td><td class="num">+0.355</td><td class="num">+0.358</td><td class="num">−0.004 [−0.021, +0.022]</td><td><a class="rl-srcref" href="#src-5">S5</a></td></tr>
+              <tr class="cc-row--neg"><th scope="row" lang="en">M2 set pool</th><td class="num">0.996</td><td class="num">+0.347</td><td class="num">+0.456</td><td class="num">−0.108 [−0.130, −0.097]</td><td><a class="rl-srcref" href="#src-5">S5</a></td></tr>
+              <tr class="cc-row--neg"><th scope="row" lang="en">M3 set attention</th><td class="num">0.994</td><td class="num">+0.365</td><td class="num">+0.436</td><td class="num">−0.071 [−0.090, −0.059]</td><td><a class="rl-srcref" href="#src-5">S5</a></td></tr>
+              <tr class="cc-row--neg"><th scope="row" lang="en">M4-R readout+LoRA</th><td class="num">0.997</td><td class="num">+0.418</td><td class="num">+0.470</td><td class="num">−0.052 [−0.066, −0.038]</td><td><a class="rl-srcref" href="#src-5">S5</a></td></tr>
+              <tr class="cc-row--neg"><th scope="row" lang="en">M4-J judge+LoRA</th><td class="num">0.998</td><td class="num">+0.456</td><td class="num">+0.474</td><td class="num">−0.018 [−0.029, −0.008]</td><td><a class="rl-srcref" href="#src-5">S5</a></td></tr>
+              <tr class="cc-row--judge"><th scope="row" lang="en">Zero-shot judge (reference)</th><td class="num">0.969</td><td class="num">+0.321</td><td class="num">+0.303</td><td class="num">+0.018 [−0.007, +0.042]</td><td><a class="rl-srcref" href="#src-5">S5</a></td></tr>
+              <tr class="cc-row--pos"><th scope="row" lang="en">Llama-3.1-8B-Instruct</th><td class="num">0.729</td><td class="num">+0.140</td><td class="num">+0.080</td><td class="num">+0.059 [+0.025, +0.091]</td><td><a class="rl-srcref" href="#src-5">S5</a></td></tr>
+              <tr><th scope="row" lang="en">phi-4</th><td class="num">0.856</td><td class="num">+0.182</td><td class="num">+0.210</td><td class="num">−0.027 [−0.057, +0.004]</td><td><a class="rl-srcref" href="#src-5">S5</a></td></tr>
+              <tr class="cc-row--pos"><th scope="row" lang="en">Qwen3-32B</th><td class="num">0.913</td><td class="num">+0.292</td><td class="num">+0.167</td><td class="num">+0.126 [+0.098, +0.153]</td><td><a class="rl-srcref" href="#src-5">S5</a></td></tr>
+              <tr class="cc-row--pos"><th scope="row" lang="en">Gemma-4-31B-it</th><td class="num">0.859</td><td class="num">+0.322</td><td class="num">+0.046</td><td class="num">+0.276 [+0.257, +0.294]</td><td><a class="rl-srcref" href="#src-5">S5</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="cc-key" aria-label="Row legend">
+          <li><span class="cc-key__sw cc-key__sw--neg" aria-hidden="true"></span><span data-i18n="key.neg">구간이 0 아래: 편집 우세</span></li>
+          <li><span class="cc-key__sw cc-key__sw--pos" aria-hidden="true"></span><span data-i18n="key.pos">구간이 0 위: 사슬 선택적</span></li>
+          <li><span class="cc-key__sw cc-key__sw--zero" aria-hidden="true"></span><span data-i18n="key.zero">구간이 0 포함</span></li>
+        </ul>
+
+        <div class="rl-prose" style="margin-top:2rem">
+          <p data-i18n="res.p3">교차 대조(표 2)는 지문별로 더해지는 효과를 상쇄합니다. 11개 시스템 모두 조정된 규칙에서 CS4 하한이 0 보다 커 다리 문자열 일관성에 민감했지만, 문자열 하나를 비교하는 AB3 가 최댓값 0.5 에 도달하므로 양의 CS4 는 의미적 다단계 추론의 증거가 아닙니다. 편집 흔적도 사라지지 않았습니다. 11개 모두 편집 수 효과 EC 를 보였고, 사슬을 읽지 않는 언어모델 기준선 AB2 는 명목 점수 0.997 에 도달했습니다. 바깥 계열 판정기 세 개는 편집된 뒤 지문을 원문보다 덜 자연스럽다고 평가했습니다(평균 P(예) 가 0.499–0.604 낮음).</p>
+        </div>
+
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap2" tabindex="0">
+          <table class="rl-results cc-table">
+            <caption id="res-cap2" data-i18n="res.cap2">표 2. 교차 편집 흔적 대조, HotpotQA arm E (탐색, n = 2,214). 구간은 문서 묶음 부트스트랩, 11개 시스템에 본페로니 조정</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="res.c1">시스템</th>
+              <th scope="col" class="cc-th--chain">CS4 [adj. CI]</th>
+              <th scope="col" class="cc-th--edit">EC [adj. CI]</th>
+              <th scope="col" data-i18n="res.c6">출처</th>
+            </tr></thead>
+            <tbody>
+              <tr><th scope="row" lang="en">M0 single layer</th><td class="num">0.407 [0.396, 0.417]</td><td class="num">+0.374 [+0.354, +0.394]</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+              <tr><th scope="row" lang="en">M1 layer mix</th><td class="num">0.481 [0.476, 0.486]</td><td class="num">+0.352 [+0.330, +0.371]</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+              <tr><th scope="row" lang="en">M2 set pool</th><td class="num">0.454 [0.445, 0.461]</td><td class="num">+0.300 [+0.286, +0.329]</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+              <tr><th scope="row" lang="en">M3 set attention</th><td class="num">0.450 [0.443, 0.459]</td><td class="num">+0.240 [+0.214, +0.260]</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+              <tr><th scope="row" lang="en">M4-R readout+LoRA</th><td class="num">0.484 [0.478, 0.489]</td><td class="num">+0.327 [+0.303, +0.349]</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+              <tr><th scope="row" lang="en">M4-J judge+LoRA</th><td class="num">0.481 [0.475, 0.487]</td><td class="num">+0.157 [+0.128, +0.186]</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+              <tr class="cc-row--judge"><th scope="row" lang="en">Zero-shot judge (reference)</th><td class="num">0.472 [0.464, 0.480]</td><td class="num">+0.268 [+0.242, +0.293]</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+              <tr><th scope="row" lang="en">Llama-3.1-8B-Instruct</th><td class="num">0.308 [0.290, 0.326]</td><td class="num">+0.238 [+0.212, +0.265]</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+              <tr><th scope="row" lang="en">phi-4</th><td class="num">0.379 [0.365, 0.393]</td><td class="num">+0.284 [+0.259, +0.308]</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+              <tr><th scope="row" lang="en">Qwen3-32B</th><td class="num">0.440 [0.428, 0.451]</td><td class="num">+0.240 [+0.213, +0.266]</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+              <tr><th scope="row" lang="en">Gemma-4-31B-it</th><td class="num">0.441 [0.430, 0.451]</td><td class="num">+0.197 [+0.170, +0.223]</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+              <tr class="cc-row--base"><th scope="row" lang="en">AB0 surface form (additive)</th><td class="num">0.000</td><td class="num">−0.022</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+              <tr class="cc-row--base"><th scope="row" lang="en">AB1 char n-gram (additive)</th><td class="num">0.000</td><td class="num">+0.021</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+              <tr class="cc-row--base"><th scope="row" lang="en">AB2 LM log-prob (additive)</th><td class="num">0.000</td><td class="num">+0.495</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+              <tr class="cc-row--base"><th scope="row" lang="en">AB3 string match (reference)</th><td class="num">0.500</td><td class="num">+0.000</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ol class="rl-src">
+          <li id="src-5"><span lang="en">S5.</span> <span data-i18n="res.s5">arXiv:2611.11965 v1, 표 5 (tab:hotpot), §11.1. 묶음 구간과 쌍 구간이 일치한다(K_eff = 2,276).</span></li>
+          <li id="src-6"><span lang="en">S6.</span> <span data-i18n="res.s6">arXiv:2611.11965 v1, 표 6 (tab:crossed), 그림 1, §11.2 및 초록. 시스템 명목 AUC 범위 0.732–0.998 은 본문 기여 1항.</span></li>
+          <li id="src-8"><span lang="en">S8.</span> <span data-i18n="res.s8">arXiv:2611.11965 v1, 표 8 (tab:real): MuSiQue 테스트 n = 324, MuSiQue 확인 n = 122, 2Wiki n = 295. 그림 1 의 앞 세 조각이 이 표에서 왔다.</span></li>
+        </ol>
+      </section>
+
+      <!-- ⑦ 한계 -->
+      <section id="limitations" aria-labelledby="lim-title">
+        <p class="rl-sec__no">§7</p>
+        <h2 id="lim-title" data-i18n="lim.title">한계와 후속 과제</h2>
+        <ul class="rl-limits">
+          <li data-i18n="lim.l1">증거 등급이 섞여 있습니다. MuSiQue 테스트 분석은 탐색이고, 확인 쌍은 학습 분할과 문서를 공유하므로 H1 은 분포 안 점검입니다. HotpotQA 의 확정 결과는 재현 실패이며, 그 확인 집합의 적격 규칙은 매니페스트 점검 후, 점수 전에 한 번 수정되었습니다.</li>
+          <li data-i18n="lim.l2">여유가 얇고 레코드가 의존적입니다. H2 는 MuSiQue 실제 개체에서 하한 0.025 로 통과했고, 두 데이터셋 모두 묶음 구간이 정보를 줄 만큼 독립 문서 묶음이 없습니다.</li>
+          <li data-i18n="lim.l3">순위는 구간이 겹치는 점 추정 순위이고, 사전 지정한 가설은 세 개뿐이며 나머지 대조는 다중 비교 보정 없이 보고했습니다.</li>
+          <li data-i18n="lim.l4">C 칸이 없어 편집 없는 끊긴 사슬을 따로 잴 수 없고, B 는 지문 둘을, D 는 하나를 편집합니다. 검증기는 문자열·그래프 수준만 보증하며 편집 문장의 자연스러움은 사람이 감사하지 않았습니다.</li>
+          <li data-i18n="lim.l5">판정기 점수가 배치 구성(batch layout)에 따라 달라집니다. 결과는 기록된 배치에서 재현될 뿐 배치에 불변이 아니며, 가장 큰 단일 레코드 변화의 원인은 설명되지 않았습니다.</li>
+          <li data-i18n="lim.l6">백본 하나, 영어 하나, 원천 데이터셋 셋입니다. MuSiQue 명목 점수 중 M0 값은 동점이 많아 재계산에서 흔들립니다(조건부 대조와 판정은 재현됨).</li>
+          <li data-i18n="lim.l7">재현은 부분적입니다. MuSiQue·2Wiki 레코드와 독립 평가기는 공개되어 있지만, HotpotQA 레코드, 교차 벤치, 미세조정 체크포인트, 검증기 코드, 사전 지정 기록은 공개되지 않았습니다.</li>
+          <li data-i18n="lim.l8">후속 대조 두 개는 효과 크기로만 읽습니다. 편집 수를 맞추면(D′) 모든 사슬 효과가 예측 방향으로 움직이고 MuSiQue 에서 M0 의 CE 부호가 뒤집혔으며, 제목 가리기는 판독기를 몇 백분의 일 AUC 움직였습니다. 네 판정 모두 문서 의존성 때문에 미결입니다.</li>
+          <li data-i18n="lim.l9">아직 돌리지 않은 것: 두 번째 백본 위의 학습 판독기(독립 집합에서), 그리고 2Wiki 에서 편집 우세가 사라진 이유로 남은 후보인 집합 크기·질문 유형 변화와 개체 연결 잡음 검정.</li>
+        </ul>
+      </section>
+
+      <!-- ⑧ 아티팩트 -->
+      <section id="artifacts" aria-labelledby="art-title">
+        <p class="rl-sec__no">§8</p>
+        <h2 id="art-title" data-i18n="art.title">아티팩트</h2>
+        <div data-p="artifacts"></div>
+        <p class="cc-art-note" data-i18n="art.note">논문은 MuSiQue·2Wiki 레코드와 점수 파일로 대조를 다시 계산하는 독립 평가기를 공개 데이터셋으로 밝히고 있습니다(원문 §12, 표 7). 위치는 arXiv 원문에서 확인할 수 있으며, 이 페이지에는 아직 링크를 싣지 않았습니다. 함께 공개된 판정기 모델은 이 논문에서 평가한 체크포인트가 아닙니다.</p>
+      </section>
+
+      <!-- ⑨ 게재 -->
+      <section id="publication" aria-labelledby="pub-title">
+        <p class="rl-sec__no">§9</p>
+        <h2 id="pub-title" data-i18n="pub.title">게재</h2>
+        <p style="margin-top:1rem" data-p="status"></p>
+        <ol class="rl-ladder" data-p="ladder" aria-label="Publication stage"></ol>
+      </section>
+
+      <!-- ⑩ 인용 -->
+      <section id="cite" aria-labelledby="cite-title">
+        <p class="rl-sec__no">§10</p>
+        <h2 id="cite-title" data-i18n="cite.title">인용</h2>
+        <div class="rl-cite">
+          <p class="rl-cite__plain" lang="en" data-p="cite-plain"></p>
+          <div class="rl-cite__box">
+            <div class="rl-cite__bar">
+              <span class="rl-cite__label">BibTeX</span>
+              <span class="rl-cite__status" data-copy-status aria-live="polite"></span>
+              <button type="button" class="dv-btn rl-btn rl-copy" data-copy="#bibtex" data-i18n="cite.copy">BibTeX 복사</button>
+            </div>
+            <pre id="bibtex" data-p="bibtex" tabindex="0" aria-label="BibTeX"></pre>
+          </div>
+          <p class="rl-cite__note" data-p="cite-note" hidden></p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+</main>
+
+<footer class="rl-foot"></footer>
+
+<script type="module">
+  import { initPaper } from "/research/research.js";
+  import { STRINGS } from "./strings.js";
+
+  const SLUG = "chaincheck-evidence-sufficiency-audit";
+
+  /* papers.json 에 이 slug 가 아직 없을 때 쓰는 대체 메타데이터. 값은 papers.json 의 같은 논문 항목과 arXiv API 에서 왔다. */
+  const PAPER_META = {
+    title: "ChainCheck: Near-Perfect Evidence-Sufficiency Scores Can Conceal Sensitivity to Construction Artifacts -- Paired Conditional Contrasts that Expose an Evaluation Confound",
+    authors: ["Hyojung Han", "Ryangkyung Kang", "Youngeun Kim", "Seung-Hun Jeon"],
+    arxiv_id: "2611.11965",
+    doi: "10.48550/arXiv.2611.11965",
+    first_public: "2026-11-09",
+    latest_version: "v1",
+    status: "preprint",
+    venue: "arXiv preprint (cs.AI)",
+    url: "https://arxiv.org/abs/2611.11965",
+    pdf: "https://arxiv.org/pdf/2611.11965",
+    topics: ["evaluation", "reasoning"],
+    summary: {
+      ko: "근거 충분성 벤치마크의 높은 점수가 다단계 추론이 아니라 편집 흔적에 대한 민감도일 수 있음을, 인공물만 쓰는 기준선과 짝지은 대조로 드러내는 평가 타당성 감사입니다.",
+      en: "An evaluation-validity audit showing that near-perfect evidence-sufficiency scores can reflect sensitivity to editing artifacts rather than multi-hop reasoning, using paired contrasts with artifact-only baselines."
+    },
+    code: [],
+    models: [],
+    page: true,
+    bibtex: "@misc{han2026chainchecknearperfectevidencesufficiencyscores,\n  title={ChainCheck: Near-Perfect Evidence-Sufficiency Scores Can Conceal Sensitivity to Construction Artifacts -- Paired Conditional Contrasts that Expose an Evaluation Confound},\n  author={Hyojung Han and Ryangkyung Kang and Youngeun Kim and Seung-Hun Jeon},\n  year={2026},\n  eprint={2611.11965},\n  archivePrefix={arXiv},\n  primaryClass={cs.AI},\n  url={https://arxiv.org/abs/2611.11965}\n}"
+  };
+
+  initPaper({
+    slug: SLUG,
+    strings: STRINGS,
+    figure: () => import("./figure.js"),
+    paper: PAPER_META
+  });
+</script>
+</body>
+</html>

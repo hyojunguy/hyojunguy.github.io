@@ -1,0 +1,308 @@
+<!doctype html>
+<!--
+  논문 페이지 레퍼런스. 복사해서 research/<slug>/index.html 로 쓴다 (slug = papers.json 의 slug).
+  바꿀 곳: (1) <title>/meta/OG/canonical 의 "_template"  (2) body data-paper
+           (3) 본문 섹션 ①~⑩  (4) 맨 아래 STRINGS · SLUG · figure  (5) papers.json 항목 ("page": true)
+  지울 곳: <meta name="robots" content="noindex">, .rl-template-flag, TEMPLATE_META
+  메타데이터(제목·저자·arXiv·DOI·상태·아티팩트·BibTeX)는 papers.json 이 정본이다. HTML 에 다시 쓰지 않는다.
+  규칙: 결과 수치는 출처(arXiv 표 번호, 공개 로그)를 각주로 단다 · 예시 그림엔 .dv-note[data-illustrative]
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paper Template · Research Lab · 한효정</title>
+<meta name="description" content="논문 페이지 레퍼런스 템플릿.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f131c">
+<link rel="canonical" href="https://hyojunguy.github.io/research/_template/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/research/_template/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/research/_template/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/research/_template/">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Paper Template · Research Lab · 한효정">
+<meta property="og:description" content="논문 페이지 레퍼런스 템플릿.">
+<meta property="og:url" content="https://hyojunguy.github.io/research/_template/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f131c'/%3E%3Cpath d='M8 9h16M8 12h16' stroke='%23e3c88f' stroke-width='1.4'/%3E%3Cpath d='M8 17h11M8 21h14M8 25h9' stroke='%23a9b6cc' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400-italic.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/research/research.css">
+
+<!-- 그림이 three.js 를 쓸 때만 필요하다 (ctx.loadThree). 안 쓰면 지워도 된다. -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body class="dv rl" data-lab="paper" data-paper="_template">
+<a class="skip" href="#main" data-i18n="lab.skip">본문으로 건너뛰기</a>
+<header class="rl-head"></header>
+
+<main id="main">
+
+  <!-- 표제부: data-p 슬롯은 papers.json 에서 채운다 -->
+  <section class="rl-paper-head" aria-labelledby="paper-title">
+    <div class="rl-wrap">
+      <p class="rl-kicker"><b>PAPER</b> · <span data-p="topics">Topic</span></p>
+      <div class="rl-rule" aria-hidden="true" style="margin-top:0.9rem"></div>
+      <h1 class="rl-paper-head__title" id="paper-title" data-p="title">Paper Title</h1>
+      <p class="rl-paper-head__authors" lang="en" data-p="authors">Author</p>
+      <p class="dv-note rl-template-flag" data-i18n="tpl.flag">이 페이지는 레퍼런스 템플릿입니다. 본문은 각 섹션에 무엇을 써야 하는지 설명하는 자리표시 문구이며 실제 연구 내용이 아닙니다.</p>
+      <div class="rl-paper-head__grid">
+        <div>
+          <p class="rl-paper-head__sum" data-p="summary">One-line summary.</p>
+          <div class="rl-actions" data-p="actions" style="margin-top:1.6rem"></div>
+        </div>
+        <dl class="rl-meta" data-p="meta"></dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="rl-wrap rl-body">
+    <nav class="rl-toc" aria-labelledby="toc-title">
+      <p class="rl-toc__title" id="toc-title" data-i18n="toc.title">목차</p>
+      <ol data-toc></ol>
+    </nav>
+
+    <article class="rl-art">
+
+      <!-- ① 연구 질문 -->
+      <section id="question" aria-labelledby="q-title">
+        <p class="rl-sec__no">§1</p>
+        <h2 id="q-title" data-i18n="q.title">연구 질문</h2>
+        <p class="rl-question" data-i18n="q.question">하나의 문장으로 묻습니다. 답이 예/아니오나 수치로 갈리는 질문이어야 합니다.</p>
+        <div class="rl-prose" style="margin-top:1.4rem">
+          <p data-i18n="q.why">왜 이 질문이 지금 중요한지, 현장에서 어떤 문제가 이 질문을 낳았는지 두세 문장으로 씁니다.</p>
+        </div>
+      </section>
+
+      <!-- ② 선행 연구 -->
+      <section id="prior" aria-labelledby="prior-title">
+        <p class="rl-sec__no">§2</p>
+        <h2 id="prior-title" data-i18n="prior.title">선행 연구</h2>
+        <div class="rl-prose"><p data-i18n="prior.lede">가장 가까운 선행 연구 몇 편과 각각이 남긴 빈틈을 씁니다. 서지는 실제 논문에서 그대로 옮깁니다.</p></div>
+        <ol class="rl-refs">
+          <li><span><span data-i18n="prior.r1">선행 연구 A (저자, 연도, 게재지). 링크는 arXiv 또는 DOI.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g1">남긴 빈틈: 무엇을 다루지 않았나.</span></span></li>
+          <li><span><span data-i18n="prior.r2">선행 연구 B (저자, 연도, 게재지).</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g2">남긴 빈틈: 어떤 가정에서 깨지나.</span></span></li>
+        </ol>
+      </section>
+
+      <!-- ③ 새로운 방법 -->
+      <section id="method" aria-labelledby="method-title">
+        <p class="rl-sec__no">§3</p>
+        <h2 id="method-title" data-i18n="method.title">새로운 방법</h2>
+        <div class="rl-prose">
+          <p data-i18n="method.p1">선행 연구와 무엇이 다른지 한 문장으로 먼저 말하고, 핵심 아이디어를 풀어 씁니다.</p>
+          <p data-i18n-html="method.p2">본문 안 수식은 <span class="rl-math">\tau \in (0, \infty)</span> 처럼 <code>.rl-math</code> 안에 TeX 원문을 씁니다. 렌더러가 죽으면 원문이 그대로 보입니다.</p>
+        </div>
+      </section>
+
+      <!-- ④ 알고리즘 -->
+      <section id="algorithm" aria-labelledby="algo-title">
+        <p class="rl-sec__no">§4</p>
+        <h2 id="algo-title" data-i18n="algo.title">알고리즘</h2>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>p_i(\tau) = \frac{\exp(z_i / \tau)}{\sum_{j=1}^{K} \exp(z_j / \tau)}</div>
+          <span class="rl-eq__no">(1)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>H(p) = -\sum_{i=1}^{K} p_i \log p_i, \qquad \lim_{\tau \to \infty} H(p(\tau)) = \log K</div>
+          <span class="rl-eq__no">(2)</span>
+        </div>
+        <div class="rl-algo" role="group" aria-labelledby="algo-cap">
+          <p class="rl-algo__cap" id="algo-cap"><b>Algorithm 1</b> <span lang="en">Temperature-scaled selection (template example)</span></p>
+          <ol lang="en">
+            <li><span class="kw">input</span> logits z ∈ ℝ^K, temperature τ</li>
+            <li><span class="kw">for</span> i = 1 … K <span class="kw">do</span></li>
+            <li>&nbsp;&nbsp;s_i ← exp(z_i / τ)</li>
+            <li><span class="kw">end for</span></li>
+            <li>p ← s / Σ s</li>
+            <li><span class="kw">return</span> p</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ⑤ 인터랙티브 그림: 정적 폴백 + 마운트 칸 -->
+      <section id="figure" aria-labelledby="fig-title">
+        <p class="rl-sec__no">§5</p>
+        <h2 id="fig-title" data-i18n="fig.title">인터랙티브 그림</h2>
+        <figure class="rl-figure" data-figure aria-labelledby="fig-cap">
+          <div class="rl-figure__frame">
+            <div class="rl-figure__fallback">
+              <svg viewBox="0 0 480 200" role="img" aria-labelledby="fig-svg-t">
+                <title id="fig-svg-t">Softmax distribution over six logits at temperature 1</title>
+                <g class="arch-zone"><path d="M40 170H460"/></g>
+                <g fill="currentColor" style="color:var(--rl-accent)">
+                  <rect x="60"  y="110" width="44" height="60"/>
+                  <rect x="128" y="141" width="44" height="29"/>
+                  <rect x="196" y="22"  width="44" height="148"/>
+                  <rect x="264" y="153" width="44" height="17"/>
+                  <rect x="332" y="85"  width="44" height="85"/>
+                  <rect x="400" y="159" width="44" height="11"/>
+                </g>
+                <text x="40" y="192" class="arch-sub">τ = 1.0 (static)</text>
+              </svg>
+            </div>
+            <div class="rl-figure__mount"></div>
+          </div>
+          <figcaption id="fig-cap"><b data-i18n="fig.capB">그림 1.</b> <span data-i18n="fig.cap">온도 τ 를 바꾸면 식 (1) 의 분포가 어떻게 평평해지거나 뾰족해지는지 보여줍니다.</span></figcaption>
+          <p class="dv-note" data-illustrative data-i18n="figure.illustrative">예시 그림입니다. 결과 수치가 아니라 방법의 동작을 보여주는 시뮬레이션입니다.</p>
+        </figure>
+      </section>
+
+      <!-- ⑥ 실험 결과: 모든 수치에 출처 각주 -->
+      <section id="results" aria-labelledby="res-title">
+        <p class="rl-sec__no">§6</p>
+        <h2 id="res-title" data-i18n="res.title">실험 결과</h2>
+        <div class="rl-prose"><p data-i18n="res.lede">표의 모든 수치는 논문의 표 번호나 공개 실행 로그를 각주로 답니다. 출처가 없는 수치는 싣지 않습니다.</p></div>
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap" tabindex="0">
+          <table class="rl-results">
+            <caption id="res-cap" data-i18n="res.cap">표 1. 결과 표 자리표시 (템플릿에는 수치가 없습니다)</caption>
+            <thead><tr><th scope="col" data-i18n="res.c1">설정</th><th scope="col" data-i18n="res.c2">지표 A</th><th scope="col" data-i18n="res.c3">지표 B</th><th scope="col" data-i18n="res.c4">출처</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="res.r1">기준선</th><td class="num">—</td><td class="num">—</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+              <tr><th scope="row" data-i18n="res.r2">제안 방법</th><td class="num">—</td><td class="num">—</td><td><a class="rl-srcref" href="#src-1">S1</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="rl-src">
+          <li id="src-1"><span lang="en">S1.</span> <span data-i18n="res.s1">출처 자리: arXiv 본문 표 번호 또는 공개 저장소의 실행 로그 링크.</span></li>
+        </ol>
+      </section>
+
+      <!-- ⑦ 한계 -->
+      <section id="limitations" aria-labelledby="lim-title">
+        <p class="rl-sec__no">§7</p>
+        <h2 id="lim-title" data-i18n="lim.title">한계</h2>
+        <ul class="rl-limits">
+          <li data-i18n="lim.l1">이 결과가 성립하지 않는 조건을 씁니다.</li>
+          <li data-i18n="lim.l2">측정하지 못한 것과 그 이유를 씁니다.</li>
+        </ul>
+      </section>
+
+      <!-- ⑧ 아티팩트: papers.json 의 code / models 에서 채운다 -->
+      <section id="artifacts" aria-labelledby="art-title">
+        <p class="rl-sec__no">§8</p>
+        <h2 id="art-title" data-i18n="art.title">아티팩트</h2>
+        <div data-p="artifacts"></div>
+      </section>
+
+      <!-- ⑨ 게재 -->
+      <section id="publication" aria-labelledby="pub-title">
+        <p class="rl-sec__no">§9</p>
+        <h2 id="pub-title" data-i18n="pub.title">게재</h2>
+        <p style="margin-top:1rem" data-p="status"></p>
+        <ol class="rl-ladder" data-p="ladder" aria-label="Publication stage"></ol>
+      </section>
+
+      <!-- ⑩ 인용 -->
+      <section id="cite" aria-labelledby="cite-title">
+        <p class="rl-sec__no">§10</p>
+        <h2 id="cite-title" data-i18n="cite.title">인용</h2>
+        <div class="rl-cite">
+          <p class="rl-cite__plain" lang="en" data-p="cite-plain"></p>
+          <div class="rl-cite__box">
+            <div class="rl-cite__bar">
+              <span class="rl-cite__label">BibTeX</span>
+              <span class="rl-cite__status" data-copy-status aria-live="polite"></span>
+              <button type="button" class="dv-btn rl-btn rl-copy" data-copy="#bibtex" data-i18n="cite.copy">BibTeX 복사</button>
+            </div>
+            <pre id="bibtex" data-p="bibtex" tabindex="0" aria-label="BibTeX"></pre>
+          </div>
+          <p class="rl-cite__note" data-p="cite-note" hidden></p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+</main>
+
+<footer class="rl-foot"></footer>
+
+<script type="module">
+  import { initPaper } from "/research/research.js";
+
+  const SLUG = "_template";
+
+  /* 본문 문구. HTML 에 한국어가 이미 있으므로 en 이 핵심이다. */
+  const STRINGS = {
+    ko: {},
+    en: {
+      "meta.title": "Paper Template · Research Lab · Hyojung Han",
+      "meta.desc": "Reference template for a paper page.",
+      "tpl.flag": "This page is a reference template. The body text describes what each section should contain; it is placeholder copy, not actual research content.",
+      "toc.title": "Contents",
+      "q.title": "Research question",
+      "q.question": "Ask in one sentence. It should be a question whose answer splits into yes/no or a number.",
+      "q.why": "In two or three sentences, say why this question matters now and which field problem produced it.",
+      "prior.title": "Prior art",
+      "prior.lede": "List the closest prior work and the gap each one leaves. Copy bibliographic data exactly from the real papers.",
+      "prior.r1": "Prior work A (authors, year, venue). Link to arXiv or DOI.",
+      "prior.g1": "Gap left: what it does not cover.",
+      "prior.r2": "Prior work B (authors, year, venue).",
+      "prior.g2": "Gap left: under which assumption it breaks.",
+      "method.title": "Novel method",
+      "method.p1": "State in one sentence how this differs from prior work, then unpack the core idea.",
+      "method.p2": "Inline math such as <span class=\"rl-math\">\\tau \\in (0, \\infty)</span> is raw TeX inside <code>.rl-math</code>. If the renderer fails, the raw source stays readable.",
+      "algo.title": "Algorithm",
+      "fig.title": "Interactive figure",
+      "fig.capB": "Figure 1.",
+      "fig.cap": "Changing the temperature τ shows how the distribution in Eq. (1) flattens or sharpens.",
+      "res.title": "Experimental results",
+      "res.lede": "Every number in a table carries a footnote to a paper table or a public run log. Numbers without a source are not published.",
+      "res.cap": "Table 1. Placeholder result table (the template carries no numbers)",
+      "res.c1": "Setting", "res.c2": "Metric A", "res.c3": "Metric B", "res.c4": "Source",
+      "res.r1": "Baseline", "res.r2": "Proposed",
+      "res.s1": "Source slot: a table number in the arXiv paper, or a run-log link in a public repository.",
+      "lim.title": "Limitations",
+      "lim.l1": "Write the conditions under which this result does not hold.",
+      "lim.l2": "Write what could not be measured, and why.",
+      "art.title": "Artifacts",
+      "pub.title": "Publication",
+      "cite.title": "Citation"
+    }
+  };
+
+  /* 템플릿 전용: papers.json 에 _template 항목이 없을 때 쓰는 자리표시 메타데이터.
+     실제 논문 페이지는 이 객체를 지우고 papers.json 에 항목을 넣는다. */
+  const TEMPLATE_META = {
+    title: "Paper Title Goes Here",
+    authors: ["Hyojung Han"],
+    status: "in_preparation",
+    topics: ["efficiency", "evaluation"],
+    summary: {
+      ko: "한 줄 요약 자리입니다. 무엇을 물었고 무엇을 보였는지 한 문장으로 씁니다.",
+      en: "One-line summary slot. Say in one sentence what was asked and what was shown."
+    }
+  };
+
+  initPaper({
+    slug: SLUG,
+    strings: STRINGS,
+    figure: () => import("./figure.js"),
+    paper: TEMPLATE_META
+  });
+</script>
+</body>
+</html>

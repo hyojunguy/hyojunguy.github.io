@@ -1,0 +1,472 @@
+<!doctype html>
+<!--
+  Beyond Bitwidth (arXiv:2611.21974) 논문 페이지. research/_template 에서 복사.
+  모든 수치는 arXiv 원문(표·그림·본문 절 번호)에서 옮겼고, 각 수치 옆 각주가 출처를 가리킨다.
+  메타데이터 정본은 papers.json. 통합 전까지는 아래 PAPER 객체가 같은 값을 들고 있다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beyond Bitwidth · Research Lab · 한효정</title>
+<meta name="description" content="Qwen3-8B 저비트·혼합 정밀도 양자화를 B200 위에서 정확도, 지원 커널 실행, 실측 메모리와 지연 한도라는 배포 조건으로 검증한 연구.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0f131c">
+<link rel="canonical" href="https://hyojunguy.github.io/research/beyond-bitwidth-blackwell-mixed-precision/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/research/beyond-bitwidth-blackwell-mixed-precision/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/research/beyond-bitwidth-blackwell-mixed-precision/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/research/beyond-bitwidth-blackwell-mixed-precision/">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="Beyond Bitwidth · Research Lab · 한효정">
+<meta property="og:description" content="저비트 양자화를 비트 수가 아니라 배포 조건(커널 실행·실측 메모리·지연·언어별 품질)으로 검증한 연구.">
+<meta property="og:url" content="https://hyojunguy.github.io/research/beyond-bitwidth-blackwell-mixed-precision/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f131c'/%3E%3Cpath d='M8 9h16M8 12h16' stroke='%23e3c88f' stroke-width='1.4'/%3E%3Cpath d='M8 17h11M8 21h14M8 25h9' stroke='%23a9b6cc' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400-italic.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/research/research.css">
+<link rel="stylesheet" href="./paper.css">
+</head>
+
+<body class="dv rl bbw" data-lab="paper" data-paper="beyond-bitwidth-blackwell-mixed-precision">
+<a class="skip" href="#main" data-i18n="lab.skip">본문으로 건너뛰기</a>
+<header class="rl-head"></header>
+
+<main id="main">
+
+  <section class="rl-paper-head" aria-labelledby="paper-title">
+    <div class="rl-wrap">
+      <p class="rl-kicker"><b>PAPER</b> · <span data-p="topics">Efficiency</span></p>
+      <div class="rl-rule" aria-hidden="true" style="margin-top:0.9rem"></div>
+      <h1 class="rl-paper-head__title" id="paper-title" data-p="title">Beyond Bitwidth</h1>
+      <p class="rl-paper-head__authors" lang="en" data-p="authors">Hyojung Han</p>
+      <div class="rl-paper-head__grid">
+        <div>
+          <p class="rl-paper-head__sum" data-p="summary">저비트 양자화를 배포 조건 아래에서 검증합니다.</p>
+          <div class="rl-actions" data-p="actions" style="margin-top:1.6rem"></div>
+        </div>
+        <dl class="rl-meta" data-p="meta"></dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="rl-wrap rl-body">
+    <nav class="rl-toc" aria-labelledby="toc-title">
+      <p class="rl-toc__title" id="toc-title" data-i18n="toc.title">목차</p>
+      <ol data-toc></ol>
+    </nav>
+
+    <article class="rl-art">
+
+      <!-- ① 연구 질문 -->
+      <section id="question" aria-labelledby="q-title">
+        <p class="rl-sec__no">§1</p>
+        <h2 id="q-title" data-i18n="q.title">연구 질문</h2>
+        <p class="rl-question" data-i18n="q.question">다국어 LLM 의 어떤 저비트·혼합 정밀도 구성이 서비스에 필요한 정확도, 지원 GPU 커널을 통한 실행, 실측 메모리·지연 한도라는 세 조건을 동시에 만족하는가?</p>
+        <div class="rl-prose" style="margin-top:1.4rem">
+          <p data-i18n="q.why">양자화가 가능하다는 것과 배포할 수 있다는 것은 다른 이야기입니다. 작아 보이는 체크포인트도 GPU 에 올리면 예상보다 메모리를 더 쓰고, 최적화된 패킹 커널로 돌아가는 구성이 쓸 수 없는 문장을 내기도 합니다. 출력 처리량은 높은데 첫 토큰이 늦게 나오거나, 한 언어만 유독 무너지는 경우도 있습니다. 그래서 이 연구는 압축률이나 벤치마크 점수 하나를 최적화하지 않고, 후보마다 아래 네 조건을 함께 통과하도록 요구했습니다.</p>
+        </div>
+        <ol class="bbw-gates" aria-label="Deployment gates">
+          <li class="bbw-gate">
+            <span class="bbw-gate__no" aria-hidden="true">G1</span>
+            <span class="bbw-gate__k" data-i18n="gate.k1">커널 실행</span>
+            <span class="bbw-gate__v" data-i18n="gate.v1">144개 융합 모듈 전부가 의도한 패킹 커널로 실행되고, 부동소수점으로 조용히 펼쳐진 층이 없음</span>
+          </li>
+          <li class="bbw-gate">
+            <span class="bbw-gate__no" aria-hidden="true">G2</span>
+            <span class="bbw-gate__k" data-i18n="gate.k2">메모리</span>
+            <span class="bbw-gate__v"><span class="bbw-gate__num">M(c) &lt; 5.98 GiB</span> <span data-i18n="gate.v2">실측 가중치 적재 메모리, 엄격한 부등호</span></span>
+          </li>
+          <li class="bbw-gate">
+            <span class="bbw-gate__no" aria-hidden="true">G3</span>
+            <span class="bbw-gate__k" data-i18n="gate.k3">품질</span>
+            <span class="bbw-gate__v" data-i18n="gate.v3">한국어·영어·수치·추론 축에서 BF16 교사 대비 사전등록 허용치 안</span>
+          </li>
+          <li class="bbw-gate">
+            <span class="bbw-gate__no" aria-hidden="true">G4</span>
+            <span class="bbw-gate__k" data-i18n="gate.k4">지연</span>
+            <span class="bbw-gate__v"><span class="bbw-gate__num">TPOT ≤ 1.1 × BF16</span> <span data-i18n="gate.v4">출력 토큰당 시간 중앙값</span></span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ② 선행 연구 -->
+      <section id="prior" aria-labelledby="prior-title">
+        <p class="rl-sec__no">§2</p>
+        <h2 id="prior-title" data-i18n="prior.title">선행 연구</h2>
+        <div class="rl-prose"><p data-i18n="prior.lede">이 연구는 새 양자화 알고리즘을 내놓지 않습니다. 아래 연구들이 쌓은 방법을 그대로 쓰고, 그 결과물이 실제 런타임에서 배포 조건을 넘는지를 따로 확인합니다. 아래 연구들은 비교 기준이며, 이 연구가 그 방법들보다 낫다는 주장은 하지 않습니다.</p></div>
+        <ol class="rl-refs">
+          <li><span><span lang="en">Frantar, Ashkboos, Hoefler, Alistarh. GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers. ICLR 2023. · Lin et al. AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration. MLSys 2024.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g1">이 연구가 따로 본 것: 가중치 비트를 크게 줄여도 능력 대부분이 남는다는 결과 위에서, 그 체크포인트가 의도한 커널로 실제 실행되는지와 적재 후 메모리가 고정 한도 아래인지를 모듈 단위로 실측했습니다.</span></span></li>
+          <li><span><span lang="en">Egiazarian et al. Bridging the Gap Between Promise and Performance for Microscaling FP4 Quantization. ICLR 2026.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g2">이 연구가 따로 본 것: FP4 형식의 정확도와 속도는 형식 세부와 런타임 구현에 크게 좌우됩니다. NVFP4 W4A4 와 W4A16 은 활성 정밀도가 달라 같은 비교가 아니므로, 결과를 구성 수준의 비교로만 해석했습니다.</span></span></li>
+          <li><span><span lang="en">Zheng, Song, Liu. MixLLM. MLSys 2026. · Zhao et al. IMPQ: Interaction-Aware Layerwise Mixed Precision Quantization for LLMs. <a href="https://arxiv.org/abs/2509.15455" rel="noopener" target="_blank">arXiv:2509.15455</a>, 2025.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g3">이 연구가 따로 본 것: 이 연구의 할당은 상호작용을 고려하지 않는 탐욕적 휴리스틱입니다. 모듈 복원 효과가 크게 비가산적이라는 관측은 이런 상호작용 인식 방법의 동기가 되지만, 같은 메모리에서 비교하지 않았으므로 우열 주장은 하지 않습니다.</span></span></li>
+          <li><span><span lang="en">Chimoto, Elhoushi, Bassett. Calibrating Beyond English: Language Diversity for Better Quantized Multilingual LLMs. EACL 2026. · Waskito et al. Multilinguality after Quantization. Findings of IJCNLP-AACL 2026.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g4">이 연구가 따로 본 것: 다국어 보정이 언어별 품질에 미치는 효과를 실측 메모리·커널 제약과 함께 평가했습니다. 한국어 비중을 높인 보정이 이 구성에서는 추론을 해쳤는데, 이는 다른 모델·설정에서 보고된 이득과 모순되지 않는 구성 특정 반례입니다.</span></span></li>
+        </ol>
+      </section>
+
+      <!-- ③ 새로운 방법 -->
+      <section id="method" aria-labelledby="method-title">
+        <p class="rl-sec__no">§3</p>
+        <h2 id="method-title" data-i18n="method.title">새로운 방법</h2>
+        <div class="rl-prose">
+          <p data-i18n="method.p1">새로운 것은 양자화기가 아니라 검증 절차입니다. 명목 비트 수 대신, 융합 모듈마다 실행된 커널과 저장된 가중치 형식, 실측 적재 메모리, 교사 대비 축별 품질, 서빙 지연을 모두 확인하고, 선택과 최종 평가를 분리한 사전등록 프로토콜 안에서만 구성을 고릅니다.</p>
+          <p data-i18n-html="method.p2">대상은 NVIDIA B200 한 장 위 vLLM 0.29.0 에서 서빙하는 Qwen3-8B 입니다. 36개 층이 층마다 네 개의 융합 선형 모듈(<code>qkv</code>, <code>o</code>, <code>gate_up</code>, <code>down</code>)로 실행되어 모두 144개 단위가 생기고, 런타임이 융합 모듈 하나에 한 가지 정밀도만 받기 때문에 정밀도도 이 경계에서 정합니다. 한 <code>qkv</code> 안에서 query 는 W4, key·value 는 W8 로 나눈 음성 대조는 가중치 로더가 형상 단언으로 거부했습니다.</p>
+          <p data-i18n-html="method.p3">메모리 게이트는 체크포인트 크기가 아니라 모델을 올리는 동안 늘어난 GPU 할당량, 즉 vLLM 의 가중치 적재 카운터 <span class="rl-math">M(c)</span> 를 봅니다. 할당기는 이전 실측으로 <span class="rl-math">M(c)</span> 를 예측하지만 예측은 통과로 치지 않습니다. 후보마다 선택 세트를 읽지 않는 스모크 적재를 먼저 돌려, 실측 카운터가 한도 아래일 때만 선택 단계에 들어갑니다. 커널 이름만으로도 부족합니다. INT4 와 INT8 이 모두 Marlin 으로 돌기 때문에 저장된 가중치 형식을 따로 확인하고, NVFP4 스킴 이름만으로는 활성이 양자화됐는지 알 수 없어 활성 정책도 기록합니다.</p>
+        </div>
+
+        <ol class="bbw-stages" aria-label="D79, D80, D81 stages">
+          <li class="bbw-stage">
+            <p class="bbw-stage__id">D79</p>
+            <p class="bbw-stage__q" data-i18n="stage.q1">초저비트가 B200 에서 돌기는 하는가</p>
+            <p class="bbw-stage__sets"><span data-i18n="stage.dev">개발 세트</span></p>
+          </li>
+          <li class="bbw-stage">
+            <p class="bbw-stage__id">D80</p>
+            <p class="bbw-stage__q" data-i18n="stage.q2">INT2 격자 진단, INT3/INT4·INT4/INT8 혼합</p>
+            <p class="bbw-stage__sets"><span data-i18n="stage.diag">진단</span> 1,662 · <span data-i18n="stage.devs">개발</span> 3,003 · <span data-i18n="stage.fin">최종</span> 4,061</p>
+          </li>
+          <li class="bbw-stage bbw-stage--final">
+            <p class="bbw-stage__id">D81</p>
+            <p class="bbw-stage__q" data-i18n="stage.q3">진단 → 선택 → 한 번만 읽는 최종 세트</p>
+            <p class="bbw-stage__sets"><span data-i18n="stage.diag">진단</span> 1,998 · SEL-81 5,052 · FINAL-81 5,168</p>
+          </li>
+        </ol>
+        <p class="bbw-small" data-i18n="stage.note">단계마다 이전 단계에서 쓴 항목을 모두 빼고 세트를 만들어, D78~D81 사이에 재사용된 항목이 없습니다. 후보 규칙·게이트·비교 묶음·선택 규칙은 각 세트를 읽기 전에 고정해 커밋했습니다. 출처: §4.2–4.3.</p>
+      </section>
+
+      <!-- ④ 알고리즘 -->
+      <section id="algorithm" aria-labelledby="algo-title">
+        <p class="rl-sec__no">§4</p>
+        <h2 id="algo-title" data-i18n="algo.title">알고리즘</h2>
+        <div class="rl-prose"><p data-i18n="algo.lede">게이트는 모두 수식으로 고정했습니다. 식 (1) 은 메모리, 식 (2) 는 교사 대비 품질, 식 (3)·(4) 는 같은 항목 위에서 짝지은 우월성 검정입니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>M(c) = \texttt{weight\_load\_bytes}(c)\,/\,2^{30} \;<\; 5.98\ \text{GiB}</div>
+          <span class="rl-eq__no">(1)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>r_a(Q) = P\!\left(Q\ \text{correct} \mid T\ \text{correct}\right), \qquad \Delta_a(Q) = \mathrm{acc}_a(Q) - \mathrm{acc}_a(T)</div>
+          <span class="rl-eq__no">(2)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\Delta(Q,R) = \frac{1}{n}\sum_{i=1}^{n}\big[C_Q(i) - C_R(i)\big], \qquad C_Q(i) \in \{0,1\}</div>
+          <span class="rl-eq__no">(3)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\Delta \pm z_k\,\widehat{\mathrm{SE}}, \qquad z_k = \Phi^{-1}\!\left(1 - \tfrac{0.05}{2k}\right),\quad z_2 = 2.24,\ z_5 = 2.58</div>
+          <span class="rl-eq__no">(4)</span>
+        </div>
+        <div class="rl-prose">
+          <p data-i18n-html="algo.p1"><span class="rl-math">T</span> 는 BF16 교사, <span class="rl-math">Q</span> 는 양자화 구성입니다. 티어(tier)는 네 게이트 축 전체 항목에서 합친 교사 정답 유지율입니다. 품질 게이트는 tier <span class="rl-math">\ge 0.90</span>, <span class="rl-math">r_{\mathrm{ko}} \ge 0.90</span>, 전체·수치·추론 정확도 변화가 각각 <span class="rl-math">-3</span> 점 이상, 생성 항목의 형식 오류율 증가 2 점 이하입니다. D81 에서는 트랙마다 본페로니 묶음을 두어, 4비트급 트랙 A 는 <span class="rl-math">k=2</span>, 3비트급 트랙 B 는 <span class="rl-math">k=5</span> 입니다. 우월성은 보정된 하한이 0 을 넘을 때만 인정합니다.</p>
+        </div>
+        <div class="rl-algo" role="group" aria-labelledby="algo-cap">
+          <p class="rl-algo__cap" id="algo-cap"><b>Algorithm 1</b> <span lang="en">Gate-constrained configuration selection (D81)</span></p>
+          <ol lang="en">
+            <li><span class="kw">input</span> quantized base B, diagnostic set D, selection set S, final set F, budget β</li>
+            <li><span class="kw">for</span> each fused module u ∈ 144 modules <span class="kw">do</span></li>
+            <li>&nbsp;&nbsp;restore u alone to BF16 on B; record Δr_a(u) per axis on D</li>
+            <li><span class="kw">end for</span></li>
+            <li>order modules by joint restoration effect (frozen script, hash committed)</li>
+            <li>fill β from the top; stop at the first module that does not fit</li>
+            <li>smoke-load candidate c; admit only if measured M(c) &lt; limit</li>
+            <li>verify kernel + weight type on every fused module; no FP fallback</li>
+            <li>evaluate on S; keep c only if it passes every gate (G1–G4)</li>
+            <li>read F once for kept candidates and their references</li>
+            <li><span class="kw">return</span> deployment candidate, or none; never promote on an F score</li>
+          </ol>
+        </div>
+        <p class="bbw-small" data-i18n="algo.note">복원은 대리 지표입니다. 배포에서 보호하는 형식은 BF16 이 아니라 INT8 이고, 이 탐욕 절차가 최적이라고 주장하지 않습니다. 출처: §3.6.</p>
+      </section>
+
+      <!-- ⑤ 인터랙티브 그림 -->
+      <section id="figure" aria-labelledby="fig-title">
+        <p class="rl-sec__no">§5</p>
+        <h2 id="fig-title" data-i18n="fig.title">인터랙티브 그림</h2>
+        <figure class="rl-figure" data-figure aria-labelledby="fig-cap">
+          <div class="rl-figure__frame">
+            <div class="rl-figure__fallback">
+              <svg viewBox="0 0 560 330" role="img" aria-labelledby="fig-svg-t">
+                <title id="fig-svg-t">FINAL-81: measured weight-loading memory against tier for four quantized arms, with the 5.98 GiB memory limit and the 0.90 tier gate</title>
+                <rect class="bbw-fb-ok" x="56" y="20" width="442.5" height="56.8"/>
+                <g class="arch-zone"><path d="M56 290H540M56 20V290"/></g>
+                <path class="bbw-fb-limit" d="M498.5 20V290"/>
+                <path class="bbw-fb-gate" d="M56 76.8H540"/>
+                <g class="bbw-fb-pts">
+                  <circle cx="476.7" cy="54.8" r="6"/>
+                  <circle cx="497.5" cy="86.1" r="6"/>
+                  <circle cx="212.6" cy="140.8" r="6"/>
+                  <circle cx="112.7" cy="184.8" r="6"/>
+                </g>
+                <g class="bbw-fb-lab">
+                  <text x="452" y="45">A81</text>
+                  <text x="462" y="108">n4</text>
+                  <text x="224" y="136">B81</text>
+                  <text x="124" y="180">w3</text>
+                  <text x="503" y="312">5.98 GiB</text>
+                  <text x="60" y="70">tier 0.90</text>
+                  <text x="56" y="312">4.7</text>
+                </g>
+              </svg>
+            </div>
+            <div class="rl-figure__mount"></div>
+          </div>
+          <figcaption id="fig-cap"><b data-i18n="fig.capB">그림 1.</b> <span data-i18n="fig.cap">실측 가중치 적재 메모리(가로)와 교사 정답 유지율(세로). 점선은 메모리 한도 5.98 GiB(엄격), 가로선은 0.90 게이트입니다. 세트(FINAL-81·DEV-80)와 세로축(tier·한국어 유지율)을 바꾸고 점을 고르면, 그 수치로 게이트 판정을 브라우저에서 다시 계산합니다.</span></figcaption>
+          <p class="dv-note" data-i18n="fig.note">그림의 모든 점은 논문에 보고된 실측값입니다(FINAL-81: 표 6, DEV-80: 표 4와 그림 2(b)). 새로 만든 데이터는 없고, 판정은 §4 의 게이트를 그 값에 그대로 적용한 결과입니다.</p>
+        </figure>
+      </section>
+
+      <!-- ⑥ 실험 결과 -->
+      <section id="results" aria-labelledby="res-title">
+        <p class="rl-sec__no">§6</p>
+        <h2 id="res-title" data-i18n="res.title">실험 결과</h2>
+        <div class="rl-prose">
+          <p data-i18n="res.lede">모든 수치는 arXiv:2611.21974 v1 의 표·그림·절 번호를 각주로 답니다. 결과는 성공 하나와 실패 여럿으로 이루어져 있고, 실패도 그대로 싣습니다.</p>
+        </div>
+
+        <ol class="bbw-findings">
+          <li class="bbw-finding bbw-finding--miss">
+            <p class="bbw-finding__k" data-i18n="f1.k">네이티브 실행 ≠ 품질</p>
+            <p data-i18n="f1.v">패킹된 INT2·INT3 은 Humming 커널로 144개 모듈 전부에서 실행됐습니다. 그러나 시험한 INT2 격자 7개 모두 생성 항목에서 교사 정답을 하나도 유지하지 못했고, 생성 출력 전부가 반복하며 길이 한도에 걸렸습니다.</p>
+            <a class="rl-srcref" href="#src-int2">S4</a>
+          </li>
+          <li class="bbw-finding bbw-finding--miss">
+            <p class="bbw-finding__k" data-i18n="f2.k">민감도는 더해지지 않는다</p>
+            <p data-i18n="f2.v">한국어와 추론의 모듈 민감도 순위 간 스피어만 상관은 −0.046 ~ 0.256 이었습니다. 트랙 A 기반에서 모듈 하나씩 복원한 한국어 이득의 합은 전부를 함께 복원한 이득의 5.4 ~ 7.6 배였고, INT3 기반에서는 그 비가 음수였습니다.</p>
+            <a class="rl-srcref" href="#src-diag">S5</a>
+          </li>
+          <li class="bbw-finding bbw-finding--miss">
+            <p class="bbw-finding__k" data-i18n="f3.k">개발 세트 1위가 최종에서 탈락</p>
+            <p data-i18n="f3.v">D80 의 INT4/INT8 구성은 개발 세트에서 tier 0.926, 한국어 유지율 0.908 로 4비트급 최강이었지만, 최종 세트에서 0.891, 0.877 로 떨어지고 추론 변화가 −5.1 에서 −9.0 점이 되어 게이트를 넘지 못했습니다. D81 이 세트를 셋으로 나눈 이유입니다.</p>
+            <a class="rl-srcref" href="#src-d80">S6</a>
+          </li>
+          <li class="bbw-finding bbw-finding--ok">
+            <p class="bbw-finding__k" data-i18n="f4.k">모든 게이트를 넘은 구성 하나</p>
+            <p data-i18n="f4.v">16비트 활성, NVFP4 가중치 전용 98개 모듈, INT8 46개 모듈, INT8 출력 헤드로 이루어진 A81 은 한 번만 읽은 FINAL-81(5,168 항목)에서 메모리 5.917 GiB(한도보다 0.063 GiB 아래), tier 0.931, 한국어 유지율 0.904(게이트보다 0.0036 위), TPOT 비 0.939 로 모든 게이트를 통과했습니다.</p>
+            <a class="rl-srcref" href="#src-final">S1</a>
+          </li>
+          <li class="bbw-finding bbw-finding--part">
+            <p class="bbw-finding__k" data-i18n="f5.k">우월성은 재현됐지만 줄었다</p>
+            <p data-i18n="f5.v">NVFP4 W4A4 대비 짝지은 정확도 차이는 선택 세트에서 +3.4 점, 최종 세트에서 +1.4 점(본페로니 보정 구간 [+0.2, +2.6])이었습니다. 축별로는 추론(+3.8 [+0.3, +7.2])만 유의했고 한국어·영어·수치는 따로 유의하지 않았습니다.</p>
+            <a class="rl-srcref" href="#src-paired">S2</a>
+          </li>
+          <li class="bbw-finding bbw-finding--miss">
+            <p class="bbw-finding__k" data-i18n="f6.k">한국어 비중 보정이 추론을 해쳤다</p>
+            <p data-i18n="f6.v">진단 세트에서는 50% 한국어 보정이 좋아 보였지만, 선택 세트의 사전등록 짝 검정에서 한국어 차이는 +2.2 점 [−0.9, +5.4] 로 유의하지 않았고 추론은 −12.3 점 [−16.8, −7.9] 떨어졌습니다.</p>
+            <a class="rl-srcref" href="#src-cal">S7</a>
+          </li>
+        </ol>
+
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap" tabindex="0">
+          <table class="rl-results bbw-matrix">
+            <caption id="res-cap" data-i18n="res.cap">표 A. FINAL-81 게이트 판정 (5,168 항목, 한 번만 읽음). 칸 표시는 §4 게이트를 보고된 값에 적용한 결과입니다.</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="res.c.arm">구성</th>
+              <th scope="col">Mem<br><span class="bbw-th-g">&lt; 5.98</span></th>
+              <th scope="col">Tier<br><span class="bbw-th-g">≥ 0.90</span></th>
+              <th scope="col">r<sub>ko</sub><br><span class="bbw-th-g">≥ 0.90</span></th>
+              <th scope="col">Δacc<br><span class="bbw-th-g">≥ −3</span></th>
+              <th scope="col">Δ<sub>num</sub><br><span class="bbw-th-g">≥ −3</span></th>
+              <th scope="col">Δ<sub>rea</sub><br><span class="bbw-th-g">≥ −3</span></th>
+              <th scope="col">Δfmt<br><span class="bbw-th-g">≤ +2</span></th>
+              <th scope="col">TPOT<br><span class="bbw-th-g">≤ 1.1</span></th>
+              <th scope="col" data-i18n="res.c.fails">품질 미달</th>
+              <th scope="col" data-i18n="res.c.src">출처</th>
+            </tr></thead>
+            <tbody>
+              <tr class="bbw-row--pass"><th scope="row" lang="en">A81 <span class="bbw-sub">NVFP4A16 + W8</span></th>
+                <td class="num bbw-p">5.917</td><td class="num bbw-p">0.931</td><td class="num bbw-p">0.904</td><td class="num bbw-p">−0.3</td><td class="num bbw-p">−0.9</td><td class="num bbw-p">−0.1</td><td class="num bbw-p">+0.14</td><td class="num bbw-p">0.939</td><td class="num bbw-fails">0 / 6</td>
+                <td><a class="rl-srcref" href="#src-final">S1</a></td></tr>
+              <tr><th scope="row" lang="en">n4 <span class="bbw-sub">NVFP4 W4A4</span></th>
+                <td class="num bbw-p">5.977</td><td class="num bbw-f">0.887</td><td class="num bbw-f">0.821</td><td class="num bbw-p">−1.7</td><td class="num bbw-p">−1.3</td><td class="num bbw-f">−3.9</td><td class="num bbw-p">−0.18</td><td class="num bbw-p">0.660</td><td class="num bbw-fails">3 / 6</td>
+                <td><a class="rl-srcref" href="#src-final">S1</a></td></tr>
+              <tr><th scope="row" lang="en">B81 <span class="bbw-sub">INT4/INT3 mix</span></th>
+                <td class="num bbw-p">5.153</td><td class="num bbw-f">0.810</td><td class="num bbw-f">0.700</td><td class="num bbw-f">−6.7</td><td class="num bbw-f">−12.2</td><td class="num bbw-f">−3.8</td><td class="num bbw-p">+1.23</td><td class="num bbw-p">0.863</td><td class="num bbw-fails">5 / 6</td>
+                <td><a class="rl-srcref" href="#src-final">S1</a></td></tr>
+              <tr><th scope="row" lang="en">w3 <span class="bbw-sub">GPTQ W3</span></th>
+                <td class="num bbw-p">4.864</td><td class="num bbw-f">0.748</td><td class="num bbw-f">0.643</td><td class="num bbw-f">−10.9</td><td class="num bbw-f">−20.8</td><td class="num bbw-f">−8.3</td><td class="num bbw-f">+2.92</td><td class="num bbw-p">0.866</td><td class="num bbw-fails">6 / 6</td>
+                <td><a class="rl-srcref" href="#src-final">S1</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bbw-legend"><span class="bbw-legend__p" data-i18n="leg.p">통과</span> <span class="bbw-legend__f" data-i18n="leg.f">미달</span> <span data-i18n="leg.note">Mem 은 GiB, Δ 는 BF16 대비 점(pp), TPOT 은 BF16 대비 비율(낮을수록 빠름).</span></p>
+
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap2" tabindex="0">
+          <table class="rl-results bbw-forest">
+            <caption id="res-cap2" data-i18n="res.cap2">표 B. 짝지은 게이트 축 정확도 차이 (B − A, 점). 막대는 신뢰구간, 세로선은 0 입니다.</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="res.c.cmp">비교</th>
+              <th scope="col" data-i18n="res.c.set">세트</th>
+              <th scope="col">z</th>
+              <th scope="col" data-i18n="res.c.diff">차이</th>
+              <th scope="col" data-i18n="res.c.ci">구간</th>
+              <th scope="col" class="bbw-forest__plot" aria-hidden="true"><span class="bbw-axis"><span>−2</span><span>0</span><span>+12</span></span></th>
+              <th scope="col" data-i18n="res.c.src">출처</th>
+            </tr></thead>
+            <tbody>
+              <tr><th scope="row" lang="en">NVFP4A16 − n4</th><td>DEV-80</td><td class="num">1.96</td><td class="num">+2.8</td><td class="num">[+1.6, +4.0]</td><td class="bbw-forest__plot" aria-hidden="true"><span class="bbw-ci bbw-ci--pos" style="--lo:1.6;--hi:4.0;--pt:2.8"></span></td><td><a class="rl-srcref" href="#src-paired">S2</a></td></tr>
+              <tr><th scope="row" lang="en">+W8 units − NVFP4A16</th><td>DEV-80</td><td class="num">1.96</td><td class="num">−0.3</td><td class="num">[−1.3, +0.8]</td><td class="bbw-forest__plot" aria-hidden="true"><span class="bbw-ci" style="--lo:-1.3;--hi:0.8;--pt:-0.3"></span></td><td><a class="rl-srcref" href="#src-paired">S2</a></td></tr>
+              <tr><th scope="row" lang="en">W4+W8 head − W4</th><td>DEV-80</td><td class="num">1.96</td><td class="num">−0.6</td><td class="num">[−1.7, +0.6]</td><td class="bbw-forest__plot" aria-hidden="true"><span class="bbw-ci" style="--lo:-1.7;--hi:0.6;--pt:-0.6"></span></td><td><a class="rl-srcref" href="#src-paired">S2</a></td></tr>
+              <tr><th scope="row" lang="en">+W8 units − W4+W8 head</th><td>DEV-80</td><td class="num">1.96</td><td class="num">+1.6</td><td class="num">[+0.4, +2.8]</td><td class="bbw-forest__plot" aria-hidden="true"><span class="bbw-ci bbw-ci--pos" style="--lo:0.4;--hi:2.8;--pt:1.6"></span></td><td><a class="rl-srcref" href="#src-paired">S2</a></td></tr>
+              <tr><th scope="row" lang="en">A81 − n4</th><td>SEL-81</td><td class="num">2.24</td><td class="num">+3.4</td><td class="num">[+2.3, +4.6]</td><td class="bbw-forest__plot" aria-hidden="true"><span class="bbw-ci bbw-ci--pos" style="--lo:2.3;--hi:4.6;--pt:3.4"></span></td><td><a class="rl-srcref" href="#src-paired">S2</a></td></tr>
+              <tr><th scope="row" lang="en">A81-W4 − w4</th><td>SEL-81</td><td class="num">2.24</td><td class="num">−0.5</td><td class="num">[−1.7, +0.6]</td><td class="bbw-forest__plot" aria-hidden="true"><span class="bbw-ci" style="--lo:-1.7;--hi:0.6;--pt:-0.5"></span></td><td><a class="rl-srcref" href="#src-paired">S2</a></td></tr>
+              <tr class="bbw-row--key"><th scope="row" lang="en">A81 − n4</th><td>FINAL-81</td><td class="num">2.24</td><td class="num">+1.4</td><td class="num">[+0.2, +2.6]</td><td class="bbw-forest__plot" aria-hidden="true"><span class="bbw-ci bbw-ci--pos" style="--lo:0.2;--hi:2.6;--pt:1.4"></span></td><td><a class="rl-srcref" href="#src-paired">S2</a></td></tr>
+              <tr><th scope="row" lang="en">B81 − w3</th><td>SEL-81</td><td class="num">2.58</td><td class="num">+5.1</td><td class="num">[+3.3, +7.0]</td><td class="bbw-forest__plot" aria-hidden="true"><span class="bbw-ci bbw-ci--pos" style="--lo:3.3;--hi:7.0;--pt:5.1"></span></td><td><a class="rl-srcref" href="#src-paired">S2</a></td></tr>
+              <tr class="bbw-row--key"><th scope="row" lang="en">B81 − w3</th><td>FINAL-81</td><td class="num">2.58</td><td class="num">+4.1</td><td class="num">[+2.3, +5.9]</td><td class="bbw-forest__plot" aria-hidden="true"><span class="bbw-ci bbw-ci--pos" style="--lo:2.3;--hi:5.9;--pt:4.1"></span></td><td><a class="rl-srcref" href="#src-paired">S2</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rl-prose">
+          <p data-i18n="res.attr">A81 과 n4 의 비교는 두 가지를 한꺼번에 바꿉니다. 활성이 FP4 에서 16비트로 바뀌고, 46개 모듈이 INT8 보호를 받습니다. 개발 세트의 탐색적 분해에서는 활성만 16비트로 바꾼 효과가 +2.8 점이었고, 그 위에 INT8 모듈을 더한 효과는 −0.3 점으로 유의하지 않았습니다. 다만 BF16 출력 헤드를 쓴 NVFP4 W4A16 은 6.009 GiB 로 한도를 넘었습니다. 출력 헤드를 INT8 로 바꾸면 약 0.57 GiB 가 줄어 16비트 활성이 한도 안에 들어오고, 남은 여유를 INT8 모듈 46개(0.499 GiB)가 채웁니다. INT8 헤드만 쓰고 INT8 모듈은 없는 구성이나, 무작위로 고른 46개 모듈은 측정하지 않았으므로 할당 자체의 기여는 식별되지 않았습니다.</p>
+        </div>
+
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap3" tabindex="0">
+          <table class="rl-results">
+            <caption id="res-cap3" data-i18n="res.cap3">표 C. FINAL-81 서빙, 배치 1 (프롬프트 32개, 출력 256 토큰). TTFT 는 ms, TPOT 은 중앙값 ms.</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="res.c.arm">구성</th><th scope="col">Mem</th><th scope="col">TTFT<sub>50</sub></th><th scope="col">TTFT<sub>95</sub></th><th scope="col">TPOT</th><th scope="col">tok/s</th><th scope="col" data-i18n="res.c.ratio">TPOT 비</th><th scope="col" data-i18n="res.c.src">출처</th>
+            </tr></thead>
+            <tbody>
+              <tr><th scope="row" lang="en">BF16 teacher</th><td class="num">15.27</td><td class="num">15.3</td><td class="num">20.3</td><td class="num">3.915</td><td class="num">255.4</td><td class="num">1.000</td><td><a class="rl-srcref" href="#src-serving">S3</a></td></tr>
+              <tr class="bbw-row--pass"><th scope="row" lang="en">A81</th><td class="num">5.92</td><td class="num">15.4</td><td class="num">16.2</td><td class="num">3.676</td><td class="num">272.0</td><td class="num">0.939</td><td><a class="rl-srcref" href="#src-serving">S3</a></td></tr>
+              <tr><th scope="row" lang="en">n4</th><td class="num">5.98</td><td class="num">42.3</td><td class="num">44.0</td><td class="num">2.584</td><td class="num">387.0</td><td class="num">0.660</td><td><a class="rl-srcref" href="#src-serving">S3</a></td></tr>
+              <tr><th scope="row" lang="en">B81</th><td class="num">5.15</td><td class="num">16.8</td><td class="num">17.5</td><td class="num">3.379</td><td class="num">295.9</td><td class="num">0.863</td><td><a class="rl-srcref" href="#src-serving">S3</a></td></tr>
+              <tr><th scope="row" lang="en">w3</th><td class="num">4.86</td><td class="num">16.3</td><td class="num">16.9</td><td class="num">3.389</td><td class="num">295.0</td><td class="num">0.866</td><td><a class="rl-srcref" href="#src-serving">S3</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bbw-small" data-i18n="res.serving">NVFP4 W4A4 는 출력 처리량이 가장 높았지만 첫 토큰 중앙값이 42.3 ms 로 BF16 의 15.3 ms 보다 크게 늦었습니다. 배치 1, 짧은 프롬프트 측정이므로 다른 배치 크기·프롬프트 길이·동시성으로 일반화하지 않습니다.</p>
+
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap4" tabindex="0">
+          <table class="rl-results">
+            <caption id="res-cap4" data-i18n="res.cap4">표 D. D80 INT2 격자 진단 (진단 세트). Gen 은 생성 항목의 교사 정답 유지율, Loop·Trunc 는 반복·길이 한도에 걸린 생성 출력 비율.</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="res.c.grid">격자</th><th scope="col" data-i18n="res.c.ret">유지율</th><th scope="col">MC</th><th scope="col">Gen</th><th scope="col">Loop</th><th scope="col">Trunc</th><th scope="col" data-i18n="res.c.src">출처</th>
+            </tr></thead>
+            <tbody>
+              <tr><th scope="row" lang="en">4-level balanced, MSE</th><td class="num">0.243</td><td class="num">0.454</td><td class="num bbw-f">0.000</td><td class="num">1.00</td><td class="num">1.00</td><td><a class="rl-srcref" href="#src-int2">S4</a></td></tr>
+              <tr><th scope="row" lang="en">GPTQ asym. INT2</th><td class="num">0.209</td><td class="num">0.392</td><td class="num bbw-f">0.000</td><td class="num">1.00</td><td class="num">1.00</td><td><a class="rl-srcref" href="#src-int2">S4</a></td></tr>
+              <tr><th scope="row" lang="en">asym. INT2, MSE</th><td class="num">0.203</td><td class="num">0.379</td><td class="num bbw-f">0.000</td><td class="num">1.00</td><td class="num">1.00</td><td><a class="rl-srcref" href="#src-int2">S4</a></td></tr>
+              <tr><th scope="row" lang="en">GPTQ sym. INT2</th><td class="num">0.163</td><td class="num">0.304</td><td class="num bbw-f">0.000</td><td class="num">1.00</td><td class="num">1.00</td><td><a class="rl-srcref" href="#src-int2">S4</a></td></tr>
+              <tr><th scope="row" lang="en">sym. INT2, min-max</th><td class="num">0.158</td><td class="num">0.296</td><td class="num bbw-f">0.000</td><td class="num">1.00</td><td class="num">1.00</td><td><a class="rl-srcref" href="#src-int2">S4</a></td></tr>
+              <tr><th scope="row" lang="en">sym. INT2, MSE</th><td class="num">0.151</td><td class="num">0.283</td><td class="num bbw-f">0.000</td><td class="num">1.00</td><td class="num">1.00</td><td><a class="rl-srcref" href="#src-int2">S4</a></td></tr>
+              <tr><th scope="row" lang="en">ternary, MSE</th><td class="num">0.120</td><td class="num">0.225</td><td class="num bbw-f">0.000</td><td class="num">1.00</td><td class="num">1.00</td><td><a class="rl-srcref" href="#src-int2">S4</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ol class="rl-src">
+          <li id="src-final"><span lang="en">S1.</span> <span data-i18n="res.s1">arXiv:2611.21974 v1, 표 6 (FINAL-81) 과 §5.6. 커널 점검: A81 은 MarlinNvFp4 98개, Marlin INT8 46개 모듈.</span></li>
+          <li id="src-paired"><span lang="en">S2.</span> <span data-i18n="res.s2">같은 논문 표 8 과 그림 1, §5.6–5.7. DEV-80 은 95% 구간, SEL-81·FINAL-81 은 트랙별 본페로니 z.</span></li>
+          <li id="src-serving"><span lang="en">S3.</span> <span data-i18n="res.s3">같은 논문 표 9 와 §5.9.</span></li>
+          <li id="src-int2"><span lang="en">S4.</span> <span data-i18n="res.s4">같은 논문 표 3 과 §5.1–5.2. GPTQ W2 는 생성 1,302 항목 중 99.9% 길이 초과, 100% 반복 (BF16 은 4.4%, 2.3%).</span></li>
+          <li id="src-diag"><span lang="en">S5.</span> <span data-i18n="res.s5">같은 논문 표 5 와 §5.4.</span></li>
+          <li id="src-d80"><span lang="en">S6.</span> <span data-i18n="res.s6">같은 논문 표 4 와 §5.5.</span></li>
+          <li id="src-cal"><span lang="en">S7.</span> <span data-i18n="res.s7">같은 논문 §5.8 (SEL-81 사전등록 짝 검정).</span></li>
+        </ol>
+      </section>
+
+      <!-- ⑦ 한계 -->
+      <section id="limitations" aria-labelledby="lim-title">
+        <p class="rl-sec__no">§7</p>
+        <h2 id="lim-title" data-i18n="lim.title">한계와 후속 연구</h2>
+        <ul class="rl-limits">
+          <li data-i18n="lim.l1">모델 하나, GPU 하나, 런타임 버전 하나입니다. 모든 결과는 B200 위 vLLM 0.29.0 의 Qwen3-8B 에 대한 것이며, 다른 모델·규모·런타임에서는 다를 수 있습니다.</li>
+          <li data-i18n="lim.l2">귀속이 불완전합니다. A81 의 이득에는 활성 정밀도와 INT8 보호가 섞여 있고, 무작위 할당 대조군도, 공개된 할당 방법과의 비교도 없습니다.</li>
+          <li data-i18n="lim.l3">여유가 작습니다. 한국어 유지율은 게이트를 0.0036 차이로 넘었고 우월성 하한은 +0.2 점입니다. 항목 구성이 조금만 달라도 판정이 바뀔 수 있습니다.</li>
+          <li data-i18n="lim.l4">효과가 줄었습니다. n4 대비 이득이 선택 세트 +3.4 점에서 최종 세트 +1.4 점으로 줄어, 고정 프로토콜 아래에서도 선택 낙관이 일부 있었음을 시사합니다.</li>
+          <li data-i18n="lim.l5">최종 체크포인트를 보존하지 않았습니다. 같은 레시피로 만든 SEL-81 과 FINAL-81 빌드의 SHA-256 이 달라 재빌드가 비트 단위로 재현되지 않으며, 재빌드 간 품질 편차는 측정하지 않았습니다. 논문과 함께 공개하는 체크포인트는 없습니다.</li>
+          <li data-i18n="lim.l6">서빙 범위가 좁습니다. 배치 1·짧은 프롬프트만 재었고 동시성, 긴 문맥, KV 캐시 용량, 피크 메모리, 에너지는 재지 않았습니다. 게이트 임계값은 이 연구의 요구사항이지 업계 표준이 아닙니다.</li>
+        </ul>
+        <div class="rl-prose" style="margin-top:1.4rem">
+          <p data-i18n="lim.next">가장 중요한 다음 단계는 새 보류 세트에서 한 프로토콜로 돌리는 인과 절제입니다. NVFP4 W4A4, INT8 헤드만 쓴 NVFP4 W4A16, 같은 구성에 무작위 INT8 모듈 46개, 순위 기반 할당, 그리고 공개된 상호작용 인식 할당기를 같은 실측 메모리에서 비교해야 할당에 대한 주장을 할 수 있습니다. 다른 모델 계열·크기, 재빌드 편차, 동시성·긴 문맥 서빙으로 넓히는 것도 남은 일입니다.</p>
+        </div>
+      </section>
+
+      <!-- ⑧ 아티팩트 -->
+      <section id="artifacts" aria-labelledby="art-title">
+        <p class="rl-sec__no">§8</p>
+        <h2 id="art-title" data-i18n="art.title">아티팩트</h2>
+        <div data-p="artifacts"></div>
+        <p class="bbw-small" data-i18n="art.note">논문에 코드나 모델 공개 링크가 없습니다. 최종 체크포인트는 평가 잡 안에서 만들고 지문만 남긴 뒤 보존하지 않았습니다(§7 한계).</p>
+      </section>
+
+      <!-- ⑨ 게재 -->
+      <section id="publication" aria-labelledby="pub-title">
+        <p class="rl-sec__no">§9</p>
+        <h2 id="pub-title" data-i18n="pub.title">게재</h2>
+        <p style="margin-top:1rem" data-p="status"></p>
+        <ol class="rl-ladder" data-p="ladder" aria-label="Publication stage"></ol>
+      </section>
+
+      <!-- ⑩ 인용 -->
+      <section id="cite" aria-labelledby="cite-title">
+        <p class="rl-sec__no">§10</p>
+        <h2 id="cite-title" data-i18n="cite.title">인용</h2>
+        <div class="rl-cite">
+          <p class="rl-cite__plain" lang="en" data-p="cite-plain"></p>
+          <div class="rl-cite__box">
+            <div class="rl-cite__bar">
+              <span class="rl-cite__label">BibTeX</span>
+              <span class="rl-cite__status" data-copy-status aria-live="polite"></span>
+              <button type="button" class="dv-btn rl-btn rl-copy" data-copy="#bibtex" data-i18n="cite.copy">BibTeX 복사</button>
+            </div>
+            <pre id="bibtex" data-p="bibtex" tabindex="0" aria-label="BibTeX"></pre>
+          </div>
+          <p class="rl-cite__note" data-p="cite-note" hidden></p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+</main>
+
+<footer class="rl-foot"></footer>
+
+<script type="module">
+  import { initPaper } from "/research/research.js";
+  import { STRINGS } from "./strings.js";
+
+  /* papers.json 항목이 통합되기 전까지 쓰는 같은 메타데이터 (출처: arXiv API, abs 페이지, arXiv BibTeX). */
+  const PAPER = {
+    title: "Beyond Bitwidth: Deployment-Constrained Mixed-Precision Quantization for Multilingual LLM Inference on NVIDIA Blackwell",
+    authors: ["Hyojung Han"],
+    arxiv_id: "2611.21974",
+    doi: "10.48550/arXiv.2611.21974",
+    first_public: "2026-11-16",
+    latest_version: "v1",
+    status: "preprint",
+    venue: "arXiv preprint (cs.IR; cross-list cs.CL, cs.LG)",
+    url: "https://arxiv.org/abs/2611.21974",
+    pdf: "https://arxiv.org/pdf/2611.21974",
+    topics: ["efficiency", "evaluation"],
+    summary: {
+      ko: "Qwen3-8B 저비트·혼합 정밀도 양자화를 B200 위에서 커널 실행, 실측 메모리, 지연, 언어별 품질 게이트로 검증하고, 한 번만 읽은 최종 세트에서 모든 게이트를 통과한 구성 하나와 그 과정의 실패들을 보고합니다.",
+      en: "Validates low-bit and mixed-precision quantization of Qwen3-8B on B200 against kernel-execution, measured-memory, latency and per-language quality gates, and reports the one configuration that passed every gate on an untouched final set, together with the failures along the way."
+    },
+    code: [],
+    models: [],
+    page: true,
+    bibtex: "@misc{han2026bitwidthdeploymentconstrainedmixedprecisionquantization,\n  title={Beyond Bitwidth: Deployment-Constrained Mixed-Precision Quantization for Multilingual LLM Inference on NVIDIA Blackwell},\n  author={Hyojung Han},\n  year={2026},\n  eprint={2611.21974},\n  archivePrefix={arXiv},\n  primaryClass={cs.IR},\n  url={https://arxiv.org/abs/2611.21974}\n}"
+  };
+
+  initPaper({
+    slug: "beyond-bitwidth-blackwell-mixed-precision",
+    strings: STRINGS,
+    figure: () => import("./figure.js"),
+    paper: PAPER
+  });
+</script>
+</body>
+</html>

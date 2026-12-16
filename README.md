@@ -6,9 +6,10 @@ AI 시스템 엔지니어 한효정의 개인 포트폴리오. 빌드 단계 없
 
 | 페이지 | 내용 |
 |---|---|
-| `/` | 포트폴리오. 3D 스택 씬, 케이스 스터디, 이력, 도구 |
+| `/` | 허브. 16개 디비전을 4개 그룹으로 배치한 3D 기술 우주, 케이스 스터디, 이력 |
+| `/d/<slug>/` | 디비전 페이지 16개. 페이지마다 고유한 3D 월드와 상태 라벨(출시/프로토타입/개발 중/로드맵) |
 | `/tech.html` | 보유 기술 카탈로그 126개, 11개 계열, 검색 필터 |
-| `/resume.html` | 이력서 요청 페이지(이메일). 이력서 원본은 공개하지 않는다 |
+| `/resume.html` | 이력서 요청 페이지. 이력서 원본은 공개하지 않는다 |
 
 ## 컨셉
 
@@ -67,7 +68,60 @@ node tools/audit.mjs              # 접근성 · UX (4개 페이지 x 7개 폭)
 
 **스킬 추출 순서**(2열 레이아웃이면 제목과 항목이 뒤섞여 ATS가 깨진다).
 
+## 2.0 구조 (Portfolio 2.0)
+
+이력서가 아니라 기술 사업 전체를 설계하고 만드는 엔지니어의 기술 쇼케이스다.
+허브(`/`)가 16개 디비전을 4개 그룹(INTELLIGENT INFRASTRUCTURE · AUTONOMOUS ENTERPRISE ·
+AI SCIENCE & ENGINEERING · BUSINESS INTELLIGENCE)으로 보여 주고, 각 디비전은 자기 URL 과
+자기 3D 월드를 가진다.
+
+```
+assets/js/divisions.js      16개 디비전 정본 레지스트리 (순서 = 이전/다음 순서, 끝에서 처음으로 순환)
+assets/js/division-kit.js   디비전 공통 셸: 헤더·이전/다음·i18n·씬 마운트·WebGL 실패 폴백
+assets/css/division.css     디비전 공통 토큰. 디비전 색은 :root 의 --acc-<slug> 한 곳에만
+assets/js/hub/              허브 우주 배치(universe-layout.js)와 렌더(render.js)
+d/<slug>/index.html         디비전 페이지 (정적 마크업 + 메타)
+d/<slug>/content.js         ko/en 문구 STRINGS + 데모
+d/<slug>/scene.js           그 디비전만의 three.js 월드 (division-kit 이 동적 import)
+d/<slug>/og.png             디비전 OG 이미지 (tools/make_og.py --divisions 산출물)
+```
+
+디비전을 더하거나 이름을 바꿀 때는 `divisions.js` 하나만 고친다. 허브·이전/다음·검색 색인·OG
+가 모두 그 목록을 읽는다. 추가한 뒤 아래 생성기를 다시 돌린다.
+
+```bash
+python3 tools/build_search_index.py     # 디비전 16 + 카탈로그 + 데모 + 포트폴리오 → assets/search-index.json
+python3 tools/make_og.py --divisions    # 허브 OG + d/<slug>/og.png, 각 페이지 og:image 갱신
+```
+
+### 공개면 규칙 (게이트가 검사한다)
+
+- 회사 제품명과 고객사 이름은 어디에도 쓰지 않는다. 고객 작업은 일반 역량으로만 설명한다.
+- 계획만 있는 기능은 "로드맵" / "개발 중" 으로 표시한다. 출시된 것처럼 보이게 하지 않는다.
+- 꾸며낸 수치·고객·경쟁 우위 주장 금지. 경쟁 제품은 제품/UX 기준의 "벤치마크 레퍼런스" 로만 이름을 댄다.
+- 실제 엔진이 돌지 않는 예시 데모는 화면에 그 사실을 적는다.
+- 비밀값, 내부 호스트·클러스터 이름, 로컬 경로, 이메일, 개인정보를 공개 파일에 넣지 않는다.
+
+### 2.0 품질 게이트
+
+```bash
+python3 -m http.server 4173 --bind 127.0.0.1 &
+node tools/qa.mjs                        # 허브·카탈로그·데모 + 허브→디비전 16/16 + 이전/다음 순환 + 디비전 16개 전부
+node tools/audit.mjs                     # 접근성 · UX
+node tools/qa-divisions.mjs <slug>       # 디비전 한 장만 (9회 실행: 1440/768/360/320, en, WebGL 차단 2, 모션 줄이기 2)
+QA_SKIP_DIVISIONS=1 node tools/qa.mjs    # 디비전 페이지 검사만 건너뛰기
+```
+
+`qa.mjs` 는 디비전 페이지마다 `qa-divisions.mjs` 를 별도 프로세스로 4개씩 돌리고, 하나라도
+실패하면 exit 1 이다. `qa-divisions.mjs` 검사 항목: 콘솔 에러 0, 실패 요청 0, 가로 오버플로 0
+(320px 포함), h1 첫 화면 노출, WebGL 캔버스가 비어 있지 않음, WebGL 강제 차단 시 정적 폴백,
+모션 줄이기에서 렌더 루프 정지, 화면 밖에서 렌더 정지, 대비 4.5:1(큰 글자 3:1), 터치 타깃
+44px, 영문 모드에 번역 안 된 한국어 없음, 페이지 내 링크 200, 금지 문자열(회사 제품명·고객사·
+로컬 경로 등) 없음.
+
 ## 배운 것 (다시 밟지 말 것)
+- 프레임 수를 고정 시간 창으로 세면 CPU 부하에 따라 흔들린다. "N프레임 진행"을 조건으로 기다린다.
+- 데이터 모듈에서 키를 지우면 그 키를 읽는 생성기가 조용히 0건을 낸다(검색 색인 portfolio 0건). 게이트가 건수를 센다.
 
 - `<img>` 의 `height` 속성은 프레젠테이션 힌트로 남아 `aspect-ratio` 를 무력화한다.
   CSS 에서 `height: auto` 로 눌러야 한다. 개수만 세는 게이트로는 절대 안 잡힌다.

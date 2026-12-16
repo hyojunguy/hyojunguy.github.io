@@ -1,0 +1,331 @@
+/* Document & Knowledge AI: "the lamplit archive" on the company kit.
+   Direction: a reading room at night. Parchment accent under a single lamp on ink-blue surfaces,
+   a vermilion seal stamp for citations and refusals, catalog numbers in mono, ruled paper,
+   index cards with a punch hole, a checkout slip. Editorial serif display. Colours only from tokens. */
+body.co[data-division="document-knowledge-ai"] {
+  --co-accent: oklch(86% 0.075 88);
+  --co-accent-2: oklch(76% 0.12 32);
+  --co-hue: 236;
+  --dk-seal: var(--co-accent-2);
+  --dk-seal-dim: color-mix(in oklch, var(--co-accent-2) 14%, transparent);
+  --dk-seal-line: color-mix(in oklch, var(--co-accent-2) 55%, var(--line));
+  --dk-paper: color-mix(in oklch, var(--co-accent) 5%, var(--bg-2));
+  --dk-paper-hi: color-mix(in oklch, var(--co-accent) 12%, var(--bg-3));
+  --dk-rule: color-mix(in oklch, var(--co-accent) 6%, transparent);
+  --dk-hole: var(--bg);
+  --dk-mark: color-mix(in oklch, var(--co-accent) 22%, var(--bg-2));
+  --dk-veil: color-mix(in oklch, var(--bg) 92%, transparent);
+  --dk-c-article: var(--co-accent-2);
+  --dk-c-table: var(--cy);
+  --dk-c-list: var(--ok);
+  --dk-space-1: 0.5rem;
+  --dk-space-2: 1rem;
+  --dk-space-3: clamp(1.4rem, 1rem + 1.6vw, 2.6rem);
+  --dk-band: 38svh;
+}
+
+/* ---------- hero: lamplit desk ---------- */
+.dk-fb__pages rect { fill: var(--dk-paper-hi); stroke: var(--co-accent-line); stroke-width: 1.5; }
+.dk-fb__edges path { fill: none; stroke: var(--co-accent-line); stroke-width: 1.5; }
+.dk-fb__nodes circle { fill: var(--co-accent); }
+
+/* stronger left veil: the paper swarm lives on the right, copy on the left */
+body.co .dk-hero::after {
+  background:
+    linear-gradient(to top, var(--bg) 0%, color-mix(in oklch, var(--bg) 70%, transparent) 30%, transparent 60%),
+    linear-gradient(to right, var(--bg) 0%, color-mix(in oklch, var(--bg) 90%, transparent) 34%, transparent 58%);
+}
+.dk-hero .dv-sub { color: var(--co-accent); }
+
+/* phase ribbon: which stage of the pipeline the scene is showing */
+.dk-phase {
+  position: absolute;
+  right: var(--gutter);
+  top: var(--dk-space-3);
+  display: flex;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.18em;
+}
+.dk-phase li {
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg-2);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.dk-phase[data-dk-phase="0"] li:nth-child(1),
+.dk-phase[data-dk-phase="1"] li:nth-child(2),
+.dk-phase[data-dk-phase="2"] li:nth-child(3),
+.dk-phase[data-dk-phase="3"] li:nth-child(4) { color: var(--co-accent); border-color: var(--co-accent-line); }
+body[data-scene="fallback"] .dk-phase { display: none; }
+
+/* narrow screens: the 3D desk becomes a band above the copy, never behind it */
+@media (max-width: 899px) {
+  body.co .dk-hero { display: block; min-height: 0; }
+  body.co .dk-hero .dv-stage {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    height: var(--dk-band);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  }
+  body.co .dk-hero::after { display: none; }
+  body.co .dk-hero .dv-hero__copy { padding-top: var(--dk-space-2); }
+  .dk-phase { top: var(--dk-space-2); }
+}
+
+/* ---------- checkout slip ---------- */
+.dk-slip {
+  width: min(100% - var(--gutter) * 2, var(--maxw));
+  margin-inline: auto;
+  padding: var(--dk-space-2) clamp(1rem, 0.7rem + 1vw, 1.6rem);
+  border: 1px solid var(--co-accent-line);
+  border-top: 3px solid var(--co-accent);
+  border-radius: var(--radius);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 calc(1.9rem - 1px), var(--dk-rule) calc(1.9rem - 1px) 1.9rem),
+    var(--dk-paper);
+  box-shadow: 0 18px 40px -28px color-mix(in oklch, var(--bg) 80%, black);
+}
+.dk-slip__h {
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.dk-slip__list { display: grid; margin-top: var(--dk-space-1); }
+.dk-slip__row {
+  display: grid;
+  gap: 0.2rem 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px dashed var(--line);
+}
+.dk-slip__row:last-child { border-bottom: 0; }
+.dk-slip dt {
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.dk-slip dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.5rem; color: var(--fg-2); font-size: var(--t-sm); }
+.dk-num {
+  font-family: var(--co-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem);
+  line-height: 1;
+  color: var(--co-accent);
+  letter-spacing: -0.02em;
+}
+.dk-slip__src {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 0.2rem;
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.1em;
+  color: var(--dk-seal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dk-slip__src:hover { color: var(--fg); }
+@media (min-width: 900px) {
+  .dk-slip { margin-top: calc(-1 * var(--dk-space-3)); position: relative; }
+  .dk-slip__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dk-slip__row { border-bottom: 0; padding-inline: 0 1.2rem; }
+  .dk-slip__row + .dk-slip__row { border-left: 1px dashed var(--line); padding-left: 1.2rem; }
+}
+
+/* ---------- products: catalog cards with a punch hole ---------- */
+body.co[data-division="document-knowledge-ai"] .co-product {
+  position: relative;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 calc(1.8rem - 1px), var(--dk-rule) calc(1.8rem - 1px) 1.8rem),
+    var(--dk-paper);
+}
+body.co[data-division="document-knowledge-ai"] .co-product[data-co-tier="flagship"]::after {
+  content: "";
+  position: absolute;
+  right: 1.2rem;
+  top: 1.2rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--dk-hole);
+  box-shadow: inset 0 0 0 1px var(--line-bright);
+}
+.dk-product__links { display: flex; flex-wrap: wrap; gap: 0 var(--dk-space-1); margin-top: var(--dk-space-1); }
+
+/* ---------- technology: the seal marks the gate ---------- */
+body.co[data-division="document-knowledge-ai"] .co-tech:nth-of-type(2) .co-tech__k { color: var(--dk-seal); }
+
+/* ---------- links ---------- */
+.dk-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 0.15rem;
+  color: var(--co-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dk-link:hover { color: var(--fg); }
+
+/* ---------- experience: a reading desk ---------- */
+.dk-demo { background: linear-gradient(to bottom, var(--bg), var(--bg-2)); }
+.dk-desk {
+  display: grid;
+  gap: 1px;
+  margin-top: 2.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--line-soft);
+  overflow: hidden;
+}
+.dk-pane {
+  min-width: 0;
+  padding: clamp(1rem, 0.7rem + 1.2vw, 1.6rem);
+  background: var(--dk-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.dk-pane--src {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 calc(1.9rem - 1px), var(--dk-rule) calc(1.9rem - 1px) 1.9rem),
+    var(--dk-paper);
+}
+.dk-pane__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.6rem 1rem; }
+.dk-pane__t { display: flex; align-items: baseline; gap: 0.6rem; font-size: 1.12rem; font-weight: 650; letter-spacing: -0.015em; }
+.dk-pane__no {
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--on-accent);
+  background: var(--co-accent);
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--radius);
+}
+.dk-label { font-size: var(--t-xs); color: var(--fg-2); font-family: var(--mono); letter-spacing: 0.04em; }
+.dk-tabs, .dk-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.dk-tab, .dk-chip {
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  color: var(--fg-2);
+  font: inherit;
+  font-size: var(--t-sm);
+  cursor: pointer;
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.dk-tab:hover, .dk-chip:hover { border-color: var(--co-accent-line); color: var(--fg); transform: translateY(-1px); }
+.dk-tab:active, .dk-chip:active { transform: translateY(0); }
+.dk-tab:focus-visible, .dk-chip:focus-visible { outline: 2px solid var(--co-accent); outline-offset: 2px; }
+.dk-tab[aria-pressed="true"] { background: var(--co-accent); border-color: var(--co-accent); color: var(--on-accent); }
+.dk-chip { text-align: left; }
+.dk-src, .dk-q {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+.dk-src { resize: vertical; min-height: 15rem; }
+.dk-src:focus, .dk-q:focus { outline: none; border-color: var(--co-accent); }
+.dk-go { align-self: flex-start; cursor: pointer; }
+.dk-ask__row { display: flex; gap: 0.5rem; }
+.dk-ask__row .dk-q { flex: 1; font-family: var(--sans); font-size: var(--t-sm); }
+.dk-ask__b { cursor: pointer; flex: none; }
+.dk-stats { font-family: var(--mono); font-size: var(--t-xs); color: var(--co-accent); }
+
+.dk-graph { width: 100%; height: auto; display: block; border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--bg); }
+.dk-g-edge { stroke: var(--line); stroke-width: 1; }
+.dk-g-edge.is-on { stroke: var(--co-accent); stroke-width: 1.6; }
+.dk-g-block { fill: var(--fg-4); }
+.dk-g-heading { fill: var(--co-accent); }
+.dk-g-article { fill: var(--dk-c-article); }
+.dk-g-table { fill: var(--dk-c-table); }
+.dk-g-list { fill: var(--dk-c-list); }
+.dk-g-block.is-on { stroke: var(--fg); stroke-width: 2; }
+.dk-g-node { fill: var(--bg-3); stroke: var(--fg-3); stroke-width: 1; }
+.dk-g-node.is-on { fill: var(--co-accent); stroke: var(--co-accent); }
+.dk-g-label { fill: var(--fg-2); font-family: var(--mono); font-size: 10.5px; }
+
+.dk-blocks { list-style: none; padding: 0; display: grid; gap: 0.45rem; }
+.dk-block {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--fg-4);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.dk-block--heading { border-left-color: var(--co-accent); }
+.dk-block--article { border-left-color: var(--dk-c-article); }
+.dk-block--table { border-left-color: var(--dk-c-table); }
+.dk-block--list { border-left-color: var(--dk-c-list); }
+.dk-block.is-cited { background: var(--dk-mark); border-color: var(--co-accent-line); }
+.dk-block__h { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; font-family: var(--mono); font-size: var(--t-2xs); letter-spacing: 0.06em; color: var(--fg-2); }
+.dk-block__id { color: var(--co-accent); }
+.dk-block__sec { color: var(--fg-2); }
+.dk-block__text, .dk-block__list { margin-top: 0.3rem; font-size: var(--t-sm); color: var(--fg-2); line-height: 1.55; }
+.dk-block--heading .dk-block__text { color: var(--fg); font-weight: 650; }
+.dk-block__list { padding-left: 1.1rem; }
+.dk-block__table { margin-top: 0.35rem; width: 100%; border-collapse: collapse; font-size: var(--t-xs); color: var(--fg-2); }
+.dk-block__table th, .dk-block__table td { padding: 0.25rem 0.4rem; border: 1px solid var(--line); text-align: left; }
+.dk-block__table th { color: var(--fg); font-weight: 600; }
+
+.dk-answer { display: grid; gap: 0.55rem; }
+.dk-answer__idle { color: var(--fg-2); font-size: var(--t-sm); }
+.dk-quote {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--co-accent);
+  background: var(--bg-2);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--fg);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+.dk-hl { background: var(--dk-mark); color: var(--fg); padding: 0 0.12em; border-radius: 2px; }
+.dk-cite { font-family: var(--mono); font-size: var(--t-xs); color: var(--fg-2); }
+.dk-cite__id { color: var(--co-accent); }
+.dk-answer__foot { font-size: var(--t-xs); color: var(--fg-2); }
+/* refusal = the vermilion seal */
+.dk-refuse { padding: 0.8rem 0.9rem; border: 1px dashed var(--dk-seal-line); border-radius: var(--radius); background: var(--dk-seal-dim); }
+.dk-refuse__k { font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.08em; color: var(--dk-seal); }
+.dk-refuse__d { margin-top: 0.35rem; font-size: var(--t-sm); color: var(--fg-2); }
+.dk-demo .dv-note { margin-top: 1.2rem; }
+
+@media (min-width: 760px) {
+  .dk-desk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .dk-pane--ask { grid-column: 1 / -1; }
+}
+@media (min-width: 1160px) {
+  .dk-desk { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 0.95fr); }
+  .dk-pane--ask { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-tab, .dk-chip, .dk-block, .dk-phase li { transition: none; }
+  .dk-tab:hover, .dk-chip:hover { transform: none; }
+}

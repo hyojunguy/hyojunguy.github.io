@@ -1,0 +1,421 @@
+<!doctype html>
+<!--
+  논문 페이지: On-Device Commercial Intent Retrieval Under Size, Latency, and Privacy Constraints (arXiv:2610.00170).
+  메타데이터(제목·저자·arXiv·DOI·상태·아티팩트·BibTeX)는 /research/papers.json 이 정본이다.
+  본문 수치는 전부 arXiv 원문(v1)의 표에서 옮겼다. 출처 각주 S1~S6 참조.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3 MiB 온디바이스 상업 의도 검색 · Research Lab · 한효정</title>
+<meta name="description" content="3 MiB 페이로드, Tier-0 p95 20 ms, 원문·임베딩·식별자 외부 전송 0 이라는 제약을 먼저 고정하고 기기 안에서 상업적 의도를 검색한 시스템과, 그 제약이 정확도를 어디서 깎는지에 대한 측정.">
+<meta name="author" content="한효정 (Hyojung Han)">
+<meta name="theme-color" content="#0f131c">
+<link rel="canonical" href="https://hyojunguy.github.io/research/ondevice-intent-3mib/">
+<link rel="alternate" hreflang="ko" href="https://hyojunguy.github.io/research/ondevice-intent-3mib/">
+<link rel="alternate" hreflang="en" href="https://hyojunguy.github.io/research/ondevice-intent-3mib/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hyojunguy.github.io/research/ondevice-intent-3mib/">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
+<meta property="og:title" content="3 MiB 온디바이스 상업 의도 검색 · Research Lab · 한효정">
+<meta property="og:description" content="크기·지연·프라이버시 제약을 먼저 고정한 온디바이스 의도 검색 시스템과 그 비용의 측정 (arXiv:2610.00170).">
+<meta property="og:url" content="https://hyojunguy.github.io/research/ondevice-intent-3mib/">
+<meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f131c'/%3E%3Cpath d='M8 9h16M8 12h16' stroke='%23e3c88f' stroke-width='1.4'/%3E%3Cpath d='M8 17h11M8 21h14M8 25h9' stroke='%23a9b6cc' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.2.5/latin-400-italic.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/division.css">
+<link rel="stylesheet" href="/research/research.css">
+<link rel="stylesheet" href="./paper.css">
+</head>
+
+<body class="dv rl" data-lab="paper" data-paper="ondevice-intent-3mib">
+<a class="skip" href="#main" data-i18n="lab.skip">본문으로 건너뛰기</a>
+<header class="rl-head"></header>
+
+<main id="main">
+
+  <section class="rl-paper-head" aria-labelledby="paper-title">
+    <div class="rl-wrap">
+      <p class="rl-kicker"><b>PAPER</b> · <span data-p="topics">Retrieval · Efficiency</span></p>
+      <div class="rl-rule" aria-hidden="true" style="margin-top:0.9rem"></div>
+      <h1 class="rl-paper-head__title" id="paper-title" data-p="title" lang="en">On-Device Commercial Intent Retrieval Under Size, Latency, and Privacy Constraints</h1>
+      <p class="rl-paper-head__authors" lang="en" data-p="authors">Hyojung Han</p>
+      <div class="rl-paper-head__grid">
+        <div>
+          <p class="rl-paper-head__sum" data-p="summary"></p>
+          <div class="rl-actions" data-p="actions" style="margin-top:1.6rem"></div>
+        </div>
+        <dl class="rl-meta" data-p="meta"></dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="rl-wrap rl-body">
+    <nav class="rl-toc" aria-labelledby="toc-title">
+      <p class="rl-toc__title" id="toc-title" data-i18n="toc.title">목차</p>
+      <ol data-toc></ol>
+    </nav>
+
+    <article class="rl-art">
+
+      <!-- ① 연구 질문 + 고정된 세 제약 -->
+      <section id="question" aria-labelledby="q-title">
+        <p class="rl-sec__no">§1</p>
+        <h2 id="q-title" data-i18n="q.title">연구 질문</h2>
+        <p class="rl-question" data-i18n="q.question">크기 3 MiB 미만, Tier-0 지연 p95 20 ms 미만, 원문·콘텐츠 임베딩·고정 식별자를 기기 밖으로 하나도 내보내지 않는다는 세 제약을 먼저 고정했을 때, 상업적 의도를 기기 안에서만 추론할 수 있는가. 그리고 그 제약은 정확도를 어디서 깎는가.</p>
+        <div class="rl-prose" style="margin-top:1.4rem">
+          <p data-i18n="q.why1">행동 기반 광고 타기팅은 사이트를 넘나드는 고정 식별자에 기대 왔고, 그 전제는 고르지 않게 무너지고 있습니다. 브라우저마다 막히고, 모바일에서는 동의를 거쳐야 하며, 고지 요건은 갈수록 엄격해집니다. 이 논문은 추론 자체를 기기로 옮길 수 있는지 묻고, 옮기는 데 드는 비용을 공학적으로 잽니다.</p>
+          <p data-i18n="q.why2">세 숫자는 결과가 아니라 압축 작업 전에 동결한 제약입니다. 각 제약을 반증 가능한 주장으로 바꾸고, 그 주장을 판정하는 게이트 코드를 만들어 게이트의 출력을 측정값으로 보고합니다. 3 MiB 는 업계 기준이 아니라 일부러 빡빡하게 잡은 예산이며, 당시 빌드는 이 게이트를 206,555 바이트 차이로 통과하지 못했습니다.</p>
+        </div>
+
+        <div class="oi-ledger" role="group" aria-labelledby="ledger-cap" data-reveal>
+          <p class="oi-ledger__cap" id="ledger-cap" data-i18n="ledger.cap">고정한 제약 대 측정값 (막대 = 예산 사용률)</p>
+          <div class="oi-ledger__row">
+            <p class="oi-ledger__k" data-i18n="ledger.size">페이로드 ≤ 3 MiB</p>
+            <p class="oi-ledger__v"><span class="num">2,942,652 B</span> <span class="oi-ledger__pct">93.5%</span> <a class="rl-srcref" href="#src-1">S1</a></p>
+            <div class="oi-gauge" aria-hidden="true"><span class="oi-gauge__bar" style="--f:0.935"></span></div>
+            <p class="oi-ledger__d" data-i18n="ledger.sizeD">데이터와 라이브러리 코드를 합친 다운로드 전체, 측정한 세 링크 중 가장 큰 Android 기준</p>
+          </div>
+          <div class="oi-ledger__row">
+            <p class="oi-ledger__k" data-i18n="ledger.lat">Tier-0 p95 &lt; 20 ms</p>
+            <p class="oi-ledger__v"><span class="num">5.080 ms</span> <span class="oi-ledger__pct">25.4%</span> <a class="rl-srcref" href="#src-4">S4</a></p>
+            <div class="oi-gauge" aria-hidden="true"><span class="oi-gauge__bar" style="--f:0.254"></span></div>
+            <p class="oi-ledger__d" data-i18n="ledger.latD">세 기기 중 가장 느린 보급형 Android 태블릿 (Snapdragon 695). iPhone 12 Pro 4.431 ms, iPhone 14 Pro Max 3.670 ms</p>
+          </div>
+          <div class="oi-ledger__row">
+            <p class="oi-ledger__k" data-i18n="ledger.egress">원문 외부 전송 0</p>
+            <p class="oi-ledger__v"><span class="num">0 / 7</span> <span class="oi-ledger__pct" data-i18n="ledger.egressPct">카나리 검출</span> <a class="rl-srcref" href="#src-1">S1</a></p>
+            <div class="oi-gauge oi-gauge--zero" aria-hidden="true"><span class="oi-gauge__bar" style="--f:0"></span></div>
+            <p class="oi-ledger__d" data-i18n="ledger.egressD">79,968 바이트 업로드 페이로드에 심은 카나리 7개가 하나도 검출되지 않음. 임베딩과 식별자는 타입에 들어갈 필드 자체가 없음</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ② 선행 연구 -->
+      <section id="prior" aria-labelledby="prior-title">
+        <p class="rl-sec__no">§2</p>
+        <h2 id="prior-title" data-i18n="prior.title">선행 연구</h2>
+        <div class="rl-prose"><p data-i18n="prior.lede">타기팅을 서버 밖으로 옮기는 발상은 새롭지 않고, 논문도 그것을 기여로 내세우지 않습니다. 빈틈은 클라이언트 쪽 경로가 실제로 어디까지 가느냐에 있습니다. 대표적인 클라이언트 측 시스템들은 타기팅 경로의 클라이언트 용량을 보고하지 않고, 고정된 크기·지연·전송 예산 아래에서 실제 현지어 상거래 텍스트로 잰 정확도도 보고하지 않습니다.</p></div>
+        <ol class="rl-refs">
+          <li><span><span lang="en">V. Toubiana, A. Narayanan, D. Boneh, H. Nissenbaum, S. Barocas. Adnostic: Privacy Preserving Targeted Advertising. NDSS 2010.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g1">브라우저 확장 안에서 후보 광고를 고르므로 프로필이 기기를 떠나지 않습니다. 의도 단위는 고정 카테고리 위의 관심 프로필이고, 클라이언트 용량은 보고하지 않습니다.</span></span></li>
+          <li><span><span lang="en">S. Guha et al. Privad: Practical Privacy in Online Advertising. NSDI 2011.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g2">중개자를 끼워 요청과 사용자의 연결을 끊습니다. 행동 카테고리 수준에 머물고, 광고 선택 이후의 전송은 기존 거래소에 맡깁니다.</span></span></li>
+          <li><span><span lang="en">A. Chavez (Google). Next steps for Privacy Sandbox and tracking protections in Chrome, 22 April 2025; and the wind-down of the Privacy Sandbox initiative, October 2025.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g3">브라우저가 로컬 기록에서 수백 개의 거친 관심 주제만 뽑아 내보냅니다. 거친 주제는 싸게 만들 수 있지만, 수천 개 상업 리프와 처음 보는 카테고리로 가면 클라이언트가 들고 다닐 검색 구조가 필요해집니다.</span></span></li>
+          <li><span><span lang="en">S. Robertson, H. Zaragoza. The Probabilistic Relevance Framework: BM25 and Beyond. Foundations and Trends in Information Retrieval, 3(4):333–389, 2009.</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g4">모델 없이 돌아가지만 구어체 질의를 다른 단어로 된 카테고리 이름에 잇지 못합니다. 이 논문은 BM25 를 실제 상품명 위의 기준선으로 직접 잽니다.</span></span></li>
+          <li><span><span lang="en">MinishLab. Model2Vec: distill a small fast model from any sentence transformer (software).</span><span class="rl-refs__gap" style="display:block" data-i18n="prior.g5">문장 인코더를 정적 임베딩 표로 증류합니다. 추론은 토큰 행 조회와 평균 풀링뿐입니다. 이 논문은 이 방식을 증류 도구로 쓰고, 6,020 개 상업 리프에서 표가 밀집 품질을 얼마나 지키는지를 잽니다.</span></span></li>
+        </ol>
+      </section>
+
+      <!-- ③ 새로운 방법 -->
+      <section id="method" aria-labelledby="method-title">
+        <p class="rl-sec__no">§3</p>
+        <h2 id="method-title" data-i18n="method.title">새로운 방법</h2>
+        <div class="rl-prose">
+          <p data-i18n="method.p1">새 알고리즘이 아니라, 제약 아래의 시스템 설계와 그 제약을 코드로 집행했을 때 드러나는 것이 기여입니다. 핵심은 추론 런타임이 아예 없는 검색 경로입니다.</p>
+          <p data-i18n-html="method.p2"><b>정적 임베딩 증류.</b> 768차원 한국어 문장 인코더를 정적 임베딩 표로 증류하고, 말뭉치 정렬과 (질의, 리프) 대조 학습을 거친 뒤 앞 128차원만 남겨 행별 스케일 4비트로 굽습니다. 기기에서는 토큰화, 행 조회, 평균 풀링, L2 정규화만 합니다. 행렬곱도 어텐션도 없습니다.</p>
+          <p data-i18n-html="method.p3"><b>밀집 + 어휘 하이브리드 매칭.</b> 대분류 28개, 중분류 256개, 리프 6,020개의 3단 분류 위에서 코사인 점수에 어휘 겹침 항을 가중치 <span class="rl-math">w = 0.2</span> 로 더합니다. 제품이 보여주는 면은 중분류 top-5 이고, 중분류 순위는 그 아래 리프의 최고 순위로 정의합니다.</p>
+          <p data-i18n-html="method.p4"><b>타입으로 막는 전송 경계.</b> 개인화의 개인 헤드는 정책으로 막는 것이 아니라 업로드 타입으로 가는 경로가 세 겹으로 없습니다. 광고 요청(OpenRTB 2.6)의 user 객체는 <code>data</code> 와 <code>ext</code> 만 받으므로 식별자가 들어갈 필드가 없습니다. 동의 단계와 선택적 연합 학습 경로가 붙고, 남는 채널에 대해 캠페인 전체 차등 프라이버시 예산을 계산합니다.</p>
+          <p data-i18n="method.p5">평가는 남이 붙인 라벨이 있는 실제 한국어 상거래 텍스트에서, 같은 매핑을 유지한 순열 기준선과 함께 합니다. 196.6배 큰 교사 인코더와 비교하고, 순위기의 점수 마진으로 선택적 위험을 재며, 지연은 실제 기기와 서버 CPU 에서 잽니다.</p>
+        </div>
+      </section>
+
+      <!-- ④ 알고리즘 -->
+      <section id="algorithm" aria-labelledby="algo-title">
+        <p class="rl-sec__no">§4</p>
+        <h2 id="algo-title" data-i18n="algo.title">알고리즘</h2>
+        <div class="rl-prose"><p data-i18n="algo.lede">Tier-0 경로 전체입니다. 식 (1)~(5)는 논문 본문과 공개 계약에 적힌 단계를 기호로 옮긴 것이고, 식 (6)은 논문에 적힌 연합 집계 식 그대로입니다.</p></div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\hat{e}_t = s_t\,q_t, \qquad q_t = u_t - 7 \in \{-7,\dots,7\}^{128}</div>
+          <span class="rl-eq__no">(1)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>v_0 = \frac{\bar{e}}{\lVert \bar{e} \rVert_2}, \qquad \bar{e} = \frac{1}{|T(x)|}\sum_{t \in T(x)} \hat{e}_t</div>
+          <span class="rl-eq__no">(2)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>S(x, \ell) = \cos(v_0, c_\ell) + w\,\mathrm{lex}(x, \ell), \qquad w = 0.2</div>
+          <span class="rl-eq__no">(3)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\mathrm{rank}_{L2}(m) = \min_{\ell \in m} \mathrm{rank}(\ell)</div>
+          <span class="rl-eq__no">(4)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\mu(x) = S_{(1)}(x) - S_{(5)}(x)</div>
+          <span class="rl-eq__no">(5)</span>
+        </div>
+        <div class="rl-eq">
+          <div class="rl-math" data-display>\theta_{t+1} = \theta_t + \frac{1}{n}\sum_{i \in \mathcal{A}_t} \Delta_i, \qquad \mathcal{A}_t = \{i : \text{arrival time}_i \le \text{deadline}_t\}</div>
+          <span class="rl-eq__no">(6)</span>
+        </div>
+        <div class="rl-prose">
+          <p data-i18n-html="algo.where"><span class="rl-math">s_t</span> 는 토큰 행마다 따로 둔 스케일, <span class="rl-math">c_\ell</span> 은 같은 방식으로 4비트로 줄인 리프 벡터입니다. <span class="rl-math">u_t</span> 는 4비트 저장값으로, 공개 계약(CONTRACT.md)대로 <span class="rl-math">u = q + 7</span> 이라 0~14 만 쓰고 15 는 쓰지 않습니다. <span class="rl-math">\mathrm{lex}</span> 는 논문이 가중치 0.2 의 어휘 겹침 항이라고만 적은 값입니다. 이 항은 공백을 지운 질의 안에 두 글자 이상인 리프 이름(공백 제거)이 부분 문자열로 들어 있을 때만 0 이 아닌 점수를 냅니다. 식 (5)의 마진은 1위와 5위 중분류의 점수 차로, 순위기가 이미 낸 값만 씁니다. 식 (6)에서 클라이언트는 델타를 클리핑하고 잡음을 더한 뒤 마스킹해 올리며, 마감 뒤에 도착한 델타는 버립니다.</p>
+        </div>
+        <div class="rl-algo" role="group" aria-labelledby="algo-cap">
+          <p class="rl-algo__cap" id="algo-cap"><b>Algorithm 1</b> <span lang="en">Tier-0 on-device intent retrieval</span></p>
+          <ol lang="en">
+            <li><span class="kw">input</span> text x (recent text, search query or app context)</li>
+            <li>T ← tokenize(x); <span class="kw">if</span> T = ∅ <span class="kw">return</span> 0</li>
+            <li>ē ← mean over t ∈ T of dequant4(row t)   <span class="kw">// Eq. 1–2</span></li>
+            <li>v₀ ← ē / ‖ē‖₂</li>
+            <li><span class="kw">for</span> each leaf ℓ of 6,020 <span class="kw">do</span></li>
+            <li>&nbsp;&nbsp;S(ℓ) ← cos(v₀, c_ℓ) + 0.2 · lex(x, ℓ)   <span class="kw">// Eq. 3, flat scan</span></li>
+            <li><span class="kw">end for</span></li>
+            <li>rank mid-categories by their best leaf   <span class="kw">// Eq. 4</span></li>
+            <li>μ ← S₍₁₎ − S₍₅₎   <span class="kw">// Eq. 5, on-device confidence</span></li>
+            <li>match pre-downloaded ad catalog by cosine top-k</li>
+            <li><span class="kw">return</span> top-5 mid-categories, μ   <span class="kw">// nothing is sent</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ⑤ 인터랙티브 그림 -->
+      <section id="figure" aria-labelledby="fig-title">
+        <p class="rl-sec__no">§5</p>
+        <h2 id="fig-title" data-i18n="fig.title">인터랙티브 그림</h2>
+        <div class="rl-prose"><p data-i18n="fig.lede">논문이 보고한 수치를 그대로 다시 그립니다. 위쪽은 대답을 거절할 비율을 바꿔 보는 선택적 위험 곡선이고, 아래쪽은 같은 질의에서 어휘 단서가 있을 때와 없을 때 각 방식의 정확도입니다.</p></div>
+        <figure class="rl-figure" data-figure aria-labelledby="fig-cap">
+          <div class="rl-figure__frame">
+            <div class="rl-figure__fallback">
+              <svg viewBox="0 0 480 220" role="img" aria-labelledby="fig-svg-t">
+                <title id="fig-svg-t">Selective accuracy by score margin on 1,174 real product names: 0.7504 at 100% coverage, 0.7928 at 90%, 0.8296 at 80%, 0.8601 at 70%, 0.8977 at 60%.</title>
+                <g class="arch-zone"><path d="M50 190H460M50 20V190"/></g>
+                <polyline points="60,175 160,136 260,102 360,74 460,39" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--rl-accent)"/>
+                <g fill="currentColor" style="color:var(--rl-accent)">
+                  <circle cx="60" cy="175" r="4"/><circle cx="160" cy="136" r="4"/><circle cx="260" cy="102" r="4"/><circle cx="360" cy="74" r="4"/><circle cx="460" cy="39" r="4"/>
+                </g>
+                <text x="60" y="210" class="arch-sub" text-anchor="middle">100%</text>
+                <text x="260" y="210" class="arch-sub" text-anchor="middle">80%</text>
+                <text x="460" y="210" class="arch-sub" text-anchor="end">60%</text>
+              </svg>
+            </div>
+            <div class="rl-figure__mount"></div>
+          </div>
+          <figcaption id="fig-cap"><b data-i18n="fig.capB">그림 1.</b> <span data-i18n="fig.cap">실제 상품명 1,174 개. 위: 점수 마진이 가장 낮은 질의부터 거절할 때 남은 질의의 중분류 top-5 정확도. 아래: 리프 이름 단서가 있는 질의와 없는 질의에서 각 방식의 중분류 top-5. 전체 1,174 질의의 순열 기준선은 0.1843 이고(표 1), 부분집합마다 기준선이 달라 아래 그림에는 그리지 않았습니다.</span></figcaption>
+          <p class="dv-note" data-i18n="fig.note">시뮬레이션이 아니라 논문 표 S2, S3, S5 의 보고값을 다시 그린 그림입니다. 브라우저에서 새로 계산한 정확도는 없습니다.</p>
+        </figure>
+      </section>
+
+      <!-- ⑥ 실험 결과 -->
+      <section id="results" aria-labelledby="res-title">
+        <p class="rl-sec__no">§6</p>
+        <h2 id="res-title" data-i18n="res.title">실험 결과</h2>
+        <div class="rl-prose">
+          <p data-i18n="res.p1">주요 결과는 제약이 정확도를 어디서 깎느냐입니다. 남이 라벨을 붙인 실제 한국어 상거래 텍스트(쇼핑 리뷰 22,900 건이 공개된 말뭉치)에서 제품 면은 버텼습니다. 그러나 관찰 가능한 단서 하나로 날카롭게 갈렸습니다. 질의 문자열 안에 어떤 리프 이름이 부분 문자열로 들어 있으면 83.5%, 없으면 45.2% 입니다.</p>
+          <p data-i18n="res.p2">같은 질의에 196.6배 큰 교사 인코더를 돌리면, 처음에는 단서가 있을 때 +0.1 pp, 없을 때 +20.1 pp 로 보여 격차가 한쪽에만 있는 것처럼 보였습니다. 이 무효 결과는 두 효과가 상쇄된 것이었습니다. 교사를 학생과 같은 (발화, 리프) 쌍으로 미세 조정한 대조군은 0.8586 에 이르고, 순수 인코더 학생 대비 단서가 있을 때 +10.6 pp, 없을 때 +20.9 pp 를 얻습니다. 3 MiB·런타임 없음 설계의 비용은 고르지 않지만 어디서도 공짜가 아닙니다.</p>
+        </div>
+
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap1" tabindex="0">
+          <table class="rl-results">
+            <caption id="res-cap1" data-i18n="res.cap1">표 1. 실제 한국어 상거래 텍스트에서 배포 경로의 중분류 top-5</caption>
+            <thead><tr><th scope="col" data-i18n="res.c1">질의 집합</th><th scope="col" class="num">n</th><th scope="col" data-i18n="res.c2">정확도 [95% CI]</th><th scope="col" data-i18n="res.c3">순열 기준선</th><th scope="col" data-i18n="res.c4">출처</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="res.r1">실제 상품명 전체</th><td class="num">1,174</td><td class="num">0.7504 [0.726, 0.775]</td><td class="num">0.1843</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+              <tr><th scope="row" data-i18n="res.r2">리프 이름 단서 있음</th><td class="num">915</td><td class="num">0.8350</td><td class="num">—</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+              <tr><th scope="row" data-i18n="res.r3">단서 없음</th><td class="num">259</td><td class="num">0.4517</td><td class="num">—</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+              <tr><th scope="row" data-i18n="res.r4">단서 없음, 모델 코드 형태</th><td class="num">137</td><td class="num">0.2847</td><td class="num">0.1554</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+              <tr><th scope="row" data-i18n="res.r5">실제 리뷰 문장</th><td class="num">6,000</td><td class="num">0.4552 [0.4423, 0.4677]</td><td class="num">0.1241</td><td><a class="rl-srcref" href="#src-2">S2</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap2" tabindex="0">
+          <table class="rl-results">
+            <caption id="res-cap2" data-i18n="res.cap2">표 2. 같은 질의·같은 매핑에서 방식별 중분류 top-5 (단서 있음 / 없음)</caption>
+            <thead><tr><th scope="col" data-i18n="res.c5">방식</th><th scope="col" data-i18n="res.c6">top-5</th><th scope="col" data-i18n="res.c7">있음 / 없음</th><th scope="col" data-i18n="res.c4">출처</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="res.a1">BM25, 리프 문자열, 글자 바이그램</th><td class="num">0.6993</td><td class="num">0.8055 / 0.3243</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row" data-i18n="res.a2">밀집만 (w = 0)</th><td class="num">0.7300</td><td class="num">0.8164 / 0.4247</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row" data-i18n="res.a3">배포 하이브리드 (w = 0.2)</th><td class="num"><b>0.7504</b></td><td class="num">0.8350 / 0.4517</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row" data-i18n="res.a4">교사 인코더 (768차원, 421 MB)</th><td class="num">0.7751</td><td class="num">0.8175 / 0.6255</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+              <tr><th scope="row" data-i18n="res.a5">과제 적응 교사 (대조군)</th><td class="num">0.8586</td><td class="num">0.9224 / 0.6332</td><td><a class="rl-srcref" href="#src-3">S3</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rl-results-wrap" role="region" aria-labelledby="res-cap3" tabindex="0">
+          <table class="rl-results">
+            <caption id="res-cap3" data-i18n="res.cap3">표 3. Tier-0 지연 (512자 입력, 200회 반복, 기기 p95 는 9회 실행의 중앙값)</caption>
+            <thead><tr><th scope="col" data-i18n="res.c8">기기</th><th scope="col">SoC</th><th scope="col">p50 ms</th><th scope="col">p95 ms</th><th scope="col" data-i18n="res.c4">출처</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">iPhone 12 Pro</th><td>A14</td><td class="num">4.154</td><td class="num">4.431</td><td><a class="rl-srcref" href="#src-4">S4</a></td></tr>
+              <tr><th scope="row">iPhone 14 Pro Max</th><td>A16</td><td class="num">3.579</td><td class="num">3.670</td><td><a class="rl-srcref" href="#src-4">S4</a></td></tr>
+              <tr><th scope="row" data-i18n="res.tab">보급형 Android 태블릿</th><td>Snapdragon 695</td><td class="num">4.991</td><td class="num">5.080</td><td><a class="rl-srcref" href="#src-4">S4</a></td></tr>
+              <tr><th scope="row" data-i18n="res.cpu">서버 CPU 3종 (같은 바이너리, 7회 실행 중앙값)</th><td>—</td><td class="num">1.985–3.334</td><td class="num">2.000–3.366</td><td><a class="rl-srcref" href="#src-6">S6</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rl-prose" style="margin-top:1.4rem">
+          <p data-i18n="res.p3">세 기기 모두 20 ms 예산의 18.3~25.4% 만 썼고, 세 기기 모두 세 서버 CPU 보다 느렸습니다. 비싼 영역은 기기 안에서 알아볼 수 있습니다. 순위기 자신의 점수 마진으로 가장 자신 없는 5분의 1을 거절하면 나머지의 정확도가 0.7504 에서 0.8296 으로 오릅니다(S5). 크기 제약 때문에 카테고리·카탈로그 벡터를 8비트에서 4비트로 내린 대가는 제품 면에서 −0.02 pp, 광고 소재 매칭에서 −1.00 pp 였습니다(S1).</p>
+          <p data-i18n="res.p4">철회한 주장도 있습니다. 처음에는 제조사 모델 코드 유무를 두 번째 축으로 보고했지만, 원천 카테고리 고정효과를 넣으면 단서 효과(+13.0 pp, p = 0.003)만 남고 모델 코드 효과(−4.0 pp, p = 0.51)는 사라졌습니다. 모델 코드는 도메인 지표였습니다. 부정적 결과 두 개는 시스템을 바꿨습니다. OS 의 범주형 지각 신호는 리프 순위를 1.83 pp 떨어뜨려 꺼 두었고, 구매 확률 AUC 0.53~0.59 는 모델이 아니라 퇴화한 평가 과제를 진단하고 있었습니다.</p>
+        </div>
+
+        <ol class="rl-src">
+          <li id="src-1"><span lang="en">S1.</span> <span data-i18n="res.s1">arXiv:2610.00170 v1, 초록 및 "Constraints versus measured values" 표와 "Dropping category and catalog vectors from 8-bit to 4-bit" 표.</span></li>
+          <li id="src-2"><span lang="en">S2.</span> <span data-i18n="res.s2">arXiv:2610.00170 v1, Table tab:aihub 와 Table tab:aihub2x2 (95% 부트스트랩 2,000회, 순열 400회 평균).</span></li>
+          <li id="src-3"><span lang="en">S3.</span> <span data-i18n="res.s3">arXiv:2610.00170 v1, "IR baselines on real Korean product names" 표 (같은 질의, 같은 매핑, 짝지은 부트스트랩).</span></li>
+          <li id="src-4"><span lang="en">S4.</span> <span data-i18n="res.s4">arXiv:2610.00170 v1, Table tab:handset.</span></li>
+          <li id="src-5"><span lang="en">S5.</span> <span data-i18n="res.s5">arXiv:2610.00170 v1, "Selective risk on real product names" 표.</span></li>
+          <li id="src-6"><span lang="en">S6.</span> <span data-i18n="res.s6">arXiv:2610.00170 v1, Table tab:cpubench (7회 실행 중앙값, 공유 노드라 하한이 아닌 관측값).</span></li>
+        </ol>
+      </section>
+
+      <!-- ⑦ 한계 -->
+      <section id="limitations" aria-labelledby="lim-title">
+        <p class="rl-sec__no">§7</p>
+        <h2 id="lim-title" data-i18n="lim.title">한계와 후속 작업</h2>
+        <ul class="rl-limits">
+          <li data-i18n="lim.l1">분류 체계의 학습 감독은 대부분 합성 한국어 발화이고, 배포에서 나온 한국어 라벨은 없습니다.</li>
+          <li data-i18n="lim.l2">실제 데이터 평가는 평가 상품명을 읽으며 직접 만든 카테고리 매핑에 기댑니다. 민감도 범위로 묶었을 뿐 제거했다고 주장하지 않습니다.</li>
+          <li data-i18n="lim.l3">KLUE-STS 같은 대리 벤치마크는 상업적 의도를 재지 않습니다.</li>
+          <li data-i18n="lim.l4">실제 거래소 연결은 없고 모의 거래소뿐입니다. IP 와 낙찰·과금 알림은 SDK 가 지우지 않습니다.</li>
+          <li data-i18n="lim.l5">개인화 축이 가장 약합니다. 연합 개인화 경로는 구현되어 불변식이 테스트되었지만, 계수에는 아직 없는 파일럿 코호트가 필요하므로 개인화 향상은 주장하지 않습니다. 캠페인 ε 은 마스킹 집계가 성립한다는 조건부 값입니다.</li>
+          <li data-i18n="lim.l6">보급형 모바일 하드웨어는 기기 하나로만 대표됩니다.</li>
+          <li data-i18n="lim.l7">후속: 단서 없는 영역의 10~20 pp 는 교사를 서빙해야 얻을 수 있어 이 제약 안에서는 살 수 없습니다. 논문이 지목한 싼 다음 수단은 분류 체계에 빠진 상위어 어휘를 채우는 것입니다.</li>
+        </ul>
+      </section>
+
+      <!-- ⑧ 아티팩트 -->
+      <section id="artifacts" aria-labelledby="art-title">
+        <p class="rl-sec__no">§8</p>
+        <h2 id="art-title" data-i18n="art.title">아티팩트</h2>
+        <div data-p="artifacts"></div>
+        <p class="dv-note" data-i18n="art.note">공개 저장소에는 측정 원장과 검증 게이트만 있습니다. 시스템 코드, 가중치, 데이터는 포함되지 않습니다.</p>
+      </section>
+
+      <!-- ⑨ 게재 -->
+      <section id="publication" aria-labelledby="pub-title">
+        <p class="rl-sec__no">§9</p>
+        <h2 id="pub-title" data-i18n="pub.title">게재</h2>
+        <p style="margin-top:1rem" data-p="status"></p>
+        <ol class="rl-ladder" data-p="ladder" aria-label="Publication stage"></ol>
+        <div class="rl-prose" style="margin-top:1rem"><p data-i18n="pub.note">arXiv 프리프린트(cs.IR) v1, 2026-09-16 공개. 학회 게재본은 없습니다.</p></div>
+      </section>
+
+      <!-- ⑩ 인용 -->
+      <section id="cite" aria-labelledby="cite-title">
+        <p class="rl-sec__no">§10</p>
+        <h2 id="cite-title" data-i18n="cite.title">인용</h2>
+        <div class="rl-cite">
+          <p class="rl-cite__plain" lang="en" data-p="cite-plain"></p>
+          <div class="rl-cite__box">
+            <div class="rl-cite__bar">
+              <span class="rl-cite__label">BibTeX</span>
+              <span class="rl-cite__status" data-copy-status aria-live="polite"></span>
+              <button type="button" class="dv-btn rl-btn rl-copy" data-copy="#bibtex" data-i18n="cite.copy">BibTeX 복사</button>
+            </div>
+            <pre id="bibtex" data-p="bibtex" tabindex="0" aria-label="BibTeX"></pre>
+          </div>
+          <p class="rl-cite__note" data-p="cite-note" hidden></p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+</main>
+
+<footer class="rl-foot"></footer>
+
+<script type="module">
+  import { initPaper } from "/research/research.js";
+
+  const SLUG = "ondevice-intent-3mib";
+
+  const STRINGS = {
+    ko: {},
+    en: {
+      "meta.title": "On-Device Intent Retrieval in 3 MiB · Research Lab · Hyojung Han",
+      "meta.desc": "An on-device commercial intent retrieval system built under budgets frozen in advance (payload under 3 MiB, Tier-0 p95 under 20 ms, no raw text, embedding or stable ID leaving the device), and where those budgets cost accuracy.",
+      "toc.title": "Contents",
+      "q.title": "Research question",
+      "q.question": "With three constraints frozen in advance (payload under 3 MiB, Tier-0 p95 under 20 ms, and no raw text, content embedding or stable identifier leaving the device), can commercial intent be inferred entirely on-device? And where does that constraint cost accuracy?",
+      "q.why1": "Behavioural ad targeting has rested on a stable cross-site identifier, and that assumption is eroding unevenly: blocked in some browsers, consent-gated on mobile, and subject to stricter disclosure requirements. The paper asks whether the inference itself can move to the device, and measures what the move costs as an engineering study.",
+      "q.why2": "The three numbers are constraints frozen before the compression work, not results. Each one becomes a falsifiable claim, gate code adjudicates the claim, and the gate output is reported as the measured value. 3 MiB is a deliberately binding budget rather than an industry threshold, and the build of the day failed that gate by 206,555 bytes.",
+      "ledger.cap": "Frozen constraints vs. measured values (bar = share of budget used)",
+      "ledger.size": "Payload ≤ 3 MiB",
+      "ledger.sizeD": "Full download, data plus library code, on Android, the largest of the three measured links",
+      "ledger.lat": "Tier-0 p95 < 20 ms",
+      "ledger.latD": "Slowest of three devices, a budget Android tablet (Snapdragon 695). iPhone 12 Pro 4.431 ms, iPhone 14 Pro Max 3.670 ms",
+      "ledger.egress": "Zero raw-text egress",
+      "ledger.egressPct": "canaries detected",
+      "ledger.egressD": "None of 7 canaries planted in a 79,968-byte upload payload was detected. Embeddings and identifiers have no field in the types to occupy",
+      "prior.title": "Prior art",
+      "prior.lede": "Moving targeting off the server is not new, and the paper does not claim it. The gap is how far the client-side path actually reaches. Representative client-side systems do not report a client footprint for the targeting path, nor measured accuracy on real local-language commerce text under fixed size, latency and egress budgets.",
+      "prior.g1": "Picks among candidate ads inside a browser extension, so the profile never leaves the machine. Intent is an interest profile over a fixed category set; no client footprint is reported.",
+      "prior.g2": "Interposes a broker so the network cannot link a request to a user. Stays at behavioural categories and leaves transport after ad selection to the existing exchange.",
+      "prior.g3": "The browser derives a few hundred coarse topics from local history and exposes only those. Coarse topics are cheap; thousands of commercial leaves and unseen categories need a retrieval structure the client can afford to carry.",
+      "prior.g4": "Needs no model, but cannot bridge a colloquial query to a category named in other words. The paper measures BM25 directly as a baseline on real product names.",
+      "prior.g5": "Distills a sentence encoder into a static embedding table; inference is a row lookup plus mean pooling. The paper uses it as the distillation tool and measures how much dense quality a table keeps at 6,020 commercial leaves.",
+      "method.title": "Novel method",
+      "method.p1": "The contribution is not a new algorithm but system design under constraint, and what enforcing the constraint in code reveals. At its core is a retrieval path with no inference runtime at all.",
+      "method.p2": "<b>Static embedding distillation.</b> A 768-dimensional Korean sentence encoder is distilled into a static embedding table, aligned on a corpus and trained contrastively on (query, leaf) pairs, then truncated to its leading 128 dimensions and baked to 4 bits with per-row scales. The device only tokenizes, looks up rows, mean-pools and L2-normalizes. No matrix multiplication, no attention.",
+      "method.p3": "<b>Hybrid dense plus lexical matching.</b> Over a three-level taxonomy of 28 top, 256 mid and 6,020 leaf categories, a lexical-overlap term is added to the cosine score with weight <span class=\"rl-math\">w = 0.2</span>. The product surface is mid-category top-5, where a mid category ranks by its best leaf.",
+      "method.p4": "<b>Egress boundaries enforced by types.</b> The personal head of personalization is not withheld by policy; it has no path into the upload type, in three independent layers. The OpenRTB 2.6 request's user object admits only <code>data</code> and <code>ext</code>, so an identifier has no field to live in. Consent tiers and an optional federated path come with campaign-wide differential privacy accounting over the channel that remains.",
+      "method.p5": "Evaluation uses real Korean commerce text labelled by third parties, against a permutation baseline under the identical mapping. It compares a 196.6× larger teacher encoder, measures selective risk from the ranker's score margin, and times latency on handsets and server CPUs.",
+      "algo.title": "Algorithm",
+      "algo.lede": "The whole Tier-0 path. Equations (1)–(5) put into symbols the steps stated in the paper text and the public contract; Eq. (6) is the federated aggregation exactly as printed in the paper.",
+      "algo.where": "<span class=\"rl-math\">s_t</span> is a per-row scale for each token row, and <span class=\"rl-math\">c_\\ell</span> is the leaf vector, reduced to 4 bits the same way. <span class=\"rl-math\">u_t</span> is the stored 4-bit code; per the public contract (CONTRACT.md) u = q + 7, so only 0–14 is used and 15 is unused. <span class=\"rl-math\">\\mathrm{lex}</span> is what the paper calls a lexical-overlap term with weight 0.2; it is non-zero only when some leaf name of two or more characters, whitespace stripped, occurs as a substring of the whitespace-stripped query. The margin in Eq. (5) is the score gap between the first and fifth mid-category and uses only what the ranker already produced. In Eq. (6), clients clip, noise and mask their deltas before upload, and deltas arriving after the deadline are discarded.",
+      "fig.title": "Interactive figure",
+      "fig.lede": "Re-plots numbers reported in the paper. The top panel is the selective-risk curve as you change how much traffic is declined; the bottom panel compares each method on the same queries with and without a lexical anchor.",
+      "fig.capB": "Figure 1.",
+      "fig.cap": "1,174 real product names. Top: mid-category top-5 accuracy on the remaining queries when queries are declined from the lowest score margin up. Bottom: mid-category top-5 per method on queries with and without a leaf-name anchor. The all-query permutation baseline is 0.1843 (n = 1,174, Table 1); subset baselines differ, so it is not drawn on the subset rows.",
+      "fig.note": "Not a simulation: the figure re-plots values reported in the paper's tables (S2, S3, S5). No accuracy is computed in the browser.",
+      "res.title": "Experimental results",
+      "res.p1": "The main result is where the constraint costs accuracy. On real Korean commerce text labelled by others (a public corpus of 22,900 shopping reviews), the product surface held. But it split sharply on one observable: a query that contains some leaf name as a substring scores 83.5%, one that contains none 45.2%.",
+      "res.p2": "Running a 196.6× larger teacher encoder on the same queries first appeared to localize the gap: +0.1 pp with the anchor, +20.1 pp without. That null was two effects cancelling. A matched arm, the same teacher fine-tuned on the student's own (utterance, leaf) pairs, reaches 0.8586 and beats the pure-encoder student by +10.6 pp with an anchor and +20.9 pp without. The cost of a 3 MiB, no-runtime design is not uniform, but it is not free anywhere.",
+      "res.cap1": "Table 1. Mid-category top-5 of the deployment path on real Korean commerce text",
+      "res.c1": "Query set", "res.c2": "Accuracy [95% CI]", "res.c3": "Permutation baseline", "res.c4": "Source",
+      "res.r1": "Real product names, all", "res.r2": "Leaf-name anchor present", "res.r3": "Anchor absent",
+      "res.r4": "Anchor absent, model-code form", "res.r5": "Real review sentences",
+      "res.cap2": "Table 2. Mid-category top-5 per method, same queries and mapping (anchor present / absent)",
+      "res.c5": "Method", "res.c6": "top-5", "res.c7": "present / absent",
+      "res.a1": "BM25, leaf strings, character bigrams", "res.a2": "Dense only (w = 0)", "res.a3": "Deployed hybrid (w = 0.2)",
+      "res.a4": "Teacher encoder (768-d, 421 MB)", "res.a5": "Task-adapted teacher (matched arm)",
+      "res.cap3": "Table 3. Tier-0 latency (512-character input, 200 iterations, handset p95 is the median of nine runs)",
+      "res.c8": "Device", "res.tab": "Budget Android tablet", "res.cpu": "Three server CPUs (same binary, 7-run median)",
+      "res.p3": "All three devices used 18.3–25.4% of the 20 ms budget, and every device was slower than every server CPU. The expensive regime is detectable on-device: declining the least confident fifth by the ranker's own score margin raises accuracy on the rest from 0.7504 to 0.8296 (S5). Dropping category and catalog vectors from 8 to 4 bits to meet the size budget cost −0.02 pp on the product surface and −1.00 pp on ad-creative matching (S1).",
+      "res.p4": "One claim was withdrawn. A manufacturer model code was first reported as a second axis; under source-category fixed effects the anchor effect survives (+13.0 pp, p = 0.003) and the model-code effect does not (−4.0 pp, p = 0.51). It was a domain indicator. Two negative results changed the system: an OS categorical perception signal degraded leaf ranking by 1.83 pp, so the channel is disabled, and a purchase-probability AUC of 0.53–0.59 turned out to diagnose a degenerate evaluation task rather than the model.",
+      "res.s1": "arXiv:2610.00170 v1, abstract, the \"Constraints versus measured values\" table and the \"Dropping category and catalog vectors from 8-bit to 4-bit\" table.",
+      "res.s2": "arXiv:2610.00170 v1, Table tab:aihub and Table tab:aihub2x2 (95% bootstrap over 2,000 resamples, permutation mean over 400 draws).",
+      "res.s3": "arXiv:2610.00170 v1, the \"IR baselines on real Korean product names\" table (same queries, same mapping, paired bootstrap).",
+      "res.s4": "arXiv:2610.00170 v1, Table tab:handset.",
+      "res.s5": "arXiv:2610.00170 v1, the \"Selective risk on real product names\" table.",
+      "res.s6": "arXiv:2610.00170 v1, Table tab:cpubench (median of seven runs on shared nodes; observations, not floors).",
+      "lim.title": "Limitations and follow-up",
+      "lim.l1": "Taxonomy supervision is mostly synthetic Korean utterances; there are no deployment-derived Korean labels.",
+      "lim.l2": "Real-data evaluation depends on a category mapping built by hand while reading the evaluation product names. It is bounded with a sensitivity envelope, not claimed to be removed.",
+      "lim.l3": "Proxy benchmarks such as KLUE-STS do not measure commercial intent.",
+      "lim.l4": "There is no real exchange connection, only a mock exchange. IP addresses and win/billing notices are not erased by the SDK.",
+      "lim.l5": "The personalization axis is the weakest. The federated path is implemented and its invariants are tested, but its coefficients need a pilot cohort that does not exist yet, so no personalization lift is claimed. The campaign ε is conditional on masked aggregation holding.",
+      "lim.l6": "Low-end mobile hardware is represented by one device.",
+      "lim.l7": "Follow-up: the 10–20 pp in the anchor-free regime needs a served teacher and cannot be bought inside these constraints. The cheap next lever the paper names is filling the hypernym vocabulary the taxonomy skipped.",
+      "art.title": "Artifacts",
+      "art.note": "The public repository holds measurement ledgers and verification gates only. No system code, weights or data are included.",
+      "pub.title": "Publication",
+      "pub.note": "arXiv preprint (cs.IR), v1, first public 2026-09-16. There is no venue version.",
+      "cite.title": "Citation"
+    }
+  };
+
+  initPaper({
+    slug: SLUG,
+    strings: STRINGS,
+    figure: () => import("./figure.js")
+  });
+</script>
+</body>
+</html>

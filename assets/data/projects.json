@@ -1,0 +1,935 @@
+{
+  "schema": 1,
+  "count": 58,
+  "projects": [
+    {
+      "id": "claude-todo",
+      "name": "Agent Task Board",
+      "summary_ko": "코딩 에이전트가 읽고, 집어 가고, 진행을 기록하는 트리형 작업 보드. 여러 머신 사이를 git으로 동기화하고 로컬 웹 UI와 데모 캡처 모드를 갖췄다.",
+      "summary_en": "Tree-structured task board that coding agents read, claim and update, synced across machines through git, with a local web UI and a demo-capture mode.",
+      "status": "working-prototype",
+      "division": "personal-ai",
+      "tech": [
+        "Python",
+        "JavaScript",
+        "CSS",
+        "git"
+      ],
+      "public_url": "",
+      "last_updated": "2026-12-15",
+      "has_demo": false
+    },
+    {
+      "id": "personal-agent-os",
+      "name": "Personal Agent OS",
+      "summary_ko": "말로 맡기면 끝까지 해내는 개인비서. 영속 실행 엔진, Planner·Actor·Verifier 컴퓨터 제어, 정책 게이트, 이후 학습을 위한 궤적 기록기로 구성된다.",
+      "summary_en": "Personal assistant that finishes delegated tasks: a durable execution engine, Planner/Actor/Verifier computer control, a policy gate and a trajectory recorder for later training.",
+      "status": "in-development",
+      "division": "personal-ai",
+      "tech": [
+        "Python",
+        "JavaScript",
+        "Browser automation"
+      ],
+      "public_url": "",
+      "last_updated": "2026-11-25",
+      "has_demo": false
+    },
+    {
+      "id": "quality-checkers",
+      "name": "Harness & Skill Quality Checkers",
+      "summary_ko": "브라우저에서 도는 린터 두 개. 하나는 SKILL.md 작성 품질을 다섯 축으로, 다른 하나는 에이전트 시스템 프롬프트와 도구 스키마를 루프·검증·추적·기억·안전 축으로 채점하고 보강된 프롬프트를 결정론적으로 만든다.",
+      "summary_en": "Two client-side linters: one scores SKILL.md authoring quality on five axes; the other scores an agent system prompt and tool schema on loop, verification, tracing, memory and safety, then deterministically generates a hardened prompt.",
+      "status": "shipped",
+      "division": "personal-ai",
+      "tech": [
+        "JavaScript",
+        "Python"
+      ],
+      "public_url": "https://hyojunguy.github.io/harness-quality-checker/",
+      "last_updated": "2026-08-25",
+      "has_demo": true
+    },
+    {
+      "id": "autonomous-agent-skills",
+      "name": "Autonomous Agent Skills",
+      "summary_ko": "결정론 게이트로 닫힌 자율 운영·QA·실험·릴리스 루프용 스킬 팩과, 자기기만을 막는 파인만식 습관 스킬 일곱 개.",
+      "summary_en": "Skill packs for gated autonomous ops, QA, experiment and release loops, plus seven small Feynman-habit skills against self-deception.",
+      "status": "working-prototype",
+      "division": "personal-ai",
+      "tech": [
+        "Python",
+        "Agent skills"
+      ],
+      "public_url": "",
+      "last_updated": "2026-07-17",
+      "has_demo": false
+    },
+    {
+      "id": "market-event-analytics",
+      "name": "Market Event Analytics Workbench",
+      "summary_ko": "시장·이벤트 분석과 개인 투자 판단 보조를 위한 개인 모노레포. FastAPI와 React, 에이전트 하네스, 일일 파이프라인으로 구성된다.",
+      "summary_en": "Personal monorepo for market and event analytics and personal investment decision support: FastAPI and React, an agent harness and daily pipelines.",
+      "status": "working-prototype",
+      "division": "personal-wealth-os",
+      "tech": [
+        "Python",
+        "FastAPI",
+        "React",
+        "TypeScript"
+      ],
+      "public_url": "",
+      "last_updated": "2026-12-14",
+      "has_demo": false
+    },
+    {
+      "id": "macro-factor-dashboards",
+      "name": "Macro Factor Dashboards",
+      "summary_ko": "국채·달러·금·인플레이션을 보는 Next.js 대시보드 네 개. API 키가 없으면 대체 데이터로 동작한다.",
+      "summary_en": "Four Next.js dashboards for treasuries, the dollar, gold and inflation, with fallback data when no API key is set.",
+      "status": "working-prototype",
+      "division": "personal-wealth-os",
+      "tech": [
+        "Next.js",
+        "JavaScript"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-21",
+      "has_demo": false
+    },
+    {
+      "id": "hanji",
+      "name": "hanji",
+      "summary_ko": "한글(HWP/HWPX)·PDF·이미지·영상을 데스크톱이나 브라우저에서 기기 안에서만 열고 바꾸고 인쇄한다. 외부 요청 수를 실시간 배지로 세고, 요청이 하나라도 나가면 e2e가 빌드를 실패시킨다.",
+      "summary_en": "Open, convert and print HWP/HWPX, PDF, images and video entirely on-device, on desktop or in the browser; a live badge counts outbound requests and the e2e suite fails the build if any leaves.",
+      "status": "working-prototype",
+      "division": "local-first-productivity",
+      "tech": [
+        "TypeScript",
+        "Tauri",
+        "Rust",
+        "Vite"
+      ],
+      "public_url": "https://hyojunguy.github.io/hanji-download/",
+      "last_updated": "2026-08-25",
+      "has_demo": true
+    },
+    {
+      "id": "agent-webtool-template",
+      "name": "Zero-egress Web Tool Template",
+      "summary_ko": "키·서버·전송 없이 브라우저 안에서만 도는 정적 웹 도구 템플릿(순수 코어, 독립 감사, CI). 이 템플릿으로 20여 개의 작은 도구를 만들었다.",
+      "summary_en": "Template for zero-egress static web tools (pure core, independent audit, CI), used to build a family of roughly two dozen small client-side tools.",
+      "status": "shipped",
+      "division": "local-first-productivity",
+      "tech": [
+        "JavaScript",
+        "Python",
+        "GitHub Actions"
+      ],
+      "public_url": "https://hyojunguy.github.io/agent-webtool-template/",
+      "last_updated": "2026-08-25",
+      "has_demo": true
+    },
+    {
+      "id": "accessible-public-services",
+      "name": "Accessible Public-Service Desktop Apps",
+      "summary_ko": "접근성 우선 Tauri 템플릿(다국어, 로컬 음성 사이드카 계약, 개인정보 마스킹, LLM 추상화)과 그 위의 앱 네 개: 쉬운 공문, 놓친 지원금 찾기, 어르신 복약 안심, 전세 보증금 위험 확인.",
+      "summary_en": "Accessibility-first Tauri template (i18n, local speech sidecar contract, PII masking, LLM abstraction) and four apps built on it: plain-language official letters, missed-benefits finder, medication interaction check for seniors, and a jeonse deposit risk check.",
+      "status": "working-prototype",
+      "division": "local-first-productivity",
+      "tech": [
+        "Tauri 2",
+        "Rust",
+        "JavaScript",
+        "Playwright",
+        "axe-core"
+      ],
+      "public_url": "",
+      "last_updated": "2026-07-10",
+      "has_demo": false
+    },
+    {
+      "id": "daily-scrum-timer",
+      "name": "Daily Scrum Timer",
+      "summary_ko": "발언자를 돌리고 시간이 되면 알리며 초과 시간을 계속 세는 100% 로컬 데스크톱 스탠드업 타이머.",
+      "summary_en": "Fully local desktop stand-up timer that rotates speakers, alarms on time and keeps counting overtime.",
+      "status": "working-prototype",
+      "division": "local-first-productivity",
+      "tech": [
+        "Tauri",
+        "Rust",
+        "JavaScript"
+      ],
+      "public_url": "",
+      "last_updated": "2026-07-10",
+      "has_demo": false
+    },
+    {
+      "id": "teacher-admin-suite",
+      "name": "Local-first Case Management Suite",
+      "summary_ko": "교육·법률·의료·보험·복지·인사·프랜차이즈 상담과 사례 관리를 위한 로컬 우선 Tauri 데스크톱 앱 11종 모노레포.",
+      "summary_en": "Monorepo of eleven local-first Tauri desktop apps for consultation and case management across education, legal, medical, insurance, welfare, HR and franchise work.",
+      "status": "working-prototype",
+      "division": "local-first-productivity",
+      "tech": [
+        "Tauri",
+        "SQLite",
+        "Turborepo",
+        "Python"
+      ],
+      "public_url": "",
+      "last_updated": "2026-04-24",
+      "has_demo": false
+    },
+    {
+      "id": "agent-companyos",
+      "name": "Agent CompanyOS",
+      "summary_ko": "채용·급여 마감·월별 신고처럼 한국 회사의 법정 운영 업무를 자연어 한 문장으로 끝까지 집행하고, 사람 검토가 필요한 항목만 남기는 Company OS. 컴플라이언스 규칙셋, 회사 그래프, 증거 원장.",
+      "summary_en": "Company operating system that carries Korean statutory back-office duties (hiring, payroll close, monthly obligations) from one natural-language sentence to completion, leaving only items that need human review; compliance ruleset, company graph and evidence ledger.",
+      "status": "in-development",
+      "division": "agent-companyos",
+      "tech": [
+        "Rust",
+        "TypeScript",
+        "Python"
+      ],
+      "public_url": "",
+      "last_updated": "2026-11-26",
+      "has_demo": false
+    },
+    {
+      "id": "growth-commerce-os",
+      "name": "Growth Commerce OS",
+      "summary_ko": "가상의 D2C 베이커리 브랜드의 온라인 성장 업무를 에이전트 챗봇 하나로 운영한다. 재구매 CRM, 구독 전환, 공동구매, 진단과 3개월 계획을 승인 게이트 아래에서 처리하며, 숫자 계산은 LLM이 하지 않는다.",
+      "summary_en": "One agent chatbot that runs online growth for a fictional D2C bakery brand: repurchase CRM, subscription conversion, group-buys, diagnosis and a three-month plan behind approval gates; the LLM never computes numbers.",
+      "status": "working-prototype",
+      "division": "merchant-ai",
+      "tech": [
+        "Python",
+        "TypeScript",
+        "React",
+        "SQLite"
+      ],
+      "public_url": "",
+      "last_updated": "2026-10-25",
+      "has_demo": false
+    },
+    {
+      "id": "commerce-brain",
+      "name": "Commerce Brain",
+      "summary_ko": "쇼핑몰 쪽 에이전틱 커머스 레이어. 의도에서 발견·결정·거래·학습까지 잇고, 하드 제약은 랭킹 특성이 아니라 게이트로 다루며 답변 가능성 게이트·출처·상담 이관을 갖췄다.",
+      "summary_en": "Merchant-side agentic commerce layer from intent to discovery, decision, transaction and learning; hard constraints are gates rather than ranking features, with an answerability gate, citations and human handoff.",
+      "status": "working-prototype",
+      "division": "merchant-ai",
+      "tech": [
+        "Python",
+        "TypeScript",
+        "JavaScript"
+      ],
+      "public_url": "",
+      "last_updated": "2026-10-25",
+      "has_demo": false
+    },
+    {
+      "id": "adaptive-pos",
+      "name": "Adaptive POS",
+      "summary_ko": "태블릿 A의 기존 POS 사용을 관찰해 의미 단위 워크플로로 바꾸고, 태블릿 B에 더 짧은 POS를 생성한다. 채팅·음성으로 바뀌며 결제 시점에는 주문 상태를 공유한다.",
+      "summary_en": "Observes a legacy POS on tablet A, turns usage into semantic workflows and generates a shorter adaptive POS on tablet B that changes through chat or voice, sharing order state at payment.",
+      "status": "in-development",
+      "division": "merchant-ai",
+      "tech": [
+        "Python",
+        "Kotlin",
+        "HTML/CSS"
+      ],
+      "public_url": "",
+      "last_updated": "2026-09-26",
+      "has_demo": false
+    },
+    {
+      "id": "founder-engineering",
+      "name": "Founder Engineering",
+      "summary_ko": "창업·지분·스톡옵션·투자 조건·세무를 다시 돌려볼 수 있는 결정론 계산 모델로 설명하는 연구·교육 블로그. 숫자는 확인된 법령이나 계산 엔진에서만 나온다. 아직 배포 전.",
+      "summary_en": "Research and education blog that explains founding, equity, stock options, investment terms and tax through re-runnable deterministic calculation models; numbers come only from verified statutes or the engine. Not yet deployed.",
+      "status": "in-development",
+      "division": "founder-engineering",
+      "tech": [
+        "Astro",
+        "MDX",
+        "JavaScript",
+        "Python"
+      ],
+      "public_url": "",
+      "last_updated": "2026-11-30",
+      "has_demo": false
+    },
+    {
+      "id": "mv-ens",
+      "name": "Budgeted Neighborhood Scheduling (closed track)",
+      "summary_ko": "예산 제약 이웃 탐색 스케줄링 연구. CP-SAT 8 워커가 설계한 단계를 이미 제공한다는 것을 확인하고 트랙을 닫았다. 정직한 부정 결과와 운영 노트를 남겼다.",
+      "summary_en": "Budgeted neighborhood scheduling research track, closed after finding that plain CP-SAT with eight workers already provides the designed stages; kept as an honest negative result with an ops note.",
+      "status": "working-prototype",
+      "division": "optimization-os",
+      "tech": [
+        "Python",
+        "OR-Tools CP-SAT"
+      ],
+      "public_url": "",
+      "last_updated": "2026-09-29",
+      "has_demo": false
+    },
+    {
+      "id": "ai-discovery-os",
+      "name": "AI Discovery OS",
+      "summary_ko": "브랜드가 AI 답변 엔진 속 자기 노출을 관찰하고 통제하는 OS. 수요·관찰·진단·실험·실행·증명 단계를 인과 실험으로 닫는다. 인용 경로 후학습 시도는 미출시(NO_RELEASE)로 기록했다.",
+      "summary_en": "OS for brands to observe and steer their visibility in AI answer engines: demand, observe, diagnose, experiment, execute and prove, closed with causal experiments. A citation-path post-training attempt is recorded as not released.",
+      "status": "in-development",
+      "division": "platAid-geo",
+      "tech": [
+        "Rust",
+        "Python",
+        "TypeScript"
+      ],
+      "public_url": "",
+      "last_updated": "2026-10-28",
+      "has_demo": false
+    },
+    {
+      "id": "geo-test-sites",
+      "name": "GEO Verification Test Sites",
+      "summary_ko": "AI Discovery OS의 승인·게시·라이브 해시 검증 경로와 근거 기반 FAQ 게시를 확인하려고 만든 가상 브랜드 정적 사이트.",
+      "summary_en": "Fictional-brand static sites used to verify the approve, publish and live-hash path and grounded FAQ publishing of AI Discovery OS.",
+      "status": "shipped",
+      "division": "platAid-geo",
+      "tech": [
+        "HTML",
+        "sitemap",
+        "well-known"
+      ],
+      "public_url": "https://hyojunguy.github.io/plataid-verify-test/",
+      "last_updated": "2026-10-19",
+      "has_demo": true
+    },
+    {
+      "id": "oss-community-pulse",
+      "name": "OSS Community Pulse",
+      "summary_ko": "내 오픈소스를 언급한 Reddit·Hacker News 스레드를 주간 다이제스트로 모아, 답을 못 받은 '이런 거 있나요?' 질문을 놓치지 않게 한다.",
+      "summary_en": "Weekly digest of Reddit and Hacker News threads mentioning your open-source project, so maintainers catch unanswered 'does X exist?' questions.",
+      "status": "working-prototype",
+      "division": "revenue-intelligence",
+      "tech": [
+        "Python",
+        "JavaScript",
+        "GitHub Actions"
+      ],
+      "public_url": "",
+      "last_updated": "2026-12-15",
+      "has_demo": false
+    },
+    {
+      "id": "kr-listed-wedge",
+      "name": "Listed-Company Wedge Intelligence",
+      "summary_ko": "국내 상장사 전체를 펼쳐 놓고 멈춘 이니셔티브의 관찰 가능한 신호를 뽑아, 대상별 선제 제안물을 설계하는 영업 인텔리전스. 유니버스 적재 단계.",
+      "summary_en": "Sales intelligence that lays out every listed Korean company, extracts observable signals of stalled initiatives and designs a wedge offer per target; the universe layer is loaded, scoring layers pending.",
+      "status": "in-development",
+      "division": "revenue-intelligence",
+      "tech": [
+        "Python",
+        "JavaScript"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-24",
+      "has_demo": false
+    },
+    {
+      "id": "voice-latency-budget",
+      "name": "Voice Latency Budget",
+      "summary_ko": "실시간 음성 에이전트의 응답 지연 예산을 VAD·ASR·LLM 첫 토큰·TTS·재생 단계로 배분하고 병목을 짚어 주는 정적 계산기.",
+      "summary_en": "Static calculator that allocates a real-time voice agent's latency budget across VAD, ASR, LLM time-to-first-token, TTS and playback, and flags the bottleneck.",
+      "status": "shipped",
+      "division": "voice-intelligence",
+      "tech": [
+        "JavaScript",
+        "Python",
+        "Shell"
+      ],
+      "public_url": "https://hyojunguy.github.io/voice-latency-budget/",
+      "last_updated": "2026-08-25",
+      "has_demo": true
+    },
+    {
+      "id": "realtime-phone-agent",
+      "name": "Realtime Phone Agent",
+      "summary_ko": "직접 구현한 AudioSocket 서버로 국내 SIP 트렁크 전화를 받는 Rust 단일 바이너리 음성 에이전트. 도구 호출 카탈로그 검색, 턴 테이킹, 끼어들기를 처리한다.",
+      "summary_en": "Single-binary Rust voice agent that answers phone calls over a Korean SIP trunk through a self-implemented AudioSocket server, with tool-call catalogue search, turn-taking and barge-in.",
+      "status": "working-prototype",
+      "division": "voice-intelligence",
+      "tech": [
+        "Rust",
+        "Asterisk",
+        "SIP",
+        "Docker"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-19",
+      "has_demo": false
+    },
+    {
+      "id": "project-echo",
+      "name": "Project Echo",
+      "summary_ko": "음성으로 인터뷰해 말투·성격·목소리를 복제하는 로컬 우선 앱. 음성 복제, 음성 인터뷰, 페르소나 대화 단계까지 구현.",
+      "summary_en": "Local-first app that interviews you by voice and clones speaking style, personality and voice; voice clone, voice interview and persona chat stages are implemented.",
+      "status": "working-prototype",
+      "division": "voice-intelligence",
+      "tech": [
+        "Tauri",
+        "Python",
+        "TypeScript"
+      ],
+      "public_url": "",
+      "last_updated": "2026-07-22",
+      "has_demo": false
+    },
+    {
+      "id": "livetalking-runtime",
+      "name": "Digital-human Runtime Hardening",
+      "summary_ko": "오픈소스 실시간 디지털휴먼 런타임의 공개 HTTP/WebRTC 표면은 그대로 두고 인증·테넌트 격리·증분 ASR/TTS·TURN·배포 자산을 더해 멀티테넌트 운영으로 올리는 패치 번들.",
+      "summary_en": "Patch bundle that moves an open-source real-time digital-human runtime toward multi-tenant production (auth, tenant fencing, incremental ASR/TTS, TURN, deployment assets) without changing its public HTTP/WebRTC surface.",
+      "status": "working-prototype",
+      "division": "video-vision",
+      "tech": [
+        "Python",
+        "WebRTC",
+        "TypeScript"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-23",
+      "has_demo": false
+    },
+    {
+      "id": "clipagent",
+      "name": "ClipAgent",
+      "summary_ko": "영상을 한 번만 분석해 이벤트 원장에 쌓고, 사용자별 클립은 이벤트 재정렬로 만든다. 결정론 점수, 경계 최적화, 품질 게이트.",
+      "summary_en": "Analyzes each video once into an event ledger, then serves personalized clips by re-ranking events, with deterministic scoring, boundary optimization and quality gates.",
+      "status": "working-prototype",
+      "division": "video-vision",
+      "tech": [
+        "Python",
+        "Go",
+        "TypeScript",
+        "PostgreSQL"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-05",
+      "has_demo": false
+    },
+    {
+      "id": "rf-identity-budget",
+      "name": "RF Identity Budget",
+      "summary_ko": "RF 신호에 담긴 장치 신원 정보량을 하드웨어 세대·장치·수신기·세션·채널로 분해하고, 수신 체인 단계별로 비트 단위로 추적하는 연구.",
+      "summary_en": "Research measuring conditional device-identity information in RF signals, decomposed by hardware generation, device, receiver, session and channel, and tracked in bits through the receive chain.",
+      "status": "working-prototype",
+      "division": "communication-systems",
+      "tech": [
+        "Python",
+        "LaTeX"
+      ],
+      "public_url": "",
+      "last_updated": "2026-09-17",
+      "has_demo": false
+    },
+    {
+      "id": "telecom-lab",
+      "name": "AI-native 5G/6G Lab",
+      "summary_ko": "동작하는 5G SA·O-RAN 스택 위에 교체 가능한 PHY(CUDA)·MAC 스케줄러·RIC를 얹어 I/Q부터 자율 제어까지 다루는 랩. 가상 RF 종단 간 M0 통과, 실 RF는 규제 회신 대기.",
+      "summary_en": "Cellular lab from I/Q to autonomous control on a working 5G SA / O-RAN stack with a replaceable PHY (CUDA), MAC scheduler and RIC; milestone 0 passed end-to-end with virtual RF, real RF awaiting a regulatory reply.",
+      "status": "in-development",
+      "division": "communication-systems",
+      "tech": [
+        "Rust",
+        "Python",
+        "CUDA",
+        "C"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-16",
+      "has_demo": false
+    },
+    {
+      "id": "astra-net",
+      "name": "ASTRA-NET",
+      "summary_ko": "지상과 위성을 잇는 AI 네트워크 연구 플랫폼 계획(5G/NTN, 표준 이전 6G). 착수 전 스파이크 다섯 개만 마쳤다.",
+      "summary_en": "Planned terrestrial plus satellite AI network research platform (5G/NTN, pre-standard 6G); five pre-start spikes done, main build not started.",
+      "status": "roadmap",
+      "division": "communication-systems",
+      "tech": [
+        "Python",
+        "Shell"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-14",
+      "has_demo": false
+    },
+    {
+      "id": "optipay",
+      "name": "optipay Optical Payment Protocol",
+      "summary_ko": "화면-카메라 채널로 결제 객체를 전달하는 연구용 프로토콜 스택: 서명 거래, 폐기·한도, 영수증, 바우처, 정산 배치. 보안 감사는 받지 않았다.",
+      "summary_en": "Research prototype of a payment stack carried over a display-to-camera channel: signed transactions, revocation and limits, receipts, vouchers and settlement batches. Not audited.",
+      "status": "working-prototype",
+      "division": "communication-systems",
+      "tech": [
+        "Rust",
+        "Python"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-03",
+      "has_demo": false
+    },
+    {
+      "id": "sigprint",
+      "name": "sigprint Signal Fingerprinting",
+      "summary_ko": "음악 인식식 랜드마크 지문 기법을 오디오 밖 신호로 일반화해 Rust로 옮긴 엔진과 응용 여섯 가지: 방송 송출 모니터, 심음 선별 보조, 설비 예지보전, ENF 포렌식, 생물 음향 종 식별, RF 간섭원 식별.",
+      "summary_en": "Landmark fingerprinting generalized from audio to other signals and ported to Rust, with six applications: broadcast airing monitor, heart-sound screening aid, machine predictive maintenance, ENF forensics, bioacoustic species ID and RF interferer identification.",
+      "status": "working-prototype",
+      "division": "communication-systems",
+      "tech": [
+        "Rust",
+        "C/C++",
+        "Python"
+      ],
+      "public_url": "",
+      "last_updated": "2026-07-29",
+      "has_demo": false
+    },
+    {
+      "id": "llm-selfhost-calculator",
+      "name": "LLM Self-host Calculator",
+      "summary_ko": "오픈 LLM이 내 GPU·Mac에 들어가는지, 예상 토큰 속도, 자체 호스팅과 API의 손익분기를 브라우저에서 계산하는 무료 도구. 모델 목록은 계속 갱신된다(추정치).",
+      "summary_en": "Client-side calculator for whether an open LLM fits your GPU or Mac, expected tokens per second, and self-host vs API break-even. Model list refreshed continuously; estimates only.",
+      "status": "shipped",
+      "division": "armada-cloud",
+      "tech": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Python",
+        "GitHub Actions"
+      ],
+      "public_url": "https://hyojunguy.github.io/llm-selfhost-calculator/",
+      "last_updated": "2026-12-15",
+      "has_demo": true
+    },
+    {
+      "id": "cloud-storage-cost-optimizer",
+      "name": "Cloud Storage Cost Optimizer",
+      "summary_ko": "전환·최소 보관·복원 비용을 따져 티어링하면 오히려 손해인 S3 버킷을 먼저 거르고, 권고 적용 후 청구액이 실제로 줄었는지 반사실로 확인하는 도구.",
+      "summary_en": "Decides which S3 buckets would lose money if tiered (transition, minimum-retention and restore costs) and checks counterfactually whether the bill actually fell after applying recommendations.",
+      "status": "in-development",
+      "division": "armada-cloud",
+      "tech": [
+        "Python",
+        "Makefile"
+      ],
+      "public_url": "",
+      "last_updated": "2026-10-14",
+      "has_demo": false
+    },
+    {
+      "id": "agent-cost-sim",
+      "name": "Agent Cost Sim",
+      "summary_ko": "멀티에이전트 파이프라인에서 역할별 모델 티어 라우팅이 비용을 얼마나 줄이는지 배포 전에 계산한다(비용만, 품질 예측 없음). 가격표는 매일 갱신.",
+      "summary_en": "Pre-deploy calculator of how much per-role model-tier routing saves in multi-agent pipelines. Cost only, no quality prediction; pricing refreshed nightly.",
+      "status": "shipped",
+      "division": "armada-cloud",
+      "tech": [
+        "JavaScript",
+        "SVG",
+        "Python"
+      ],
+      "public_url": "https://hyojunguy.github.io/agent-cost-sim/",
+      "last_updated": "2026-08-25",
+      "has_demo": true
+    },
+    {
+      "id": "northwind-mesh",
+      "name": "Northwind Mesh",
+      "summary_ko": "가상의 클라우드를 위한 신원 기반 제로트러스트 오버레이 네트워크. 컨트롤 플레인은 키·주소·경로·컴파일된 정책을 배포하고, Rust 데몬과 오퍼레이터는 개발 중.",
+      "summary_en": "Identity-aware zero-trust overlay network for a fictional cloud: the control plane distributes keys, addresses, routes and compiled policy; the Rust node daemon and operator are in progress.",
+      "status": "in-development",
+      "division": "armada-cloud",
+      "tech": [
+        "Go",
+        "Rust",
+        "Kubernetes operator"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-21",
+      "has_demo": false
+    },
+    {
+      "id": "llmops-on-k8s",
+      "name": "LLMOps on Kubernetes",
+      "summary_ko": "업스트림 컴포넌트만으로 쿠버네티스에서 LLM을 서빙·스케줄링·양자화·격리하는 벤더 중립 레시피 모음.",
+      "summary_en": "Vendor-neutral recipes for serving, scheduling, quantizing and isolating LLMs on Kubernetes using upstream components only.",
+      "status": "working-prototype",
+      "division": "armada-cloud",
+      "tech": [
+        "Kubernetes",
+        "Makefile",
+        "YAML"
+      ],
+      "public_url": "",
+      "last_updated": "2026-07-10",
+      "has_demo": false
+    },
+    {
+      "id": "agentic-data-factory",
+      "name": "Agentic Data Factory",
+      "summary_ko": "모델의 약점을 찾고, 그 약점에 필요한 데이터만 설계·생성·검증해 학습하고 다시 평가하는 폐루프. GPU 시간당 능력 향상은 아직 저장된 원장으로 계산할 수 없다고 README에 명시돼 있다.",
+      "summary_en": "Closed loop that finds a model's weaknesses, then designs, generates, verifies and trains on targeted data before re-evaluating. Its README states that capability gained per GPU-hour cannot yet be computed from stored ledgers.",
+      "status": "working-prototype",
+      "division": "ai-model-foundry",
+      "tech": [
+        "Rust",
+        "Python",
+        "TypeScript",
+        "PostgreSQL"
+      ],
+      "public_url": "",
+      "last_updated": "2026-10-25",
+      "has_demo": false
+    },
+    {
+      "id": "cgsd",
+      "name": "CGSD: Counterfactual Gate-Support Decomposition",
+      "summary_ko": "데이터 품질 게이트가 하류 성능에 주는 효과를 지원 내 선택·지원 간 재분배·상호작용으로 분해하는 측정 방법론과 논문 원고. '품질'의 정의를 가정하지 않는다.",
+      "summary_en": "Measurement methodology and manuscript that audits a binary data-quality gate's downstream effect by decomposing it into within-support selection, between-support redistribution and interaction, without assuming what quality means.",
+      "status": "working-prototype",
+      "division": "ai-model-foundry",
+      "tech": [
+        "Python",
+        "LaTeX"
+      ],
+      "public_url": "",
+      "last_updated": "2026-10-12",
+      "has_demo": false
+    },
+    {
+      "id": "ondevice-intent-inference",
+      "name": "On-device Commercial Intent Inference",
+      "summary_ko": "문장 원문을 기기 밖으로 내보내지 않고 기기 안에서 상거래 의도를 추론하는 SDK와 연합학습 연구. 논문의 수치를 산출 파일까지 추적할 수 있는 공개 증거 번들(데이터·가중치 제외)을 함께 냈다.",
+      "summary_en": "Privacy-preserving on-device commercial intent inference: an SDK plus federated learning where raw text never leaves the device. A public evidence bundle traces every reported number to the file that produced it (no datasets or weights).",
+      "status": "working-prototype",
+      "division": "ai-model-foundry",
+      "tech": [
+        "Rust",
+        "Python",
+        "TypeScript",
+        "Swift",
+        "Kotlin"
+      ],
+      "public_url": "https://github.com/hyojunguy/ondevice-intent-evidence",
+      "last_updated": "2026-09-26",
+      "has_demo": false
+    },
+    {
+      "id": "ktransformers-moe-offload-bench",
+      "name": "MoE Offload Reproduction Bench",
+      "summary_ko": "화제가 된 MoE CPU 오프로드 수치를 직접 재현해 본 벤치마크. 첫 측정이 최적화되지 않은 경로였다는 정정을 스스로 공개하고 후속 실험을 이어 붙였다.",
+      "summary_en": "Reproduction harness for a viral MoE offload claim, with a self-published correction that the first pass measured the unoptimized path and a follow-up decode experiment.",
+      "status": "shipped",
+      "division": "ai-model-foundry",
+      "tech": [
+        "Python",
+        "Shell"
+      ],
+      "public_url": "https://github.com/hyojunguy/ktransformers-moe-offload-bench",
+      "last_updated": "2026-08-25",
+      "has_demo": false
+    },
+    {
+      "id": "finetune-method-picker",
+      "name": "Finetune Method Picker",
+      "summary_ko": "GPU·모델·기법별 학습 VRAM, 학습 가능한 최대 모델, 데이터 형식과 양, 시간·비용을 모든 숫자에 공식과 함께 계산하는 파인튜닝 플래너. OOM 디버거 포함.",
+      "summary_en": "Computes training VRAM, the largest trainable model, data format and size, and time and cost per GPU, model and method, showing the formula behind every number, plus an OOM debugger.",
+      "status": "shipped",
+      "division": "ai-model-foundry",
+      "tech": [
+        "JavaScript",
+        "Python"
+      ],
+      "public_url": "https://hyojunguy.github.io/finetune-method-picker/",
+      "last_updated": "2026-08-25",
+      "has_demo": true
+    },
+    {
+      "id": "automl-train-skill",
+      "name": "AutoML Train Skill",
+      "summary_ko": "어떤 학습 백엔드에도 붙는 스키마 게이트형 하이퍼파라미터 탐색 에이전트 스킬. 결정론 게이트 다섯 개가 이기지 않은 결과를 승리로 선언하지 못하게 막는다.",
+      "summary_en": "Schema-gated hyperparameter-search agent skill for any backend; five deterministic gates refuse to declare a win that isn't one.",
+      "status": "working-prototype",
+      "division": "ai-model-foundry",
+      "tech": [
+        "Python",
+        "Agent skill"
+      ],
+      "public_url": "https://github.com/hyojunguy/automl-train-skill",
+      "last_updated": "2026-08-25",
+      "has_demo": false
+    },
+    {
+      "id": "argos-alignment",
+      "name": "ARGOS Alignment Geometry",
+      "summary_ko": "LLM 활성값에서 거부 방향을 추출하고 층별로 점수화한 뒤 개입으로 인과성을 검증하는 연구 플랫폼.",
+      "summary_en": "Research platform that extracts refusal directions from LLM activations, scores layers, and tests interventions causally.",
+      "status": "working-prototype",
+      "division": "ai-model-foundry",
+      "tech": [
+        "Python",
+        "PyTorch"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-21",
+      "has_demo": false
+    },
+    {
+      "id": "tiny-skill-distill",
+      "name": "Tiny Skill Distill",
+      "summary_ko": "에이전트 스킬 안의 좁고 반복적인 LLM 워커만 1B 이하 4비트 모델로 증류하는 재현 가능한 실험. 전후 결과는 저장소의 results에 있다.",
+      "summary_en": "Reproducible experiment distilling only the narrow, repetitive LLM workers inside agent skills into tiny (1B or smaller, 4-bit) fine-tuned models, with before/after results kept in the repo.",
+      "status": "working-prototype",
+      "division": "ai-model-foundry",
+      "tech": [
+        "Python",
+        "Small LMs"
+      ],
+      "public_url": "",
+      "last_updated": "2026-07-17",
+      "has_demo": false
+    },
+    {
+      "id": "product-definition-set",
+      "name": "Product Definition Set",
+      "summary_ko": "PRD·아키텍처·계획과 재현 가능한 데모 그리드 스크립트를 갖춘 제품 정의 열 개. 모든 수치는 목표값이다. 위성 충돌 회피 트윈과 칩 설계 공간 최적화는 실제 궤도 전파·합성 실행까지 진행.",
+      "summary_en": "Ten product definitions with PRD, architecture, plan and reproducible demo-grid scripts; every number is marked as a target. The satellite collision-avoidance twin and chip design-space optimizer include real orbit propagation and synthesis runs.",
+      "status": "roadmap",
+      "division": "industrial-intelligence",
+      "tech": [
+        "Python"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-15",
+      "has_demo": false
+    },
+    {
+      "id": "daily-paper-digest",
+      "name": "Daily Paper Digest",
+      "summary_ko": "매일 트렌딩 AI·ML 논문을 5분 다이제스트로 자동 발행한다. LLM 키가 있으면 '왜 중요한가'를 덧붙이고, 없으면 초록으로 폴백한다.",
+      "summary_en": "Automated daily five-minute digest of trending AI/ML papers, with an optional LLM 'why it matters' and graceful fallback to abstracts.",
+      "status": "shipped",
+      "division": "document-knowledge-ai",
+      "tech": [
+        "Python",
+        "GitHub Actions",
+        "GitHub Pages"
+      ],
+      "public_url": "https://hyojunguy.github.io/daily-paper-digest/",
+      "last_updated": "2026-12-14",
+      "has_demo": true
+    },
+    {
+      "id": "embedding-model-compass",
+      "name": "Embedding Model Compass",
+      "summary_ko": "검색용 임베딩 모델을 벤치마크·크기·라이선스·언어로 비교하는 매일 갱신 중립 대시보드. 수집 로직은 공개.",
+      "summary_en": "Daily-refreshed neutral dashboard comparing retrieval embedding models by benchmark, size, license and language; collection logic is open.",
+      "status": "working-prototype",
+      "division": "document-knowledge-ai",
+      "tech": [
+        "Python",
+        "JavaScript"
+      ],
+      "public_url": "",
+      "last_updated": "2026-12-14",
+      "has_demo": false
+    },
+    {
+      "id": "daily-english",
+      "name": "Daily English Lab",
+      "summary_ko": "매일 자동 생성되고 품질 게이트를 통과한 날만 커밋되는 상황 대화·이미지·음성 콘텐츠를 받아 쓰는 영어 학습 앱. 콘텐츠 저장소는 공개.",
+      "summary_en": "English learning app fed by an automated daily content repo of situational dialogues, images and audio; only quality-gated days are committed. The content repo is public.",
+      "status": "working-prototype",
+      "division": "document-knowledge-ai",
+      "tech": [
+        "TypeScript",
+        "Python",
+        "TTS"
+      ],
+      "public_url": "https://github.com/hyojunguy/daily-english-content",
+      "last_updated": "2026-12-14",
+      "has_demo": false
+    },
+    {
+      "id": "algorithms-polyglot",
+      "name": "Algorithms Polyglot",
+      "summary_ko": "CC BY 교재의 알고리즘 26개를 하나의 실행 계약 아래 여섯 언어로 구현하고 같은 입력으로 교차검증·성능 측정한 뒤 한국어로 해설한 학습 프로젝트.",
+      "summary_en": "Twenty-six algorithms from a CC BY textbook implemented in six languages under one execution contract, cross-validated on identical inputs, benchmarked and explained in Korean.",
+      "status": "shipped",
+      "division": "document-knowledge-ai",
+      "tech": [
+        "Go",
+        "C",
+        "C++",
+        "Rust",
+        "Python",
+        "Java"
+      ],
+      "public_url": "https://hyojunguy.github.io/algorithms-polyglot/",
+      "last_updated": "2026-08-25",
+      "has_demo": true
+    },
+    {
+      "id": "exam-labs",
+      "name": "Exam Knowledge Labs",
+      "summary_ko": "기출 전수를 파싱해 지식 노드 그래프로 만들고 RAG·간격 반복·적응형 퀴즈를 붙였다. '노드 암기' 전략이 한 시험에서는 통하고 다른 시험에서는 실패한다는 결과와, 진단된 약점에 30~45초 해설 영상을 처방하는 파이프라인 포함.",
+      "summary_en": "Full parsing of past exam papers into knowledge-node graphs with RAG, spaced repetition and adaptive quizzes; the finding that a memorize-the-nodes strategy works for one exam and fails for another; plus a pipeline prescribing 30-45 second explainer videos for diagnosed gaps.",
+      "status": "working-prototype",
+      "division": "document-knowledge-ai",
+      "tech": [
+        "Python",
+        "Rust",
+        "HTML"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-17",
+      "has_demo": false
+    },
+    {
+      "id": "education-tools",
+      "name": "Classroom AI Tools",
+      "summary_ko": "아이들을 위한 AI 영어 단어 카드 앱과, 학교 사진(EXIF 제거)으로 규칙 포스터·사회적 이야기·어휘 카드를 만드는 교사용 브라우저 도구.",
+      "summary_en": "AI English vocabulary card app for Korean children, and a client-side teacher tool that turns school photos (EXIF stripped) into rule posters, social stories and vocabulary cards.",
+      "status": "working-prototype",
+      "division": "document-knowledge-ai",
+      "tech": [
+        "Python",
+        "TypeScript",
+        "JavaScript"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-14",
+      "has_demo": false
+    },
+    {
+      "id": "rooms",
+      "name": "Seven Rooms",
+      "summary_ko": "1927년부터 2004년까지 일곱 개의 방(재즈 클럽, 다방, 오락실, 할머니의 여름, 심야 라디오, 늘어진 워크맨 테이프, PC방). 방마다 조작은 하나이고 앰비언스는 브라우저에서 실시간 합성된다. 곡을 고르는 데 쓴 3D 청음실도 함께 공개.",
+      "summary_en": "Seven interactive rooms from 1927 to 2004 (jazz club, tearoom, arcade, grandma's summer, late-night radio, a worn Walkman tape, a PC bang), each with a single control and ambience synthesized live in the browser, plus the 3D listening room used to audition the music.",
+      "status": "shipped",
+      "division": "generative-media-studio",
+      "tech": [
+        "JavaScript",
+        "Web Audio",
+        "SVG/CSS",
+        "three.js"
+      ],
+      "public_url": "https://hyojunguy.github.io/rooms/",
+      "last_updated": "2026-08-25",
+      "has_demo": true
+    },
+    {
+      "id": "cinematic-web-forge",
+      "name": "Cinematic Web Forge",
+      "summary_ko": "프레임워크 없는 모션 프리미티브, 실시간 3D 크롬 히어로를 단 플래그십 템플릿, 스캐폴더와 갤러리를 담은 모션 우선 웹 툴킷.",
+      "summary_en": "Motion-first web toolkit: framework-free motion primitives, a flagship template with a real-time 3D chrome hero, a scaffolder and a gallery.",
+      "status": "shipped",
+      "division": "generative-media-studio",
+      "tech": [
+        "TypeScript",
+        "three.js",
+        "pnpm"
+      ],
+      "public_url": "https://hyojunguy.github.io/cinematic-web-forge/",
+      "last_updated": "2026-08-25",
+      "has_demo": true
+    },
+    {
+      "id": "ffmpeg-web-ui",
+      "name": "FFmpeg Web UI",
+      "summary_ko": "FFmpeg 파라미터를 그대로 드러내고 생성되는 명령을 투명하게 보여 주는 웹 트랜스코딩 앱.",
+      "summary_en": "Web video transcoding app that exposes FFmpeg parameters and shows the generated command transparently.",
+      "status": "working-prototype",
+      "division": "generative-media-studio",
+      "tech": [
+        "Go",
+        "Gin",
+        "PostgreSQL",
+        "React"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-20",
+      "has_demo": false
+    },
+    {
+      "id": "shorts-ip-concepts",
+      "name": "Short-form IP Concepts",
+      "summary_ko": "반증 가능한 가설과 9편 실험 배치를 갖춘 숏폼 영상 IP 채널 다섯 개의 바이블. 제작 파이프라인은 별도.",
+      "summary_en": "Five short-form video IP concepts with channel bibles, falsifiable hypotheses and nine-episode experiment batches; the production pipeline lives elsewhere.",
+      "status": "roadmap",
+      "division": "generative-media-studio",
+      "tech": [
+        "YAML specs"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-17",
+      "has_demo": false
+    },
+    {
+      "id": "sticker-forge",
+      "name": "Sticker & Sprite Forge",
+      "summary_ko": "사진이나 프롬프트로 메신저용 움직이는 스티커를 만든다(캐릭터 시트, 모션 계획, 알파 매팅, 다중 포맷 패키징). 게임 스프라이트 시트와 Unity 번들 데모로 확장.",
+      "summary_en": "Turns a photo or prompt into moving messenger stickers (character sheet, motion plan, alpha matting, multi-format packaging), extended into game sprite sheets with a Unity bundle demo.",
+      "status": "working-prototype",
+      "division": "generative-media-studio",
+      "tech": [
+        "Python",
+        "WebP/APNG/TGS",
+        "HTML/JS"
+      ],
+      "public_url": "",
+      "last_updated": "2026-08-04",
+      "has_demo": false
+    },
+    {
+      "id": "nunchi-map",
+      "name": "nunchi-map",
+      "summary_ko": "혼잡도 상승 기울기와 최근 제보로 '지금 뜨는 곳'을 보여 주는 실시간 동네 혼잡도 앱과, 관심 클릭으로 수요를 재는 별도 랜딩. 출시 약속 없는 수요 검증 단계.",
+      "summary_en": "Real-time local crowdedness app that ranks places by rising congestion and recent reports, plus a separate landing page measuring demand through interest clicks; a demand test with no launch promised.",
+      "status": "working-prototype",
+      "division": "archive",
+      "tech": [
+        "Go",
+        "Fiber",
+        "PostGIS",
+        "Expo React Native"
+      ],
+      "public_url": "https://hyojunguy.github.io/nunchi-map-landing/",
+      "last_updated": "2026-08-25",
+      "has_demo": true
+    },
+    {
+      "id": "turtle-trading-app",
+      "name": "Turtle Trading Analyzer",
+      "summary_ko": "터틀 트레이딩 N값과 신호를 계산하는 React 앱. 이후 단기·스윙 전략을 추가했다(2024~2025, 보관).",
+      "summary_en": "React app computing turtle-trading N values and signals, later extended with short-term and swing strategies (2024-2025, archived).",
+      "status": "working-prototype",
+      "division": "archive",
+      "tech": [
+        "React",
+        "Python"
+      ],
+      "public_url": "",
+      "last_updated": "2025-03-06",
+      "has_demo": false
+    }
+  ]
+}
