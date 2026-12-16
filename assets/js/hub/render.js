@@ -1,3 +1,10 @@
+import { screenFor } from "../product-screens.js";
+
+function preview(slug, en, cls) {
+  const shot = screenFor(slug, en);
+  return shot ? `<img class="${cls}" src="${esc(shot.src)}" loading="lazy" decoding="async" alt="${cls === "proof-screen" ? esc(shot.caption) : ""}">` : "";
+}
+
 /* 허브(우주) 페이지의 섹션 렌더러. 데이터는 data.js 의 hub 와 divisions.js 레지스트리만 읽는다.
    색은 넣지 않는다 — 각 요소에 data-division 을 달면 division.css 가 --d-accent 를 바꿔 준다. */
 
@@ -146,6 +153,7 @@ export function proofHTML({ hub, isEn }) {
           <p class="proof-item__tag">${esc(d.tag)}</p>
           ${isEn ? "" : `<p class="proof-item__kr">${esc(d.kr)}</p>`}
           <p class="proof-item__d">${esc(c.d || "")}</p>
+          ${preview(slug, isEn, "proof-screen")}
           <p class="proof-item__p"><b>${esc(P.proves)}</b><span>${esc(c.proves || "")}</span></p>
           <span class="proof-item__go" aria-hidden="true">${esc(P.open)} →</span>
         </li>`;
@@ -217,6 +225,7 @@ export function atlasHTML({ hub, isEn }) {
               return `
             <li class="atlas-row rv" data-division="${d.slug}"${t ? ` data-tier="${t}"` : ""}>
               <span class="atlas-row__no">${pad2(d.index)}</span>
+              ${preview(d.slug, isEn, "atlas-screen")}
               <div class="atlas-row__main">
                 <h4 class="atlas-row__n"><a href="${divisionHref(d.slug, isEn)}">${esc(d.name)}</a></h4>
                 <p class="atlas-row__tag">${esc(d.tag)}</p>

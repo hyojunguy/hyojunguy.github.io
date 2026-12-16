@@ -8,6 +8,7 @@
    HTML 이 원본이다. JS 가 죽어도 한국어 본문은 전부 읽힌다. 키트가 만드는 것은 조작 장치뿐이다.
    API 요약은 d/_company-template/index.html 상단 주석과 이 파일의 initCompany 문서에 있다. */
 
+import { mountScreen } from "./product-screens.js";
 import { initPage, prefersReducedMotion, hasWebGL, cssColor } from "./division-kit.js";
 
 /* 섹션 키. 순서가 곧 내비 순서의 기본값이다 (실제 순서는 DOM 순서를 따른다). */
@@ -688,6 +689,7 @@ async function runExperience({ root, stage, canvas, mount, lang, t, reduced, rea
 export function initCompany({ slug, strings = {}, division, mountScene, experience: xpMount, sceneHost } = {}) {
   document.body.classList.add("co");
   const page = initPage({ slug, strings: mergeStrings(CO_UI, strings), mountScene, division, sceneHost });
+  mountScreen(slug, page.isEn);
   const { t } = page;
   const nav = buildNav(page);
   lineup(t);
