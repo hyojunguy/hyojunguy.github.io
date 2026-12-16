@@ -3,22 +3,22 @@ export const STRINGS = {
   ko: {},
   en: {
     "meta.title": "Local-First Productivity · Hyojung Han",
-    "meta.desc": "A productivity tools company where documents never leave the device. Open and convert HWP, PDF, images and video inside the browser or desktop, with tests holding outbound requests at zero. Products, solutions, technology, architecture, experience center, gallery, benchmarks, research, business model, roadmap.",
+    "meta.desc": "I built these tools to convert sensitive files on the device. The tests check for any network requests during conversion.",
 
-    "hero.lede": "Online converters upload your file and promise to delete it later. Here there is nothing to delete. Documents never leave this device in the first place, and tests hold the count of outbound requests at zero.",
+    "hero.lede": "I built these tools to convert sensitive files on the device. The tests check for any network requests during conversion.",
     "hero.zero": "outbound requests · the value the end-to-end test enforces",
     "hero.zeroAria": "Zero outbound requests, the value the end-to-end test enforces",
     "hero.cta": "Try it inside the boundary",
     "hero.cta2": "See the products",
 
-    "ov.mission": "Everything you do with a document finishes on this device. What the customer gets is not a promise but <em>network zero you can check</em>.",
+    "ov.mission": "Network tests check for <em>zero outbound requests</em> during conversion.",
     "ov.k1": "Focus", "ov.v1": "HWP document conversion · privacy · on-device inference",
     "ov.k2": "Customers", "ov.v2": "Organizations and people who cannot send documents out",
     "ov.k3": "Delivery", "ov.v3": "One bundle for browser and desktop · no public release yet",
     "ov.k4": "Foundation", "ov.v4": "20+ years of engineering",
 
-    "prod.title": "Product lineup",
-    "prod.lede": "What has code and tests is a Prototype; what is still a plan is Vision. There is no public release anyone can download yet.",
+    "prod.title": "Tools and components",
+    "prod.lede": "Conversion and redaction are in testing. An installer has yet to be released.",
     "prod.p1": "A viewer and converter that opens and converts HWP (HWP, HWPX, HML), PDF, images and video in one window. Browser and desktop share the same bundle, and files are never uploaded; they open only in the memory of the tab or app. Code and end-to-end tests are in a public MIT repository.",
     "prod.p1s1": "The whole window is the drop target",
     "prod.p1s2": "One bundle for browser and desktop (Tauri v2)",
@@ -36,8 +36,8 @@ export const STRINGS = {
     "prod.n7": "Organization deployment",
     "prod.p7": "Organization-wide deployment management, redaction policy packs and audit logs. A business-model hypothesis that has not been built.",
 
-    "sol.title": "Where an upload is already an incident",
-    "sol.lede": "These are not customer cases yet; they are the settings the design aims at. Target outcomes are not measured, so they are labeled as targets.",
+    "sol.title": "Use cases",
+    "sol.lede": "These examples describe intended uses. The targets have yet to be measured in the field.",
     "sol.kc": "Challenge", "sol.kd": "What we deploy", "sol.ko": "Target outcome",
     "sol.a": "Public institutions",
     "sol.ap": "Converting HWP approval papers to an open document format used to mean uploading them to an outside conversion site.",
@@ -61,7 +61,7 @@ export const STRINGS = {
     "sol.do": "Everyday work that finishes with no upload",
     "nav.xp": "Experience center",
 
-    "tech.title": "Four technologies that hold the boundary",
+    "tech.title": "Implementation details",
     "tech.lede": "In the order a document arrives, is parsed, is redacted and is kept as a file. Every number is in the benchmark table with its source.",
     "tech.t1": "Engines arrive only when needed",
     "tech.t1p": "Document tools are heavy because they ship every format's engine up front. The first screen stays under 5 kB gzipped, and the HWP engine (WASM, 2.7 MB gzipped) and the PDF engine are imported dynamically only when a file of that format is actually opened.",
@@ -88,14 +88,14 @@ export const STRINGS = {
     "tech.t4c": "Confirm with the full upstream suite and table positions",
     "tech.t4w": "<b>Verified.</b> After the patch, upstream engine tests pass 2933/2933, and the browser render vs the patched CLI differ by no more than 0.3 px in table position.",
 
-    "arch.title": "The boundary is structure, not a slogan",
+    "arch.title": "System architecture",
     "arch.lede": "The strongest form of 'we don't send it' is having no code that could. Dashed boxes are at research stage or outside the boundary.",
     "arch.cap": "Inside the shared bundle a document passes through its format's engine and is kept as a file. The line from the document flow to the network is cut, and the desktop shell has no HTTP client dependency.",
     "arch.l1": "Core in-house technology", "arch.l1d": "The shared bundle and the network-zero badge",
     "arch.l2": "Built on open source", "arch.l2d": "The patched HWP engine, pdf-lib, Tauri",
     "arch.l3": "Research · outside", "arch.l3d": "On-device model, the network",
 
-    "demo.title": "Experience center · Redact inside the boundary",
+    "demo.title": "Redact a document",
     "demo.lede": "The text below is made up. Edit it if you like. Redaction runs for real inside this browser, and the 'Requests that left' meter counts requests this demo sends outside its own origin.",
     "demo.samplesAria": "Sample documents",
     "demo.s0": "HR memo",
@@ -114,7 +114,7 @@ export const STRINGS = {
     "demo.illK": "<b>Illustrative</b> the three texts are made up · items such as names that need a model are not handled",
     "demo.note": "Illustrative demo. Redaction really runs in this browser, but it is a reduced version that uses only format rules and checksums (national ID, Luhn) and does not handle items such as names that need a model. It is not a product's redaction feature.",
 
-    "gal.title": "Product gallery",
+    "gal.title": "Screenshots",
     "gal.lede": "Not hand-made footage. demo-record.py in the public repository drives the real app through a real drop and a real conversion; these are that recording and frames taken from it. If a feature breaks, these screens break with it.",
     "gal.a1": "Real hanji recording: drop, open and save as HWPX",
     "gal.c1": "Real recording · from drop to HWPX in 15 seconds",
@@ -132,7 +132,7 @@ export const STRINGS = {
     "gal.c5": "Landing · download page",
     "gal.p5": "A landing page leads with the product's promise. The release files its buttons point to are not public yet, which is the roadmap's Now stage.",
 
-    "bm.title": "Measured instead of promised",
+    "bm.title": "Test conditions and results",
     "bm.lede": "Every value comes from tests and records in the hanji repository. None of them is a comparison with another product.",
     "bm.zero": "requests that left the origin",
     "bm.cap": "Measurement ledger",
@@ -160,7 +160,7 @@ export const STRINGS = {
     "bm.srcBuild": "hanji repository · build records",
     "bm.srcDec": "hanji repository · design decision log",
 
-    "res.title": "Research and public records",
+    "res.title": "Research and development notes",
     "res.lede": "No paper has been published yet. What is public is code, measurement artifacts and verification gates.",
     "res.t1": "hanji: a viewer and converter documents never leave",
     "res.d1": "Source, real-Chromium end-to-end tests, demo recording scripts and security CI live together. CI produces draft releases only for now.",
@@ -172,7 +172,7 @@ export const STRINGS = {
     "res.t4": "A fidelity corpus built from 25 real HWP documents",
     "res.d4": "Overflow and round-trip tooling exists; turning it into a public benchmark is in progress.",
 
-    "biz.title": "A business where trust is the product",
+    "biz.title": "Proposed services",
     "biz.lede": "This is a business hypothesis. There is no revenue or customer yet.",
     "biz.f1k": "Customer", "biz.f1": "Organizations and people who cannot send documents out",
     "biz.f2k": "Offer", "biz.f2": "Opening, converting and redacting that finish on the device",
@@ -193,8 +193,8 @@ export const STRINGS = {
     "biz.b2": "Reference point for one-action desktop utility speed",
     "biz.b3": "Reference point for explaining on-device processing as the default",
 
-    "road.title": "The next boundary",
-    "road.lede": "Above the Now marker is done, below it is planned. No dates are promised.",
+    "road.title": "Progress and next steps",
+    "road.lede": "The current milestone separates completed work from planned work.",
     "road.w1": "Done", "road.w2": "Now", "road.w3": "Vision",
     "road.t1": "Public repository and end-to-end tests",
     "road.d1": "Viewer and converter code, the foreign-request check, demo recording and security CI.",

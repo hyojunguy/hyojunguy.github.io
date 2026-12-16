@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Industrial Intelligence · 한효정</title>
-<meta name="description" content="물리를 아는 AI 로 공장과 데이터센터를 다룹니다. 제약 스케줄링 5축 평가 게이트, 독립 검증기가 붙은 CP-SAT 모델, 설비 음향·진동 시그니처, 냉각 루프 제어까지 상태를 숨기지 않고 적었습니다.">
+<meta name="description" content="데이터센터 냉각 조건을 조정할 때는 전력 사용량과 장비의 허용 온도를 함께 봐야 합니다. 냉각과 설비 진동을 분석하는 모델, 모델이 제안한 운전 조건이 물리적 한계를 지키는지 검사하는 절차를 연구합니다.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#0d1119">
 <link rel="canonical" href="https://hyojunguy.github.io/d/industrial-intelligence/">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
 <meta property="og:title" content="Industrial Intelligence · 한효정">
-<meta property="og:description" content="Physics-Aware AI for the Factory Floor. 제약 스케줄링 평가 게이트 · 냉각 루프 제어 · 설비 시그니처.">
+<meta property="og:description" content="데이터센터 냉각 조건을 조정할 때는 전력 사용량과 장비의 허용 온도를 함께 봐야 합니다. 냉각과 설비 진동을 분석하는 모델, 모델이 제안한 운전 조건이 물리적 한계를 지키는지 검사하는 절차를 연구합니다.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/industrial-intelligence/">
 <meta property="og:image" content="https://hyojunguy.github.io/d/industrial-intelligence/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -75,9 +75,9 @@
           <span data-dv="groupKr">보안과 현실 세계의 AI</span>
         </p>
         <h1 class="dv-title" id="dv-title" data-dv="name">Industrial Intelligence</h1>
-        <p class="dv-tag" lang="en" data-dv="tag">Physics-Aware AI for the Factory Floor.</p>
-        <p class="dv-sub" data-dv="kr">반도체 · 냉각 · 물리 AI</p>
-        <p class="lede" data-i18n="hero.lede">공장과 데이터센터는 물리 법칙 위에서 돌아갑니다. 열은 흐르고, 장비는 진동하고, 작업은 제약을 넘을 수 없습니다. 이 회사는 그 법칙을 아는 AI 를 만들고, 모든 계획을 실행 전에 게이트로 검증합니다. 무엇이 만들어졌고 무엇이 계획인지 아래에 나눠 적었습니다.</p>
+        <p class="dv-tag" lang="en" data-dv="tag">Thermal limits and equipment monitoring</p>
+        <p class="dv-sub" data-dv="kr">산업 설비 분석과 냉각 최적화</p>
+        <p class="lede" data-i18n="hero.lede">데이터센터 냉각 조건을 조정할 때는 전력 사용량과 장비의 허용 온도를 함께 봐야 합니다. 냉각과 설비 진동을 분석하는 모델, 모델이 제안한 운전 조건이 물리적 한계를 지키는지 검사하는 절차를 연구합니다.</p>
         <div class="dv-hero__actions">
           <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">냉각 루프 직접 돌려보기</a>
           <a class="dv-btn" href="#products" data-i18n="hero.cta2">제품 보기</a>
@@ -89,7 +89,7 @@
       </div>
     </div>
     <div class="co-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">계획이 현장에 가기 전에 <em>믿어도 되는지부터 잽니다</em>. 재는 법을 먼저 만들고, 그 자로 잴 수 있는 것부터 제품으로 만듭니다.</p>
+      <p class="co-glance__mission" data-i18n-html="ov.mission">현재 실제로 측정한 대상은 <em>인력 근무표</em>입니다. 설비 제어는 연구 단계입니다.</p>
       <div data-co-statusmix></div>
       <dl class="co-facts">
         <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">제약 스케줄링 · 냉각 · 설비 신호</dd></div>
@@ -105,8 +105,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">제품 라인업</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">모듈마다 성숙도가 다릅니다. 같은 목록에 있다고 같은 단계로 읽지 않도록 제품마다 상태를 붙였습니다.</p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">설비 모델과 일정 최적화</h2>
+        <p class="dv-sec__lede" data-i18n="prod.lede">현재 측정 결과가 있는 분야는 인력 근무표입니다. 냉각과 설비 관련 항목에는 각각의 개발 단계를 표시했습니다.</p>
       </header>
       <div data-co-lineup>
         <ul class="co-lineup__list">
@@ -116,7 +116,7 @@
             <p class="co-product__what" data-i18n="prod.p1">스케줄러가 아니라 스케줄러를 재는 자입니다. 공식 채점기로 하드 제약과 중복 배정을 확인하고, 알려진 최적해 대비 격차, 반복 재현성, 시간 예산, 유효한 기준선 대비 개선을 판정해 종료 코드로 냅니다. 공개 간호사 근무표(NRP) 벤치마크로 돌렸고, 팹 데이터나 팹 모델로 검증한 적은 없습니다.</p>
             <ul class="co-product__specs">
               <li data-i18n="prod.p1s1">5축: 실행 가능성 · 격차 · 재현성 · 시간 · 기준선</li>
-              <li data-i18n="prod.p1s2">판정을 종료 코드로 내서 CI 에 그대로 꽂힘</li>
+              <li data-i18n="prod.p1s2">판정을 종료 코드로 내서 CI에 그대로 꽂힘</li>
               <li data-i18n="prod.p1s3">게이트 자체 테스트 8/8</li>
             </ul>
           </li>
@@ -143,7 +143,7 @@
           <li class="co-product" id="p-thermal" data-status="vision">
             <span class="co-product__no">P6</span>
             <div><p class="co-product__k">Cooling control</p><h3 class="co-product__name">Thermal Optimizer</h3></div>
-            <p class="co-product__what" data-i18n="prod.p6">물리 대리 모델로 랙과 장비의 온도를 예측하고 최소 유량과 설정점을 푸는 제어. 구현은 아직 없고, 체험관은 개념을 보여 주는 장난감 모델입니다.</p>
+            <p class="co-product__what" data-i18n="prod.p6">물리 대리 모델로 랙과 장비의 온도를 예측하고 최소 유량과 설정점을 푸는 제어. 구현은 아직 없고, 데모은 개념을 보여 주는 장난감 모델입니다.</p>
           </li>
           <li class="co-product" id="p-joint" data-status="vision">
             <span class="co-product__no">P7</span>
@@ -160,7 +160,7 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">분야별 솔루션</h2>
+        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">설비별 운전 조건</h2>
         <p class="dv-sec__lede" data-i18n="sol.lede">분야마다 상태를 적었습니다. 실제로 측정한 것은 인력 근무표뿐입니다.</p>
       </header>
       <div class="co-solutions" data-co-switcher>
@@ -170,7 +170,7 @@
           <dl class="co-sol__grid">
             <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">한 번 잘 나온 계획이 다음 실행에서도 버틴다는 보장이 없다</dd></div>
             <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">CP-SAT 근무표 모델 + 5축 게이트</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">하드 제약 위반 0 에 모든 축을 통과한 계획 (목표)</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">하드 제약 위반 0에 모든 축을 통과한 계획 (목표)</dd></div>
           </dl>
           <ul class="co-sol__uses"><li><a href="#p-gate">Schedule Gate</a></li><li><a href="#p-solver">Roster Solver</a></li></ul>
         </section>
@@ -190,7 +190,7 @@
           <dl class="co-sol__grid">
             <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">펌프 전력은 유량의 세제곱에 비례해서, 남겨 둔 여유가 곧 낭비된 에너지다</dd></div>
             <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">물리 대리 모델 + 예측 유량 제어 (Vision)</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">부하 예측과 유량 제어를 하나의 모델로 묶기. 체험관이 그 장난감 버전</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">부하 예측과 유량 제어를 하나의 모델로 묶기. 데모이 그 장난감 버전</dd></div>
           </dl>
           <ul class="co-sol__uses"><li><a href="#p-thermal">Thermal Optimizer</a></li></ul>
         </section>
@@ -213,8 +213,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">자체 기술</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">블록마다 문제, 접근, 핵심 알고리즘을 적었습니다. 코드는 비공개라 콜아웃은 단순화한 의사코드입니다.</p>
+        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">열과 진동 모델</h2>
+        <p class="dv-sec__lede" data-i18n="tech.lede">모델이 예측한 값이 현장 제약을 만족하는지 검사합니다. 아래 알고리즘은 의사코드로 간략히 표현했습니다.</p>
       </header>
       <article class="co-tech">
         <header class="co-tech__head">
@@ -230,7 +230,7 @@
             <li data-i18n="tech.t1d">시간 예산: 한도 안에 끝나는가</li>
             <li data-i18n="tech.t1e">기준선: 유효한 기준선을 이기는가</li>
           </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>왜 중요한가.</b> 다섯 번째 축은 실패에서 나왔습니다. 41일 걸린 탐색 파이프라인이 좋아 보였던 건 워커 1개와 비교했기 때문이었습니다(벤치마크 참고).</p>
+          <p class="co-tech__why" data-i18n-html="tech.t1w">다섯 번째 축은 실패에서 나왔습니다. 41일 걸린 탐색 파이프라인이 좋아 보였던 건 워커 1개와 비교했기 때문이었습니다(벤치마크 참고).</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">gate.py · pseudocode</figcaption>
@@ -252,7 +252,7 @@
         </header>
         <div class="co-tech__body">
           <p data-i18n="tech.t2p">솔버가 스스로 보고한 값을 믿지 않습니다. 모델과 따로 쓴 검증기가 모든 해를 규칙대로 다시 확인하고, 정책 회귀 테스트가 기존 규칙을 깨는 변경을 잡습니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>검증.</b> 인스턴스 1 은 알려진 최적값 607 에서 최적임을 증명했고, 핵심 테스트 10/10 통과.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>검증.</b> 인스턴스 1은 알려진 최적값 607에서 최적임을 증명했고, 핵심 테스트 10/10 통과.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">roster.py · pseudocode</figcaption>
@@ -272,14 +272,14 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
           <h3 class="co-tech__t" data-i18n="tech.t3">물리 제어: 한계를 지키는 가장 적은 유량</h3>
         </header>
         <div class="co-tech__body">
-          <p data-i18n="tech.t3p">에너지 보존과 열전달 관계로 묶인 대리 모델이 현재 부하로 랙마다 정상상태 온도를 예측하고, 모든 랙이 한계 아래에 머무는 가장 낮은 유량을 이분 탐색으로 찾습니다. 최대 유량으로도 안 되면 그 사실부터 알립니다. 이 모듈은 구현이 없고, 오른쪽 코드는 체험관에서 실제로 도는 장난감 모델입니다.</p>
+          <p data-i18n="tech.t3p">에너지 보존과 열전달 관계로 묶인 대리 모델이 현재 부하로 랙마다 정상상태 온도를 예측하고, 모든 랙이 한계 아래에 머무는 가장 낮은 유량을 이분 탐색으로 찾습니다. 최대 유량으로도 안 되면 그 사실부터 알립니다. 이 모듈은 구현이 없고, 오른쪽 코드는 데모에서 실제로 도는 장난감 모델입니다.</p>
           <ol class="co-algo">
             <li data-i18n="tech.t3a">감지: 랙별 부하와 냉각수 입구 온도</li>
             <li data-i18n="tech.t3b">예측: 주어진 유량에서의 정상상태 온도</li>
             <li data-i18n="tech.t3c">제어: 한계 아래 최소 유량을 이분 탐색</li>
             <li data-i18n="tech.t3d">검증: 실행 전에 게이트 통과</li>
           </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>상태.</b> 로드맵. 체험관에서 이 제어기는 시뮬레이터와 똑같은 식을 받으므로 결과는 측정이 아니라 이론상 상한입니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>상태.</b> 로드맵. 데모에서 이 제어기는 시뮬레이터와 똑같은 식을 받으므로 결과는 측정이 아니라 이론상 상한입니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">sim.js · predictFlow (toy model)</figcaption>
@@ -304,7 +304,7 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">모델은 여럿, 게이트는 하나</h2>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">모델 출력과 운전 조건 검사</h2>
         <p class="dv-sec__lede" data-i18n="arch.lede">물리 대리 모델, 신호 시그니처, 제약 솔버가 각자 답을 냅니다. 무엇을 현장에 보낼지는 하나의 평가 게이트가 정합니다.</p>
       </header>
       <div class="co-arch dv-sec__body">
@@ -375,7 +375,7 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">체험관</h2>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">설비 조건 시뮬레이션</h2>
         <p class="dv-sec__lede" data-i18n="xp.lede">랙 12개가 한 냉각 루프에 물려 있습니다. 고정 유량, 늦게 반응하는 온도조절, 물리 모델로 미리 푸는 제어 중 하나를 고르고 부하를 흔들어 보세요. 랙에 작업을 몰아 비교할 수 있습니다.</p>
       </header>
 
@@ -456,7 +456,7 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">제품 갤러리</h2>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실행 화면</h2>
         <p class="dv-sec__lede" data-i18n="gal.lede">실제 화면만 씁니다. 화면마다 무엇을 증명하는지 한 줄을 붙였습니다. 게이트 하네스 자체의 화면은 코드가 비공개라 싣지 않습니다.</p>
       </header>
       <ul class="co-gallery">
@@ -474,7 +474,7 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
           <figure>
             <div class="co-shot__frame"><img src="/d/industrial-intelligence/media/bench.webp" width="814" height="741" loading="lazy" decoding="async" alt="랙 12개의 온도, 냉각수 유량, 추이 그래프가 보이는 체험관 화면 캡처" data-i18n-attr="alt:gal.a2"></div>
             <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c2">냉각 루프 벤치 · 체험관 캡처</span>
+              <span class="co-shot__cap" data-i18n="gal.c2">냉각 루프 벤치 · 데모 캡처</span>
               <span class="co-shot__proves" data-i18n="gal.p2">장난감 열 모델과 세 제어기가 브라우저에서 실제로 계산된다는 것. 시뮬레이션 단위이며, 물리 예측은 완전 모델 상한입니다.</span>
             </figcaption>
           </figure>
@@ -488,7 +488,7 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">벤치마크</h2>
+        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
         <p class="dv-sec__lede" data-i18n="bm.lede">수치는 모두 공개 벤치마크 인스턴스에서 잰 것입니다. 코드는 비공개라 링크하지 않습니다. 실패한 연구도 결과로 적었습니다.</p>
       </header>
 
@@ -500,7 +500,7 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
 
       <div class="co-bench">
         <table class="co-bench__table">
-          <caption data-i18n="bm.cap">측정 원장</caption>
+          <caption data-i18n="bm.cap">측정 기록</caption>
           <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
           <tbody>
             <tr data-co-tag="measured">
@@ -513,14 +513,14 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
             <tr data-co-tag="measured">
               <th scope="row" data-i18n="bm.r2">알려진 최적해 대비 격차</th>
               <td class="co-bench__v" data-i18n="bm.r2v">1.22% ~ 약 102–149%</td>
-              <td class="co-bench__cond" data-i18n="bm.r2c">인스턴스 4 의 1.22% 부터 실행에 따라 인스턴스 8 의 약 102~149% 까지 · 워커 4개 비결정 실행</td>
+              <td class="co-bench__cond" data-i18n="bm.r2c">인스턴스 4의 1.22% 부터 실행에 따라 인스턴스 8의 약 102~149% 까지 · 워커 4개 비결정 실행</td>
               <td class="co-bench__src"><a href="#research" data-i18n="bm.src">게이트 실행 기록 (비공개 코드)</a></td>
               <td class="co-bench__tag"></td>
             </tr>
             <tr data-co-tag="measured">
               <th scope="row" data-i18n="bm.r3">최적성 증명</th>
               <td class="co-bench__v" data-i18n="bm.r3v">인스턴스 1 · 607</td>
-              <td class="co-bench__cond" data-i18n="bm.r3c">알려진 최적값 607 에서 최적임을 증명</td>
+              <td class="co-bench__cond" data-i18n="bm.r3c">알려진 최적값 607에서 최적임을 증명</td>
               <td class="co-bench__src"><a href="#research" data-i18n="bm.src2">근무표 모델 실행 기록 (비공개 코드)</a></td>
               <td class="co-bench__tag"></td>
             </tr>
@@ -567,7 +567,7 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
         <p class="ii-lesson__k" data-i18n="ev.lessonK">Negative result · 배운 것</p>
         <h3 class="ii-lesson__t" id="lesson-title" data-i18n="ev.lessonT">41일 걸린 탐색 파이프라인은 기준선을 잘못 잡은 것이었다</h3>
         <div class="ii-lesson__grid">
-          <p class="ii-lesson__d" data-i18n="ev.lessonD">탄력적 이웃 탐색(LNS) 파이프라인을 만들었지만, 워커 8개로 돌린 평범한 CP-SAT 에게 9개 인스턴스 모두에서 졌습니다. 사후 분석에서 원인은 비교 기준을 워커 1개로 잡은 것이었습니다. 같은 70초에 워커 1개는 9개 중 1개만 실행 가능한 해를 찾았고(격차 중앙값 499%), 워커 8개는 8개를 찾았습니다(22%). 그 뒤로 게이트에 "유효한 기준선을 이기는가" 축이 들어갔습니다.</p>
+          <p class="ii-lesson__d" data-i18n="ev.lessonD">탄력적 이웃 탐색(LNS) 파이프라인을 만들었지만, 워커 8개로 돌린 평범한 CP-SAT에게 9개 인스턴스 모두에서 졌습니다. 사후 분석에서 원인은 비교 기준을 워커 1개로 잡은 것이었습니다. 같은 70초에 워커 1개는 9개 중 1개만 실행 가능한 해를 찾았고(격차 중앙값 499%), 워커 8개는 8개를 찾았습니다(22%). 그 뒤로 게이트에 "유효한 기준선을 이기는가" 축이 들어갔습니다.</p>
           <dl class="ii-vs" aria-label="Plain CP-SAT, same 70 s, 9 instances">
             <div><dt>workers = 1</dt><dd><b>1/9</b> <span data-i18n="ev.feasible">실행 가능</span></dd><dd class="ii-vs__gap">gap 499%</dd></div>
             <div><dt>workers = 8</dt><dd><b>8/9</b> <span data-i18n="ev.feasible2">실행 가능</span></dd><dd class="ii-vs__gap">gap 22%</dd></div>
@@ -582,7 +582,7 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">연구</h2>
+        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
         <p class="dv-sec__lede" data-i18n="res.lede">제품을 받치는 기술 노트와 실험 기록입니다. 코드는 비공개라 각 항목은 수치가 있는 섹션으로 연결합니다.</p>
       </header>
       <ol class="co-research dv-sec__body">
@@ -595,7 +595,7 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
         <li class="co-paper" data-status="prototype">
           <p class="co-paper__meta"><span data-i18n="res.k2">실험 기록</span></p>
           <h3 class="co-paper__t" data-i18n="res.t2">독립 검증기가 붙은 CP-SAT 근무표 모델</h3>
-          <p class="co-paper__d" data-i18n="res.d2">검증기, 영역 생성기, 정책 회귀 테스트. 인스턴스 1 을 607 에서 최적으로 증명.</p>
+          <p class="co-paper__d" data-i18n="res.d2">검증기, 영역 생성기, 정책 회귀 테스트. 인스턴스 1을 607에서 최적으로 증명.</p>
           <p class="co-paper__links"><a href="#p-solver" data-i18n="res.lp">관련 제품</a></p>
         </li>
         <li class="co-paper" data-status="prototype">
@@ -607,13 +607,13 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
         <li class="co-paper" data-status="prototype">
           <p class="co-paper__meta"><span data-i18n="res.k3">Negative result</span></p>
           <h3 class="co-paper__t" data-i18n="res.t4">41일짜리 LNS 파이프라인과 잘못 잡은 기준선</h3>
-          <p class="co-paper__d" data-i18n="res.d4">워커 8개 기본 CP-SAT 에게 9개 인스턴스 모두에서 졌습니다. 원인은 워커 1개 비교 기준이었습니다.</p>
+          <p class="co-paper__d" data-i18n="res.d4">워커 8개 기본 CP-SAT에게 9개 인스턴스 모두에서 졌습니다. 원인은 워커 1개 비교 기준이었습니다.</p>
           <p class="co-paper__links"><a href="#lesson-title" data-i18n="res.lb">벤치마크의 수치</a></p>
         </li>
         <li class="co-paper" data-status="dev">
           <p class="co-paper__meta"><span data-i18n="res.k4">진행 중인 연구</span></p>
           <h3 class="co-paper__t" data-i18n="res.t5">탐색 연산 배분: 넓게 또는 깊게</h3>
-          <p class="co-paper__d" data-i18n="res.d5">합성 환경에서 가장 좋은 재계획 주기가 2 → 12 → 24 로 옮겨 갔습니다. 실제 문제(NRP, RCPSP) 검증은 남아 있습니다.</p>
+          <p class="co-paper__d" data-i18n="res.d5">합성 환경에서 가장 좋은 재계획 주기가 2 → 12 → 24로 옮겨 갔습니다. 실제 문제(NRP, RCPSP) 검증은 남아 있습니다.</p>
           <p class="co-paper__links"><a href="#p-alloc" data-i18n="res.lp">관련 제품</a></p>
         </li>
         <li class="co-paper" data-status="prototype">
@@ -631,8 +631,8 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">비즈니스 모델</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">아직 고객도 매출도 없습니다. 아래는 만들려는 사업의 모양입니다.</p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
+        <p class="dv-sec__lede" data-i18n="biz.lede">고객 계약과 매출은 아직 없습니다. 다음은 검토 중인 제공 방식입니다.</p>
       </header>
       <div class="co-biz">
         <ol class="co-biz__flow">
@@ -652,7 +652,7 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
           <h3 class="dv-bench__title" id="bench-ref-title" data-i18n="biz.bench">Benchmark references</h3>
           <ul class="dv-bench__list">
             <li><span class="dv-bench__name">Siemens Xcelerator</span><span class="dv-bench__why" data-i18n="biz.b1">설계부터 운영까지 한 흐름으로 묶는 산업 소프트웨어의 범위와 통합 수준</span></li>
-            <li><span class="dv-bench__name">PhysicsX</span><span class="dv-bench__why" data-i18n="biz.b2">엔지니어가 물리 AI 를 시뮬레이션 대신 쓰는 작업 흐름과 화면 경험</span></li>
+            <li><span class="dv-bench__name">PhysicsX</span><span class="dv-bench__why" data-i18n="biz.b2">엔지니어가 물리 AI를 시뮬레이션 대신 쓰는 작업 흐름과 화면 경험</span></li>
             <li><span class="dv-bench__name">Aspen</span><span class="dv-bench__why" data-i18n="biz.b3">공정 산업에서 최적화 결과를 현장이 믿고 쓰게 만드는 모델링 관행</span></li>
           </ul>
           <p class="dv-bench__caveat"></p>
@@ -666,8 +666,8 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">자에서 시작해 제어로</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">지금 표식 위는 이미 한 일, 아래는 계획입니다. 날짜는 약속이 아니라 방향입니다.</p>
+        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
+        <p class="dv-sec__lede" data-i18n="road.lede">먼저 기존 방식과 결과를 비교하고, 판정 이유를 현장에서 확인할 수 있게 하는 것이 목표입니다.</p>
       </header>
       <ol class="co-roadmap dv-sec__body">
         <li class="co-mile" data-status="prototype"><span class="co-mile__when">DONE</span><h3 class="co-mile__t" data-i18n="road.t1">5축 게이트와 근무표 모델</h3><p class="co-mile__d" data-i18n="road.d1">공개 NRP 8개 인스턴스에서 측정. 모델과 분리된 검증기.</p></li>
@@ -692,7 +692,6 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
   const page = initCompany({
     slug: "industrial-intelligence",
     strings: STRINGS,
-    division: { name: "Industrial Intelligence", tag: "Physics-Aware AI for the Factory Floor.", kr: "반도체 · 냉각 · 물리 AI", group: "security" },
     mountScene: () => import("/d/industrial-intelligence/scene.js")
   });
 

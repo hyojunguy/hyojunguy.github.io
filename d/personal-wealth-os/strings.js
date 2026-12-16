@@ -17,9 +17,9 @@ export default {
   },
   en: {
     "meta.title": "Personal Wealth OS · Hyojung Han",
-    "meta.desc": "Personal wealth and decision support. The inheritance, gift and succession engines are a working local prototype, numbers come only from legal values checked against the source text and deterministic engines, and a person makes the decision. Products, technology, architecture, a scenario experience center, benchmarks and roadmap.",
+    "meta.desc": "How much will you have left for retirement if you make a gift today? Compare annual cash flows as you change the timing of a gift or the terms of a home purchase. Tax calculations use values checked against the legislation.",
 
-    "hero.lede": "Inheritance and gifts, the home, cash flow, retirement. One person's financial decisions are tangled together while the tools stay separate. We lay the whole balance sheet out as one terrain, take numbers only from legal values checked against the source text and from deterministic engines, and leave the decision to the person.",
+    "hero.lede": "How much will you have left for retirement if you make a gift today? Compare annual cash flows as you change the timing of a gift or the terms of a home purchase. Tax calculations use values checked against the legislation.",
     "hero.cta": "Reshape the scenario terrain",
     "hero.cta2": "See the products",
     "hero.status": "A personal project, not publicly deployed yet. The inheritance, gift and succession engines are a working local prototype; the other modules are in development or vision.",
@@ -29,14 +29,14 @@ export default {
     "leg.flow": "Cash-flow river",
     "leg.hz": "Retirement horizon",
 
-    "ov.mission": "For every financial decision, put <em>numbers with their legal source</em> on the table first, and hand the choice back to the person. It places no orders and moves no money.",
+    "ov.mission": "Each estimate includes its <em>tax rules and assumptions</em>. The tool cannot place orders or transfer money.",
     "ov.k1": "Focus", "ov.v1": "Inheritance · gifts · succession, owner cash flow, decision discipline",
     "ov.k2": "Customers (hypothesis)", "ov.v2": "Households facing inheritance, gifts or retirement, and founders and owners whose wealth sits in equity",
     "ov.k3": "Delivery", "ov.v3": "Local prototype · not publicly deployed",
     "ov.k4": "Foundation", "ov.v4": "Deterministic engines pinned by 104 golden tests. They are the same engines <a href=\"/d/founder-engineering/\">Founder Engineering</a> uses",
 
-    "prod.title": "Product lineup",
-    "prod.lede": "Only things with code and tests are marked working prototype. Anything without code is vision. The first two engines are the same engines, in the same repository, as Founder Engineering, so they carry the same status there.",
+    "prod.title": "Tools and components",
+    "prod.lede": "The inheritance and gift calculators share code with Founder Engineering. They run locally for testing.",
     "prod.p1": "Estate inventory, statutory shares, estate split and forced share, inheritance tax and spouse deduction, gift tax, ten-year gift plan, inherit vs gift, estates with debt, payment funds and a deadline calendar. Unlisted share valuation, family-business succession checks and property transfer valuation run in the same engine.",
     "prod.p1s1": "13 engine modules · 104 golden tests passing",
     "prod.p1s2": "Calculator registry: 17 of 18 implemented, 1 partial",
@@ -61,7 +61,7 @@ export default {
     "prod.p10": "Ties the separate inheritance, gift and pay calculations into one scenario for one person.",
     "prod.p11": "An agent that runs your life like a company. It reads every module and raises decision cards, and a person always does the executing.",
 
-    "sol.title": "Three decisions on one lifeline",
+    "sol.title": "Use cases",
     "sol.lede": "Financial decisions change shape with age. Only decisions that already have an engine are shown. The ages are examples.",
     "sol.kc": "Challenge", "sol.kd": "What we deploy", "sol.ko": "Target outcome",
     "sol.a": "Founders · owners",
@@ -82,7 +82,7 @@ export default {
     "sol.co": "Walk into the tax meeting with numbers that cite their articles (goal)",
     "sol.u3": "Gift with assumed debt",
 
-    "tech.title": "Three things that make the numbers trustworthy",
+    "tech.title": "Implementation details",
     "tech.lede": "Tax calculations usually go wrong not in the formula but in where a value came from and how it was rounded. The code excerpts are trimmed from the real engine.",
     "tech.t1": "Only values checked against the source text enter the math",
     "tech.t1p": "Rates and deductions sit in rule files with their article, effective date and status. Each rule a calculation needs is checked, and if even one value is not verified, the engine returns a needs-source status instead of a plausible number.",
@@ -90,7 +90,7 @@ export default {
     "tech.t1b": "Put any value whose status is not VERIFIED on a missing list",
     "tech.t1c": "If anything is missing, do not calculate; return needs_source",
     "tech.t1d": "Attach the list of articles used to every result",
-    "tech.t1w": "<b>Why it matters.</b> Amendments and government proposals are recorded but never applied. This gate is why the transfer part of a gift with assumed debt is still in development.",
+    "tech.t1w": "Amendments and government proposals are recorded but never applied. This gate is why the transfer part of a gift with assumed debt is still in development.",
     "tech.t2": "Money as integers, shares as fractions",
     "tech.t2p": "Amounts are handled only as whole-won BigInt integers, never floating point. Statutory shares are reduced fractions, so a spouse and two children come out at exactly 3/7, 2/7 and 2/7. Progressive tax multiplies each bracket by its rate in basis points, sums everything and drops the sub-won remainder once, at the end.",
     "tech.t2w": "<b>Verification.</b> Even representation cases where the denominator reaches 49 are checked by golden tests as exact fractions. The test count in the benchmarks section is that record.",
@@ -98,14 +98,14 @@ export default {
     "tech.t3p": "The engines are deterministic and there is no language model on the calculation path. A model may explain a result but never produces a number. Engine behaviour is pinned by golden tests built from cases in case law and statute, so every change is checked against the same cases.",
     "tech.t3w": "<b>Boundary.</b> Where case law leaves the shares open (for example when every child renounces), the engine does not calculate and leaves a review flag.",
 
-    "arch.title": "Numbers and words kept apart",
+    "arch.title": "System architecture",
     "arch.lede": "There is no language model on the calculation path. The model sits to the side and explains results, and before anything is executed there is a person's approval.",
     "arch.cap": "Dashed boxes are vision. The language model box only adds explanations to the decision card. Solid paths contain no model.",
     "arch.l1": "Own engines and decision card", "arch.l1d": "Parts with code and tests",
     "arch.l2": "Evidence and records", "arch.l2d": "Rule files, tests, ledger",
     "arch.l3": "Vision and assistive", "arch.l3d": "Accounts feed, agent, explaining model",
 
-    "xp.title": "Scenario terrain",
+    "xp.title": "Compare cash flows",
     "xp.lede": "A fictional 40-year-old household. Move monthly savings, the assumed return, home price change and retirement age, and the terrain and the net-worth path change together. Pin an option you like as A and compare.",
     "xp.badge": "Simulation",
     "xp.aria": "Balance-sheet terrain whose hill, plateau, river width and retirement horizon change with savings, return, home price and retirement age",
@@ -146,7 +146,7 @@ export default {
     "card.vsLess": "Lasts {n} years less than pinned A.",
     "card.foot": "The card shows options and reasons only. The chosen option and its reason go into the decision ledger, to be reviewed later on process rather than outcome.",
 
-    "gal.title": "Product gallery",
+    "gal.title": "Screenshots",
     "gal.lede": "The rule of showing real product screens only holds on this page too.",
     "gal.k": "public captures",
     "gal.t": "No product screens are public yet",
@@ -155,7 +155,7 @@ export default {
     "gal.a2k": "Technology", "gal.a2": "Code trimmed from the real engine, and its golden tests",
     "gal.a3": "The founder calculator lineup that runs on the same engines",
 
-    "bm.title": "Measurement ledger",
+    "bm.title": "Test conditions and results",
     "bm.lede": "What can be measured today is engine correctness tests and implementation coverage. There are no return, hit-rate or user figures, and none are claimed.",
     "bm.cap": "Personal Wealth OS measurement ledger",
     "bm.c1": "Metric", "bm.c2": "Result", "bm.c3": "Conditions", "bm.c4": "Source", "bm.c5": "Type",
@@ -172,7 +172,7 @@ export default {
     "bm.r4c": "Fictional 40-year-old household, ₩1.5M saved a month, 4% a year, home price +2% a year, retiring at 60. No tax, inflation or pension",
     "bm.r4s": "Experience center simulator",
 
-    "res.title": "Engineering records",
+    "res.title": "Research and development notes",
     "res.lede": "There are no papers yet. Instead, these are the design decisions behind the engines and how each was checked. The repository is private.",
     "res.t1": "Evidence gate: only legal values that have been checked are calculated",
     "res.d1": "Every rule records its article, effective date and status; anything not VERIFIED returns needs_source instead of a number. Amendment proposals are recorded and never applied.",
@@ -186,7 +186,7 @@ export default {
     "res.d4": "When a gift carries its loan, the tax on the part treated as a transfer is not yet checked against its source. Until it is, the engine splits the amounts and does not calculate that tax.",
     "res.l4": "Product P4",
 
-    "biz.title": "From free calculators to a pre-meeting report",
+    "biz.title": "Proposed services",
     "biz.lede": "The business structure below is a design hypothesis. There is no revenue and there are no customers yet.",
     "biz.f1k": "Customer", "biz.f1": "Households facing inheritance, gifts or retirement, and owners whose wealth sits in equity",
     "biz.f2k": "Offer", "biz.f2": "Calculations that cite their articles, and scenario comparison",
@@ -202,8 +202,8 @@ export default {
     "biz.r2": "Reference point for household cash-flow and budgeting screens",
     "biz.r3": "Reference point for net-worth tracking across every asset class",
 
-    "road.title": "From the foreground to the horizon",
-    "road.lede": "Above the Now marker runs today; below it is planned. The further out, the more it is vision, so the steps are written as distance, not dates.",
+    "road.title": "Progress and next steps",
+    "road.lede": "The current milestone separates completed work from planned work.",
     "road.t1": "Inheritance, gift and succession engines",
     "road.d1": "13 engine modules, 104 golden tests, 17 of 18 registry calculators implemented. The owner cash-flow engine and the private decision tool are at this stage too.",
     "road.t2": "Fill the gaps and prepare to publish",

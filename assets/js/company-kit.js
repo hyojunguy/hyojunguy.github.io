@@ -2,7 +2,7 @@
 
    한 페이지가 하는 일: HTML 에 11개 섹션을 의미 있는 마크업으로 쓰고, initCompany() 를 부른다.
    키트가 하는 일: 섹션 내비(스크롤 스파이 · 모바일 메뉴), 제품 상태 필터와 구현/비전 비율,
-   산업별 솔루션 탭, 코드 콜아웃 접근성, 체험관 3D 마운트(지연 로드 · 화면 밖 정지 · 폴백),
+   활용 예시 탭, 코드 콜아웃 접근성, 데모 3D 마운트(지연 로드 · 화면 밖 정지 · 폴백),
    갤러리 라이트박스, 벤치마크 measured/simulated 태그 강제, 로드맵 배지와 "지금" 표식.
 
    HTML 이 원본이다. JS 가 죽어도 한국어 본문은 전부 읽힌다. 키트가 만드는 것은 조작 장치뿐이다.
@@ -24,35 +24,35 @@ const GROUPS = ["built", "dev", "vision"];
 const CO_UI = {
   ko: {
     "status.vision": "Vision",
-    "co.navAria": "회사 섹션",
+    "co.navAria": "프로젝트 섹션",
     "co.menu": "섹션",
     "co.menuAria": "섹션 목록 열기",
     "co.nav.overview": "개요",
     "co.nav.products": "제품",
-    "co.nav.solutions": "솔루션",
+    "co.nav.solutions": "활용 예",
     "co.nav.technology": "기술",
     "co.nav.architecture": "아키텍처",
-    "co.nav.experience": "체험관",
-    "co.nav.gallery": "제품 갤러리",
+    "co.nav.experience": "데모",
+    "co.nav.gallery": "화면과 결과",
     "co.nav.benchmarks": "벤치마크",
     "co.nav.research": "연구",
-    "co.nav.business": "비즈니스 모델",
+    "co.nav.business": "사업 계획",
     "co.nav.roadmap": "로드맵",
-    "co.filterAria": "제품 상태로 거르기",
+    "co.filterAria": "개발 상태 선택",
     "co.filter.all": "전체",
     "co.filter.built": "구현됨",
     "co.filter.dev": "개발 중",
-    "co.filter.vision": "비전",
+    "co.filter.vision": "계획",
     "co.filterStatus": "제품 {n}개 중 {m}개를 보여 줍니다",
-    "co.mix.title": "구현 대 비전",
-    "co.mix.aria": "제품 {n}개: 구현됨 {built}, 개발 중 {dev}, 비전 {vision}",
+    "co.mix.title": "개발 현황",
+    "co.mix.aria": "제품 {n}개: 구현됨 {built}, 개발 중 {dev}, 계획 {vision}",
     "co.solTabs": "산업별 솔루션",
     "co.codeAria": "코드 예시, 가로로 스크롤할 수 있습니다",
-    "co.xp.loading": "3D 체험관을 불러오는 중입니다.",
+    "co.xp.loading": "3D 데모을 불러오는 중입니다.",
     "co.xp.fallback": "이 기기에서는 3D 를 띄울 수 없어 정적 그림으로 대신합니다.",
     "co.xp.reduced": "모션 줄이기 설정이라 조작할 때만 화면을 다시 그립니다.",
-    "co.xp.simulated": "체험관은 동작 방식을 보여 주는 시뮬레이션입니다. 실제 제품 엔진이나 실데이터를 돌리지 않습니다.",
-    "co.proves": "증명하는 것",
+    "co.xp.simulated": "데모은 동작 방식을 보여 주는 시뮬레이션입니다. 실제 제품 엔진이나 실데이터를 돌리지 않습니다.",
+    "co.proves": "확인 항목",
     "co.enlarge": "크게 보기: {cap}",
     "co.lb.aria": "갤러리 크게 보기",
     "co.lb.close": "닫기",
@@ -68,7 +68,7 @@ const CO_UI = {
   },
   en: {
     "status.vision": "Vision",
-    "co.navAria": "Company sections",
+    "co.navAria": "Project sections",
     "co.menu": "Sections",
     "co.menuAria": "Open the section list",
     "co.nav.overview": "Overview",
@@ -96,7 +96,7 @@ const CO_UI = {
     "co.xp.fallback": "3D is not available on this device, so a static drawing stands in.",
     "co.xp.reduced": "Reduced motion is on, so the view redraws only when you change a control.",
     "co.xp.simulated": "The experience center is a simulation of how the product behaves. It does not run the real engine or real data.",
-    "co.proves": "What this proves",
+    "co.proves": "Details",
     "co.enlarge": "Enlarge: {cap}",
     "co.lb.aria": "Gallery viewer",
     "co.lb.close": "Close",
@@ -526,7 +526,7 @@ function gallery(t) {
   return { open, close: shut, get count() { return items.length; } };
 }
 
-/* ---------------- 체험관 3D ----------------
+/* ---------------- 데모 3D ----------------
    마크업:
      <div class="co-xp" data-co-xp>
        <div class="co-xp__stage"> <div class="co-xp__fallback">정적 SVG</div> <canvas class="co-xp__canvas"></canvas> </div>
@@ -682,7 +682,7 @@ async function runExperience({ root, stage, canvas, mount, lang, t, reduced, rea
  *   strings     { ko: {...}, en: {...} } — division-kit 규약 그대로. co.* 키로 키트 문구도 덮어쓸 수 있다
  *   division    등록부 밖 페이지용 { name, tag, kr, group }
  *   mountScene  히어로 3D (division-kit 이 소유: 루프 · 폴백 · window.__dv)
- *   experience  체험관 3D: () => import("./experience.js")  (없으면 정적 폴백만)
+ *   experience  데모 3D: () => import("./experience.js")  (없으면 정적 폴백만)
  * 반환: division-kit 의 page 핸들 + { nav, gallery, experience }
  */
 export function initCompany({ slug, strings = {}, division, mountScene, experience: xpMount, sceneHost } = {}) {

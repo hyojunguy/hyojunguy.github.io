@@ -5,10 +5,10 @@ export default {
   },
   en: {
     "meta.title": "Revenue Intelligence · Hyojung Han",
-    "meta.desc": "Recommendation, personalization and revenue optimization: customers and products in one embedding space, constraint-safe recommendations, budget-constrained offer allocation and holdout-measured incrementality in one decision loop. Working prototype.",
-    "nav.aria": "Company sections",
+    "meta.desc": "Some customers would have bought the item without a coupon. This prototype filters eligible offers, allocates a fixed budget and compares sales with a holdout group.",
+    "nav.aria": "Project sections",
 
-    "hero.lede": "Customers and products sit in the same embedding space. Hard constraints are filtered first, then items are ranked, offers are split inside a fixed budget, and a holdout counts only the real increment. A prototype that designs recommendation, search, promotion and experimentation as one decision loop.",
+    "hero.lede": "Some customers would have bought the item without a coupon. This prototype filters eligible offers, allocates a fixed budget and compares sales with a holdout group.",
     "hero.lgAria": "3D legend",
     "hero.lgUser": "Customers", "hero.lgProd": "Products", "hero.lgBudget": "Budget", "hero.lgHold": "Holdout",
     "hero.cta": "Open the experience center", "hero.cta2": "See the products",
@@ -16,14 +16,14 @@ export default {
     "tape.h": "Recommendation engine release gate · internal synthetic golden set n=300 · not live traffic",
     "tape.src": "See the ledger rows and conditions",
 
-    "ov.mission": "A company that saves you from buying recommendation, coupons and experiments separately. Code keeps the constraints, and revenue counts only <em>the increment a holdout proves</em>.",
+    "ov.mission": "The estimate uses the <em>sales difference against a holdout group</em>.",
     "ov.k1": "Focus", "ov.v1": "Constrained recommendation · offer budget allocation · incrementality experiments",
     "ov.k2": "Customers", "ov.v2": "Own-store brands · catalog-heavy commerce",
     "ov.k3": "Delivery", "ov.v3": "Merchant-side engine · event SDK · shop-platform adapter",
     "ov.k4": "Stage", "ov.v4": "Prototype · 0 real merchants connected",
 
-    "prod.title": "Eight products, status as it is",
-    "prod.lede": "Prototype means code, tests and a measurement gate exist. It does not mean it runs on real merchant traffic.",
+    "prod.title": "Tools and components",
+    "prod.lede": "The ranking and budget allocation tests use sample data. Live merchant traffic has yet to be tested.",
     "prod.n1": "Constraint-safe recommendation engine",
     "prod.p1": "Shopping intent is compiled into an IR, candidates pass a hard-constraint gate first, then hybrid recall (RRF) and MMR diversification rank them. Finally a deterministic verifier checks every SKU, price and claim in the answer against the catalog.",
     "prod.p1s1": "Violations, invalid SKUs, unsupported claims: 0.0000 (internal golden-set gate)",
@@ -44,8 +44,8 @@ export default {
     "prod.n8": "Replenishment demand forecasting",
     "prod.p8": "Planned: SKU-level demand forecasting connected to budget allocation. Not implemented yet.",
 
-    "sol.title": "Problems this structure fits",
-    "sol.lede": "These are problem shapes, not client case studies. Target outcomes are product goals that have not been measured yet.",
+    "sol.title": "Use cases",
+    "sol.lede": "These examples describe intended uses. The targets have yet to be measured in the field.",
     "sol.kc": "Challenge", "sol.kd": "What gets deployed", "sol.ko": "Target outcome",
     "sol.a": "An own-brand store where repurchase is the revenue",
     "sol.ap": "Coupons lift revenue, but the spend is mixed with customers who would have bought anyway, so nobody can tell what actually worked.",
@@ -68,7 +68,7 @@ export default {
     "sol.dd": "Group-buy state machine → human approval → measurement",
     "sol.do": "Operations with explicit approval points and a verdict rule set in advance",
 
-    "tech.title": "Four steps of the decision loop",
+    "tech.title": "Implementation details",
     "tech.lede": "The same order the 3D space in the hero slowly cycles through. Two of the code snippets are functions that really run in this page's experience center.",
     "tech.t1": "Customers and products share one space",
     "tech.t1p": "Purchase and browsing history become customer points, and the catalog becomes product points, in the same vector space. Customers with similar taste cluster into segments, and the products they actually choose gather nearby. Segments become the unit that budget is split across later.",
@@ -87,14 +87,14 @@ export default {
     "tech.t4b": "Do not read a result unless SRM and power checks pass",
     "tech.t4c": "Read the difference in contribution margin, not revenue, per 1,000 sessions",
 
-    "arch.title": "A closed loop from intent to transaction",
+    "arch.title": "System architecture",
     "arch.lede": "The LLM only reads intent and writes sentences. What to show, and whether its price and claims are right, is decided by deterministic code.",
     "arch.cap": "Solid arrows are the request path, dashed arrows the learning path. The muted box (real merchant feed) is still in development.",
     "arch.l1": "Code that decides", "arch.l1d": "Hard gate · verifier · causal readout",
     "arch.l2": "Processing stages", "arch.l2d": "Intent IR · recall · ranking · offers · event SDK",
     "arch.l3": "In development", "arch.l3d": "Real merchant feed, 0 merchants connected",
 
-    "demo.title": "Change the conditions and the ranking and budget recompute",
+    "demo.title": "Change the offer budget",
     "demo.lede": "Both panels compute in your browser: a hard-constraint gate with MMR reranking, and greedy budget allocation over concave response curves.",
     "demo.aT": "\"A bread gift set for my parents, under 30,000 won\"",
     "demo.aD": "A fictional bakery catalog of 12 products. Toggle a constraint and only candidates that pass the gate get a score. Raise the diversity weight and near-duplicates stop appearing back to back.",
@@ -115,7 +115,7 @@ export default {
     "demo.last": "Marginal lift of last unit",
     "demo.note": "Illustrative demo. The logic (gate, MMR, greedy allocation on concave functions) really runs, but the catalog and response curves are synthetic data made for explanation. This is not the real engine and these are not real revenue figures.",
 
-    "gal.title": "Instead of screenshots, a list of what exists",
+    "gal.title": "Implementation status",
     "gal.lede": "The engine code lives in private repositories and there are no screen captures that can be published yet. Rather than drawing screens that do not exist, this lists what is built and what is not. The screen you can actually touch is the experience center above.",
     "ev.c1": "Merchant-side commerce engine with a closed intent-to-transaction loop",
     "ev.p1": "Shopping intent IR and compiler, hard-constraint gate, hybrid recall (RRF), MMR ranking and a deterministic verifier. Design decisions are recorded as ADRs, with about 2,700 test functions and a golden-set release gate.",
@@ -131,7 +131,7 @@ export default {
     "ev.p7": "Not implemented yet.",
     "ev.private": "The repositories are private, so they are not linked. The demo catalog and customer data are all synthetic.",
 
-    "bm.title": "Measurement ledger",
+    "bm.title": "Test conditions and results",
     "bm.lede": "All of these are internal measurements on synthetic data. They are not live traffic or real revenue lift, and no real merchant is connected yet.",
     "bm.cap": "Recommendation engine release gate and a model adoption decision · source: gate output in private repositories",
     "bm.c1": "Metric", "bm.c2": "Result", "bm.c3": "Definition · conditions", "bm.c4": "Source", "bm.c5": "Kind",
@@ -147,7 +147,7 @@ export default {
     "bm.r8": "Repurchase propensity · purchase-frequency rule", "bm.r8c": "Untrained rule. No evidence the gap to the model transfers to real data, so the rule is the default path",
     "bm.note": "The expected-lift numbers in the experience center are computed on synthetic response curves, so they are not in the ledger.",
 
-    "res.title": "Research and decision records",
+    "res.title": "Research and development notes",
     "res.lede": "No paper has been published under this company yet. What is public is one early experiment repository; the rest are records of decisions that changed and open questions.",
     "res.k1": "Public repository",
     "res.d1": "An early CTR recommendation experiment applying DeepCTR to other data. Separate code from the engine above.",
@@ -159,7 +159,7 @@ export default {
     "res.t3": "Does a synthetic golden set represent real shopper queries?",
     "res.d3": "The release-gate numbers are values on queries generated from a synthetic demo catalog. Until the golden set is rebuilt from real queries after the first merchant integration, they are a question, not a conclusion.",
 
-    "biz.title": "A structure that prices the increment",
+    "biz.title": "Proposed services",
     "biz.lede": "This is a designed business structure, not a business that has earned revenue yet. Pricing and channels are plans.",
     "biz.f1k": "Customer", "biz.f1": "Own-store brands · catalog commerce",
     "biz.f2k": "Offer", "biz.f2": "Recommendation, allocation and experiment engine",
@@ -175,8 +175,8 @@ export default {
     "biz.b2": "Reference for combining customer data and product discovery in one product",
     "biz.b3": "Reference for search latency and developer integration experience",
 
-    "road.title": "Roadmap",
-    "road.lede": "No dates are promised. The next step starts only after the previous one is confirmed by measurement.",
+    "road.title": "Progress and next steps",
+    "road.lede": "The current milestone separates completed work from planned work.",
     "road.t1": "Constraint-safe recommendation", "road.d1": "Gate, ranking, verifier and golden-set release gate.",
     "road.t2": "Budget allocation and holdout experiments", "road.d2": "Basket solver and ICM causal analysis.",
     "road.t3": "First real merchant integration", "road.d3": "Rebuild the golden set from real shopper queries and re-measure the gate on it.",

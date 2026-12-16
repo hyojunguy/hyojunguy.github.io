@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Autonomous SOC · 한효정</title>
-<meta name="description" content="근거를 보여주는 보안. 규칙 기반 탐지와 상관 분석이 인시던트를 만들고, AI 어시스턴트가 조사를 돕고, 위험한 대응은 근거와 2인 승인을 거쳐야만 움직이는 온프레미스 SOC 콘솔 프로토타입.">
+<meta name="description" content="여러 경보가 같은 사건을 가리킬 때 분석가가 관련 로그를 한곳에서 검토할 수 있도록 묶었습니다. AI는 조사 자료를 정리합니다. 위험도가 높은 대응에는 근거 기록과 두 사람의 승인이 필요합니다.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#0d1119">
 <link rel="canonical" href="https://hyojunguy.github.io/d/autonomous-soc/">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
 <meta property="og:title" content="Autonomous SOC · 한효정">
-<meta property="og:description" content="근거를 보여주는 보안. 근거 게이트, 2인 승인, 해시 체인 원장을 갖춘 온프레미스 SOC 콘솔 프로토타입.">
+<meta property="og:description" content="여러 경보가 같은 사건을 가리킬 때 분석가가 관련 로그를 한곳에서 검토할 수 있도록 묶었습니다. AI는 조사 자료를 정리합니다. 위험도가 높은 대응에는 근거 기록과 두 사람의 승인이 필요합니다.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/autonomous-soc/">
 <meta property="og:image" content="https://hyojunguy.github.io/d/autonomous-soc/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,9 +69,9 @@
             <span data-dv="groupKr">보안과 현실 세계의 AI</span>
           </p>
           <h1 class="dv-title" id="dv-title" data-dv="name">Autonomous SOC</h1>
-          <p class="dv-tag" lang="en" data-dv="tag">Security That Shows Its Evidence.</p>
-          <p class="dv-sub" data-dv="kr">보안 관제 콘솔 · 근거 게이트</p>
-          <p class="lede" data-i18n="hero.lede">경보는 쏟아지고 분석가는 모자랍니다. 규칙이 탐지하고 상관 분석이 인시던트를 만들고 AI 어시스턴트가 조사를 돕습니다. 위험한 대응은 근거와 2인 승인을 통과해야만 움직입니다.</p>
+          <p class="dv-tag" lang="en" data-dv="tag">Incident review and two-person approval</p>
+          <p class="dv-sub" data-dv="kr">보안 경보 분석과 대응 승인</p>
+          <p class="lede" data-i18n="hero.lede">여러 경보가 같은 사건을 가리킬 때 분석가가 관련 로그를 한곳에서 검토할 수 있도록 묶었습니다. AI는 조사 자료를 정리합니다. 위험도가 높은 대응에는 근거 기록과 두 사람의 승인이 필요합니다.</p>
           <p class="soc-status">
             <span class="dv-badge" data-status="prototype"></span>
             <span class="soc-status__txt" data-i18n="hero.status">온프레미스 SOC 콘솔 · 대응 실행은 시뮬레이션</span>
@@ -101,7 +101,7 @@
       </div>
 
       <div class="co-glance soc-glance">
-        <p class="co-glance__mission" data-i18n-html="ov.mission">보안 로그를 밖으로 내보낼 수 없는 조직에게, <em>근거 없이는 아무것도 실행하지 않는</em> 관제 콘솔을.</p>
+        <p class="co-glance__mission" data-i18n-html="ov.mission">로그는 내부망에서 분석합니다. 이 데모에서 대응 작업은 <em>시뮬레이션</em>으로만 실행됩니다.</p>
         <div data-co-statusmix></div>
         <dl class="co-facts">
           <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">보안 관제 · 인시던트 조사 · 대응 승인</dd></div>
@@ -124,7 +124,7 @@
           <ol class="dv-cine__steps">
             <li class="dv-step">
               <p class="soc-how__k">Pipeline</p>
-              <h2 class="dv-sec__title soc-how__title" id="how-title" data-i18n="how.title">어떻게 조사하나</h2>
+              <h2 class="dv-sec__title soc-how__title" id="how-title" data-i18n="how.title">조사 절차</h2>
               <p class="dv-step__no">01</p>
               <h3 class="dv-step__title" data-i18n="how.s1t">수집: 읽기만 하는 귀</h3>
               <p class="dv-step__body" data-i18n="how.s1b">Syslog(RFC5424·3164, UDP·TCP·TLS), CEF·LEEF, 서명된 웹훅, JSONL, 망분리 환경을 위한 일괄 반입까지 받습니다. 수집기는 읽기 전용이고, 데이터 소스마다 상태 화면이 따로 있습니다.</p>
@@ -155,8 +155,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">한 콘솔, 일곱 개의 모듈</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">전부 같은 콘솔 안의 모듈입니다. 상태는 실제로 돌아가는 수준 그대로 적었습니다. 출시된 것은 아직 없습니다.</p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">관제 콘솔의 기능</h2>
+        <p class="dv-sec__lede" data-i18n="prod.lede">한 콘솔에서 경보를 분류하고 조사 기록과 승인 이력을 조회하는 프로토타입입니다. 정식 출시 전입니다.</p>
       </header>
       <div data-co-lineup>
         <ul class="co-lineup__list">
@@ -220,8 +220,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">누구의 야간 근무를 바꾸나</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">고객 사례가 아니라 설계 목표로 삼은 시나리오입니다. 목표 결과는 측정한 값이 아니라 목표입니다.</p>
+        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">관제 업무별 적용 예</h2>
+        <p class="dv-sec__lede" data-i18n="sol.lede">아래 예시는 설계 단계에서 정한 적용 분야와 목표입니다.</p>
       </header>
       <div class="co-solutions" data-co-switcher>
         <section class="co-sol" data-co-industry="midsize" data-co-default>
@@ -239,7 +239,7 @@
               <li class="soc-night__hit"><b>2</b><span>incidents</span></li>
               <li><b>1</b><span>noise</span></li>
             </ol>
-            <figcaption data-i18n="sol.afig">합성 예시: 체험관 대기열과 같은 데이터입니다. 경보 6건 중 5건이 인시던트 2건으로 묶이고 1건은 대기열에 남습니다.</figcaption>
+            <figcaption data-i18n="sol.afig">합성 예시: 데모 대기열과 같은 데이터입니다. 경보 6건 중 5건이 인시던트 2건으로 묶이고 1건은 대기열에 남습니다.</figcaption>
           </figure>
           <ul class="co-sol__uses"><li><a href="#p-corr">Incident correlation</a></li><li><a href="#p-chat">Security chatbot</a></li></ul>
         </section>
@@ -282,8 +282,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">실행을 막는 네 개의 장치</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">이 콘솔의 기술은 더 많이 하는 쪽이 아니라 잘못 움직이지 않는 쪽에 있습니다. 코드 조각은 동작을 설명하려고 줄인 것입니다.</p>
+        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">대응 권한과 승인 조건</h2>
+        <p class="dv-sec__lede" data-i18n="tech.lede">조사 자료를 읽는 권한과 대응을 실행하는 권한을 분리했습니다. 예시는 승인 조건을 설명하는 의사코드입니다.</p>
       </header>
       <article class="co-tech" id="t-rules">
         <header class="co-tech__head">
@@ -297,7 +297,7 @@
             <li data-i18n="tech.t1b">어시스턴트는 설명과 조사 도구 호출만 한다</li>
             <li data-i18n="tech.t1c">평가를 통과하지 못한 ML 탐지기는 계산에서 뺀다</li>
           </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>왜 중요한가.</b> 같은 경보가 날마다 다른 심각도를 받으면 관제는 신뢰를 잃습니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t1w">같은 경보가 날마다 다른 심각도를 받으면 관제는 신뢰를 잃습니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">severity · pseudocode</figcaption>
@@ -333,7 +333,7 @@
         </header>
         <div class="co-tech__body">
           <p data-i18n="tech.t3p">위험 등급이 있는 대응은 요청자가 아닌 두 번째 사람이 승인해야 실행 단계로 넘어갑니다. 자기 승인은 거부되고, 그 거부도 원장에 남습니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>검증.</b> 자기 승인은 403 self_approval 로 거부되고, 테스트로 고정되어 있습니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>검증.</b> 자기 승인은 403 self_approval로 거부되고, 테스트로 고정되어 있습니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">approve · pseudocode</figcaption>
@@ -349,8 +349,8 @@
           <h3 class="co-tech__t" data-i18n="tech.t4">한 줄만 고쳐도 체인이 끊긴다</h3>
         </header>
         <div class="co-tech__body">
-          <p data-i18n="tech.t4p">권고·승인·실행은 추가만 가능한 원장에 쌓입니다. 각 줄은 앞 줄의 해시를 품기 때문에 중간의 한 줄을 고치면 그 뒤가 전부 맞지 않습니다. 원장은 오프라인 CLI 로 검증합니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t4w"><b>검증.</b> 정상이면 exit 0, 변조가 있으면 exit 1. 체험관의 원장도 같은 방식으로 체인을 계산합니다.</p>
+          <p data-i18n="tech.t4p">권고·승인·실행은 추가만 가능한 원장에 쌓입니다. 각 줄은 앞 줄의 해시를 품기 때문에 중간의 한 줄을 고치면 그 뒤가 전부 맞지 않습니다. 원장은 오프라인 CLI로 검증합니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t4w"><b>검증.</b> 정상이면 exit 0, 변조가 있으면 exit 1. 데모의 원장도 같은 방식으로 체인을 계산합니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">demo.js · this page's bench</figcaption>
@@ -368,7 +368,7 @@ ledger.push({ event, prev, hash });
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">경계 안에서 끝나는 구조</h2>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">조사 환경과 실행 권한 분리</h2>
         <p class="dv-sec__lede" data-i18n="arch.lede">수집부터 원장까지 전부 온프레미스 경계 안에 있습니다. 위 줄은 사실을 만들고, 아래 줄은 그 사실로 움직일지를 결정합니다.</p>
       </header>
       <div class="co-arch dv-sec__body">
@@ -434,12 +434,12 @@ ledger.push({ event, prev, hash });
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="demo.title">조사 벤치: 직접 판단해 보기</h2>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="demo.title">경보 조사 예시</h2>
         <p class="dv-sec__lede" data-i18n="demo.lede">합성 경보 여섯 건을 상관 분석하고, 근거를 빼 보고, 스스로 승인해 보고, 원장을 변조해 보세요. 콘솔이 지키는 세 가지 불변식이 그대로 드러납니다.</p>
       </header>
       <p class="soc-xp__badge"><span data-i18n="demo.badge">시뮬레이션 · 합성 데이터</span></p>
       <div class="soc-bench" data-soc-demo>
-        <noscript><p>이 데모는 JavaScript 가 필요합니다.</p></noscript>
+        <noscript><p>이 데모는 JavaScript가 필요합니다.</p></noscript>
       </div>
       <p class="dv-note" data-i18n="demo.note">조사 벤치는 콘솔의 동작 방식을 보여 주는 시뮬레이션입니다. 실제 콘솔 엔진이나 실데이터를 돌리지 않고, 아무 계정에도 아무 일도 일어나지 않습니다.</p>
     </div>
@@ -450,14 +450,14 @@ ledger.push({ event, prev, hash });
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">화면 대신, 만든 것과 아닌 것</h2>
-        <p class="dv-sec__lede" data-i18n="gal.lede">콘솔 저장소는 비공개라 실제 화면 캡처는 아직 싣지 않습니다. 없는 화면을 그려 넣지 않고, 무엇이 돌아가고 무엇이 아닌지를 그대로 적습니다. 직접 만져 볼 수 있는 화면은 위 체험관의 시뮬레이션입니다.</p>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">구현 내역</h2>
+        <p class="dv-sec__lede" data-i18n="gal.lede">콘솔 저장소는 비공개라 실제 화면 캡처는 아직 싣지 않습니다. 없는 화면을 그려 넣지 않고, 무엇이 돌아가고 무엇이 아닌지를 그대로 적습니다. 직접 만져 볼 수 있는 화면은 위 데모의 시뮬레이션입니다.</p>
       </header>
       <ul class="dv-evidence soc-wall">
         <li class="dv-evidence__item"><span class="dv-badge" data-status="prototype"></span><p class="dv-evidence__claim" data-i18n="ev.c1">규칙 기반 탐지와 상관 분석이 인시던트를 만든다</p><p class="dv-evidence__proof" data-i18n="ev.p1">언어 모델은 보조만 하고, ML 탐지기는 심각도에서 명시적으로 제외됩니다.</p></li>
         <li class="dv-evidence__item"><span class="dv-badge" data-status="prototype"></span><p class="dv-evidence__claim" data-i18n="ev.c2">근거 게이트: 근거 0건 권고는 보류된다</p><p class="dv-evidence__proof" data-i18n="ev.p2">실행 후보로 내보내지 않는 것을 자동화 테스트가 고정합니다.</p></li>
-        <li class="dv-evidence__item"><span class="dv-badge" data-status="prototype"></span><p class="dv-evidence__claim" data-i18n="ev.c3">위험한 대응의 2인 승인</p><p class="dv-evidence__proof" data-i18n="ev.p3">자기 승인은 403 self_approval 로 거부되고, 테스트로 고정되어 있습니다.</p></li>
-        <li class="dv-evidence__item"><span class="dv-badge" data-status="prototype"></span><p class="dv-evidence__claim" data-i18n="ev.c4">해시 체인 대응 원장</p><p class="dv-evidence__proof" data-i18n="ev.p4">추가만 가능하고, 오프라인 CLI 로 검증합니다 (exit 0 정상, 1 변조).</p></li>
+        <li class="dv-evidence__item"><span class="dv-badge" data-status="prototype"></span><p class="dv-evidence__claim" data-i18n="ev.c3">위험한 대응의 2인 승인</p><p class="dv-evidence__proof" data-i18n="ev.p3">자기 승인은 403 self_approval로 거부되고, 테스트로 고정되어 있습니다.</p></li>
+        <li class="dv-evidence__item"><span class="dv-badge" data-status="prototype"></span><p class="dv-evidence__claim" data-i18n="ev.c4">해시 체인 대응 원장</p><p class="dv-evidence__proof" data-i18n="ev.p4">추가만 가능하고, 오프라인 CLI로 검증합니다 (exit 0 정상, 1 변조).</p></li>
         <li class="dv-evidence__item"><span class="dv-badge" data-status="prototype"></span><p class="dv-evidence__claim" data-i18n="ev.c5">보안 챗봇과 조사 리포트</p><p class="dv-evidence__proof" data-i18n="ev.p5">스트리밍, 도구 호출, 공격 기법 검색, 콘솔 안 보고서 화면.</p></li>
         <li class="dv-evidence__item"><span class="dv-badge" data-status="prototype"></span><p class="dv-evidence__claim" data-i18n="ev.c6">읽기 전용 수집기와 데이터 소스 상태 화면</p><p class="dv-evidence__proof" data-i18n="ev.p6">Syslog(UDP·TCP·TLS, CEF·LEEF), 서명 웹훅, JSONL, 망분리 일괄 반입.</p></li>
         <li class="dv-evidence__item"><span class="dv-badge" data-status="dev"></span><p class="dv-evidence__claim" data-i18n="ev.c7">ML 탐지 모델</p><p class="dv-evidence__proof" data-i18n="ev.p7">평가 결과 전부 보류 또는 실패. 그래서 심각도에 쓰지 않습니다.</p></li>
@@ -472,8 +472,8 @@ ledger.push({ event, prev, hash });
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">재 본 것은 동작이지 성능이 아니다</h2>
-        <p class="dv-sec__lede" data-i18n="bm.lede">탐지율, 오탐률, 대응 시간은 일부러 비워 둡니다. 고객 환경에서 잰 적이 없기 때문입니다. 아래는 불변식이 실제로 지켜지는지 확인한 결과와, 체험관의 합성 결과입니다.</p>
+        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
+        <p class="dv-sec__lede" data-i18n="bm.lede">탐지율, 오탐률, 대응 시간은 일부러 비워 둡니다. 고객 환경에서 잰 적이 없기 때문입니다. 아래는 불변식이 실제로 지켜지는지 확인한 결과와, 데모의 합성 결과입니다.</p>
       </header>
       <div class="co-bench">
         <table class="co-bench__table">
@@ -512,7 +512,7 @@ ledger.push({ event, prev, hash });
               <th scope="row" data-i18n="bm.r5">합성 경보 상관</th>
               <td class="co-bench__v" data-i18n="bm.r5v">6건 → 인시던트 2건 + 대기 1건</td>
               <td class="co-bench__cond" data-i18n="bm.r5c">이 페이지의 합성 데이터</td>
-              <td class="co-bench__src"><a href="#experience" data-i18n="bm.r5s">체험관 조사 벤치</a></td>
+              <td class="co-bench__src"><a href="#experience" data-i18n="bm.r5s">데모 조사 벤치</a></td>
               <td class="co-bench__tag"></td>
             </tr>
           </tbody>
@@ -527,7 +527,7 @@ ledger.push({ event, prev, hash });
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">자율이라는 말을 쓰기 전에 잴 것</h2>
+        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
         <p class="dv-sec__lede" data-i18n="res.lede">발표한 논문이나 공개 저장소는 없습니다. 아래는 제품을 다음 단계로 넘기기 전에 답해야 하는 연구 과제입니다.</p>
       </header>
       <ol class="co-research dv-sec__body">
@@ -556,8 +556,8 @@ ledger.push({ event, prev, hash });
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">읽기 전용 분석가부터 판다</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">신뢰는 실행보다 먼저 팔립니다. 아래 과금과 패키징은 가설이고, 상용 출시 결정은 보류 중입니다.</p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
+        <p class="dv-sec__lede" data-i18n="biz.lede">읽기 전용 조사 기능부터 제공하는 방안을 검토 중입니다. 상용 출시 여부와 가격은 정하지 않았습니다.</p>
       </header>
       <div class="co-biz">
         <ol class="co-biz__flow">
@@ -578,7 +578,7 @@ ledger.push({ event, prev, hash });
           <ul class="dv-bench__list">
             <li><span class="dv-bench__name">CrowdStrike Charlotte AI</span><span class="dv-bench__why" data-i18n="biz.b1">대화형 조사 경험의 기준점</span></li>
             <li><span class="dv-bench__name">Microsoft Security Copilot</span><span class="dv-bench__why" data-i18n="biz.b2">분석가 업무 흐름 안에서 근거를 붙여 답하는 방식의 기준점</span></li>
-            <li><span class="dv-bench__name">Torq</span><span class="dv-bench__why" data-i18n="biz.b3">플레이북 자동화 빌더 UX 의 기준점</span></li>
+            <li><span class="dv-bench__name">Torq</span><span class="dv-bench__why" data-i18n="biz.b3">플레이북 자동화 빌더 UX의 기준점</span></li>
           </ul>
           <p class="dv-bench__caveat"></p>
         </aside>
@@ -591,8 +591,8 @@ ledger.push({ event, prev, hash });
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">자율은 마지막에 붙인다</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">날짜는 약속하지 않습니다. 순서만 약속합니다: 측정 → 제한된 실행 → 넓은 실행.</p>
+        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
+        <p class="dv-sec__lede" data-i18n="road.lede">조사 결과를 평가한 뒤 허용할 대응 작업의 범위를 정할 계획입니다.</p>
       </header>
       <ol class="co-roadmap dv-sec__body">
         <li class="co-mile" data-status="prototype" data-co-now><span class="co-mile__when">NOW</span><h3 class="co-mile__t" data-i18n="road.t1">끝까지 이어진 콘솔</h3><p class="co-mile__d" data-i18n="road.r1">수집 → 탐지 → 상관 → 조사 보조 → 근거 게이트 → 2인 승인 → 시뮬레이션 실행 → 원장까지 이어진 콘솔.</p></li>
@@ -632,7 +632,6 @@ ledger.push({ event, prev, hash });
     slug: "autonomous-soc",
     strings: STRINGS,
     // 근거가 뒷받침하는 문구로 덮어쓴다: 탐지는 규칙, 조사는 어시스턴트가 돕는다 (자율 조사 아님).
-    division: { tag: "Security That Shows Its Evidence.", kr: "보안 관제 콘솔 · 근거 게이트" },
     mountScene: () => import("./scene.js")
   });
 

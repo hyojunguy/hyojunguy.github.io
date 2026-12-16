@@ -26,22 +26,22 @@ export default {
   },
   en: {
     "meta.title": "Merchant AI · Hyojung Han",
-    "meta.desc": "Bakery chatbot and store AI. A front desk that answers only from the store's facts, orders owned by a state machine, analytics computed by code, and an owner copilot that acts only after approval. Working prototypes in private repositories.",
-    "nav.aria": "Company sections",
+    "meta.desc": "A bakery can answer a menu question from its catalogue. Accepting an order may require the owner’s approval. The assistant uses each shop’s own records and approval rules.",
+    "nav.aria": "Project sections",
 
-    "hero.lede": "A small shop owner answers the same questions dozens of times a day, takes orders and stares at sales sheets. This work hands those jobs to agents tied to the store's real facts, and anything involving money or promises runs only after the owner approves.",
+    "hero.lede": "A bakery can answer a menu question from its catalogue. Accepting an order may require the owner’s approval. The assistant uses each shop’s own records and approval rules.",
     "hero.cta": "Try the front desk",
     "hero.cta2": "See the products",
     "hero.status": "Prototypes in private repositories. Verified on synthetic data and a real tablet demo; not yet used in a live store.",
 
-    "ov.mission": "An operations layer that sits next to the till instead of replacing it, where <em>the model does the talking and code holds the facts, the numbers and the money</em>.",
+    "ov.mission": "Order updates come from <em>the shop’s order records</em>.",
     "ov.k1": "Focus", "ov.v1": "Customer answers · orders · sales analytics · approval gate",
     "ov.k2": "Customers", "ov.v2": "One-to-three-person shops that get the same questions dozens of times a day",
     "ov.k3": "Delivery", "ov.v3": "Text chat · tablet POS screen (prototype)",
     "ov.k4": "Stage", "ov.v4": "Three private repositories · synthetic data · before live store use",
 
-    "prod.title": "Ten modules, each at its own stage",
-    "prod.lede": "Being in the same lineup does not mean being at the same stage. Running, in progress and planned are marked module by module.",
+    "prod.title": "Tools and components",
+    "prod.lede": "The demo uses sample menus and orders. Live inventory and payment integrations are planned.",
     "prod.n1": "AI receptionist · customer chatbot",
     "prod.p1": "Answers customer questions such as hours, party size, payment methods and closing days from the store fact card only. Anything not on the card is not made up; it goes to staff. Text chat only for now.",
     "prod.p1s1": "Store facts go into the prompt, and the answer is graded again against the same data",
@@ -66,8 +66,8 @@ export default {
     "prod.n10": "Multi-store · franchise view",
     "prod.p10": "Only multi-tenant plumbing exists, such as per-store usage metering and monthly invoices. Viewing several stores together is planned.",
 
-    "sol.title": "What each kind of shop hands over",
-    "sol.lede": "Target outcomes are product goals not yet measured in a live store. Verification so far stops at synthetic data and demos.",
+    "sol.title": "Use cases",
+    "sol.lede": "These examples describe intended uses. The targets have yet to be measured in the field.",
     "sol.kc": "Challenge", "sol.kd": "What gets deployed", "sol.ko": "Target outcome",
     "sol.a": "Bakery · cafe",
     "sol.ap": "Hands busy baking and stocking shelves still have to answer \"How late are you open?\" and \"Any salt bread left?\", and the sales sheet does not show when a regular stopped coming.",
@@ -100,7 +100,7 @@ export default {
     "day.t6": "Opening a second shop",
     "day.d6": "Suggest a reorder before stock runs out and compare several shops on one screen. Still a vision.",
 
-    "tech.title": "The model talks; code holds facts, numbers and money",
+    "tech.title": "Implementation details",
     "tech.lede": "Four principles apply to every module. The code snippets below are not from the private repositories; they come from this page's demo.js, which imitates the same principles.",
     "tech.t1": "Answer only from the store fact card, hand off the rest",
     "tech.t1p": "Store facts such as menu, prices, options, hours and payment methods go into the prompt, and the answer is graded again against the same data. Anything not on the card is not made up; it ends with \"let me check with staff\".",
@@ -120,14 +120,14 @@ export default {
     "tech.t4b": "When the owner approves, a token is issued and the run is recorded",
     "tech.t4c": "Any run request without a token is rejected",
 
-    "arch.title": "Architecture",
+    "arch.title": "System architecture",
     "arch.lede": "The model only holds the wording. Store facts come from the card, order state from the state machine, numbers from analytics code, and anything that leaves the system passes an approval gate.",
     "arch.cap": "Dashed boxes are not built yet. Payment is a mock; live POS, booking, inventory and multi-store connections are planned.",
     "arch.l1": "Deterministic core", "arch.l1d": "Answer generation · state machine · approval gate",
     "arch.l2": "Prototype", "arch.l2d": "Chat · tablet · analytics · mock payment",
     "arch.l3": "Planned", "arch.l3d": "Phone · live POS · booking · inventory · multi-store",
 
-    "xp.title": "Experience center · switch the shop and ask away",
+    "xp.title": "Try a shop enquiry",
     "xp.lede": "Pick an industry and the shop changes; the front desk answers only from that shop's fact card. Facts used in an answer light up on the card, and an order sends a ticket flying to the rail.",
     "xp.badge": "Simulation",
     "xp.aria": "A top-down 3D simulation of a shop where customers walk in, ask an AI kiosk, get an answer, and order tickets fly to a rail",
@@ -165,7 +165,7 @@ export default {
     "hud.ind.restaurant": "Restaurant",
     "hud.ind.tax": "Tax office",
 
-    "gal.title": "Product gallery",
+    "gal.title": "Screenshots",
     "gal.lede": "The rule of showing only real product screens applies to this page too.",
     "gal.t": "No product screens are public yet",
     "gal.d": "All repositories are private and nothing runs in a live store yet, so no captures are shown. The tablet POS and chatbot screens are not drawn or made up; they can be shown live on request. Until then, these three places are open.",
@@ -173,7 +173,7 @@ export default {
     "gal.a2k": "Architecture", "gal.a2": "A diagram of what the model and the code each hold",
     "gal.a3k": "Benchmarks", "gal.a3": "Measured response-rule compliance and grounded answers",
 
-    "bm.title": "Measurement ledger",
+    "bm.title": "Test conditions and results",
     "bm.lede": "Only values copied from dated measurement notes in the private repositories. All are synthetic or test conditions, not live-store results.",
     "bm.bars": "Compliance with machine-checkable response rules · range across three arms",
     "bm.b1": "No rules", "bm.b2": "Rules given", "bm.b3": "Judge + regenerate",
@@ -200,7 +200,7 @@ export default {
     "bm.r6c": "This page's simulation. It picks with preset rules and calls no model; not a performance figure",
     "bm.r6s": "This page's demo.js",
 
-    "res.title": "Engineering records",
+    "res.title": "Research and development notes",
     "res.lede": "There are no papers. Instead, what was built and how it was checked lives in three private repositories as code, tests and measurement notes.",
     "res.k": "Private repository · measurement notes",
     "res.k2": "In progress",
@@ -214,7 +214,7 @@ export default {
     "res.d4": "The gate that reads an unfamiliar order schema without code changes exists, and it is waiting for a real brand's consent. Until then, analytics results are results on synthetic data.",
     "res.private": "All repositories are private, so nothing is linked. Code and measurement notes are available on request.",
 
-    "biz.title": "An operations layer that sits next to the POS",
+    "biz.title": "Proposed services",
     "biz.lede": "It does not ask anyone to replace the till. It aims to take over answering, orders, analysis and approvals on top of the POS and online store already in use. Pricing and channels are plans, and there is no revenue yet.",
     "biz.f1k": "Customer", "biz.f1": "One-to-three-person shops, small franchises next",
     "biz.f2k": "Entry", "biz.f2": "A customer chatbot that only needs the fact card filled in",
@@ -230,8 +230,8 @@ export default {
     "biz.r2": "Reference point for onboarding a small merchant can start without a manual",
     "biz.r3": "Reference point for bringing online-store and in-store data into one place",
 
-    "road.title": "From one shop to a business that runs itself",
-    "road.lede": "Above the now marker is done; below is planned. Only the order is given, not dates, and the last line is a direction, not a promise.",
+    "road.title": "Progress and next steps",
+    "road.lede": "The current milestone separates completed work from planned work.",
     "road.w1": "Done", "road.w2": "Now", "road.w3": "Next", "road.w4": "After that", "road.w5": "Vision",
     "road.t1": "Customer front desk prototype and response-rule measurement",
     "road.d1": "Card-grounded answers and staff handoff; 83–92% compliance in a three-arm comparison.",

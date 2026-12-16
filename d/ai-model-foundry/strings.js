@@ -7,14 +7,14 @@ export default {
   },
   en: {
     "meta.title": "AI Model Foundry · Hyojung Han",
-    "meta.desc": "A model foundry that recasts large models to fit real hardware: quantization, distillation, fine-tuning, on-device SLMs and evaluation gates, with only measured results on record.",
-    "nav.aria": "Company sections",
+    "meta.desc": "I measured file size, latency and retrieval quality after compressing a Korean sentence embedder to 128 dimensions at 4 bits. The demo compares quantization error across six formats on the same weights.",
+    "nav.aria": "Project sections",
 
-    "hero.lede": "Large models are born in the lab, but the work happens inside a fixed memory and power budget. The foundry recasts a model for that hardware, measures size, latency and quality at gates, and ships only what passes.",
+    "hero.lede": "I measured file size, latency and retrieval quality after compressing a Korean sentence embedder to 128 dimensions at 4 bits. The demo compares quantization error across six formats on the same weights.",
     "hero.cta": "Run the quantization bench",
     "hero.cta2": "Product lineup",
 
-    "ov.mission": "A model foundry that recasts models to fit the box of real hardware, and states every claim it ships only as <em>a number measured at a gate</em>.",
+    "ov.mission": "After compression I check <em>how many search results stay the same</em>.",
     "ov.gatesAria": "Release gates",
     "ov.g1": "Does it fit the memory and app-size budget?",
     "ov.g2": "Does it hold the p95 of the latency budget?",
@@ -25,8 +25,8 @@ export default {
     "ov.k3": "Delivery", "ov.v3": "Weight files + gate ledger · Rust SDK (wasm · native)",
     "ov.k4": "Foundation", "ov.v4": "20+ years of engineering · measurement-first design",
 
-    "prod.title": "Product lineup",
-    "prod.lede": "Every module carries its own status. Public tools, running prototypes, work in progress and plans never share one badge.",
+    "prod.title": "Tools and components",
+    "prod.lede": "Public tools inspect model configurations. NVFP4 calibration for the 30B MoE and image model distillation still need validation.",
     "prod.p1": "A Korean sentence-embedding teacher distilled into a 128-dim 4-bit (per-row scale) static embedder inside a Rust SDK. Wasm and native outputs are bit-identical, and the size, latency, transmission and parity gates pass in strict mode. The federated-learning personal head never leaves the device.",
     "prod.p1s1": "Data artifacts 2.63 MB (gzip)",
     "prod.p1s2": "Embedding p95 1.49 ms · measured on a desktop Mac",
@@ -43,8 +43,8 @@ export default {
     "prod.p10": "A tool that finds the Pareto frontier of serving settings and packages it as a measurement certificate. No code exists yet.",
     "prod.p11": "A lab for cutting image, video and speech models to 4 bits. Still at the planning stage.",
 
-    "sol.title": "The hardware constraint is the order sheet",
-    "sol.lede": "Every industry has a different box the model must fit. The constraint comes first, then the process prescribed to fit inside it.",
+    "sol.title": "Use cases",
+    "sol.lede": "These examples describe intended uses. The targets have yet to be measured in the field.",
     "sol.kc": "Challenge", "sol.kd": "What we deploy", "sol.ko": "Target outcome",
     "sol.a": "Consumer devices",
     "sol.ap": "A few MB of app size, no network, and personal data may not leave the device.",
@@ -67,7 +67,7 @@ export default {
     "sol.dd": "Few-step distillation adapters",
     "sol.do": "Validation gate in progress. Quality numbers come after the gate passes",
 
-    "tech.title": "Technology of the casting process",
+    "tech.title": "Implementation details",
     "tech.lede": "Calibrate, quantize, distill, gate. Each process states the problem and the approach, with code alongside.",
     "tech.t1": "One scale per block of 16, so a few outliers cannot wreck the scale",
     "tech.t1p": "With one scale for a whole tensor, a single outlier takes the resolution away from every other weight. So each group of 16 weights gets an FP8 (E4M3) scale and the values are re-expressed as 4-bit floating point (E2M1). Counting the scale share, that is 4.5 bits per weight.",
@@ -87,16 +87,16 @@ export default {
     "tech.t3a": "Build the real config class at tiny dimensions",
     "tech.t3b": "Save in bf16 so the real dtype path runs",
     "tech.t3c": "Call the same entrypoint as the real job",
-    "tech.t3w": "<b>Why it matters.</b> Failures are not deleted. The negative result that gated data did not improve the student was published as is.",
+    "tech.t3w": "Failures are not deleted. The negative result that gated data did not improve the student was published as is.",
 
-    "arch.title": "The foundry line",
+    "arch.title": "System architecture",
     "arch.lede": "Four zones: intake, forge, gates, ship. Every process exits through the same gates.",
     "arch.cap": "The accent path is what runs end to end today (teacher distillation to gates to on-device). Dashed boxes are planned; dashed arrows are connections still in development.",
     "arch.l1": "Runs end to end", "arch.l1d": "Distill · smoke · on-device",
     "arch.l2": "Standard components", "arch.l2d": "On LoRA · vLLM · public benchmarks",
     "arch.l3": "Planned", "arch.l3d": "Vision stage",
 
-    "xp.title": "Quantization bench: same weights, six bit formats",
+    "xp.title": "Compare quantization errors",
     "xp.lede": "Pick a format and this page really rounds 16,384 weights on the spot, then recomputes signal-to-quantization-noise ratio (SQNR) and weight memory. The 3D terrain is the rounding error of the 128×128 slice. Toggle the outliers to see why block scales exist.",
     "xp.badge": "Real arithmetic · synthetic weights",
     "xp.aria": "3D terrain showing the quantization error of a 128×128 weight slice as height",
@@ -123,7 +123,7 @@ export default {
     "bench.scaleBits": "bits of scale share",
     "bench.note": "Illustrative demo. Rounding and scaling follow the real format rules and run in your browser, but the input is a synthetic 128×128 weight slice, not a real model. SQNR does not predict model accuracy, and memory counts weights only (no KV cache or activations). The 3D terrain draws the same computed result as height, and the calculation above keeps working even without 3D.",
 
-    "gal.title": "Product gallery",
+    "gal.title": "Screenshots",
     "gal.lede": "Only screens of tools that actually run, each with one line on what it proves.",
     "gal.a1": "Fine-tuning method picker screen: input panel, training VRAM bar, largest trainable model, training time and cost",
     "gal.c1": "Finetune Method Picker · public tool",
@@ -141,7 +141,7 @@ export default {
     "gal.c5": "MoE EP Visualizer · prototype",
     "gal.p5": "That the router is deterministic, so the same settings give the same placement and can be shared as a URL.",
 
-    "bm.title": "Measured, and not yet",
+    "bm.title": "Test conditions and results",
     "bm.lede": "Numbers come only from gates that actually ran, with their conditions and source. Processes whose quality gate has not finished carry no numbers.",
     "bm.metricsAria": "Measured numbers",
     "bm.m1": "On-device data artifacts (gzip, 2,630,507 B). Even with the library code added, 51.1% of a 5 MiB budget",
@@ -177,7 +177,7 @@ export default {
     "bm.r8s": "Experience center quantization bench",
     "bm.note": "The measurements above come from prototype gate runs. KLUE-STS measures semantic similarity, so it says nothing about other tasks such as purchase intent. The NVFP4 pipeline and the few-step adapters are not in the table because their quality gates have not finished.",
 
-    "res.title": "Research",
+    "res.title": "Research and development notes",
     "res.lede": "Preprints, reproduction benchmarks and experiment records behind the processes. Only public items are linked.",
     "res.d1": "Measures where quantization calibration data ends up breaking an embedder, and avoids it with a validation gate.",
     "res.d2": "Mixed-precision quantization for embedders that sets per-layer precision without labels.",
@@ -189,7 +189,7 @@ export default {
     "res.t6": "Breaking down a MoE CPU-offload speed-up claim",
     "res.d6": "Measures separately how much GPU attention, AMX kernels and integer quantization each contribute. The correction that the first measurement ran an unoptimized path was published too.",
 
-    "biz.title": "Business model",
+    "biz.title": "Proposed services",
     "biz.lede": "This is a business design, not a structure with signed customers or revenue yet.",
     "biz.f1k": "Customer", "biz.f1": "Teams that must run models on their own hardware",
     "biz.f2k": "Offer", "biz.f2": "A reduced model + its gate ledger",
@@ -206,8 +206,8 @@ export default {
     "biz.r2": "Reference point for documenting quantization and sparsity recipes so they can be reproduced",
     "biz.r3": "Reference point for hardware-targeted optimization and deployment experience",
 
-    "road.title": "The next furnace",
-    "road.lede": "Above the Now marker is done, below it is planned. Plans carry an order, not promised dates.",
+    "road.title": "Progress and next steps",
+    "road.lede": "The current milestone separates completed work from planned work.",
     "road.t1": "Public tools · reproduction bench · a negative result published",
     "road.d1": "The fine-tuning calculator, the MoE offload reproduction bench, and the gated-data experiment.",
     "road.t2": "On-device SDK passes its gates",

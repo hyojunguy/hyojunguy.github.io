@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Document &amp; Knowledge AI · 한효정</title>
-<meta name="description" content="스캔한 종이와 HWP, PDF, 오피스 문서를 구조화된 블록으로 풀고, 지식 그래프로 잇고, 근거를 밝혀 답하는 문서·지식 AI 회사. 로컬 우선 문서 앱은 공개 배포 중이고 시험 지식 파이프라인과 법령 데이터 단계는 비공개 프로토타입입니다.">
+<meta name="description" content="스캔한 문서나 HWP, PDF에서 답을 찾은 뒤 원문의 어느 부분을 참고했는지 다시 볼 수 있도록 문서를 블록 단위로 나눕니다. 문서 앱은 공개했고, 시험 문제와 법령을 다루는 도구는 비공개 프로토타입으로 만들었습니다.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#0d1119">
 <link rel="canonical" href="https://hyojunguy.github.io/d/document-knowledge-ai/">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
 <meta property="og:title" content="Document &amp; Knowledge AI · 한효정">
-<meta property="og:description" content="Every Document Becomes Knowledge. 문서를 블록으로, 블록을 그래프로, 그래프를 근거 있는 답으로.">
+<meta property="og:description" content="스캔한 문서나 HWP, PDF에서 답을 찾은 뒤 원문의 어느 부분을 참고했는지 다시 볼 수 있도록 문서를 블록 단위로 나눕니다. 문서 앱은 공개했고, 시험 문제와 법령을 다루는 도구는 비공개 프로토타입으로 만들었습니다.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/document-knowledge-ai/">
 <meta property="og:image" content="https://hyojunguy.github.io/d/document-knowledge-ai/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -84,11 +84,11 @@
           <span data-dv="groupKr">원천 알고리즘 및 산업 기술</span>
         </p>
         <h1 class="dv-title" id="dv-title" data-dv="name">Document &amp; Knowledge AI</h1>
-        <p class="dv-tag" lang="en" data-dv="tag">Every Document Becomes Knowledge.</p>
-        <p class="dv-sub" data-dv="kr">OCR · 문서 · 교육 AI</p>
-        <p class="lede" data-i18n="hero.lede">스캔한 종이, HWP, PDF, 오피스 문서를 구조화된 블록으로 풀고, 블록을 지식 그래프로 잇고, 그 위에서 근거를 밝히며 답하는 회사입니다. 문서 앱은 공개 배포 중이고, 시험 지식 파이프라인과 법령 데이터 단계는 비공개 프로토타입입니다.</p>
+        <p class="dv-tag" lang="en" data-dv="tag">Finding the source passage behind an answer</p>
+        <p class="dv-sub" data-dv="kr">문서 인식과 근거 검색</p>
+        <p class="lede" data-i18n="hero.lede">스캔한 문서나 HWP, PDF에서 답을 찾은 뒤 원문의 어느 부분을 참고했는지 다시 볼 수 있도록 문서를 블록 단위로 나눕니다. 문서 앱은 공개했고, 시험 문제와 법령을 다루는 도구는 비공개 프로토타입으로 만들었습니다.</p>
         <div class="dv-hero__actions">
-          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">직접 파싱해 보기</a>
+          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">문서 분석하기</a>
           <a class="dv-btn" href="#products" data-i18n="hero.cta2">제품 보기</a>
         </div>
       </div>
@@ -96,7 +96,7 @@
 
     <!-- 대출 전표: 이 페이지의 대표 수치 셋, 각각 벤치마크 원장의 행으로 이어진다 -->
     <div class="dk-slip" role="group" aria-labelledby="slip-h">
-      <h2 class="dk-slip__h" id="slip-h" data-i18n="slip.h">대출 전표 · 측정 원장에서 옮긴 세 수치</h2>
+      <h2 class="dk-slip__h" id="slip-h" data-i18n="slip.h">주요 측정값</h2>
       <dl class="dk-slip__list">
         <div class="dk-slip__row">
           <dt data-i18n="slip.k1">외부 요청</dt>
@@ -114,7 +114,7 @@
     </div>
 
     <div class="co-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">쌓아 두기만 하던 문서를 <em>근거로 쓰는 지식</em>으로 바꾸는 회사. 원문은 기기 안에 두고, 답에는 언제나 출처 블록을 붙입니다.</p>
+      <p class="co-glance__mission" data-i18n-html="ov.mission">검색한 문장을 누르면 <em>해당 문장이 있는 원문 블록</em>을 확인할 수 있도록 구성했습니다.</p>
       <div data-co-statusmix></div>
       <dl class="co-facts">
         <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">한국어 문서 파싱 · 지식 그래프 · 근거 인용</dd></div>
@@ -130,8 +130,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">여덟 개의 서랍</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">상태는 실제로 있는 것만큼만 붙였습니다. 공개 배포, 비공개 프로토타입, 개발 중, 비전을 섞지 않습니다. 외부 오픈소스 엔진을 통합한 것은 통합이라고 적습니다.</p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">문서 앱과 검색 도구</h2>
+        <p class="dv-sec__lede" data-i18n="prod.lede">hanji는 내려받아 쓸 수 있습니다. 문서 인식에 외부 오픈소스를 사용한 부분과 직접 구현한 검색 기능을 구분했습니다.</p>
       </header>
       <div data-co-lineup>
         <ul class="co-lineup__list">
@@ -194,8 +194,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">문서가 쌓인 곳마다</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">고객 사례가 아니라 기술이 맞물리는 영역입니다. 목표 결과는 측정한 성과가 아니라 제품이 겨누는 방향입니다.</p>
+        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">문서 유형별 활용 예</h2>
+        <p class="dv-sec__lede" data-i18n="sol.lede">아래 예시는 설계 단계에서 정한 적용 분야와 목표입니다.</p>
       </header>
       <div class="co-solutions" data-co-switcher>
         <section class="co-sol" data-co-industry="legal" data-co-default>
@@ -234,9 +234,9 @@
           <dl class="co-sol__grid">
             <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.dc">행과 열, 원래 페이지 위치를 살려 두는 것</dd></div>
             <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.dd">레이아웃 분석과 표 블록을 가진 블록 JSON</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.do">표 블록의 행을 그대로 인용해 답하는 것. 체험관에서 축소판으로 직접 해 볼 수 있습니다</dd></div>
+            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.do">표 블록의 행을 그대로 인용해 답하는 것. 데모에서 축소판으로 직접 해 볼 수 있습니다</dd></div>
           </dl>
-          <ul class="co-sol__uses"><li><a href="#p-parse">DK-02</a></li><li><a href="#experience" data-i18n="sol.xp">체험관</a></li></ul>
+          <ul class="co-sol__uses"><li><a href="#p-parse">DK-02</a></li><li><a href="#experience" data-i18n="sol.xp">데모</a></li></ul>
         </section>
       </div>
     </div>
@@ -247,8 +247,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">문서가 지식이 되는 세 단계</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">앞의 두 블록 코드는 이 페이지 체험관에서 실제로 도는 축소판에서 가져왔습니다. 세 번째는 공개 문서 앱의 검증 방식을 줄인 의사코드입니다.</p>
+        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">문서 구조 인식과 근거 연결</h2>
+        <p class="dv-sec__lede" data-i18n="tech.lede">앞의 두 예제는 브라우저 데모에서 문서를 나누고 검색하는 코드입니다. 각 결과에는 원문을 다시 찾을 수 있는 위치 정보가 필요합니다.</p>
       </header>
       <article class="co-tech">
         <header class="co-tech__head">
@@ -262,7 +262,7 @@
             <li data-i18n="tech.t1b">이어지는 표 행과 목록 항목은 한 블록으로 묶는다</li>
             <li data-i18n="tech.t1c">두 블록 이상에 나오는 용어를 개념 노드로 올린다</li>
           </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>왜 중요한가.</b> 표가 행과 열로 살아 있어야 숫자를 묻는 질문에 인용할 근거가 생깁니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t1w">표가 행과 열로 살아 있어야 숫자를 묻는 질문에 인용할 근거가 생깁니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">demo.js · parse(), excerpt</figcaption>
@@ -291,7 +291,7 @@
             <li data-i18n="tech.t2b">드문 용어일수록 높은 점수로 블록을 정렬</li>
             <li data-i18n="tech.t2c">최고점이 문턱 아래면 답하지 않음</li>
           </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>검증.</b> 같은 원리의 인용 조작 게이트가 비공개 법령 데이터 단계에 있습니다. 체험관에서 "제12조"처럼 없는 조문을 물어보면 거부되는 것을 직접 볼 수 있습니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>검증.</b> 같은 원리의 인용 조작 게이트가 비공개 법령 데이터 단계에 있습니다. 데모에서 "제12조"처럼 없는 조문을 물어보면 거부되는 것을 직접 볼 수 있습니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">demo.js · ask(), excerpt</figcaption>
@@ -313,7 +313,7 @@ scored.sort((a, b) =&gt; b.score - a.score);
         </header>
         <div class="co-tech__body">
           <p data-i18n="tech.t3p">로컬 우선이라는 말은 설정이 아니라 측정이어야 합니다. 공개 문서 앱은 웹과 데스크톱이 같은 번들을 쓰고 데스크톱 셸에는 네트워크 모듈이 없습니다. 그래도 매 실행마다 실제 Chromium에서 40개 항목을 점검하는 E2E 테스트가 외부로 나간 요청 수를 세고, 0건이어야 통과합니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>왜 중요한가.</b> 원문을 밖으로 보낼 수 없는 기관에는 "보내지 않는다"는 약속보다 매번 다시 도는 검사가 근거가 됩니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t3w">원문을 밖으로 보낼 수 없는 기관에는 "보내지 않는다"는 약속보다 매번 다시 도는 검사가 근거가 됩니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">egress check · pseudocode</figcaption>
@@ -333,7 +333,7 @@ expect(outside).toHaveLength(<span class="tk-s">0</span>);</code></pre>
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">로컬 경계 안에서 끝나는 파이프라인</h2>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">로컬 문서 처리 과정</h2>
         <p class="dv-sec__lede" data-i18n="arch.lede">원문은 경계 밖으로 나가지 않습니다. 각 단계의 출력은 다음 단계가 검사할 수 있는 블록 JSON과 그래프입니다.</p>
       </header>
       <div class="co-arch dv-sec__body">
@@ -399,7 +399,7 @@ expect(outside).toHaveLength(<span class="tk-s">0</span>);</code></pre>
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="demo.title">문서를 넣고, 근거로 물어보기</h2>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="demo.title">문서에서 답변 근거 찾기</h2>
         <p class="dv-sec__lede" data-i18n="demo.lede">예시 문서를 고르거나 직접 붙여 넣으세요. 블록으로 나누고, 개념으로 잇고, 질문에는 근거 블록을 인용해서만 답합니다. 근거가 없으면 답하지 않습니다.</p>
       </header>
 
@@ -440,7 +440,7 @@ expect(outside).toHaveLength(<span class="tk-s">0</span>);</code></pre>
           <div class="dk-answer" data-dk="answer" aria-live="polite"></div>
         </div>
       </div>
-      <p class="dv-note" data-illustrative data-i18n="demo.note">이 체험관은 이 페이지를 위해 만든 작은 파서와 검색기를 브라우저 안에서 실제로 돌립니다. 입력한 글은 어디로도 전송되지 않습니다. 답은 생성하지 않고 근거 문장을 그대로 꺼냅니다. OCR 엔진, 시험 파이프라인, 법령 데이터는 여기서 돌지 않으며, 동작 방식을 보여주는 축소판입니다.</p>
+      <p class="dv-note" data-illustrative data-i18n="demo.note">이 데모은 이 페이지를 위해 만든 작은 파서와 검색기를 브라우저 안에서 실제로 돌립니다. 입력한 글은 어디로도 전송되지 않습니다. 답은 생성하지 않고 근거 문장을 그대로 꺼냅니다. OCR 엔진, 시험 파이프라인, 법령 데이터는 여기서 돌지 않으며, 동작 방식을 보여주는 축소판입니다.</p>
     </div>
   </section>
 
@@ -449,7 +449,7 @@ expect(outside).toHaveLength(<span class="tk-s">0</span>);</code></pre>
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">열람실 진열장</h2>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실행 화면</h2>
         <p class="dv-sec__lede" data-i18n="gal.lede">실제 제품 화면만 걸었습니다. 화면마다 무엇을 증명하는지 한 줄을 붙였습니다.</p>
       </header>
       <ul class="co-gallery">
@@ -458,7 +458,7 @@ expect(outside).toHaveLength(<span class="tk-s">0</span>);</code></pre>
             <div class="co-shot__frame"><img src="/assets/img/demos/hanji-download.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="hanji 배포 페이지. 문서가 이 기기를 벗어나지 않는다는 문구와 macOS, Windows 내려받기 버튼, 전송 0 표시" data-i18n-attr="alt:gal.a1"></div>
             <figcaption>
               <span class="co-shot__cap" data-i18n="gal.c1">hanji · 공개 배포 페이지</span>
-              <span class="co-shot__proves" data-i18n="gal.p1">문서 앱이 macOS와 Windows 설치 파일로 실제 배포되고 있고, 앱 화면이 보낸 요청 수를 0으로 세어 보여준다는 것.</span>
+              <span class="co-shot__proves" data-i18n="gal.p1">macOS와 Windows 설치판을 배포했습니다. 화면에서 외부 요청이 0건인지 확인할 수 있습니다.</span>
             </figcaption>
           </figure>
         </li>
@@ -489,12 +489,12 @@ expect(outside).toHaveLength(<span class="tk-s">0</span>);</code></pre>
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">측정 원장</h2>
+        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
         <p class="dv-sec__lede" data-i18n="bm.lede">수치마다 조건과 출처를 붙였습니다. 모두 실제 실행에서 센 값이고, 경쟁 제품과 견주는 수치는 없습니다. 비공개 저장소는 비공개라고 적습니다.</p>
       </header>
       <div class="co-bench">
         <table class="co-bench__table">
-          <caption data-i18n="bm.cap">측정 원장 · 문서 앱, 문서 파싱, 시험 파이프라인, 법령 데이터 단계</caption>
+          <caption data-i18n="bm.cap">측정 기록 · 문서 앱, 문서 파싱, 시험 파이프라인, 법령 데이터 단계</caption>
           <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
           <tbody>
             <tr data-co-tag="measured" id="bm-egress">
@@ -571,7 +571,7 @@ expect(outside).toHaveLength(<span class="tk-s">0</span>);</code></pre>
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">기술 노트와 설계 기록</h2>
+        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
         <p class="dv-sec__lede" data-i18n="res.lede">출판한 논문은 아직 없습니다. 제품을 받치는 패치 기록, 게이트 설계, 의사결정 기록을 적었습니다. 링크는 공개 저장소에만 겁니다.</p>
       </header>
       <ol class="co-research dv-sec__body">
@@ -612,8 +612,8 @@ expect(outside).toHaveLength(<span class="tk-s">0</span>);</code></pre>
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">설계 중인 사업 구조</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">아래는 가설입니다. 시장 규모, 단가, 매출은 측정한 값이 아니어서 적지 않습니다.</p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
+        <p class="dv-sec__lede" data-i18n="biz.lede">아래는 기획 단계의 과금 방식과 제공 범위입니다. 실제 판매 실적은 포함하지 않았습니다.</p>
       </header>
       <div class="co-biz">
         <ol class="co-biz__flow">
@@ -647,8 +647,8 @@ expect(outside).toHaveLength(<span class="tk-s">0</span>);</code></pre>
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">다음 서랍</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">지금 표식 위는 이미 한 일, 아래는 계획입니다. 계획에는 날짜를 약속하지 않습니다.</p>
+        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
+        <p class="dv-sec__lede" data-i18n="road.lede">시험 문제의 풀이 기록과 법령 조문을 각각 검색에 활용하는 작업을 진행합니다.</p>
       </header>
       <ol class="co-roadmap dv-sec__body">
         <li class="co-mile" data-status="shipped"><span class="co-mile__when" data-i18n="road.w1">공개 배포</span><h3 class="co-mile__t" data-i18n="road.t1">로컬 우선 문서 앱 hanji</h3><p class="co-mile__d" data-i18n="road.d1">macOS와 Windows 설치 파일. 매 실행마다 외부 요청 0건을 실제 브라우저로 확인합니다.</p></li>

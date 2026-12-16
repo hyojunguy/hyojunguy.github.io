@@ -7,19 +7,15 @@ export const profile = {
   name: "한효정",
   nameEn: "Hyojung Han",
   role: "AI Systems Architect · Researcher · Engineering Lead",
-  eyebrow: "HYOJUNGUY TECHNOLOGY STUDIO / INDEPENDENT ENGINEERING & RESEARCH",
+  eyebrow: "HYOJUNG HAN / ENGINEERING PORTFOLIO",
   positioning: "20+ Years of Engineering Experience",
-  tagline: "Engineering the Future of Entire Industries.",
+  tagline: "From Recognition to AI Infrastructure",
   /* tagline 안에서 그라데이션으로 강조할 부분(문자열 지정) */
-  grad: "Entire Industries.",
-  sub: "From fundamental science to autonomous enterprises.",
-  lead:
-    "원천 알고리즘과 수학에서 출발해 모델과 런타임, 그리고 스스로 움직이는 기업 운영 체계까지 " +
-    "직접 설계하고 만듭니다. 이력서가 아니라 기술 지도입니다. 22개 기술 디비전이 하나의 아키텍처 위에서 맞물립니다.",
-  metaTitle: "한효정 · AI Systems Architect — Engineering the Future of Entire Industries",
-  metaDesc:
-    "2007년부터 인식 엔진, 머신러닝 플랫폼, AI 인프라를 만들어 온 한효정의 기술 스튜디오. " +
-    "원천 과학에서 자율형 기업까지, 22개 기술 디비전을 하나의 아키텍처로 설계합니다.",
+  grad: "AI Infrastructure",
+  sub: "Computer vision · Search · Model serving",
+  lead: "2007년부터 얼굴과 음원을 인식하는 엔진, 검색 시스템을 만들었습니다. 요즘은 모델을 학습하고 여러 GPU에서 서비스하는 플랫폼을 설계합니다. 그동안 만든 도구와 진행 중인 실험을 22개 분야로 나눴습니다.",
+  metaTitle: "한효정 · AI Systems Architect — 인식 엔진과 AI 플랫폼",
+  metaDesc: "한효정의 개발 포트폴리오. 2007년부터 만든 인식 엔진, 검색 시스템, AI 플랫폼과 개인 연구를 22개 분야로 정리했습니다.",
   photo: { webp: "assets/img/profile-480.webp", jpg: "assets/img/profile-480.jpg", alt: "한효정 프로필 사진" },
   location: "서울",
   education: "연세대학교 컴퓨터과학과 석사 · 2007",
@@ -30,7 +26,7 @@ export const profile = {
 export const stats = [
   { value: "20+", unit: "년", label: "엔지니어링 경력 · 2007년부터" },
   { value: "12", unit: "편", label: "arXiv 논문" },
-  { value: "22", unit: "개", label: "기술 디비전" },
+  { value: "22", unit: "개", label: "디비전" },
   { value: "3", unit: "건", label: "특허" }
 ];
 
@@ -40,57 +36,46 @@ export const hub = {
   explore: "22개 디비전 둘러보기",
   contactBtn: "연락하기",
   universe: {
-    label: "기술 우주 — 22개 디비전, 5개 그룹",
-    idleKicker: "TECHNOLOGY UNIVERSE",
-    idle: "노드에 마우스를 올리거나 아래 목록에 포커스를 두면 디비전이 표시됩니다. 누르면 이동합니다.",
+    label: "프로젝트 지도 · 5개 그룹, 22개 디비전",
+    idleKicker: "PROJECT MAP",
+    idle: "점에 마우스를 올리면 분야별 설명이 표시됩니다. 점이나 아래 목록을 선택하면 상세 페이지가 열립니다.",
     indexTitle: "22개 디비전 바로가기",
-    fallbackNote: "3D를 쓸 수 없는 환경에서는 정적 지도와 목록으로 보여 드립니다."
+    fallbackNote: "아래 목록에서도 각 프로젝트를 열 수 있습니다."
   },
   proof: {
-    eyebrow: "Proof of Independent Business Capability",
-    h2: "사업 하나를 처음부터 끝까지 혼자 세울 수 있다는 증거",
-    lede:
-      "네 개의 독립 사업입니다. 도메인 규칙을 이해하고, 운영 흐름을 설계하고, 에이전트와 최적화 엔진으로 " +
-      "실제로 굴러가게 만드는 일까지 한 사람이 맡습니다.",
-    note:
-      "아래 설명은 각 사업의 설계 범위입니다. 기능별 상태(출시 · 프로토타입 · 개발 중 · 로드맵)는 " +
-      "디비전 페이지에 따로 표기합니다.",
-    proves: "증명하는 것",
-    open: "디비전 열기"
+    eyebrow: "Selected projects",
+    h2: "직접 만든 업무 도구",
+    lede: "가족 나들이 예약과 직원 근무표 편성은 자동화할 수 있는 범위가 다릅니다. 네 프로젝트에서 어떤 판단을 코드에 맡기고 어디서 사람의 확인을 받는지 정리했습니다.",
+    note: "각 페이지에 공개 도구와 시험 중인 기능을 구분해 두었습니다.",
+    proves: "설계 포인트",
+    open: "상세 보기"
   },
   systems: {
-    eyebrow: "Large-Scale System Design",
+    eyebrow: "Systems engineering",
     h2: "대규모 시스템 설계",
-    lede:
-      "실시간 영상, 무선 신호, 보안 관제, 멀티클라우드처럼 규모와 신뢰성이 먼저인 시스템입니다. " +
-      "구성 요소를 어떻게 나누고 어디서 실패를 막는지가 설계의 중심입니다.",
-    scope: "설계 범위"
+    lede: "영상 분석에서는 모델 호출 횟수, GPU 운영에서는 작업 대기 시간이 비용에 영향을 줍니다. 시스템마다 어떤 값을 측정하고 설계에 반영했는지 살펴볼 수 있습니다.",
+    scope: "구성 요소"
   },
   divisions: {
-    eyebrow: "Technology Universe",
-    h2: "22개 기술 디비전",
-    lede:
-      "네 그룹으로 묶었습니다. 인프라에서 시작해 기업 운영, 원천 기술, 매출과 기업 가치로 올라갑니다. " +
-      "각 디비전은 자기 주소와 자기 3D 세계를 가집니다.",
-    flagship: "독립 사업",
+    eyebrow: "Project index",
+    h2: "22개 디비전",
+    lede: "개인용 서비스, 기업과 매장 운영, 인프라와 데이터, 보안과 산업 현장, 모델·문서·미디어 연구의 다섯 그룹입니다.",
+    flagship: "대표 프로젝트",
     system: "시스템 설계"
   },
   arch: {
-    eyebrow: "Independent Technology Architecture",
-    h2: "독립 기술 아키텍처",
-    lede:
-      "제품은 서로 다르지만 아래 층은 같습니다. 실행 엔진이 상태와 승인, 검증, 장기 기억을 책임지고, " +
-      "그 아래 지능 엔진과 런타임, 원천 공학이 받칩니다.",
-    caption:
-      "설계 아키텍처입니다. 구성 요소별 구현 상태는 각 디비전 페이지에 표기합니다.",
+    eyebrow: "Architecture",
+    h2: "프로젝트별 기술 구성",
+    lede: "근무표를 만들 때는 최적화 솔버가 필요하고, 전화 예약에는 음성 인식과 검색이 필요합니다. 여러 프로젝트에서 쓰는 기술을 역할별로 묶었습니다.",
+    caption: "각 프로젝트에서 실제로 사용한 구성은 해당 페이지의 아키텍처에서 확인할 수 있습니다.",
     tiers: [
       { key: "products", label: "Products", sub: "제품",
         items: ["CompanyOS", "Merchant AI", "Scheduler", "Security", "Voice AI", "GEO", "Revenue AI", "Valuation"] },
-      { key: "engine", label: "Execution Engine", sub: "Independent Business Execution Engine",
+      { key: "engine", label: "Execution Engine", sub: "업무 실행과 승인",
         items: ["실행", "상태", "승인", "검증", "장기 기억"] },
       { key: "intel", label: "Intelligence Engines", sub: "지능 엔진",
         items: ["LLM", "음성", "비전", "검색", "추천", "최적화"] },
-      { key: "runtime", label: "Independent Runtime", sub: "독립 런타임",
+      { key: "runtime", label: "Runtime", sub: "실행 환경",
         items: ["로컬 AI", "API", "GPU", "모델 게이트웨이", "데이터"] },
       { key: "core", label: "Core Engineering & Research", sub: "원천 공학 · 연구",
         items: ["알고리즘", "수학", "시스템", "물리"] }
@@ -101,35 +86,35 @@ export const hub = {
   showcase: ["video-vision", "communication-systems", "autonomous-soc", "armada-cloud"],
   copy: {
     "agent-companyos": {
-      d: "세무 · 회계 · 인사 같은 기업 운영 업무를 에이전트가 맡고, 사람은 승인과 판단만 하도록 설계한 기업 운영 체계입니다. 모든 실행은 상태 기록과 승인, 검증 게이트를 거칩니다.",
-      proves: "규정이 촘촘한 도메인 규칙을 코드와 승인 흐름으로 옮기는 설계"
+      d: "급여와 세금은 계산 코드로 처리하고 승인한 사람과 실행 결과를 기록합니다.",
+      proves: "계산과 승인 권한 분리"
     },
     "platAid-geo": {
-      d: "생성형 AI 검색이 브랜드를 어떻게 답하는지 측정하고, 답변 안에 들어가도록 콘텐츠와 구조를 고치는 GEO(생성형 검색 최적화) 서비스입니다.",
-      proves: "측정에서 출발해 마케팅 성과로 끝나는 제품 루프"
+      d: "같은 질문을 여러 AI 검색 서비스에 보내 브랜드가 몇 번 언급됐고 어느 페이지가 인용됐는지 비교합니다.",
+      proves: "질문별 반복 측정과 신뢰구간"
     },
     "personal-ai": {
-      d: "일정 · 메일 · 메모 · 파일을 기기 안에서 엮어, 사람이 묻기 전에 다음 할 일을 먼저 챙기는 개인 AI 비서입니다. 내부 엔진은 Jarvis 이고, 데이터는 사용자 기기를 떠나지 않는 것을 원칙으로 합니다.",
-      proves: "수백 개의 개인용 스킬을 하나의 비서 흐름으로 엮는 오케스트레이션 설계"
+      d: "나들이 장소를 찾고 예약을 요청하는 과정을 Jarvis가 나눠 처리합니다. 예약 확정 전에는 사용자에게 묻습니다.",
+      proves: "에이전트별 기억 접근 권한과 예약 확인"
     },
     "optimization-os": {
-      d: "근무표, 배차, 생산 일정처럼 제약이 얽힌 배정 문제를 수리 최적화로 풉니다. 언어 모델은 요구를 제약으로 옮기고, 답은 솔버가 냅니다.",
-      proves: "토스에서 2주 걸리던 근무 편성을 5분으로 줄였던 풀이를 범용 제품으로 다시 설계"
+      d: "토스에서 2주 걸리던 근무 편성을 5분으로 줄인 경험을 바탕으로, 배차와 경기 일정에도 적용할 수 있게 제약 조건을 분리했습니다.",
+      proves: "솔버와 독립된 제약 조건 검사"
     },
     "video-vision": {
-      d: "여러 카메라 스트림을 받아 영상 언어 모델로 장면을 이해하고, 사건을 검색 가능한 기록으로 남기는 영상 관제 시스템입니다.",
+      d: "CPU에서 움직임이 있는 구간을 골라 영상 모델에 보냅니다. 공개 영상으로 모델 호출량과 누락된 이벤트를 비교했습니다.",
       scope: ["스트림 수집", "엣지 추론", "이벤트 기록", "영상 검색"]
     },
     "communication-systems": {
-      d: "송신기 · 채널 · 수신기를 분리해 신호 처리 체인을 일반 서버에서 돌리고, 신호 지문을 학습으로 일반화하는 통신 · RF 시스템입니다.",
+      d: "송신기와 채널 조건을 바꾸며 수신기 각 단계의 출력을 비교합니다. 주로 합성 신호를 사용했습니다.",
       scope: ["RF 지문", "채널 모델", "수신 체인", "GPU 신호 처리"]
     },
     "autonomous-soc": {
-      d: "경보가 오면 에이전트가 로그와 자산 정보를 모아 먼저 조사하고, 대응은 사람의 승인을 거쳐 실행하는 자율형 보안 관제입니다.",
+      d: "관련 경보와 로그를 묶어 분석가가 검토할 수 있게 했습니다. 대응 실행은 시뮬레이션입니다.",
       scope: ["경보 분류", "조사 에이전트", "승인 대응", "감사 추적"]
     },
     "armada-cloud": {
-      d: "여러 클라우드와 온프레미스 GPU를 하나의 함대처럼 스케줄링하고 배포하는 멀티클라우드 AI 플랫폼입니다.",
+      d: "GPU 용량과 비용 계산기를 공개했습니다. 여러 클러스터의 여유 자원과 대기열을 고려하는 스케줄러는 개발 중입니다.",
       scope: ["멀티클러스터 스케줄링", "GPU 큐", "GitOps 배포", "모델 게이트웨이"]
     }
   }

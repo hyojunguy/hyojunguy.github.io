@@ -34,9 +34,9 @@ export const KO = {
 
 export const EN = {
   "meta.title": "Voice Intelligence · Hyojung Han",
-  "meta.desc": "A voice-agent company: listen to a call, find grounding, act, then speak. The single-binary Rust call loop is a prototype that runs end to end over a SIP simulation without a carrier, and the voice latency budget calculator is public.",
+  "meta.desc": "I built a single Rust binary to handle a reservation change by phone, from speech recognition and lookup to the spoken reply. I tested the prototype with simulated SIP calls. Carrier testing is still pending.",
 
-  "hero.lede": "When a call ends, the booking should already be changed and the answer already given. I built a voice-agent runtime as a single Rust binary that listens, finds grounding, acts and speaks back. Today it is a working prototype that runs the whole call over a SIP simulation, without a carrier.",
+  "hero.lede": "I built a single Rust binary to handle a reservation change by phone, from speech recognition and lookup to the spoken reply. I tested the prototype with simulated SIP calls. Carrier testing is still pending.",
   "hero.cta": "Follow one turn",
   "hero.cta2": "Try it in the Experience Center",
   "hero.r1k": "Line frames",
@@ -46,7 +46,7 @@ export const EN = {
   "hero.r3k": "Grounding lookup",
   "hero.r3u": "in-process BM25 over 10 documents",
 
-  "how.no": "Six stations of one turn",
+  "how.no": "Processing steps",
   "how.s1t": "Line: the voice arrives in 20 ms frames",
   "how.s1b": "The agent runs its own server that takes Asterisk AudioSocket directly. 8 kHz μ-law audio arrives in 20 ms frames, and a SIP/RTP dialplan simulation reproduces the whole call without a real carrier.",
   "how.s2t": "Turn: decide the moment the caller is done",
@@ -60,14 +60,14 @@ export const EN = {
   "how.s6t": "Reply: the synthesized voice goes back down the same line",
   "how.s6b": "The TTS reply goes back down the same line. Load testing shows the concurrency ceiling comes from the speech synthesizer, not from the agent code.",
 
-  "ov.mission": "Every phone call should end as <em>one finished piece of work</em>. Listen, find grounding, act, and only then speak.",
+  "ov.mission": "The latency breakdown covers <em>the end of a caller’s turn to the first audio reply</em>.",
   "ov.k1": "Focus", "ov.v1": "Korean phone consultation and intake",
   "ov.k2": "Who it is for", "ov.v2": "Businesses where the phone is the revenue channel, and contact centers",
   "ov.k3": "Deployment", "ov.v3": "Single Rust binary, installable",
   "ov.k4": "Public today", "ov.v4": "Latency budget calculator, open source",
 
-  "prod.title": "Product lineup",
-  "prod.lede": "The call runtime and the measurement tools are working prototypes, and the latency budget calculator is public. The receptionist and contact-center products are still vision. Statuses are kept apart.",
+  "prod.title": "Tools and components",
+  "prod.lede": "The latency calculator is public. The call runtime and test tools are prototypes. Reception and contact centre services are planned.",
   "prod.p1": "A Korean phone-consultation agent. Turn-taking, STT→LLM→TTS, filler turns and in-process BM25 grounding in one Rust binary. The whole call runs over a SIP/RTP dialplan simulation, without a carrier.",
   "prod.p1s1": "Own AudioSocket server · 8 kHz μ-law",
   "prod.p1s2": "Custom turn-taking and filler turns",
@@ -82,8 +82,8 @@ export const EN = {
   "prod.p7": "Packaging the runtime as a front-desk product for bookings, questions and handoffs. The clinic scenario in the Experience Center is its shape.",
   "prod.p8": "A contact-center setup with agent handoff, callbacks and call-quality scoring.",
 
-  "sol.title": "Where the phone is the front door to work",
-  "sol.lede": "Work scenarios this runtime fits. These are not live customer deployments, and the target outcomes are product goals that have not been measured.",
+  "sol.title": "Use cases",
+  "sol.lede": "These examples describe intended uses. The targets have yet to be measured in the field.",
   "sol.kc": "Challenge", "sol.kd": "What gets deployed", "sol.ko": "Target outcome",
   "sol.a": "Clinic front desk",
   "sol.ap": "Most calls are reschedules, cancellations and opening-hours questions, and after hours nobody is there to answer.",
@@ -111,14 +111,14 @@ export const EN = {
   "sol.ed": "A booking tool call and store information as grounding",
   "sol.eo": "The booking is made and the answer given inside the call",
 
-  "tech.title": "The technology that finishes before it speaks",
+  "tech.title": "Implementation details",
   "tech.lede": "The call loop's source is private, so summaries of its behaviour are labelled as pseudocode. The grounding and intent code is exactly what runs in the Experience Center on this page.",
   "tech.t1": "Fill the silence wait with a filler",
   "tech.t1p": "Deciding that the caller is done means waiting through silence. A 700 ms wait is 76% of a 920 ms response budget, the largest latency term. Shorten it and the agent talks over a caller who is only taking a breath.",
   "tech.t1a": "Judge voice activity on every 20 ms frame",
   "tech.t1b": "Close the turn once silence passes the wait",
   "tech.t1c": "Send a short filler at once and keep generating the answer behind it",
-  "tech.t1w": "<b>Why it matters.</b> The wait is kept, yet the first sound the caller hears goes out right after it. Toggle the filler in the Experience Center to see the difference.",
+  "tech.t1w": "The wait is kept, yet the first sound the caller hears goes out right after it. Toggle the filler in the Experience Center to see the difference.",
   "tech.t1cap": "turn.rs · pseudocode (a summary of private source)",
   "tech.t2": "In-process BM25, no vector store",
   "tech.t2p": "Call grounding is often a few pages of notices. At that size, the round trip to an external search service costs more than the search itself. In-process BM25 looks up 10 documents in 43–115 µs, so finding grounding barely shows in the response budget.",
@@ -141,14 +141,14 @@ export const EN = {
   "tech.t4w": "<b>Proof.</b> The export screen in the Product Gallery shows unverified entries left out of the lexicon.",
   "tech.t4cap": "gate.py · pseudocode",
 
-  "arch.title": "The call loop inside one binary",
+  "arch.title": "System architecture",
   "arch.lede": "The real-time path of a call closes inside a single Rust process. Quality and measurement tools sit beside it and exercise the same path.",
   "arch.cap": "The dashed box (SIP trunk) is roadmap and not connected yet. For now an Asterisk dialplan simulation stands in for the carrier.",
   "arch.l1": "Real-time path built in-house", "arch.l1d": "AudioSocket, turn-taking, agent core, tool calls",
   "arch.l2": "Standard components and measurement tools", "arch.l2d": "Asterisk, ASR and TTS models, the overlay on an open-source base",
   "arch.l3": "Roadmap", "arch.l3d": "A real carrier SIP trunk",
 
-  "xp.title": "Walk through one turn yourself",
+  "xp.title": "Replay a call turn",
   "xp.lede": "A made-up neighbourhood dental clinic's front-desk line. Pick what the caller says or type it, then change the end-of-turn wait and the filler. The 3D stage draws that turn's timeline, and below it you see what gets grounded and executed. No real phone call is made.",
   "xp.badge": "Simulation",
   "xp.aria": "A 3D simulation where the end-of-turn wait, transcription, grounding lookup, LLM first token and TTS first chunk stack as blocks along a timeline after the caller stops, with a 920 ms budget wall and a filler pillar.",
@@ -195,7 +195,7 @@ export const EN = {
   "demo.noGround": "I couldn't find anything on that. Shall I connect you to a person?",
   "demo.real": "Runs for real: tokenizing, BM25 grounding (timed in this browser), intent routing, date and time extraction, building the tool call. Assumed: the voice, the ASR, LLM and TTS themselves and their latencies (ASR 120 ms, LLM first token 380 ms, TTS first chunk 160 ms, filler 150 ms). The 3D stage draws this timeline.",
 
-  "gal.title": "Product gallery",
+  "gal.title": "Screenshots",
   "gal.lede": "Only screens that actually ran. The call loop itself is a headless server, so it is shown through the Experience Center and the benchmarks instead of a capture.",
   "gal.a1": "The voice latency budget calculator. Bars for ASR 280, TTFT 200 and TTS 130 ms add up to 650 ms, judged in the Acceptable band, with ASR processing flagged as the bottleneck.",
   "gal.c1": "Latency Budget · the public calculator (Shipped)",
@@ -204,7 +204,7 @@ export const EN = {
   "gal.c2": "Pronounce Gate · part of the export screen (Prototype, private source)",
   "gal.p2": "Terms that did not pass the round trip never reach the lexicon. Unverified entries are dropped from the export.",
 
-  "bm.title": "Benchmarks",
+  "bm.title": "Test conditions and results",
   "bm.lede": "Every number carries its conditions and source. The load-harness figure is an isolated test of the agent code alone, not a capacity figure. With real models attached, concurrent-call capacity is set by the speech synthesizer.",
   "bm.cap": "Measurement ledger",
   "bm.c1": "Metric", "bm.c2": "Result", "bm.c3": "Conditions", "bm.c4": "Source", "bm.c5": "Type",
@@ -216,7 +216,7 @@ export const EN = {
   "bm.r6": "Digital-human overlay checks", "bm.r6v": "80 regression tests · runtime e2e 49/49", "bm.r6c": "Run locally, not deployed to a real host", "bm.r6s": "Test run log · private source",
   "bm.r7": "End-of-turn wait share of budget", "bm.r7c": "Designed response budget. ASR, LLM and TTS latencies are assumed", "bm.r7s": "Experience Center timeline",
 
-  "res.title": "Research and measurement tools",
+  "res.title": "Research and development notes",
   "res.lede": "There are no papers yet. What backs the product is measurement harnesses, a public tool, and questions still without an answer.",
   "res.m1": "Public tool · open source",
   "res.t1": "Voice-agent latency budget calculator",
@@ -236,7 +236,7 @@ export const EN = {
   "res.t5": "How much echo is left on a real device?",
   "res.d5": "Echo figures so far were measured on a simulated return path. Real-device measurement is still to do, so no conclusion is written.",
 
-  "biz.title": "Business model",
+  "biz.title": "Proposed services",
   "biz.lede": "This is the designed business structure. There is no revenue or customer yet.",
   "biz.f1k": "Customer", "biz.f1": "Small businesses where the phone is the revenue channel (clinics, stores, field service) and contact centers with call volume",
   "biz.f2k": "Offer", "biz.f2": "A voice agent that finishes the work inside the call, with grounding documents per industry",
@@ -253,8 +253,8 @@ export const EN = {
   "biz.b3": "Reference for synthetic voice quality",
   "biz.b4": "Reference for enterprise contact-center operations and routing",
 
-  "road.title": "From simulation to the phone network",
-  "road.lede": "Above the now marker is done; below it is planned. Plans carry no promised dates.",
+  "road.title": "Progress and next steps",
+  "road.lede": "The current milestone separates completed work from planned work.",
   "road.t1": "Latency budget calculator published", "road.d1": "Live page and source are public.",
   "road.t2": "A call loop that runs end to end without a carrier", "road.d2": "Single Rust binary, SIP/RTP simulation, 117 tests.",
   "road.t3": "Measurement tool set", "road.d3": "Concurrent-call load harness, TTS bench, pronunciation round-trip gate.",

@@ -83,17 +83,17 @@ export const STRINGS = {
   en: {
     ...DEMO_EN,
     "meta.title": "Agent CompanyOS · Hyojung Han",
-    "meta.desc": "An operating system where agents run tax, accounting and company operations. Calculations are deterministic with no LLM, irreversible steps wait for one-time approval, and every result lands in a hash-chained ledger. A working prototype, not launched.",
+    "meta.desc": "For a payroll request, the language model selects a registered task. Dedicated code calculates pay and taxes. Each approval is valid for a single operation, and the system logs the result.",
 
     "hero.aim": "This is the direction, not a shipped claim. Today it is a working prototype, and decisions and money stay with people.",
-    "hero.lede": "A request in plain words becomes a registered operation. Tax and payroll are calculated deterministically with no LLM, and irreversible steps wait for a person's one-time approval. Every result lands in a hash-chained ledger.",
+    "hero.lede": "For a payroll request, the language model selects a registered task. Dedicated code calculates pay and taxes. Each approval is valid for a single operation, and the system logs the result.",
     "hero.r1k": "LLM calls on the calc path",
     "hero.r2k": "Approvals per irreversible step",
     "hero.r3k": "Ledger",
     "hero.cta": "Try the operations desk",
     "hero.cta2": "See the product modules",
 
-    "ov.mission": "A company operating system that runs statutory operations as <em>calculations that leave evidence</em>, and leaves only judgment and money-moving decisions to people.",
+    "ov.mission": "The audit record keeps <em>payroll inputs and approvals</em> together.",
     "ov.k1": "Focus",
     "ov.v1": "Payroll · social insurance · withholding tax · leave · severance · year-end settlement · joiners and leavers",
     "ov.k2": "Customers",
@@ -103,8 +103,8 @@ export const STRINGS = {
     "ov.k4": "Stage",
     "ov.v4": "Working prototype in a private repository · not launched",
 
-    "prod.title": "Product modules, numbered like a chart of accounts",
-    "prod.lede": "The numbers follow ledger account codes. Statuses claim only what the evidence supports, and nothing has shipped yet.",
+    "prod.title": "Tools and components",
+    "prod.lede": "The payroll and tax modules are in development alongside the task runner. There is no commercial release yet.",
     "prod.n0": "Operation registry runtime",
     "prod.p0": "A Rust workspace that turns a plain-language request into one registered operation. One operation definition produces the screen, the HTTP API and the agent tool at once, and an unregistered request is handed to a person instead of being invented.",
     "prod.p0s1": "25 crates · Rust",
@@ -130,8 +130,8 @@ export const STRINGS = {
     "prod.p85": "A long-running task engine, leases and fencing, approval gates, a browser executor and an operations console. Work resumes even when the process dies.",
     "prod.p9": "An operator that runs company operations and personal agents together. A direction grown out of the personal agent runtime, with no shipped product and no public demo.",
 
-    "sol.title": "Who hands over which work",
-    "sol.lede": "In every scene the line falls in the same place. Agents prepare, calculate and record; people make the judgment calls and the decisions that move money.",
+    "sol.title": "Use cases",
+    "sol.lede": "These examples describe intended uses. The targets have yet to be measured in the field.",
     "sol.kagent": "What agents do",
     "sol.khuman": "What people keep",
     "sol.kstate": "Status today",
@@ -164,7 +164,7 @@ export const STRINGS = {
     "sol.u7": "Public & government APIs",
     "sol.u8": "Personal agent runtime",
 
-    "tech.title": "Four mechanisms one request passes through",
+    "tech.title": "Implementation details",
     "tech.lede": "The same order the 3D floor in the hero lights up. Code marked 'real code' runs as-is in this page's Experience Center; the rest is explanatory pseudocode.",
     "tech.real": "Real code",
     "tech.t1": "Say it, and it becomes a registered operation",
@@ -179,7 +179,7 @@ export const STRINGS = {
     "tech.t2a": "Look up the rule in force on the pay date",
     "tech.t2b": "Calculate in Decimal",
     "tech.t2c": "Record inputs, rule id, source and result together in the ledger",
-    "tech.t2w": "<b>Why it matters.</b> Same input and same rulepack give the same result, so \"why this number\" can still be answered later.",
+    "tech.t2w": "Same input and same rulepack give the same result, so \"why this number\" can still be answered later.",
     "tech.c2": "Pseudocode · for explanation",
     "tech.t3": "Irreversible steps stop at the gate",
     "tech.t3p": "Before steps such as a transfer or issuing a contract, the operation pauses and waits for a person's approval. An approval token works once, only for that operation, and only within its time window. Tax steps that need judgment go to a licensed professional and are never exposed as agent tools.",
@@ -196,7 +196,7 @@ export const STRINGS = {
     "tech.t4w": "<b>Try it.</b> In the Experience Center, press 'Edit one entry' and then 'Verify chain', and this loop finds where the chain breaks.",
     "tech.c4": "demo.js · chain verification (shortened)",
 
-    "arch.title": "The LLM reads intent only; it never touches the numbers",
+    "arch.title": "System architecture",
     "arch.lede": "One operation definition produces the screen, the API and the agent tool at once. The agent layer is blocked from depending on the calc core by the dependency direction itself.",
     "arch.cap": "Solid borders run as a prototype; dashed parts are in development or a vision.",
     "arch.l1": "Core in-house mechanisms",
@@ -206,7 +206,7 @@ export const STRINGS = {
     "arch.l3": "In development · vision",
     "arch.l3d": "Connectors · Personal CEO",
 
-    "demo.title": "Experience Center · operations desk",
+    "demo.title": "Run a sample task",
     "demo.lede": "Send a request, spend a token at the approval gate, then tamper with the ledger on purpose and see where verification breaks.",
     "demo.inputLabel": "Request",
     "demo.ph": "e.g. Run this month's payroll",
@@ -225,7 +225,7 @@ export const STRINGS = {
     "demo.illK": "<b>Illustrative</b> request matching · step lists · sample data",
     "demo.note": "Illustrative, and it runs only in your browser. The SHA-256 chain and its verification are real, and the approval-token check (this operation only, once, before expiry) is real code: present an earlier token at another operation's gate, or a spent token again, and that check refuses it. The data-collection step on the VAT path uses a sample file, not a live Hometax connection. Matching requests to operations (by keyword) and the step lists are for explanation only; no real engine and no real amounts are involved.",
 
-    "gal.title": "Product gallery",
+    "gal.title": "Screenshots",
     "gal.lede": "The rule of publishing only real product screens holds on this page too.",
     "gal.k": "public captures",
     "gal.t": "No product screens are public yet",
@@ -237,7 +237,7 @@ export const STRINGS = {
     "gal.a3k": "Engineering records",
     "gal.a3": "What was built and how it was checked",
 
-    "bm.title": "Measurement ledger",
+    "bm.title": "Test conditions and results",
     "bm.lede": "Only values from private-repository run records and gate records. Performance figures such as throughput or accuracy have not been measured yet, so none are listed.",
     "bm.cap": "Measurement ledger",
     "bm.c1": "Metric",
@@ -255,7 +255,7 @@ export const STRINGS = {
     "bm.r3c": "Operation runtime workspace · passed / failed · as of commit f008f40",
     "bm.r3s": "Gate record in the work ledger · private repository",
 
-    "res.title": "Engineering records",
+    "res.title": "Research and development notes",
     "res.lede": "There are no published papers. These are design and test records from private repositories, demonstrated on request instead of linked.",
     "res.kind": "Private repository · design and tests",
     "res.kind2": "Private repository · regression runs",
@@ -278,7 +278,7 @@ export const STRINGS = {
     "res.t6": "Public & government API connectors",
     "res.d6": "The business-status and holiday APIs were probed down to endpoints and auth-failure response shapes, but not used in operation. The Hometax export column dictionary has not been checked against a real file, and the e-invoice client has not done a live-account round trip.",
 
-    "biz.title": "What is sold, and what compounds",
+    "biz.title": "Proposed services",
     "biz.lede": "Pricing and launch conditions are not decided. This is the structure that what has been built so far points to.",
     "biz.f1k": "Customer",
     "biz.f1": "Small companies, and the tax and accounting offices that serve them",
@@ -304,8 +304,8 @@ export const STRINGS = {
     "biz.b3": "The monthly close as small businesses experience it",
     "biz.b4": "Bookkeeping screens that update in real time",
 
-    "road.title": "Closing period by period",
-    "road.lede": "No dates are promised. Like a ledger, the work is split only into closed periods, open periods and the next period.",
+    "road.title": "Progress and next steps",
+    "road.lede": "The current milestone separates completed work from planned work.",
     "road.closedK": "Closed period",
     "road.openK": "Open period",
     "road.nextK": "Next period",

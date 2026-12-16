@@ -6,19 +6,14 @@ export const profile = {
   name: "Hyojung Han",
   nameEn: "한효정",
   role: "AI Systems Architect · Researcher · Engineering Lead",
-  eyebrow: "HYOJUNGUY TECHNOLOGY STUDIO / INDEPENDENT ENGINEERING & RESEARCH",
+  eyebrow: "HYOJUNG HAN / ENGINEERING PORTFOLIO",
   positioning: "20+ Years of Engineering Experience",
-  tagline: "Engineering the Future of Entire Industries.",
-  grad: "Entire Industries.",
-  sub: "From fundamental science to autonomous enterprises.",
-  lead:
-    "I design and build the whole path: from fundamental algorithms and mathematics, through models and runtimes, " +
-    "up to enterprises that operate themselves. This is a technology map, not a résumé. " +
-    "Sixteen technology divisions interlock on one architecture.",
-  metaTitle: "Hyojung Han · AI Systems Architect — Engineering the Future of Entire Industries",
-  metaDesc:
-    "The technology studio of Hyojung Han, building recognition engines, machine learning platforms and AI infrastructure since 2007. " +
-    "From fundamental science to autonomous enterprises: twenty-two technology divisions on one architecture.",
+  tagline: "From Recognition to AI Infrastructure",
+  grad: "AI Infrastructure",
+  sub: "Computer vision · Search · Model serving",
+  lead: "I started building face and music recognition engines and search systems in 2007. Today I work on training platforms and inference across GPU clusters. This portfolio groups my projects and experiments into 22 areas.",
+  metaTitle: "Hyojung Han · AI Systems Architect — Recognition and AI Infrastructure",
+  metaDesc: "Hyojung Han’s engineering portfolio covers 22 areas of work since 2007, including recognition, search and AI infrastructure.",
   photo: { webp: "assets/img/profile-480.webp", jpg: "assets/img/profile-480.jpg", alt: "Hyojung Han" },
   location: "Seoul, Korea",
   education: "M.S. Computer Science, Yonsei University, 2007",
@@ -28,7 +23,7 @@ export const profile = {
 export const stats = [
   { value: "20+", unit: "", label: "Years of Engineering · since 2007" },
   { value: "12", unit: "", label: "arXiv Papers" },
-  { value: "22", unit: "", label: "Technology Divisions" },
+  { value: "22", unit: "", label: "Divisions" },
   { value: "3", unit: "", label: "Patents" }
 ];
 
@@ -37,57 +32,46 @@ export const hub = {
   explore: "Explore the 22 divisions",
   contactBtn: "Get in touch",
   universe: {
-    label: "Technology universe — 22 divisions in 5 groups",
-    idleKicker: "TECHNOLOGY UNIVERSE",
-    idle: "Hover a node or focus the list below to read a division. Click or press Enter to open it.",
+    label: "Project map · 5 groups, 22 divisions",
+    idleKicker: "PROJECT MAP",
+    idle: "Hover over a point for a summary. Select a point or a name below to open the project.",
     indexTitle: "Jump to a division",
-    fallbackNote: "Where 3D is unavailable, a static map and this list stand in."
+    fallbackNote: "Use the list below to open a project."
   },
   proof: {
-    eyebrow: "Proof of Independent Business Capability",
-    h2: "Four businesses one engineer can stand up end to end",
-    lede:
-      "Four independent businesses. Understanding the domain rules, designing the operating flow, " +
-      "and making it actually run with agents and optimization engines are all one person's job.",
-    note:
-      "These descriptions are each business's design scope. Feature status (shipped, prototype, in development, roadmap) " +
-      "is labeled separately on each division page.",
-    proves: "What it proves",
-    open: "Open division"
+    eyebrow: "Selected projects",
+    h2: "Tools for everyday work",
+    lede: "Booking a family outing and scheduling a shift call for different kinds of oversight. These four projects show which decisions the software makes and where a person steps in.",
+    note: "Each page identifies public tools and features under test.",
+    proves: "Design choice",
+    open: "View project"
   },
   systems: {
-    eyebrow: "Large-Scale System Design",
-    h2: "Large-scale system design",
-    lede:
-      "Systems where scale and reliability come first: live video, radio signals, security operations, many clouds. " +
-      "The design is about how the parts are split and where failure is stopped.",
-    scope: "Design scope"
+    eyebrow: "Systems engineering",
+    h2: "Large-scale systems",
+    lede: "Model calls drive video inference costs. Queue time matters for GPU workloads. Each project describes the measurements behind its design.",
+    scope: "Components"
   },
   divisions: {
-    eyebrow: "Technology Universe",
-    h2: "22 technology divisions",
-    lede:
-      "Four groups, rising from infrastructure through enterprise operations and core science to revenue and company value. " +
-      "Every division has its own address and its own 3D world.",
-    flagship: "Independent business",
+    eyebrow: "Project index",
+    h2: "22 divisions",
+    lede: "Browse five groups covering personal tools, business software, infrastructure, security and industrial systems, and AI research.",
+    flagship: "Featured project",
     system: "System design"
   },
   arch: {
-    eyebrow: "Independent Technology Architecture",
-    h2: "Independent technology architecture",
-    lede:
-      "The products differ, the floors beneath them do not. An execution engine owns state, approval, verification and " +
-      "long-term memory; intelligence engines, a runtime and core engineering hold it up.",
-    caption:
-      "A design architecture. Implementation status per component is labeled on each division page.",
+    eyebrow: "Architecture",
+    h2: "Technologies used across projects",
+    lede: "Rostering uses an optimization solver. Phone bookings rely on speech recognition and search. This diagram groups the technologies by their role in each project.",
+    caption: "See each project’s architecture for its specific components.",
     tiers: [
       { key: "products", label: "Products", sub: "What customers touch",
         items: ["CompanyOS", "Merchant AI", "Scheduler", "Security", "Voice AI", "GEO", "Revenue AI", "Valuation"] },
-      { key: "engine", label: "Execution Engine", sub: "Independent Business Execution Engine",
+      { key: "engine", label: "Execution Engine", sub: "Task execution and approval",
         items: ["Execution", "State", "Approval", "Verification", "Long-term memory"] },
       { key: "intel", label: "Intelligence Engines", sub: "Shared model capabilities",
         items: ["LLM", "Voice", "Vision", "Search", "Recommendation", "Optimization"] },
-      { key: "runtime", label: "Independent Runtime", sub: "Own hardware or any API",
+      { key: "runtime", label: "Runtime", sub: "Own hardware or any API",
         items: ["Local AI", "API", "GPU", "Model gateway", "Data"] },
       { key: "core", label: "Core Engineering & Research", sub: "What everything rests on",
         items: ["Algorithms", "Mathematics", "Systems", "Physics"] }
@@ -97,35 +81,35 @@ export const hub = {
   showcase: ["video-vision", "communication-systems", "autonomous-soc", "armada-cloud"],
   copy: {
     "agent-companyos": {
-      d: "An operating system for a company, designed so agents carry tax, accounting and HR work while people only approve and decide. Every action passes through a state record, an approval and a verification gate.",
-      proves: "Turning dense regulatory rules into code and approval flows"
+      d: "Payroll and tax calculations run in code. Each action records the approver and outcome.",
+      proves: "Single-use approvals for payroll tasks"
     },
     "platAid-geo": {
-      d: "A GEO (generative engine optimization) service that measures how AI search answers about a brand, then fixes content and structure so the brand ends up inside the answer.",
-      proves: "A product loop that starts with measurement and ends in marketing outcomes"
+      d: "I compare which brands and sources appear when multiple AI services answer the same questions.",
+      proves: "Repeated sampling with confidence intervals"
     },
     "personal-ai": {
-      d: "A personal AI assistant that ties calendar, mail, notes and files together on-device and surfaces the next task before you ask. Jarvis is the engine underneath; data stays on the user\'s device by design.",
-      proves: "Orchestration that turns hundreds of personal skills into one assistant flow"
+      d: "Jarvis splits an outing request into venue research and booking. The user approves the reservation.",
+      proves: "Separate memory permissions and booking approval"
     },
     "optimization-os": {
-      d: "Solves tangled assignment problems such as rosters, dispatch and production schedules with mathematical optimization. A language model turns requests into constraints; the solver produces the answer.",
-      proves: "Redesigning, as a general product, the approach that cut a two-week roster to five minutes at Toss"
+      d: "At Toss I cut roster preparation from 2 weeks to 5 minutes. I separated scheduling rules so the solver can also handle dispatch and league fixtures.",
+      proves: "Independent checks for constraint violations"
     },
     "video-vision": {
-      d: "A video operations system that ingests many camera streams, understands scenes with vision-language models and keeps incidents as searchable records.",
+      d: "A CPU filter selects clips for a vision model. Tests on public footage compare model calls and missed events.",
       scope: ["Stream ingest", "Edge inference", "Event records", "Video search"]
     },
     "communication-systems": {
-      d: "A communications and RF system that splits transmitter, channel and receiver so the signal chain runs on commodity servers, and generalizes signal fingerprints with learning.",
+      d: "I compare receiver outputs under different transmitter and channel conditions, primarily with synthetic signals.",
       scope: ["RF fingerprints", "Channel models", "Receiver chain", "GPU signal processing"]
     },
     "autonomous-soc": {
-      d: "Autonomous security operations: when an alert fires, an agent gathers logs and asset context and investigates first, and any response runs only after human approval.",
+      d: "Analysts review related alerts and logs together. Response actions are simulated.",
       scope: ["Alert triage", "Investigation agent", "Approved response", "Audit trail"]
     },
     "armada-cloud": {
-      d: "A multi-cloud AI platform that schedules and deploys across clouds and on-premises GPUs as one fleet.",
+      d: "The capacity and cost calculators are public. A scheduler for multiple GPU clusters is in development.",
       scope: ["Multi-cluster scheduling", "GPU queues", "GitOps delivery", "Model gateway"]
     }
   }

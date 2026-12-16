@@ -8,10 +8,10 @@ const STRINGS = {
   },
   en: {
     "meta.title": "Video Vision · Video monitoring · Hyojung Han",
-    "meta.desc": "A video-monitoring research prototype that sends only the windows with activity to a VLM and writes each verdict once into an event ledger. Activity gate, trajectory signal, VLM prefilter, event ledger.",
-    "nav.aria": "Company sections",
+    "meta.desc": "How often does a static camera need a vision model? In this prototype a CPU motion filter selects clips for the model, and the event log stores each event once.",
+    "nav.aria": "Project sections",
 
-    "hero.lede": "Most fixed-camera footage is time in which nothing happens. A cheap CPU gate picks out only the windows with activity and hands them to a VLM, and each verdict is written once into an event ledger. This is a research prototype for video monitoring.",
+    "hero.lede": "How often does a static camera need a vision model? In this prototype a CPU motion filter selects clips for the model, and the event log stores each event once.",
     "hero.cta": "See how it works",
     "hero.cta2": "Tune the gate yourself",
     "hero.r1k": "Activity gate AUC",
@@ -19,7 +19,7 @@ const STRINGS = {
     "hero.r3k": "VLM prefilter precision range · recall 64-80%",
     "hero.rsrc": "Research measurements on the public MEVA corpus. Precision ranged from 57% to 78% depending on the condition: the low 57% (recall 80%) is the full run including empty clips, and the top 78% (recall 64%) comes from the subset of clips where activity can be told apart.",
 
-    "ov.mission": "Video monitoring whose cost grows only with <em>how much actually happens</em>, however many cameras are added. The cheap stage looks first, and the expensive model looks once, only at what got through.",
+    "ov.mission": "A stricter filter reduces model calls. The test counts <em>missed events</em>.",
     "ov.k1": "Focus",
     "ov.v1": "Fixed-camera activity detection · trajectories · VLM prefilter · event ledger",
     "ov.k2": "Target customers",
@@ -29,8 +29,8 @@ const STRINGS = {
     "ov.k4": "Stage",
     "ov.v4": "Research prototype · public-dataset experiments · not on sale",
 
-    "prod.title": "Product lineup",
-    "prod.lede": "What runs, what is being built and what is still a vision sit in one row, split by status. Even the built parts are research prototypes tested on a public dataset.",
+    "prod.title": "Tools and components",
+    "prod.lede": "The prototype uses public video datasets. Field testing with live cameras is pending.",
     "prod.n1": "CPU activity gate",
     "prod.p1": "Background subtraction (kNN foreground ratio) gives each window a motion score, and only the windows where something happened move on. It is the only stage that sees all of the footage, so it has to be the cheapest.",
     "prod.p1s1": "AUC 0.872 · 52.6% of windows skipped at recall 0.95",
@@ -53,8 +53,8 @@ const STRINGS = {
     "prod.n9": "From detection to action",
     "prod.p9": "Turning detections into actions of equipment and robots. Planned only.",
 
-    "sol.title": "The longer a site stays quiet, the bigger the gain",
-    "sol.lede": "Target scenarios, not customer case studies. The target outcomes are product goals that have not been measured on site.",
+    "sol.title": "Use cases",
+    "sol.lede": "These examples describe intended uses. The targets have yet to be measured in the field.",
     "sol.kc": "Challenge",
     "sol.kd": "What we deploy",
     "sol.ko": "Target outcome",
@@ -79,7 +79,7 @@ const STRINGS = {
     "sol.dd": "Deep analysis + voice-alert gate (both in development)",
     "sol.do": "Not measured yet, because the public data has no such scenes",
 
-    "tech.title": "The cheap stage looks first, the expensive one looks once",
+    "tech.title": "Implementation details",
     "tech.lede": "The four stages are ordered by cost. Every number is a research measurement on a public dataset, and unfavourable results are reported as they are.",
     "tech.t1": "The lightest method separated activity best",
     "tech.t1p": "CPU background subtraction (kNN foreground ratio) gives every window a motion score. It was compared under the same conditions against RT-DETR, VideoMAE and a mask plus VideoMAE hybrid, and the cheapest method, which needs no training, separated activity best at AUC 0.872.",
@@ -99,7 +99,7 @@ const STRINGS = {
     "tech.t4w": "<b>In development.</b> The ledger structure and alert-sentence rules are being designed and built; serving at scale is on the roadmap.",
     "tech.t4cap": "ledger · design sketch (in development)",
 
-    "arch.title": "Architecture",
+    "arch.title": "System architecture",
     "arch.lede": "The more a stage costs, the later it sits. Only the CPU gate sees all of the footage; the VLM sees only gated windows, and the ledger writes each piece of content once.",
     "arch.svgT": "Camera streams pass a CPU activity gate and a tracker, and only gated windows go to a VLM prefilter. Verdicts are written once into an event ledger (in development); the links from the ledger to search, voice alerts and physical actions are in development or planned.",
     "arch.cap": "Solid boxes and arrows were run in experiments. Faded boxes and dashed arrows are in development (in dev) or a vision.",
@@ -110,7 +110,7 @@ const STRINGS = {
     "arch.l3": "In development · vision",
     "arch.l3d": "Ledger · deep analysis · voice alerts · search · edge · Physical AI",
 
-    "xp.title": "Experience · gate console",
+    "xp.title": "Adjust the motion filter",
     "xp.lede": "Six cameras, 24 windows each. Raise the threshold and VLM calls drop; raise it too far and real activity gets missed. Switch between day and night to see why night-time data is still in development.",
     "demo.th": "Gate threshold",
     "demo.time": "Time of day",
@@ -136,14 +136,14 @@ const STRINGS = {
     "demo.fVehicle": "Vehicles",
     "demo.note": "Simulation. It shows the trade-off of the gate on synthetic data and does not run real video or models. The default day-mode threshold is set so it does not look better than the measured operating point (a little under half the windows skipped, one real activity missed). Measured numbers are in the benchmarks section.",
 
-    "gal.title": "Product gallery",
+    "gal.title": "Screenshots",
     "gal.lede": "Real screens only.",
     "gal.empty": "No real screen captures have been published yet.",
     "gal.emptyD": "What exists today are research experiments on a public dataset and their measurements. The gate console above is a simulation built on synthetic data, so it is not shown here as a product screen. Captures will go here once the event-search screen exists.",
     "gal.toBench": "See the measurements",
     "gal.toXp": "Open the simulation",
 
-    "bm.title": "Measurement ledger",
+    "bm.title": "Test conditions and results",
     "bm.lede": "Every number is a research measurement on a public dataset, not the performance of a shipped product. Each row has its own definition and conditions, so rows are not added together.",
     "bm.cap": "Research experiment ledger · public MEVA corpus",
     "bm.c1": "Metric", "bm.c2": "Result", "bm.c3": "Definition · conditions", "bm.c4": "Source", "bm.c5": "Kind",
@@ -176,7 +176,7 @@ const STRINGS = {
     "bm.r9c": "Synthetic data in the experience, day mode, threshold 0.38. A simulation set so it does not look better than the measured operating point; not a measurement",
     "bm.note": "Not measured yet: night-time footage, abnormal behaviour such as falls or altercations (the public corpus has no such scenes), and real on-site operating metrics.",
 
-    "res.title": "Research",
+    "res.title": "Research and development notes",
     "res.lede": "No paper has been published yet. Below are experiment records, failed paths included.",
     "res.k1": "Experiment · public MEVA corpus",
     "res.t1": "Activity gates for fixed cameras, compared",
@@ -194,7 +194,7 @@ const STRINGS = {
     "res.t5": "Deep analysis and night-time data",
     "res.d5": "Pose, interaction, abnormal behaviour. The public corpus has no falls or altercations, so normal versus abnormal has not been measured. A question, not a conclusion.",
 
-    "biz.title": "Monitoring whose cost follows activity",
+    "biz.title": "Proposed services",
     "biz.lede": "A research prototype, not a product on sale. The pricing and channels below are plans.",
     "biz.f1k": "Customer", "biz.f1": "Facilities · logistics · public monitoring",
     "biz.f2k": "Offer", "biz.f2": "Gate + VLM prefilter + ledger",
@@ -215,8 +215,8 @@ const STRINGS = {
     "biz.b2": "Reference point for the integration breadth of an open video-management platform and its operator screens",
     "biz.b3": "Reference point for structuring a video AI pipeline from edge to cloud",
 
-    "road.title": "Roadmap",
-    "road.lede": "No dates are promised, only the order. Above the now marker is done, below it is planned.",
+    "road.title": "Progress and next steps",
+    "road.lede": "The current milestone separates completed work from planned work.",
     "road.w1": "Done",
     "road.w2": "Now",
     "road.w3": "Next",

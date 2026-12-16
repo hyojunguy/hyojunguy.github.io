@@ -3,14 +3,14 @@ export const STRINGS = {
   ko: {},
   en: {
     "meta.title": "Founder Engineering · Hyojung Han",
-    "meta.desc": "An AI business platform for founders. Business plans and profitability, incorporation and equity, market research, a newsroom and tech blog, and government R&D grants, built as deterministic engines you can re-run. 52 calculators pass their tests; status: working prototype.",
+    "meta.desc": "How much runway would you lose by hiring a month earlier? Change payroll and fixed costs to estimate when cash runs out, then review the documents and legal references for incorporation.",
 
-    "hero.lede": "The math, paperwork and research it takes to turn an idea into a company, built as engines you can re-run. Numbers come only from deterministic calculators and from statute values checked against the source text. The language model never makes numbers up.",
+    "hero.lede": "How much runway would you lose by hiring a month earlier? Change payroll and fixed costs to estimate when cash runs out, then review the documents and legal references for incorporation.",
     "hero.gauge": "calculators · 6,415 tests pass · 0 fail",
     "hero.cta": "Run a runway yourself",
     "hero.cta2": "Product lineup",
 
-    "ov.mission": "A company that turns a founder's expensive, hard-to-undo decisions into <em>math you can re-run</em> before you commit.",
+    "ov.mission": "Compare the cost of <em>different hiring dates and spending plans</em>.",
     "ov.s1": "Numbers only from the engine and the statute registry",
     "ov.s2": "Spec examples are the tests",
     "ov.s3": "Only what passes a gate goes public",
@@ -19,8 +19,8 @@ export const STRINGS = {
     "ov.k3": "Delivery", "ov.v3": "Two private codebases, not deployed · 3 public tools",
     "ov.k4": "Foundation", "ov.v4": "20+ years of engineering experience",
 
-    "prod.title": "Product lineup",
-    "prod.lede": "The work is split across two private codebases and neither is deployed yet. Apart from the public tools, nothing here is marked higher than Working prototype.",
+    "prod.title": "Tools and components",
+    "prod.lede": "The AI cost calculators are public. Incorporation and grant research tools are under development in two private repositories.",
     "prod.p1": "52 business decision calculators on 7 shelves. Each has an input definition, a formula ID, spec examples, statute references with a checked date, and the same engine is called by the screen, the API and agent tools.",
     "prod.p1s1": "Spec examples double as tests",
     "prod.p1s2": "Parity tests across screen, API and agent tools",
@@ -57,8 +57,8 @@ export const STRINGS = {
     "lab.c6": "Commerce", "lab.d6": "ROAS break-even, SKU profitability, marketplace fees, discount promotions, return losses, payment routing",
     "lab.c7": "Grants · R&D", "lab.d7": "Eligibility check, R&D budget, R&D tax credit, business structure comparison",
 
-    "sol.title": "Solutions by decision moment",
-    "sol.lede": "Decisions that are expensive to undo once a founder gets them wrong. Target outcomes are what the product aims for, not values measured at a customer site.",
+    "sol.title": "Use cases",
+    "sol.lede": "These examples describe intended uses. The targets have yet to be measured in the field.",
     "sol.kc": "Challenge", "sol.kd": "What we deploy", "sol.ko": "Target outcome",
     "sol.a": "Business structure",
     "sol.ap": "Sole proprietor or corporation? Once chosen, tax, owner pay and how you raise money all stack on top of it.",
@@ -91,7 +91,7 @@ export const STRINGS = {
     "sol.uXp": "Runway experience",
     "sol.uGrants": "Government R&D grants",
 
-    "tech.title": "Core technology",
+    "tech.title": "Implementation details",
     "tech.lede": "Five stages stack up between an idea and a company. Scroll, and the blueprint gains one stage at a time. Of the code below, the runway excerpt is code that actually runs on this page; the rest is pseudocode that shows the principle.",
     "how.s1t": "Idea: turn assumptions into inputs",
     "how.s1b": "A startup idea cannot be tested until it becomes numbers. Revenue, costs, headcount and funding dates go in as inputs to a model you can compute. Growth rates and market sizes are never invented; the engine only uses assumptions you enter yourself.",
@@ -129,14 +129,14 @@ export const STRINGS = {
     "tech.t4c": "Grants: a match request without consent is rejected, and each field records its source",
     "tech.t4w": "<b>Today.</b> The gates are strict, so no article or news item has been approved for publication yet. <a href=\"#bm-gate\">Benchmarks</a>",
 
-    "arch.title": "Engines make the numbers, gates decide what ships",
+    "arch.title": "System architecture",
     "arch.lede": "Numbers come from exactly two places: a registry of statute values checked against the source, and a deterministic calculation engine. Articles, news and grant matching all sit on top, and each passes its own gate before anything leaves.",
     "arch.cap": "Dashed boxes are still in development. The language model handles sentences; numbers come only from the engine and the registry.",
     "arch.l1": "Highlighted box", "arch.l1d": "Working prototype with passing tests",
     "arch.l2": "Plain box", "arch.l2d": "Built, but runs on test data only or has 0 approved items",
     "arch.l3": "Dashed box", "arch.l3d": "In development, tests still failing",
 
-    "demo.title": "Run a runway yourself",
+    "demo.title": "Calculate runway",
     "demo.lede": "This is the core formula of the runway calculator, one of the 52, ported to this page. The presets are verification examples from the original spec, and the expected values sit next to what your browser computes right now. Move a slider and it recomputes on the spot.",
     "demo.tag": "Real formula · reduced port · no execute button",
     "demo.presets": "Spec examples",
@@ -152,7 +152,7 @@ export const STRINGS = {
     "demo.cut": "or monthly cost cut",
     "demo.note": "Reduced port. The calculation rules (usable cash, monthly balance roll-forward, runway, required raise, required cut) match the original and reproduce five of its spec examples, but the original's cash event table, restricted-cash release, stress scenarios, distribution-based simulation and Excel report are left out. The original calculator lives in a private repository.",
 
-    "gal.title": "Product gallery",
+    "gal.title": "Screenshots",
     "gal.lede": "Real screens of the three public AI cost calculators. Calculator Lab, the newsroom, the blog and the grant screens live in private repositories and are not deployed, so they are not shown. No screen is drawn or mocked up.",
     "gal.a1": "LLM self-hosting calculator: model, quantization and hardware inputs with GPU memory fit, estimated speed and cost versus an API",
     "gal.c1": "LLM Self-hosting Calculator · <a href=\"https://hyojunguy.github.io/llm-selfhost-calculator/\" rel=\"noopener\">Open</a>",
@@ -164,7 +164,7 @@ export const STRINGS = {
     "gal.c3": "Agent Cost Sim · <a href=\"https://hyojunguy.github.io/agent-cost-sim/\" rel=\"noopener\">Open</a>",
     "gal.p3": "Pick a pipeline type and it computes the cost difference of per-role model routing before you deploy. It does not predict quality.",
 
-    "bm.title": "Measurement ledger",
+    "bm.title": "Test conditions and results",
     "bm.lede": "These are verification numbers, not performance numbers. Test counts are from a re-run on 2026-12-15; the code is private, so each row says what was run instead of linking to it.",
     "bm.cap": "Test re-runs · spec examples · publication gates",
     "bm.c1": "Metric", "bm.c2": "Result", "bm.c3": "Conditions", "bm.c4": "Source", "bm.c5": "Kind",
@@ -191,7 +191,7 @@ export const STRINGS = {
     "bm.r6c": "Only items that pass reviewer approval and the current-evidence gate enter the public build",
     "bm.src6": "Content status ledger",
 
-    "res.title": "Research notes and open tools",
+    "res.title": "Research and development notes",
     "res.lede": "There are no published papers. Listed here are the design notes behind the product and the public tools that actually open.",
     "res.t1": "Using spec examples as tests",
     "res.d1": "The spec examples of all 52 calculators become tests as written, and parity checks confirm that the screen, the API and agent tools give the same answer.",
@@ -209,7 +209,7 @@ export const STRINGS = {
     "res.d7": "Per-role model routing cost in multi-agent pipelines.",
     "res.open": "Open",
 
-    "biz.title": "How free calculators become a launch pad",
+    "biz.title": "Proposed services",
     "biz.lede": "What follows is a business hypothesis. There is no revenue and there are no customers yet.",
     "biz.f1k": "Customer", "biz.f1": "Pre-launch and early founders, solo business owners",
     "biz.f2k": "Offer", "biz.f2": "Calculators · articles · grant matching",
@@ -225,8 +225,8 @@ export const STRINGS = {
     "biz.b2": "Reference point for showing equity and dilution so anyone can read it",
     "biz.b3": "Reference point for gathering a founder's operating work on one screen",
 
-    "road.title": "Launch sequence",
-    "road.lede": "Above the Now marker is work that is done; below it is work in development or planned. Read planned items as future vision.",
+    "road.title": "Progress and next steps",
+    "road.lede": "The current milestone separates completed work from planned work.",
     "road.w1": "Public",
     "road.wNext": "Next",
     "road.wLater": "Later",

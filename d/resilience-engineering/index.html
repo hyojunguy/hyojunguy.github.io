@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Resilience Engineering · 한효정</title>
-<meta name="description" content="장애가 나기 전에 신뢰성을 증명합니다. 장애 주입, 감지, 페일오버, 데이터 복구를 직접 조작해 보는 시뮬레이터와 스토리지 결함 주입 측정 원장.">
+<meta name="description" content="장애가 난 시각, 감지한 시각, 대기 서버가 요청을 받기 시작한 시각을 따로 기록합니다. 서비스가 돌아온 뒤에는 저장한 데이터가 얼마나 남았는지도 확인합니다.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#0b1016">
 <link rel="canonical" href="https://hyojunguy.github.io/d/resilience-engineering/">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
 <meta property="og:title" content="Resilience Engineering · 한효정">
-<meta property="og:description" content="Prove Reliability Before Failure Happens. 장애 주입부터 감지·페일오버·복구 검증까지.">
+<meta property="og:description" content="장애가 난 시각, 감지한 시각, 대기 서버가 요청을 받기 시작한 시각을 따로 기록합니다. 서비스가 돌아온 뒤에는 저장한 데이터가 얼마나 남았는지도 확인합니다.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/resilience-engineering/">
 <meta property="og:image" content="https://hyojunguy.github.io/d/resilience-engineering/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -82,9 +82,9 @@
           <span data-dv="groupKr">미래 산업의 핵심 인프라</span>
         </p>
         <h1 class="dv-title" id="dv-title" data-dv="name">Resilience Engineering</h1>
-        <p class="dv-tag" lang="en" data-dv="tag">Prove Reliability Before Failure Happens.</p>
-        <p class="dv-sub" data-dv="kr">인프라 안정성 · 장애 검증</p>
-        <p class="lede" data-i18n="hero.lede">장애는 '언젠가'의 문제입니다. 그 순간을 미리 만들어, 감지·페일오버·데이터 복구가 실제로 동작하는지 측정으로 증명합니다. 복구를 증명하지 못하면 복구라고 부르지 않습니다.</p>
+        <p class="dv-tag" lang="en" data-dv="tag">Measuring failover time and data loss</p>
+        <p class="dv-sub" data-dv="kr">서비스 장애와 복구 시험</p>
+        <p class="lede" data-i18n="hero.lede">장애가 난 시각, 감지한 시각, 대기 서버가 요청을 받기 시작한 시각을 따로 기록합니다. 서비스가 돌아온 뒤에는 저장한 데이터가 얼마나 남았는지도 확인합니다.</p>
         <div class="rz-rail" data-rz-rail data-ph="steady" aria-hidden="true">
           <span data-ph="steady" data-i18n="rail.steady">정상</span>
           <span data-ph="fault" data-i18n="rail.fault">장애</span>
@@ -94,25 +94,25 @@
         </div>
         <div class="dv-hero__actions">
           <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">장애 주입해 보기</a>
-          <a class="dv-btn" href="#benchmarks" data-i18n="hero.cta2">측정 원장 보기</a>
+          <a class="dv-btn" href="#benchmarks" data-i18n="hero.cta2">측정 기록 보기</a>
         </div>
         <p class="rz-tele" data-i18n="hero.tele">시뮬레이션 · 사이트 3 · 노드 9 · 복제본 3 · 하트비트 500 ms</p>
       </div>
     </div>
 
     <div class="co-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">장애를 <em>미리 일으켜</em> 보고, 시스템이 살아남는다는 것을 그래프가 아니라 미리 정한 판정 규칙으로 증명합니다.</p>
+      <p class="co-glance__mission" data-i18n-html="ov.mission">서비스가 다시 응답한 시각과 <em>데이터 복구가 끝난 시각</em>을 구분합니다.</p>
       <div data-co-statusmix></div>
       <dl class="co-facts">
         <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">장애 주입 · 감지 · 복구 검증</dd></div>
         <div><dt data-i18n="ov.k2">대상</dt><dd data-i18n="ov.v2">상태를 가진 시스템을 운영하는 플랫폼 팀</dd></div>
-        <div><dt data-i18n="ov.k3">근거</dt><dd data-i18n="ov.v3">측정 원장 + 브라우저 시뮬레이터</dd></div>
+        <div><dt data-i18n="ov.k3">근거</dt><dd data-i18n="ov.v3">측정 기록 + 브라우저 시뮬레이터</dd></div>
         <div><dt data-i18n="ov.k4">판정 원칙</dt><dd data-i18n="ov.v4">진 결과도 그대로 싣는다</dd></div>
       </dl>
     </div>
 
     <ol class="rz-cycle" aria-labelledby="cycle-t">
-      <li class="rz-cycle__h"><h2 class="rz-cycle__title" id="cycle-t" data-i18n="cyc.title">장애 하나의 수명</h2></li>
+      <li class="rz-cycle__h"><h2 class="rz-cycle__title" id="cycle-t" data-i18n="cyc.title">장애 발생부터 복구까지</h2></li>
       <li data-k="steady"><span class="rz-cycle__no">01</span><h3 data-i18n="cyc.s1t">정상: 장애 도메인마다 복제본 하나</h3><p data-i18n="cyc.s1b">사이트 셋, 사이트마다 노드 셋. 모든 객체는 복제본 3개를 갖고, 두 복제본이 같은 사이트에 있지 않습니다.</p></li>
       <li data-k="fault"><span class="rz-cycle__no">02</span><h3 data-i18n="cyc.s2t">주입: 노드 하나가 꺼진다</h3><p data-i18n="cyc.s2b">장애의 첫 1초는 조용합니다. 노드는 이미 죽었지만 아무도 모르고, 요청은 여전히 그쪽으로 갑니다.</p></li>
       <li data-k="detect"><span class="rz-cycle__no">03</span><h3 data-i18n="cyc.s3t">감지와 페일오버</h3><p data-i18n="cyc.s3b">하트비트가 세 번 비면 장애로 선언하고, 반쯤 살아 돌아오지 못하게 격리한 뒤 읽기를 다른 사이트로 옮깁니다.</p></li>
@@ -125,8 +125,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">제품 라인업</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">스토리지에서 AI 서빙까지, 제품마다 질문은 하나입니다. 이 장애에서 살아남는가. 근거가 있는 것과 비전을 상태로 나눕니다.</p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">장애 시험 도구</h2>
+        <p class="dv-sec__lede" data-i18n="prod.lede">저장 데이터의 손상과 추론 서비스의 중단은 복구 기준이 다릅니다. 대상별로 어떤 장애를 재현하고 무엇을 측정하는지 정리했습니다.</p>
       </header>
       <div data-co-lineup>
         <ul class="co-lineup__list">
@@ -139,12 +139,12 @@
               <li data-i18n="prod.p1s2">스크럽이 손상을 찾아 복구하는 실행 기록</li>
               <li data-i18n="prod.p1s3">측정하지 않은 항목은 통과로 보고하지 않는 진단 하네스</li>
             </ul>
-            <p class="co-product__links"><a href="#benchmarks" data-i18n="prod.p1l">측정 원장</a> · <a href="/d/2i-storage/" data-i18n="prod.p1l2">스토리지 프로젝트 페이지</a></p>
+            <p class="co-product__links"><a href="#benchmarks" data-i18n="prod.p1l">측정 기록</a> · <a href="/d/2i-storage/" data-i18n="prod.p1l2">스토리지 프로젝트 페이지</a></p>
           </li>
           <li class="co-product" id="p-lab" data-status="prototype">
             <span class="co-product__no">P2</span>
             <div><p class="co-product__k">Simulator</p><h3 class="co-product__name">Failure Lab</h3></div>
-            <p class="co-product__what" data-i18n-html="prod.p2">이 페이지의 브라우저 시뮬레이터. 노드 정지, 비트 손상, 사이트 소실, 링크 절단을 넣고 감지·격리·재복제·검증을 따라갑니다. <a href="#experience">체험관</a></p>
+            <p class="co-product__what" data-i18n-html="prod.p2">이 페이지의 브라우저 시뮬레이터. 노드 정지, 비트 손상, 사이트 소실, 링크 절단을 넣고 감지·격리·재복제·검증을 따라갑니다. <a href="#experience">데모</a></p>
           </li>
           <li class="co-product" id="p-chaos" data-status="vision">
             <span class="co-product__no">P3</span>
@@ -186,8 +186,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">산업마다 두려워하는 장애가 다릅니다</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">대상 산업과 시나리오입니다. 고객 사례가 아니며, 결과 칸은 측정 전의 목표입니다.</p>
+        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">환경별 장애 시나리오</h2>
+        <p class="dv-sec__lede" data-i18n="sol.lede">업무별로 기대하는 효과를 정리했습니다. 현장 측정은 아직 진행하지 않았습니다.</p>
       </header>
       <div class="co-solutions" data-co-switcher>
         <section class="co-sol" data-co-industry="finance" data-co-default>
@@ -249,8 +249,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">세 개의 핵심 규칙</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">코드는 이 페이지의 시뮬레이터 소스에서 그대로 옮겼습니다. 실제 저장 엔진이 아니라 판정 규칙의 모형입니다.</p>
+        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">복구 성공을 판단하는 기준</h2>
+        <p class="dv-sec__lede" data-i18n="tech.lede">브라우저 시뮬레이터에서 복구 여부를 판정하는 코드입니다. 저장 엔진 자체의 동작은 모형으로 재현합니다.</p>
       </header>
       <article class="co-tech">
         <header class="co-tech__head">
@@ -264,7 +264,7 @@
             <li data-i18n="tech.t1b">세 번 연속 비면 장애로 선언한다 (1.5초)</li>
             <li data-i18n="tech.t1c">격리한 뒤에야 읽기를 다른 사이트로 옮긴다</li>
           </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>왜 중요한가.</b> 격리 없이 페일오버하면 같은 데이터를 두 곳이 동시에 씁니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t1w">격리 없이 페일오버하면 같은 데이터를 두 곳이 동시에 씁니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">sim.js · TIMING</figcaption>
@@ -286,7 +286,7 @@
         </header>
         <div class="co-tech__body">
           <p data-i18n="tech.t2p">복제본 3개가 한 사이트에 몰려 있으면 사이트 하나에 전부 잃습니다. 복제본 수가 아니라 배치가 손실을 정합니다. 측정에서도 단순 상위 N 배치는 청크의 50.2%가 도메인을 공유했고, 도메인 인지 배치는 0%였습니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>정직하게.</b> 시뮬레이터의 무작위 배치는 차이를 보여 주려고 객체 4개 중 1개를 한 사이트에 몰아 둡니다. 실제 비율은 <a href="#bm-e5">측정 원장</a>의 값입니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>정직하게.</b> 시뮬레이터의 무작위 배치는 차이를 보여 주려고 객체 4개 중 1개를 한 사이트에 몰아 둡니다. 실제 비율은 <a href="#bm-e5">측정 기록</a>의 값입니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">sim.js · place()</figcaption>
@@ -307,7 +307,7 @@
         </header>
         <div class="co-tech__body">
           <p data-i18n="tech.t3p">복구가 멈췄는데 객체가 아직 유실, 접근 불가, 복제본 부족 상태라면 사건은 '복구'가 아니라 '중단' 또는 '유실'로 닫히고 복구 시간은 보고하지 않습니다. 사이트가 고립된 동안에는 완화 시간도 세지 않습니다. 데이터가 온전해도 노드나 링크가 빠져 있으면 '정상'이 아니라 '축소 운영'입니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>검증.</b> 체험관에서 무작위 배치로 사이트를 날리면 화면이 '데이터 유실'에서 멈춥니다. 정상으로 돌아가지 않습니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>검증.</b> 데모에서 무작위 배치로 사이트를 날리면 화면이 '데이터 유실'에서 멈춥니다. 정상으로 돌아가지 않습니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">sim.js · closeIncidents() · view()</figcaption>
@@ -331,7 +331,7 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">주입하고, 관측하고, 판정한다</h2>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">장애 주입과 관측 구성</h2>
         <p class="dv-sec__lede" data-i18n="arch.lede">실험은 코드로 선언합니다. 엔진이 장애를 넣고, 관측기가 재고, 판정은 미리 정해 둔 규칙이 내립니다. 그래프를 눈으로 보고 정하지 않습니다.</p>
       </header>
       <div class="co-arch dv-sec__body">
@@ -398,7 +398,7 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">직접 부숴 보세요</h2>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">장애 복구 시뮬레이션</h2>
         <p class="dv-sec__lede" data-i18n="xp.lede">장애 종류를 고르고 노드나 링크를 누르세요. 월드와 계기판은 화면에 고정되어, 버튼을 누르는 동안에도 결과가 보입니다. 넓은 화면에서는 3D 월드의 랙과 링크를 직접 눌러도 됩니다.</p>
       </header>
       <div class="co-xp rz-xp" data-co-xp data-phase="steady">
@@ -486,7 +486,7 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실제 화면</h2>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실행 화면</h2>
         <p class="dv-sec__lede" data-i18n="gal.lede">전부 실제로 실행한 화면입니다. 위 두 장은 이 페이지의 시뮬레이터를 캡처한 것이고, 나머지는 스토리지 프로젝트의 실험 출력과 공개 데모입니다.</p>
       </header>
       <ul class="co-gallery">
@@ -553,7 +553,7 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">측정 원장</h2>
+        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
         <p class="dv-sec__lede" data-i18n="bm.lede">측정 행은 스토리지 프로젝트에서 노트북 한 대(Apple M3 Pro, 12 CPU, Go 1.24.2)의 임시 디렉터리로 실제 실행한 결과입니다. 하드웨어 처리량이 아니라 기능 검증입니다. 시뮬레이션 행은 이 페이지의 모델 매개변수에서 나온 값이며 측정이 아닙니다.</p>
       </header>
       <div class="co-bench">
@@ -592,7 +592,7 @@
             <tr data-co-tag="measured" id="bm-e3">
               <th scope="row" data-i18n="bm.r5">E3 전원 차단 200회</th>
               <td class="co-bench__v" data-i18n="bm.r5v">찢어진 읽기 0 (기본 경로) · 100 (단순 쓰기, 50%)</td>
-              <td class="co-bench__cond" data-i18n="bm.r5c">원자적 쓰기 + 체크섬 대 단순 쓰기. rename 과 디렉터리 fsync 사이 차단은 측정 못 함</td>
+              <td class="co-bench__cond" data-i18n="bm.r5c">원자적 쓰기 + 체크섬 대 단순 쓰기. rename과 디렉터리 fsync 사이 차단은 측정 못 함</td>
               <td class="co-bench__src"><a href="/d/2i-storage/media/durability-lab.webp" data-i18n="bm.srcLab">실험 출력</a></td>
               <td class="co-bench__tag"></td>
             </tr>
@@ -621,21 +621,21 @@
               <th scope="row" data-i18n="bm.s2">노드 하나 정지</th>
               <td class="co-bench__v" data-i18n="bm.s2v">복구 약 3.7초 · 유실 0 · 이후 축소 운영</td>
               <td class="co-bench__cond" data-i18n="bm.s2c">장애 도메인 인지 배치, 복사 700 ms, 동시 4개</td>
-              <td class="co-bench__src"><a href="#experience" data-i18n="bm.srcXp">체험관</a></td>
+              <td class="co-bench__src"><a href="#experience" data-i18n="bm.srcXp">데모</a></td>
               <td class="co-bench__tag"></td>
             </tr>
             <tr data-co-tag="simulated">
               <th scope="row" data-i18n="bm.s3">사이트 하나 소실</th>
               <td class="co-bench__v" data-i18n="bm.s3v">도메인 인지: 복구 약 6.6초, 유실 0 · 무작위: 객체 2개 유실, 복구 시간 없음</td>
               <td class="co-bench__cond" data-i18n="bm.s3c">같은 모델, 배치 방식만 바꿈</td>
-              <td class="co-bench__src"><a href="#experience" data-i18n="bm.srcXp">체험관</a></td>
+              <td class="co-bench__src"><a href="#experience" data-i18n="bm.srcXp">데모</a></td>
               <td class="co-bench__tag"></td>
             </tr>
             <tr data-co-tag="simulated">
               <th scope="row" data-i18n="bm.s4">링크 2개 절단 (사이트 고립)</th>
               <td class="co-bench__v" data-i18n="bm.s4v">저하 유지 · 완화 시간 보고 안 함</td>
               <td class="co-bench__cond" data-i18n="bm.s4c">파티션이 풀려야 재복제와 검증이 시작됨</td>
-              <td class="co-bench__src"><a href="#experience" data-i18n="bm.srcXp">체험관</a></td>
+              <td class="co-bench__src"><a href="#experience" data-i18n="bm.srcXp">데모</a></td>
               <td class="co-bench__tag"></td>
             </tr>
           </tbody>
@@ -649,7 +649,7 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">연구와 기술 노트</h2>
+        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
         <p class="dv-sec__lede" data-i18n="res.lede">제품을 받치는 실험 기록과 공개 데모, 그리고 아직 답이 없는 질문.</p>
       </header>
       <ol class="co-research dv-sec__body">
@@ -657,7 +657,7 @@
           <p class="co-paper__meta"><time datetime="2026-08">2026.08</time><span>Experiment report</span></p>
           <h3 class="co-paper__t" data-i18n="res.t1">복제는 내구성이 아니다</h3>
           <p class="co-paper__d" data-i18n="res.d1">복제본 수가 아니라 ack 정책, 체크섬, 스크럽, 배치가 손실을 정한다는 것을 E1~E6 결함 주입으로 셌습니다.</p>
-          <p class="co-paper__links"><a href="#benchmarks" data-i18n="res.l1">측정 원장</a> · <a href="https://2icorp.github.io/demos/16-storage-durability/" data-i18n="res.l1b">공개 데모</a></p>
+          <p class="co-paper__links"><a href="#benchmarks" data-i18n="res.l1">측정 기록</a> · <a href="https://2icorp.github.io/demos/16-storage-durability/" data-i18n="res.l1b">공개 데모</a></p>
         </li>
         <li class="co-paper" data-status="prototype">
           <p class="co-paper__meta"><time datetime="2026-08">2026.08</time><span>Diagnostic harness</span></p>
@@ -685,8 +685,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">사업 모델 (계획)</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">아직 매출이나 고객은 없습니다. 아래는 계획이며, 근거 없는 숫자는 쓰지 않습니다.</p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
+        <p class="dv-sec__lede" data-i18n="biz.lede">고객 계약과 매출은 아직 없습니다. 다음은 검토 중인 제공 방식입니다.</p>
       </header>
       <div class="co-biz">
         <ol class="co-biz__flow">
@@ -698,7 +698,7 @@
         <dl class="co-biz__canvas">
           <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원</dt><dd data-i18n="biz.v1">카오스 엔진과 DR 랩은 환경 단위 구독, 진단은 신뢰성 리포트로 끝나는 고정가. 둘 다 계획입니다.</dd></div>
           <div class="co-biz__cell"><dt data-i18n="biz.k2">첫 상품</dt><dd data-i18n="biz.v2">스토리지 무결성 진단. 측정 근거가 이미 있는 영역부터.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k3">채널</dt><dd data-i18n="biz.v3">공개 데모와 측정 원장으로 먼저 만나기</dd></div>
+          <div class="co-biz__cell"><dt data-i18n="biz.k3">채널</dt><dd data-i18n="biz.v3">공개 데모와 측정 기록으로 먼저 만나기</dd></div>
           <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">리스크와 대응</dt><dd data-i18n="biz.v4">장애 주입 자체가 사고가 될 수 있습니다. 폭발 반경 가드와 즉시 중단을 엔진의 첫 기능으로 둡니다. 하네스를 대상에 맞춰 튜닝하지 않고, 진 결과도 그대로 싣습니다.</dd></div>
           <div class="co-biz__cell"><dt data-i18n="biz.k5">단위 경제성</dt><dd data-i18n="biz.v5">시나리오는 한 번 만들면 여러 환경에서 다시 씁니다. 수치는 아직 없습니다.</dd></div>
         </dl>
@@ -720,11 +720,11 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">일의 순서</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">날짜는 약속하지 않습니다. 앞 단계에 증거가 생겨야 다음 단계를 엽니다.</p>
+        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
+        <p class="dv-sec__lede" data-i18n="road.lede">스토리지 무결성 검사를 시작으로 클러스터와 GPU 서빙 장애까지 시험 범위를 넓힐 계획입니다.</p>
       </header>
       <ol class="co-roadmap dv-sec__body">
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when">R0</span><h3 class="co-mile__t" data-i18n="road.t0">브라우저 시뮬레이터</h3><p class="co-mile__d" data-i18n="road.d0">이 페이지의 체험관. 감지, 격리, 재복제, 정직한 판정.</p></li>
+        <li class="co-mile" data-status="prototype"><span class="co-mile__when">R0</span><h3 class="co-mile__t" data-i18n="road.t0">브라우저 시뮬레이터</h3><p class="co-mile__d" data-i18n="road.d0">이 페이지의 데모. 감지, 격리, 재복제, 정직한 판정.</p></li>
         <li class="co-mile" data-status="prototype" data-co-now><span class="co-mile__when">R1</span><h3 class="co-mile__t" data-i18n="road.t1">스토리지 무결성 진단</h3><p class="co-mile__d" data-i18n="road.d1">결함 주입 실험과 스크럽 복구는 측정됨. 이를 진단 하나로 묶는 것이 지금 단계입니다.</p></li>
         <li class="co-mile" data-status="vision"><span class="co-mile__when">R2</span><h3 class="co-mile__t" data-i18n="road.t2">카오스 엔진 · DR 랩</h3><p class="co-mile__d" data-i18n="road.d2">선언형 실험, 폭발 반경 가드, 복구 훈련.</p></li>
         <li class="co-mile" data-status="vision"><span class="co-mile__when">R3</span><h3 class="co-mile__t" data-i18n="road.t3">클러스터 · GPU · AI 서빙 신뢰성</h3><p class="co-mile__d" data-i18n="road.d3">클러스터 페일오버, 노드 이탈, 체크포인트, 지연 목표.</p></li>

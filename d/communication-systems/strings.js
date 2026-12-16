@@ -22,13 +22,13 @@ export const STRINGS = {
   },
   en: {
     "meta.title": "Communication Systems · Hyojung Han",
-    "meta.desc": "Signals into intelligence: an instrumented receiver chain, GPU decoding kernels and RF judgement heads, published at the status each one has actually reached.",
+    "meta.desc": "I vary transmitter and channel conditions and compare outputs at each receiver stage. Unless marked otherwise, modulation and transmitter classification results use synthetic signals.",
 
-    "hero.lede": "A receiver that can be measured at every stage, and the judgements built on top of it: which modulation, which jammer, which transmitter. Every number on this page comes from a synthetic bench unless it says otherwise.",
+    "hero.lede": "I vary transmitter and channel conditions and compare outputs at each receiver stage. Unless marked otherwise, modulation and transmitter classification results use synthetic signals.",
     "hero.cta": "See the products",
     "hero.cta2": "Run the receiver bench",
 
-    "how.no": "Signal path",
+    "how.no": "Processing steps",
     "how.s1t": "Transmit: the waveform leaves the antenna",
     "how.s1b": "The transmitter injects phase noise, IQ imbalance and carrier offset on purpose. Real radios are never clean, so the bench should not be either.",
     "how.s2t": "Channel: multipath and interference",
@@ -39,14 +39,14 @@ export const STRINGS = {
     "how.s4b": "Modulation class, jammer type and transmitter fingerprint are read from one shared representation. Steering the beam back onto the device, the closed loop into radio control, is still in development.",
     "how.note": "The 3D scene is an illustration of the signal path. It is drawn in the browser and is not driven by the receiver.",
 
-    "ov.mission": "On a receiver that can be measured at every stage, we judge <em>what a signal is and who sent it</em>. Numbers go only as far as the work has reached.",
+    "ov.mission": "The classifiers share a signal so their <em>receiver inputs</em> can be compared.",
     "ov.k1": "Focus", "ov.v1": "Physical layer · spectrum awareness · RF identity",
     "ov.k2": "Customers (planned)", "ov.v2": "Private and industrial network operators, radio test organisations",
     "ov.k3": "Delivery (planned)", "ov.v3": "Software per receiver or per site",
     "ov.k4": "Foundation", "ov.v4": "Rust receive chain · GPU kernels · 20+ years of engineering",
 
-    "prod.title": "Product lineup",
-    "prod.lede": "Read from the bottom of the stack up: signal processing is the floor and the rest stands on it. Each product carries the status it has actually reached.",
+    "prod.title": "Tools and components",
+    "prod.lede": "Several classifiers share receiver outputs. Each stage exposes its inputs and outputs for comparison.",
     "prod.p1": "A Rust instrumented receive chain with impairment models, a 3GPP TDL channel and probe points P0 to P7, plus GPU kernels for channel estimation and 5G NR LDPC decoding. The point is that a change to the chain shows up as a number.",
     "prod.p1s1": "liquid-dsp receive chain · 8 probe points · SigMF capture",
     "prod.p1s2": "GPU kernels checked against a CPU oracle and public reference decoders",
@@ -57,8 +57,8 @@ export const STRINGS = {
     "prod.p5": "Takes a judgement back into radio control through O-RAN dApp, xApp and rApp. The components exist, but no closed-loop effect has been measured yet.",
     "prod.p6": "A full-stack telecom lab for experimenting from the receive chain to radio control in one place. Only a PRD and a WBS exist today.",
 
-    "sol.title": "Solutions by industry",
-    "sol.lede": "Like a band plan, one channel per industry. Target outcomes are not measured yet, so they are called targets.",
+    "sol.title": "Use cases",
+    "sol.lede": "These examples describe intended uses. The targets have yet to be measured in the field.",
     "sol.kc": "Challenge", "sol.kd": "What we deploy", "sol.ko": "Target outcome", "sol.ks": "Stage today",
     "sol.a": "Private 5G · smart factories",
     "sol.ap": "Radio on a factory floor drops quietly because of interference and unknown transmitters. The cause is found only after it becomes downtime.",
@@ -91,7 +91,7 @@ export const STRINGS = {
     "sol.eo": "A closed loop with a measured effect. A plan until it is measured",
     "sol.es": "Plan",
 
-    "tech.title": "Our technology",
+    "tech.title": "Implementation details",
     "tech.lede": "Problem, approach, and how it was checked. Code boxes are pseudocode or excerpts of code that actually runs on this page, and each box says which.",
     "tech.t1": "A stage you cannot measure is a stage you cannot fix",
     "tech.t1p": "When a receiver gives a wrong answer, usually only the end-to-end accuracy is visible. Which stage damaged the signal is not. So every stage gets a probe point and the same bench is repeated under the same conditions.",
@@ -99,7 +99,7 @@ export const STRINGS = {
     "tech.t1b": "Damage the signal with a 3GPP TDL channel and jammers",
     "tech.t1c": "Record every receive stage at probe points P0 to P7 as SigMF",
     "tech.t1d": "After any chain change, rerun the same bench and append it to the ledger",
-    "tech.t1w": "<b>Why it matters.</b> Many judgement heads, one front end. The front end has to show its changes in numbers before the judgements above it can be trusted.",
+    "tech.t1w": "Many judgement heads, one front end. The front end has to show its changes in numbers before the judgements above it can be trusted.",
     "tech.t2": "The features were fine; the decision rule was not",
     "tech.t2p": "Modulation is classified from six higher-order cumulant features, without deep learning. Better signal should mean better answers, yet the default nearest-centroid rule peaked at 0.711 at 4 dB and fell to 0.403 at 20 dB. Gradient boosting on the same features averaged 0.729 over the 16 steps and scored 0.844 at 20 dB, with no high-SNR collapse.",
     "tech.t2w": "<b>Check.</b> The excerpt is the computation the experience center actually runs (a reduced two-feature version). The full bench curve is in the benchmarks section.",
@@ -113,14 +113,14 @@ export const STRINGS = {
     "tech.t4c": "Measure the share lost when the receiver changes",
     "tech.t4d": "Verify unseen transmitters with what remains (open set)",
 
-    "arch.title": "One receiver, many judgements",
+    "arch.title": "System architecture",
     "arch.lede": "Signals pass a measurable receive chain and become one shared representation. Each judgement head reads that representation instead of building its own front end.",
     "arch.cap": "Solid boxes run as prototypes. Dashed boxes are in development or on the roadmap.",
     "arch.l1": "Core in-house technology", "arch.l1d": "Receive chain and shared representation",
     "arch.l2": "Components", "arch.l2d": "Built on liquid-dsp · 3GPP TDL · SigMF",
     "arch.l3": "In development · roadmap", "arch.l3d": "Channelizer · O-RAN loop · radio control",
 
-    "xp.title": "Classify a modulation yourself",
+    "xp.title": "Identify the modulation",
     "xp.lede": "Pick a modulation, set the noise and add a carrier offset. Your browser generates the symbols, computes two higher-order cumulants and guesses the class with a nearest-centroid rule. The front layer is the current window; the layers receding behind it are earlier windows.",
     "xp.badge": "Reduced model · computed in browser",
     "xp.aria": "Received constellations stacked in 3D. The front layer is the current window and earlier windows recede behind it",
@@ -142,7 +142,7 @@ export const STRINGS = {
     "demo.cfoOn": "On",
     "demo.cfoOff": "Off",
 
-    "gal.title": "Product gallery",
+    "gal.title": "Screenshots",
     "gal.lede": "Real screens from the public measurement demo, each with one line on what it proves.",
     "gal.a1": "Modulation recognition screen with accuracy curves of two classifiers across SNR and SNR buttons",
     "gal.c1": "Modulation recognition · accuracy by SNR",
@@ -160,7 +160,7 @@ export const STRINGS = {
     "gal.c5": "Jammer typing · 6 classes",
     "gal.p5": "That the six types separate only at the weak end. A synthetic bank, so the problem is easy here.",
 
-    "bm.title": "Benchmarks",
+    "bm.title": "Test conditions and results",
     "bm.lede": "Every row is a measurement with a run record. Most use synthetic data, and the conditions column says so. None of it is a ranking against other products.",
     "bm.figT": "Measured: 8-way accuracy vs SNR (Rust bench, synthetic)",
     "bm.figAria": "Line chart of the measured accuracy of two classifiers from -10 to 20 dB",
@@ -193,7 +193,7 @@ export const STRINGS = {
     "bm.r10": "Identity information budget",
     "bm.r10v": "2.430 bits · hardware generation 1.193 · lost on receiver change 0.962 (40%)", "bm.r10c": "Synthetic phase A",
 
-    "res.title": "Research",
+    "res.title": "Research and development notes",
     "res.lede": "Technical notes, reproduction records and paper drafts behind the products. Results that did not reproduce sit in the same place.",
     "res.t1": "Five measurements of the comms stack",
     "res.d1": "Published the measured lookup tables for modulation recognition, LDPC decoding, channel estimation throughput, transmitter fingerprinting and jammer typing, all operable.",
@@ -208,7 +208,7 @@ export const STRINGS = {
     "res.t5": "The information budget of device identity in RF",
     "res.d5": "Splits identity information, in bits, into the shares of hardware generation and receiver. Synthetic phase A results exist; several gates are still undecided.",
 
-    "biz.title": "Business model",
+    "biz.title": "Proposed services",
     "biz.lede": "Revenue today is zero. This is a research prototype, and the model below is a plan.",
     "biz.f1k": "Customer", "biz.f1": "Private and industrial network operators, security integrators for critical infrastructure, and the test organisations of radio and device makers",
     "biz.f2k": "Offer", "biz.f2": "A receive chain with probe points built in, and the judgement heads above it",
@@ -224,8 +224,8 @@ export const STRINGS = {
     "biz.r2": "The bar for spectrum monitoring workflows",
     "biz.r3": "The bar for how an AI-native RF product is defined and explained",
 
-    "road.title": "Roadmap",
-    "road.lede": "Above the Now marker is done, below it is planned. Items without a date are not promises.",
+    "road.title": "Progress and next steps",
+    "road.lede": "The current milestone separates completed work from planned work.",
     "road.t1": "Public measurement demo, five measurements", "road.d1": "Anyone can operate the measured lookup tables.",
     "road.w2": "Done",
     "road.t2": "Receive chain and judgement heads on synthetic benches", "road.d2": "Modulation recognition and jammer typing run. GPU kernels were checked against reference implementations.",

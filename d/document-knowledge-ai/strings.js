@@ -20,13 +20,13 @@ export default {
   },
   en: {
     "meta.title": "Document & Knowledge AI · Hyojung Han",
-    "meta.desc": "A document and knowledge AI company that turns scanned paper, HWP, PDF and Office files into structured blocks, links them into a knowledge graph and answers only with cited sources. The local-first document app is public; the exam knowledge pipeline and statute data stage are private prototypes.",
+    "meta.desc": "The parser splits scans, HWP files and PDFs into blocks so readers can return to the passage behind an answer. The document app is public. The exam and legal data tools are private prototypes.",
 
-    "hero.lede": "A company that breaks scanned paper, HWP, PDF and Office files into structured blocks, links the blocks into a knowledge graph and answers from it while showing its sources. The document app is publicly released; the exam knowledge pipeline and the statute data stage are private prototypes.",
+    "hero.lede": "The parser splits scans, HWP files and PDFs into blocks so readers can return to the passage behind an answer. The document app is public. The exam and legal data tools are private prototypes.",
     "hero.cta": "Parse one yourself",
     "hero.cta2": "See the products",
 
-    "slip.h": "Checkout slip · three figures copied from the measurement ledger",
+    "slip.h": "Test results",
     "slip.k1": "External requests",
     "slip.v1": "requests · 40 checks in real Chromium",
     "slip.k2": "Knowledge graph",
@@ -35,7 +35,7 @@ export default {
     "slip.v3": "articles · 5,562 laws split article by article",
     "slip.src": "Ledger row",
 
-    "ov.mission": "A company that turns documents that only pile up into <em>knowledge you can cite</em>. The source stays on the device, and every answer carries its source block.",
+    "ov.mission": "Search results link back to <em>the original document block</em>.",
     "ov.k1": "Focus",
     "ov.v1": "Korean document parsing · knowledge graphs · cited answers",
     "ov.k2": "Customers",
@@ -45,8 +45,8 @@ export default {
     "ov.k4": "Stage",
     "ov.v4": "Document app publicly released · the rest are private prototypes or in development",
 
-    "prod.title": "Eight drawers",
-    "prod.lede": "Each status says exactly as much as exists. Public release, private prototype, in development and vision are never mixed. Third-party open-source engines that are integrated are labelled as integrations.",
+    "prod.title": "Tools and components",
+    "prod.lede": "The hanji app is available for download. Module notes identify integrations with open-source document engines.",
     "prod.p1": "A Korean document viewer and converter with no uploads. Opens and converts HWP, HWPX, PDF, images and video; web and desktop share one bundle and the desktop shell has no network module. The claim that files never leave the device is re-checked by a real-browser test every time.",
     "prod.p1s1": "0 external requests · 40-check E2E in real Chromium",
     "prod.p1s2": "PDF split, rotate and merge · GIF presets · batch zip",
@@ -67,8 +67,8 @@ export default {
     "prod.n8": "Adaptive tutor",
     "prod.p8": "A tutor that picks the learner's next question from the graph. Only the teaching-mode design exists today.",
 
-    "sol.title": "Wherever documents pile up",
-    "sol.lede": "These are areas where the technology fits, not customer cases. Target outcomes are the direction the products aim at, not measured results.",
+    "sol.title": "Use cases",
+    "sol.lede": "These examples describe intended uses. The targets have yet to be measured in the field.",
     "sol.kc": "Problem",
     "sol.kd": "What we deploy",
     "sol.ko": "Target outcome",
@@ -94,14 +94,14 @@ export default {
     "sol.do": "Answering by quoting the rows of a table block. A scaled-down version runs in the Experience Center",
     "sol.xp": "Experience Center",
 
-    "tech.title": "Three steps from document to knowledge",
+    "tech.title": "Implementation details",
     "tech.lede": "The first two code blocks come from the scaled-down version that really runs in this page's Experience Center. The third is pseudocode condensing how the public document app is verified.",
     "tech.t1": "Pages into typed blocks",
     "tech.t1p": "Flatten a document into plain text and tables collapse while article numbers sink into the body. So headings, text, articles, tables and lists each become a block, and every block keeps its section and original position. In the real pipeline OCR and layout analysis produce these blocks, and HWP is read by an upstream engine with my own patch on top.",
     "tech.t1a": "Type each line (table · list · heading · article · text)",
     "tech.t1b": "Keep consecutive table rows and list items in one block",
     "tech.t1c": "Promote terms that appear in two or more blocks to concept nodes",
-    "tech.t1w": "<b>Why it matters.</b> Tables have to survive as rows and columns before a question about a number has evidence to cite.",
+    "tech.t1w": "Tables have to survive as rows and columns before a question about a number has evidence to cite.",
     "tech.t2": "A gate that does not answer without evidence",
     "tech.t2p": "If a question names an article number, that article block has to exist, or the question is refused. Other questions score blocks by the rare terms they share, and if the best score does not clear the floor the system declines rather than filling the gap with a guess. The answer quotes the source block verbatim instead of generating a sentence.",
     "tech.t2a": "Article citation: refuse if the document has no such number",
@@ -110,9 +110,9 @@ export default {
     "tech.t2w": "<b>Verification.</b> A citation-fabrication gate built on the same principle sits in the private statute data stage. Ask about a missing article such as \"Article 12\" in the Experience Center and you can watch it refuse.",
     "tech.t3": "Proving the source never leaves, with a test",
     "tech.t3p": "Local-first has to be a measurement, not a setting. The public document app shares one bundle between web and desktop, and the desktop shell has no network module. Even so, on every run an E2E test with 40 checks in real Chromium counts the requests that went outside, and it passes only at 0.",
-    "tech.t3w": "<b>Why it matters.</b> For institutions that cannot send the source outside, a check that re-runs every time is better evidence than a promise not to send it.",
+    "tech.t3w": "For institutions that cannot send the source outside, a check that re-runs every time is better evidence than a promise not to send it.",
 
-    "arch.title": "A pipeline that ends inside the local boundary",
+    "arch.title": "System architecture",
     "arch.lede": "The source never leaves the boundary. Each stage outputs block JSON or a graph that the next stage can check.",
     "arch.cap": "Documents arrive by four routes, pass through parsing and become one block JSON; the blocks build the graph and the article index, and answers leave only through the citation gate.",
     "arch.l1": "Built in-house",
@@ -122,7 +122,7 @@ export default {
     "arch.l3": "Vision",
     "arch.l3d": "The tutor and the cited search product",
 
-    "demo.title": "Drop in a document, ask with evidence",
+    "demo.title": "Find a source passage",
     "demo.lede": "Pick a sample or paste your own. It splits into blocks, links them by concept, and answers only by citing a source block. With no evidence, it does not answer.",
     "demo.samplesAria": "Sample documents",
     "demo.chipsAria": "Suggested questions",
@@ -150,7 +150,7 @@ export default {
     "demo.foot": "Quoted verbatim from the source block, not generated.",
     "demo.qPh": "e.g. accounting records retention",
 
-    "gal.title": "The reading-room showcase",
+    "gal.title": "Screenshots",
     "gal.lede": "Only real product screens. Each one carries a line on what it proves.",
     "gal.a1": "hanji release page with the line that documents never leave this device, macOS and Windows download buttons, and a 0-transfers badge",
     "gal.c1": "hanji · public release page",
@@ -162,7 +162,7 @@ export default {
     "gal.c3": "Education AI line · twenty English sentences a day",
     "gal.p3": "That a spaced-repetition app, which sets the next review interval for daily generated situational sentences from a three-level rating, runs with the keyboard alone. The source is private, so only the screen is shown.",
 
-    "bm.title": "The measurement ledger",
+    "bm.title": "Test conditions and results",
     "bm.lede": "Each figure carries its conditions and source. All are counted from real runs, and none is compared against a competing product. Private repositories are labelled private.",
     "bm.cap": "Measurement ledger · document app, document parsing, exam pipeline, statute data stage",
     "bm.c1": "Metric",
@@ -203,7 +203,7 @@ export default {
     "bm.r9v": "163 found",
     "bm.r9c": "124,338 precedents",
 
-    "res.title": "Tech notes and design records",
+    "res.title": "Research and development notes",
     "res.lede": "No papers have been published yet. These are the patch records, gate designs and decision records behind the products. Links go to public repositories only.",
     "res.t1": "HWP table-overflow regression: bisecting 358 upstream commits",
     "res.d1": "Found the commit behind tables overflowing the right column and patched it. The HWP engine is another author's open source; my part is the patch and the integration.",
@@ -218,7 +218,7 @@ export default {
     "res.t5": "Diagnose by explaining back, prescribe with a short video",
     "res.d5": "Question: can the gaps that show when learners explain a concept in their own words serve as input for diagnosing weak points? No conclusion yet.",
 
-    "biz.title": "The business model in design",
+    "biz.title": "Proposed services",
     "biz.lede": "What follows are hypotheses. Market size, unit prices and revenue are not measured, so they are not shown.",
     "biz.f1k": "Customer",
     "biz.f1": "Agencies and companies handling many Korean documents, certification-exam education businesses, exam takers",
@@ -243,8 +243,8 @@ export default {
     "biz.r2": "Reference point for a developer experience that takes many formats through one pipeline",
     "biz.r3": "Reference point for tutor UX that makes learners think instead of handing out answers",
 
-    "road.title": "The next drawers",
-    "road.lede": "Above the now marker is done; below it is planned. Plans carry no promised dates.",
+    "road.title": "Progress and next steps",
+    "road.lede": "The current milestone separates completed work from planned work.",
     "road.w1": "Public release",
     "road.t1": "hanji, the local-first document app",
     "road.d1": "macOS and Windows installers. Every run re-checks 0 external requests in a real browser.",

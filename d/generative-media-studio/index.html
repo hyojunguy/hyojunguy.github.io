@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Generative Media Studio · 한효정</title>
-<meta name="description" content="이미지 · 영상 · 음성 생성 스튜디오. 콘티가 샷이 되고, 샷이 영상·음악·목소리가 되고, 코드가 결과를 다시 재서 통과한 것만 내보내는 파이프라인. Working prototype 단계이며 광고 필름 서비스는 비전입니다.">
+<meta name="description" content="콘티를 촬영 단위로 나누고 각 장면에 쓸 영상과 음악, 목소리를 생성합니다. 생성 결과를 다시 검사하는 코드도 함께 만들었습니다. 아래에 검사 기준을 통과하지 못한 사례와 측정 조건을 남겼습니다.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#140d10">
 <link rel="canonical" href="https://hyojunguy.github.io/d/generative-media-studio/">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
 <meta property="og:title" content="Generative Media Studio · 한효정">
-<meta property="og:description" content="A Studio That Never Sleeps. 이미지 · 영상 · 음성 생성 파이프라인과 측정 게이트의 Working prototype.">
+<meta property="og:description" content="콘티를 촬영 단위로 나누고 각 장면에 쓸 영상과 음악, 목소리를 생성합니다. 생성 결과를 다시 검사하는 코드도 함께 만들었습니다. 아래에 검사 기준을 통과하지 못한 사례와 측정 조건을 남겼습니다.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/generative-media-studio/">
 <meta property="og:image" content="https://hyojunguy.github.io/d/generative-media-studio/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -88,8 +88,8 @@
           <span data-dv="groupKr">모델 · 문서 · 미디어 연구</span>
         </p>
         <h1 class="dv-title" id="dv-title" data-dv="name">Generative Media Studio</h1>
-        <p class="dv-tag" lang="en" data-dv="tag">A Studio That Never Sleeps.</p>
-        <p class="lede" data-i18n="hero.lede">콘티 한 장이 샷 리스트가 되고, 샷이 영상·음악·목소리가 되고, 코드가 그 결과를 다시 재서 통과한 것만 내보냅니다. 모델을 고르는 일보다 모델을 둘러싼 파이프라인과 측정 게이트를 만드는 일을 합니다.</p>
+        <p class="dv-tag" lang="en" data-dv="tag">Shot planning and automated media checks</p>
+        <p class="lede" data-i18n="hero.lede">콘티를 촬영 단위로 나누고 각 장면에 쓸 영상과 음악, 목소리를 생성합니다. 생성 결과를 다시 검사하는 코드도 함께 만들었습니다. 아래에 검사 기준을 통과하지 못한 사례와 측정 조건을 남겼습니다.</p>
         <div class="dv-hero__actions">
           <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">샷 직접 잡아 보기</a>
           <a class="dv-btn" href="#products" data-i18n="hero.cta2">제품 보기</a>
@@ -97,7 +97,7 @@
       </div>
     </div>
     <div class="co-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">모델을 고르는 회사가 아니라, 모델을 둘러싼 <em>샷 설계와 측정 게이트</em>를 만드는 스튜디오입니다. 생성기는 바뀌어도 설계 형식과 게이트는 쌓입니다.</p>
+      <p class="co-glance__mission" data-i18n-html="ov.mission">생성 모델을 바꿔도 같은 장면을 비교할 수 있도록 <em>장면별 제작 조건</em>을 기록합니다.</p>
       <div data-co-statusmix></div>
       <dl class="co-facts">
         <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">영상 · 캐릭터 · 음악 · 음성 생성 파이프라인</dd></div>
@@ -113,8 +113,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">제품 라인업</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">촬영 일정표처럼 읽어 주세요. 배지는 각 제품이 실제로 어디까지 와 있는지입니다. 서비스로 출시한 제품은 아직 없습니다.</p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">영상 제작 도구</h2>
+        <p class="dv-sec__lede" data-i18n="prod.lede">43초 광고 영상 제작에 사용한 도구와 음성·음악 생성 실험을 정리했습니다. 별도 서비스로 출시하지는 않았습니다.</p>
       </header>
       <div data-co-lineup>
         <ul class="co-lineup__list">
@@ -146,7 +146,7 @@
           <li class="co-product" id="p-lens" data-status="prototype">
             <span class="co-product__no">P5</span>
             <div><p class="co-product__k">Prompt</p><h3 class="co-product__name">Lens Rig</h3></div>
-            <p class="co-product__what" data-i18n="prod.p5">WebGL 렌즈 리그가 입력 장치인 시네마틱 프롬프트 빌더. 초점거리와 조리개를 돌리면 프롬프트가 바뀌고, 프롬프트를 고치면 리그가 따라 움직입니다. 아래 체험관은 이 아이디어를 축소한 예시입니다.</p>
+            <p class="co-product__what" data-i18n="prod.p5">WebGL 렌즈 리그가 입력 장치인 시네마틱 프롬프트 빌더. 초점거리와 조리개를 돌리면 프롬프트가 바뀌고, 프롬프트를 고치면 리그가 따라 움직입니다. 아래 데모은 이 아이디어를 축소한 예시입니다.</p>
           </li>
           <li class="co-product" id="p-shorts" data-status="dev">
             <span class="co-product__no">P6</span>
@@ -168,8 +168,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">어느 산업의 일이 바뀌나</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">적용 시나리오입니다. 납품 사례나 고객 이야기가 아니며, 목표 결과는 측정 전의 목표입니다.</p>
+        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">제작 분야별 활용 예</h2>
+        <p class="dv-sec__lede" data-i18n="sol.lede">업무별로 기대하는 효과를 정리했습니다. 현장 측정은 아직 진행하지 않았습니다.</p>
       </header>
       <div class="co-solutions" data-co-switcher>
         <section class="co-sol" data-co-industry="commerce" data-co-default>
@@ -231,8 +231,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">자체 기술</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">세 가지가 스튜디오를 받칩니다. 얼굴을 붙잡는 학습, 통과한 것만 내보내는 게이트, 형식을 코드가 소유하는 샷 설계.</p>
+        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">생성 결과 검사</h2>
+        <p class="dv-sec__lede" data-i18n="tech.lede">장면이 바뀌어도 인물의 외형을 유지하는 방법과 생성된 파일의 형식, 품질을 검사하는 방법을 다룹니다.</p>
       </header>
       <article class="co-tech">
         <header class="co-tech__head">
@@ -267,7 +267,7 @@
         </header>
         <div class="co-tech__body">
           <p data-i18n="tech.t2p">잘린 학습 클립, 정체성 점수, 프롬프트 충실도, 발음을 코드가 측정합니다. 1차 캐릭터 어댑터는 학습 클립 48개 중 79%가 잘려 있던 것을 데이터 감사로 찾아내 전량 폐기했고, 그 뒤로 잘림 게이트가 학습 앞에 섭니다. 게이트에서 떨어지면 프롬프트를 손보는 대신 샷 설계로 돌아갑니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>왜 중요한가.</b> 모든 게이트가 일관성만 물으면, 나쁜 레퍼런스에 대한 높은 일관성도 통과합니다. 그래서 쓸 만한지를 묻는 게이트를 먼저 둡니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t2w">모든 게이트가 일관성만 물으면, 나쁜 레퍼런스에 대한 높은 일관성도 통과합니다. 그래서 쓸 만한지를 묻는 게이트를 먼저 둡니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">ship_gate · pseudocode</figcaption>
@@ -289,7 +289,7 @@
         </header>
         <div class="co-tech__body">
           <p data-i18n="tech.t3p">샷마다 피사체, 카메라 움직임, 렌즈, 조명을 구조화된 필드로 적습니다. 모델에게 매번 산문으로 부탁하지 않으니 같은 설계에서 같은 프롬프트가 나옵니다. 화각은 풀프레임 광학 공식으로 계산합니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>직접 확인.</b> 오른쪽 코드는 이 페이지 체험관이 실제로 돌리는 조립 함수의 발췌입니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>직접 확인.</b> 오른쪽 코드는 이 페이지 데모이 실제로 돌리는 조립 함수의 발췌입니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">demo.js · excerpt</figcaption>
@@ -312,7 +312,7 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">설계가 흐르는 길</h2>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">콘티부터 최종 편집까지</h2>
         <p class="dv-sec__lede" data-i18n="arch.lede">생성기는 갈아 끼울 수 있는 부품입니다. 바뀌지 않는 것은 샷 설계 형식과 출고 전 게이트입니다.</p>
       </header>
       <div class="co-arch dv-sec__body">
@@ -380,7 +380,7 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">샷을 직접 잡아 보세요</h2>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">장면 구성 실습</h2>
         <p class="dv-sec__lede" data-i18n="xp.lede">고르는 대로 무대의 카메라가 움직이고, 생성 모델에 넘길 샷 설계와 프롬프트가 코드로 조립됩니다. 화면에 가까워질 때 불러오고, 화면 밖이면 멈춥니다.</p>
       </header>
       <div class="co-xp gm-xp" data-co-xp>
@@ -465,7 +465,7 @@
             <button type="button" class="dv-btn" data-act="copy" data-i18n="xp.copy">프롬프트 복사</button>
           </div>
           <p class="gm-status" role="status" data-out="status"></p>
-          <p class="dv-note" data-illustrative data-i18n="xp.note">이 체험관은 생성 모델을 돌리지 않는 시뮬레이션입니다. 무대의 카메라 움직임은 3D 블로킹(사전 동선 연습)이고, 프롬프트는 코드가 규칙대로 조립하며, 사운드 로고는 브라우저 WebAudio가 그 자리에서 합성합니다. 3D를 쓸 수 없는 브라우저에서도 프롬프트 조립과 사운드 로고는 동작합니다. 실제 생성 결과는 아래 갤러리에 있습니다.</p>
+          <p class="dv-note" data-illustrative data-i18n="xp.note">이 데모은 생성 모델을 돌리지 않는 시뮬레이션입니다. 무대의 카메라 움직임은 3D 블로킹(사전 동선 연습)이고, 프롬프트는 코드가 규칙대로 조립하며, 사운드 로고는 브라우저 WebAudio가 그 자리에서 합성합니다. 3D를 쓸 수 없는 브라우저에서도 프롬프트 조립과 사운드 로고는 동작합니다. 실제 생성 결과는 아래 갤러리에 있습니다.</p>
         </form>
       </div>
     </div>
@@ -476,7 +476,7 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">파이프라인이 만든 것</h2>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">제작 결과물</h2>
         <p class="dv-sec__lede" data-i18n="gal.lede">실제 생성 결과만 싣습니다. 인물은 전부 합성이고 브랜드는 가상입니다. 장마다 무엇을 증명하는지 한 줄을 붙였습니다.</p>
       </header>
       <ul class="co-gallery">
@@ -494,7 +494,7 @@
             <div class="co-shot__frame"><img src="/demos/ref2va/media/ref2va-reference-video-lora-refs.jpg" width="1640" height="644" loading="lazy" decoding="async" alt="학습에 들어간 두 합성 인물의 레퍼런스 스틸 각 4장" data-i18n-attr="alt:gal.a2"></div>
             <figcaption>
               <span class="co-shot__cap" data-i18n="gal.c2">학습 입력 · 합성 인물 레퍼런스 스틸</span>
-              <span class="co-shot__proves" data-i18n="gal.p2">실존 인물 없이 합성 데이터셋만으로 학습했다는 것.</span>
+              <span class="co-shot__proves" data-i18n="gal.p2">실존 인물 사진을 쓰지 않고 합성 데이터로 학습했습니다.</span>
             </figcaption>
           </figure>
         </li>
@@ -503,7 +503,7 @@
             <div class="co-shot__frame"><img src="/demos/ref2va/media/character-ad-film-a-shots.jpg" width="1640" height="490" loading="lazy" decoding="async" alt="가상 커피 브랜드 광고에 들어간 8개 샷의 스틸. 주방, 거리, 사무실, 카페, 클로즈업에서 같은 인물이 나온다." data-i18n-attr="alt:gal.a3"></div>
             <figcaption>
               <span class="co-shot__cap" data-i18n="gal.c3">43초 광고 필름 · 8샷 스틸</span>
-              <span class="co-shot__proves" data-i18n="gal.p3">장소와 조명이 바뀌어도 8샷 전부에서 같은 인물이 유지된다는 것.</span>
+              <span class="co-shot__proves" data-i18n="gal.p3">장소와 조명이 다른 8개 장면에서 같은 인물의 외형을 비교할 수 있습니다.</span>
             </figcaption>
           </figure>
         </li>
@@ -525,12 +525,12 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">잰 것, 좋은 숫자와 나쁜 숫자</h2>
+        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
         <p class="dv-sec__lede" data-i18n="bm.lede">수치마다 조건과 출처를 붙이고, 측정한 값인지 시뮬레이션 값인지 표시합니다. 게이트를 넘지 못한 숫자도 같이 적습니다.</p>
       </header>
       <div class="co-bench">
         <table class="co-bench__table">
-          <caption data-i18n="bm.cap">측정 원장</caption>
+          <caption data-i18n="bm.cap">측정 기록</caption>
           <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
           <tbody>
             <tr data-co-tag="measured">
@@ -583,10 +583,10 @@
               <td class="co-bench__tag"></td>
             </tr>
             <tr data-co-tag="simulated">
-              <th scope="row" data-i18n="bm.r8">체험관 화각</th>
+              <th scope="row" data-i18n="bm.r8">데모 화각</th>
               <td class="co-bench__v">50mm → 27.0°</td>
               <td class="co-bench__cond" data-i18n="bm.r8c">풀프레임 세로 24mm 기준 광학 공식 · 무대 블로킹용 계산값</td>
-              <td class="co-bench__src"><a href="#experience" data-i18n="bm.sXp">체험관</a></td>
+              <td class="co-bench__src"><a href="#experience" data-i18n="bm.sXp">데모</a></td>
               <td class="co-bench__tag"></td>
             </tr>
           </tbody>
@@ -609,7 +609,7 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">연구와 실험 기록</h2>
+        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
         <p class="dv-sec__lede" data-i18n="res.lede">공개 링크가 없는 것은 비공개 저장소의 작업입니다. 결론이 없는 것은 질문으로 적습니다.</p>
       </header>
       <ol class="co-research dv-sec__body">
@@ -650,8 +650,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">스튜디오를 사업으로 본다면</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">아직 매출이 없는 가설입니다. 측정한 것과 가정한 것을 나눠 적습니다.</p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
+        <p class="dv-sec__lede" data-i18n="biz.lede">아래는 기획 단계의 과금 방식과 제공 범위입니다. 실제 판매 실적은 포함하지 않았습니다.</p>
       </header>
       <div class="co-biz">
         <ol class="co-biz__flow">
@@ -686,8 +686,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">다음 촬영 일정</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">지금 표식 위는 이미 한 일, 아래는 계획입니다. 날짜는 약속이 아니라 순서입니다.</p>
+        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
+        <p class="dv-sec__lede" data-i18n="road.lede">검사를 통과한 영상으로 캐릭터 어댑터를 다시 학습하고 장면 간 차이를 비교할 계획입니다.</p>
       </header>
       <ol class="co-roadmap dv-sec__body">
         <li class="co-mile" data-status="prototype"><span class="co-mile__when">DONE</span><h3 class="co-mile__t" data-i18n="road.t1">레퍼런스 조건 LoRA 이식과 43초 광고 필름</h3><p class="co-mile__d" data-i18n="road.d1">identity +70%, 프롬프트 추종 하락까지 공개했습니다.</p></li>
@@ -713,7 +713,6 @@
   const page = initCompany({
     slug: "generative-media-studio",
     strings: STRINGS,
-    division: { name: "Generative Media Studio", tag: "A Studio That Never Sleeps.", kr: "이미지 · 영상 · 음성 생성", group: "research" },
     mountScene: async () => {
       const mod = await import("/d/generative-media-studio/scene.js");
       return { default: (ctx) => mod.default({ ...ctx, frame: "hero", autoplay: true }) };

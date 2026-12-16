@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Armada Cloud · 한효정</title>
-<meta name="description" content="Armada Cloud: 흩어진 GPU 클러스터를 하나의 함대처럼 운영하기 위한 AI 플랫폼 회사. 공개 용량 계산기와 비용 도구, 모델 게이트웨이 프로토타입, 개발 중인 멀티 GPU 클러스터 스케줄링, Roadmap 인 멀티클라우드 제어면을 상태별로 보여 줍니다.">
+<meta name="description" content="모델 하나를 올리는 데 GPU가 몇 장 필요한지, 요청량이 늘면 비용이 얼마나 드는지 계산하는 도구를 공개했습니다. 모델 게이트웨이는 프로토타입으로 구현했고, 여러 클러스터에 작업을 나눠 배치하는 스케줄러는 개발 중입니다.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#0b1020">
 <link rel="canonical" href="https://hyojunguy.github.io/d/armada-cloud/">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
 <meta property="og:title" content="Armada Cloud · 한효정">
-<meta property="og:description" content="One Fleet. Every Cloud. 흩어진 GPU 클러스터를 하나의 함대로 운영하기 위한 AI 플랫폼. 만든 것과 계획을 상태로 나눠 보여 줍니다.">
+<meta property="og:description" content="모델 하나를 올리는 데 GPU가 몇 장 필요한지, 요청량이 늘면 비용이 얼마나 드는지 계산하는 도구를 공개했습니다. 모델 게이트웨이는 프로토타입으로 구현했고, 여러 클러스터에 작업을 나눠 배치하는 스케줄러는 개발 중입니다.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/armada-cloud/">
 <meta property="og:image" content="https://hyojunguy.github.io/d/armada-cloud/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -76,9 +76,9 @@
           <span data-dv="groupKr">미래 산업의 핵심 인프라</span>
         </p>
         <h1 class="dv-title" id="dv-title" data-dv="name">Armada Cloud</h1>
-        <p class="dv-tag" lang="en" data-dv="tag">One Fleet. Every Cloud.</p>
-        <p class="dv-sub" data-dv="kr">멀티클라우드 · AI 플랫폼</p>
-        <p class="lede" data-i18n="hero.lede">흩어진 GPU 클러스터를 하나의 함대처럼 운영하기 위한 AI 플랫폼입니다. 지금 누구나 쓸 수 있는 것은 공개 용량 계산기와 에이전트 비용 계산기이고, 모델 게이트웨이와 저장소 비용 계산은 동작하는 프로토타입입니다. 여러 GPU 클러스터에 걸친 스케줄링은 개발 중이고, 여러 클라우드를 한 장부로 묶는 제어면은 Roadmap입니다.</p>
+        <p class="dv-tag" lang="en" data-dv="tag">GPU sizing and multi-cluster scheduling</p>
+        <p class="dv-sub" data-dv="kr">GPU 용량 산정과 작업 배치</p>
+        <p class="lede" data-i18n="hero.lede">모델 하나를 올리는 데 GPU가 몇 장 필요한지, 요청량이 늘면 비용이 얼마나 드는지 계산하는 도구를 공개했습니다. 모델 게이트웨이는 프로토타입으로 구현했고, 여러 클러스터에 작업을 나눠 배치하는 스케줄러는 개발 중입니다.</p>
         <div class="dv-hero__actions">
           <a class="dv-btn dv-btn--accent" href="#products" data-i18n="hero.cta">제품 보기</a>
           <a class="dv-btn" href="#experience" data-i18n="hero.cta2">직접 배치해 보기</a>
@@ -87,9 +87,9 @@
     </div>
 
     <div class="co-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">운영자가 클러스터를 하나씩 들여다보지 않고 <em>함대 전체</em>를 보게 한다. 어디서 돌릴지는 비용·지연·용량이 정하고, 만든 것과 계획은 끝까지 구분해 적는다.</p>
+      <p class="co-glance__mission" data-i18n-html="ov.mission">배치 후보를 고를 때 각 클러스터의 <em>남은 GPU 수와 비용, 지연 시간</em>을 비교합니다.</p>
       <div data-co-statusmix></div>
-      <ol class="ac-log-strip" aria-label="항해 일지: 지금 상태" data-i18n-attr="aria-label:ov.stripAria">
+      <ol class="ac-log-strip" aria-label="개발 현황" data-i18n-attr="aria-label:ov.stripAria">
         <li><span class="dv-badge" data-status="shipped"></span><span data-i18n="ov.s1">공개 용량 계산기 · 에이전트 비용 계산기</span></li>
         <li><span class="dv-badge" data-status="prototype"></span><span data-i18n="ov.s2">모델 게이트웨이 · 저장소 손익분기 · 서빙 레시피</span></li>
         <li><span class="dv-badge" data-status="dev"></span><span data-i18n="ov.s3">멀티 GPU 클러스터 스케줄링 · 제로트러스트 오버레이</span></li>
@@ -109,8 +109,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">함대의 배들</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">제품마다 지금 보여 줄 수 있는 근거 수준을 배지로 붙였습니다. 공개되어 쓰이는 것, 동작하는 프로토타입, 개발 중인 것, 아직 계획인 것을 필터로 나눠 볼 수 있습니다.</p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">계산기와 클러스터 운영 도구</h2>
+        <p class="dv-sec__lede" data-i18n="prod.lede">모델과 GPU를 고를 때는 용량 계산기를, 여러 모델을 조합할 때는 에이전트 비용 계산기를 쓸 수 있습니다.</p>
       </header>
       <div data-co-lineup>
         <ul class="co-lineup__list">
@@ -121,7 +121,7 @@
             <ul class="co-product__specs">
               <li data-i18n="prod.p1s1">배치(어디에)와 복제 수(몇 개)를 따로 결정</li>
               <li data-i18n="prod.p1s2">클러스터가 멈추면 남은 용량으로 복제본 이동 (개발 중)</li>
-              <li data-i18n="prod.p1s3">동작 방식은 체험관의 브라우저 시뮬레이터로 확인</li>
+              <li data-i18n="prod.p1s3">동작 방식은 데모의 브라우저 시뮬레이터로 확인</li>
             </ul>
           </li>
           <li class="co-product" id="p-gateway" data-status="prototype">
@@ -176,8 +176,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">어떤 항해에 쓰이나</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">설계 대상으로 삼은 시나리오입니다. 고객 사례가 아니며, 각 시나리오가 기대는 부품의 상태를 함께 적었습니다.</p>
+        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">학습과 추론 작업의 배치 조건</h2>
+        <p class="dv-sec__lede" data-i18n="sol.lede">업무별로 기대하는 효과를 정리했습니다. 현장 측정은 아직 진행하지 않았습니다.</p>
       </header>
       <div class="co-solutions" data-co-switcher>
         <section class="co-sol" data-co-industry="serving" data-co-default>
@@ -229,8 +229,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">함대가 움직이는 방식</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">네 개의 기술 블록마다 상태를 붙였습니다. 코드는 체험관에서 실제로 도는 시뮬레이터와 공개 계산기의 계산을 줄여 옮긴 것입니다.</p>
+        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">GPU 할당과 요청 라우팅</h2>
+        <p class="dv-sec__lede" data-i18n="tech.lede">GPU가 부족할 때의 대기 시간과 모델 호출 실패 시의 대체 경로를 따로 다룹니다. 예시는 시뮬레이터와 공개 계산기에서 가져왔습니다.</p>
       </header>
       <article class="co-tech">
         <header class="co-tech__head">
@@ -245,7 +245,7 @@
             <li data-i18n="tech.t1b">정책(비용·균형·지연)으로 점수를 매기고, 한 곳에 몰리면 가벼운 벌점을 준다</li>
             <li data-i18n="tech.t1c">예산 상한을 넘는 후보는 버리고, 남는 것이 없으면 대기열로 보낸다</li>
           </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>왜 중요한가.</b> 같은 GPU라도 클러스터마다 값과 지연이 다릅니다. 배치를 정책으로 표현해야 운영자가 함대 단위로 결정할 수 있습니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t1w">같은 GPU라도 클러스터마다 값과 지연이 다릅니다. 배치를 정책으로 표현해야 운영자가 여러 클러스터를 비교해 결정할 수 있습니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">demo.js · place() · simplified</figcaption>
@@ -264,12 +264,12 @@
       <article class="co-tech">
         <header class="co-tech__head">
           <p class="co-tech__k">T2 · Failover</p>
-          <h3 class="co-tech__t" data-i18n="tech.t2">한 척이 멈춰도 함대는 간다</h3>
+          <h3 class="co-tech__t" data-i18n="tech.t2">모델 호출 실패 시 대체 경로</h3>
           <p class="ac-st"><span class="dv-badge" data-status="prototype"></span><span data-i18n="tech.t2st">게이트웨이 대체 경로</span><span class="dv-badge" data-status="dev"></span><span data-i18n="tech.t2st2">클러스터 간 복제본 이동</span></p>
         </header>
         <div class="co-tech__body">
           <p data-i18n="tech.t2p">지금 동작하는 것은 게이트웨이의 대체 경로입니다. 모델 호출이 실패하면 다음 엔드포인트로 넘어갑니다. 클러스터가 응답하지 않을 때 그 위의 복제본을 남은 용량이 있는 다른 클러스터로 옮기는 것은 스케줄러의 일부로 개발 중입니다. 살아 있는 자리는 그대로 두고 멈춘 곳의 복제본만 옮겨서, 장애 하나가 전체 재배치로 번지지 않게 설계합니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>검증.</b> 게이트웨이 콘솔 기능은 실제 서빙 엔드포인트 하나에 붙여 확인했습니다. 클러스터 간 이동은 체험관 시뮬레이터에서만 볼 수 있습니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>검증.</b> 게이트웨이 콘솔 기능은 실제 서빙 엔드포인트 하나에 붙여 확인했습니다. 클러스터 간 이동은 데모 시뮬레이터에서만 볼 수 있습니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">fallback chain · pseudocode</figcaption>
@@ -291,7 +291,7 @@
         </header>
         <div class="co-tech__body">
           <p data-i18n="tech.t3p">게이트웨이는 예산 상한을 넘는 요청을 막고, 사용량을 토큰·이미지 장수·오디오 초 단위로 따로 계량합니다. 저장소 쪽은 계층을 옮기면 전환·최소 보관·복원 비용 때문에 오히려 손해인 경우를 먼저 걸러냅니다. 가격 항목이 검증되지 않았으면 0으로 비워 두고 계산을 거부합니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>왜 중요한가.</b> 틀린 가격으로 낸 권고는 권고가 없는 것보다 나쁩니다. 검증 안 된 가격을 막는 게이트가 계산보다 먼저입니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t3w">틀린 가격으로 낸 권고는 권고가 없는 것보다 나쁩니다. 검증 안 된 가격을 막는 게이트가 계산보다 먼저입니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">tiering break-even · pseudocode</figcaption>
@@ -330,8 +330,8 @@ fits     = need &lt;= gpu.vram * gpus
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">위에서 내려다본 함대</h2>
-        <p class="dv-sec__lede" data-i18n="arch.lede">요청은 게이트웨이로 들어오고, 제어면이 어디서 처리할지 정하고, 클러스터들이 실제로 계산합니다. 비용 거버넌스는 세 층 모두를 가로지릅니다.</p>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">게이트웨이와 클러스터 구성</h2>
+        <p class="dv-sec__lede" data-i18n="arch.lede">게이트웨이가 요청을 받고 제어면이 처리할 클러스터를 선택하는 구조입니다. 여러 클라우드의 비용을 통합 관리하는 기능은 설계 단계입니다.</p>
       </header>
       <div class="co-arch dv-sec__body">
         <figure class="dv-arch">
@@ -384,7 +384,7 @@ fits     = need &lt;= gpu.vram * gpus
               <path d="M540 356H570" class="arch-edge arch-edge--flow"/>
             </svg>
           </div>
-          <figcaption data-i18n="arch.cap">게이트웨이는 동작하는 프로토타입, 함대 제어면의 멀티 클러스터 스케줄링은 개발 중입니다. 지금 확인된 범위는 자체 운영 클러스터이고, 퍼블릭 클라우드 연결과 클러스터 간 메시, 통합 비용 거버넌스는 Roadmap입니다.</figcaption>
+          <figcaption data-i18n="arch.cap">게이트웨이는 동작하는 프로토타입, 제어면의 멀티 클러스터 스케줄링은 개발 중입니다. 지금 확인된 범위는 자체 운영 클러스터이고, 퍼블릭 클라우드 연결과 클러스터 간 메시, 통합 비용 거버넌스는 Roadmap입니다.</figcaption>
         </figure>
         <ul class="co-legend">
           <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">동작하는 부품</span><span class="co-legend__d" data-i18n="arch.l1d">게이트웨이 · 자체 클러스터 연결</span></li>
@@ -395,12 +395,12 @@ fits     = need &lt;= gpu.vram * gpus
     </div>
   </section>
 
-  <!-- 06 체험관: 함대 배치 시뮬레이터 (브라우저에서 실제로 계산, 데이터는 예시) -->
+  <!-- 06 체험관: 작업 배치 시뮬레이터 (브라우저에서 실제로 계산, 데이터는 예시) -->
   <section class="dv-sec ac-demo" id="experience" data-co-section="experience" aria-labelledby="xp-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">직접 배치해 보기</h2>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">클러스터별 GPU 배치 실험</h2>
         <p class="dv-sec__lede" data-i18n="xp.lede">워크로드와 정책을 고르면 다섯 개 클러스터에 복제본을 배치합니다. 클러스터 하나를 멈춰 보면 복제본이 어디로 옮겨 가는지, 예산을 줄이면 무엇이 대기열로 밀리는지 볼 수 있습니다.</p>
         <p class="ac-st"><span class="dv-badge" data-status="dev"></span><span data-i18n="xp.st1">클러스터 간 배치와 이동: 개발 중</span><span class="dv-badge" data-status="roadmap"></span><span data-i18n="xp.st2">Cloud A·B·C 연결: Roadmap</span></p>
       </header>
@@ -432,7 +432,7 @@ fits     = need &lt;= gpu.vram * gpus
           </div>
         </form>
         <div class="ac-sim__board">
-          <ol class="ac-fleet" id="ac-fleet" aria-label="함대" data-i18n-attr="aria-label:demo.fleetAria"></ol>
+          <ol class="ac-fleet" id="ac-fleet" aria-label="클러스터" data-i18n-attr="aria-label:demo.fleetAria"></ol>
           <ul class="ac-legend">
             <li><span class="ac-slot" data-k="mine"></span><span data-i18n="demo.lg1">이 워크로드</span></li>
             <li><span class="ac-slot" data-k="moved"></span><span data-i18n="demo.lg2">장애로 옮겨 온 복제본</span></li>
@@ -455,7 +455,7 @@ fits     = need &lt;= gpu.vram * gpus
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">제품 갤러리</h2>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실행 화면</h2>
         <p class="dv-sec__lede" data-i18n="gal.lede">공개되어 있는 두 도구의 실제 화면입니다. 게이트웨이 콘솔과 스케줄러는 공개 화면이 없어 싣지 않았습니다.</p>
       </header>
       <ul class="co-gallery">
@@ -464,7 +464,7 @@ fits     = need &lt;= gpu.vram * gpus
             <div class="co-shot__frame"><img src="/assets/img/demos/llm-selfhost-calculator.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="LLM 셀프호스팅 계산기 화면: 모델·양자화·하드웨어 입력과 GPU 메모리 적합 결과, 예상 속도, API 대비 손익분기" data-i18n-attr="alt:gal.a1"></div>
             <figcaption>
               <span class="co-shot__cap" data-i18n="gal.c1">LLM Self-host Calculator · 적합성과 손익분기</span>
-              <span class="co-shot__proves" data-i18n="gal.p1">가중치·KV 캐시·오버헤드를 나눠 보여 주고, 화면의 속도는 추정치라고 밝히는 공개 도구가 실제로 돌아간다는 것.</span>
+              <span class="co-shot__proves" data-i18n="gal.p1">가중치와 KV 캐시, 기타 메모리 사용량을 구분했습니다. 처리 속도는 추정치입니다.</span>
             </figcaption>
           </figure>
         </li>
@@ -486,7 +486,7 @@ fits     = need &lt;= gpu.vram * gpus
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">검증 원장</h2>
+        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
         <p class="dv-sec__lede" data-i18n="bm.lede">재실행으로 확인한 검증 결과와 시뮬레이션을 나눠 적습니다. 처리량 같은 성능 수치는 측정 조건을 갖출 때까지 싣지 않습니다.</p>
       </header>
       <div class="co-bench">
@@ -516,10 +516,10 @@ fits     = need &lt;= gpu.vram * gpus
               <td class="co-bench__tag"></td>
             </tr>
             <tr data-co-tag="simulated">
-              <th scope="row" data-i18n="bm.r4">함대 배치 · 장애 이동</th>
+              <th scope="row" data-i18n="bm.r4">작업 배치 · 장애 이동</th>
               <td class="co-bench__v" data-i18n="bm.r4v">브라우저에서 계산</td>
               <td class="co-bench__cond" data-i18n="bm.r4c">클러스터 5개, 가격·지연·용량은 지어낸 예시 값, 가상 크레딧</td>
-              <td class="co-bench__src"><a href="#experience" data-i18n="bm.r4s">체험관 시뮬레이터</a></td>
+              <td class="co-bench__src"><a href="#experience" data-i18n="bm.r4s">데모 시뮬레이터</a></td>
               <td class="co-bench__tag"></td>
             </tr>
           </tbody>
@@ -533,8 +533,8 @@ fits     = need &lt;= gpu.vram * gpus
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">연구와 기록</h2>
-        <p class="dv-sec__lede" data-i18n="res.lede">이 회사에는 아직 논문이 없습니다. 대신 공개 도구와 실험 기록, 저장소를 적습니다.</p>
+        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
+        <p class="dv-sec__lede" data-i18n="res.lede">직접 실행할 수 있는 계산기와 스케줄링 실험 기록입니다.</p>
       </header>
       <ol class="co-research dv-sec__body">
         <li class="co-paper" data-status="shipped">
@@ -569,8 +569,8 @@ fits     = need &lt;= gpu.vram * gpus
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">사업 구조</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">설계안입니다. 매출이나 계약 실적이 아닙니다.</p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
+        <p class="dv-sec__lede" data-i18n="biz.lede">아래는 기획 단계의 과금 방식과 제공 범위입니다. 실제 판매 실적은 포함하지 않았습니다.</p>
       </header>
       <div class="co-biz">
         <ol class="co-biz__flow">
@@ -604,14 +604,14 @@ fits     = need &lt;= gpu.vram * gpus
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">다음 기항지</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">날짜 대신 순서로 적습니다. 지금 표식 위는 이미 한 일, 아래는 계획입니다. 앞 기항지에 닿아야 다음으로 갑니다.</p>
+        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
+        <p class="dv-sec__lede" data-i18n="road.lede">현재 여러 GPU 클러스터에서 할당량과 대기열, 장애 시 작업 이동을 시험하고 있습니다.</p>
       </header>
       <ol class="co-roadmap dv-sec__body">
-        <li class="co-mile" data-status="shipped"><span class="co-mile__when" data-i18n="road.w1">출항</span><h3 class="co-mile__t" data-i18n="road.t1">공개 계산기 두 척</h3><p class="co-mile__d" data-i18n="road.d1">용량 계산기와 에이전트 비용 계산기가 공개되어 매일 갱신됩니다.</p></li>
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when" data-i18n="road.w2">시운전</span><h3 class="co-mile__t" data-i18n="road.t2">게이트웨이와 비용 계산</h3><p class="co-mile__d" data-i18n="road.d2">모델 게이트웨이와 콘솔, 저장소 손익분기, 서빙 레시피가 프로토타입으로 동작합니다.</p></li>
-        <li class="co-mile" data-status="dev" data-co-now><span class="co-mile__when" data-i18n="road.w3">지금</span><h3 class="co-mile__t" data-i18n="road.t3">함대를 짠다</h3><p class="co-mile__d" data-i18n="road.d3">멀티 GPU 클러스터 스케줄링의 실제 환경 검증, 실제 서빙 엔드포인트 위의 게이트웨이 재배포, 검증된 가격 수집기, 오버레이 노드 데몬.</p></li>
-        <li class="co-mile" data-status="roadmap"><span class="co-mile__when" data-i18n="road.w4">다음</span><h3 class="co-mile__t" data-i18n="road.t4">모든 바다로</h3><p class="co-mile__d" data-i18n="road.d4">사업자를 넘나드는 멀티클라우드 제어면, 클러스터 간 메시, GPU·서빙·저장소 통합 비용 거버넌스. 아직 구현되지 않았습니다.</p></li>
+        <li class="co-mile" data-status="shipped"><span class="co-mile__when" data-i18n="road.w1">출항</span><h3 class="co-mile__t" data-i18n="road.t1">용량·비용 계산기 공개</h3><p class="co-mile__d" data-i18n="road.d1">용량 계산기와 에이전트 비용 계산기가 공개되어 매일 갱신됩니다.</p></li>
+        <li class="co-mile" data-status="prototype"><span class="co-mile__when" data-i18n="road.w2">시제품</span><h3 class="co-mile__t" data-i18n="road.t2">게이트웨이와 비용 계산</h3><p class="co-mile__d" data-i18n="road.d2">모델 게이트웨이와 콘솔, 저장소 손익분기, 서빙 레시피가 프로토타입으로 동작합니다.</p></li>
+        <li class="co-mile" data-status="dev" data-co-now><span class="co-mile__when" data-i18n="road.w3">지금</span><h3 class="co-mile__t" data-i18n="road.t3">멀티클러스터 배치 시험</h3><p class="co-mile__d" data-i18n="road.d3">멀티 GPU 클러스터 스케줄링의 실제 환경 검증, 실제 서빙 엔드포인트 위의 게이트웨이 재배포, 검증된 가격 수집기, 오버레이 노드 데몬.</p></li>
+        <li class="co-mile" data-status="roadmap"><span class="co-mile__when" data-i18n="road.w4">다음</span><h3 class="co-mile__t" data-i18n="road.t4">클라우드 간 정책 통합</h3><p class="co-mile__d" data-i18n="road.d4">사업자를 넘나드는 멀티클라우드 제어면, 클러스터 간 메시, GPU·서빙·저장소 통합 비용 거버넌스. 아직 구현되지 않았습니다.</p></li>
       </ol>
     </div>
   </section>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PlatAid GEO · 한효정</title>
-<meta name="description" content="AI 검색과 브랜드 노출: ChatGPT·Gemini·Claude 가 실제로 무엇이라고 답하는지 공식 API 로 측정하고, 어떤 출처가 답을 만들었는지 추적하고, 고친 것이 답을 바꿨는지 사전 등록 실험으로 확인하는 프로토타입.">
+<meta name="description" content="같은 질문을 반복해도 AI가 언급하는 브랜드와 인용하는 출처는 달라집니다. PlatAid GEO는 공식 API로 답변을 모아 언급 빈도와 인용 URL을 기록합니다. 콘텐츠를 수정한 뒤에는 같은 질문으로 변화를 확인합니다.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#0d1119">
 <link rel="canonical" href="https://hyojunguy.github.io/d/platAid-geo/">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
 <meta property="og:title" content="PlatAid GEO · 한효정">
-<meta property="og:description" content="Be the Answer, Not Just a Search Result. AI 답변 엔진 속 브랜드 노출을 신뢰구간과 함께 측정하고, 출처를 추적하고, 실험으로 증명하는 프로토타입.">
+<meta property="og:description" content="같은 질문을 반복해도 AI가 언급하는 브랜드와 인용하는 출처는 달라집니다. PlatAid GEO는 공식 API로 답변을 모아 언급 빈도와 인용 URL을 기록합니다. 콘텐츠를 수정한 뒤에는 같은 질문으로 변화를 확인합니다.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/platAid-geo/">
 <meta property="og:image" content="https://hyojunguy.github.io/d/platAid-geo/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -86,9 +86,9 @@
             <span data-dv="groupKr">매출과 기업 가치를 만드는 AI</span>
           </p>
           <h1 class="dv-title" id="dv-title" data-dv="name">PlatAid GEO</h1>
-          <p class="dv-tag" lang="en" data-dv="tag">Be the Answer, Not Just a Search Result.</p>
+          <p class="dv-tag" lang="en" data-dv="tag">Brand mentions and citations in AI answers</p>
           <p class="pg-query"><span class="pg-query__mark" aria-hidden="true">›</span><span data-i18n="hero.q">우리 업종에서 제일 믿을 만한 브랜드가 어디야?</span><span class="pg-caret" aria-hidden="true"></span></p>
-          <p class="lede" data-i18n="hero.lede">사람들이 검색창 대신 AI 에게 묻기 시작했습니다. PlatAid GEO 는 답변 엔진이 실제로 무엇이라고 답하는지 공식 API 로 수집하고, 어떤 출처가 그 답을 만들었는지 추적하고, 고친 것이 답을 바꿨는지 실험으로 확인합니다.</p>
+          <p class="lede" data-i18n="hero.lede">같은 질문을 반복해도 AI가 언급하는 브랜드와 인용하는 출처는 달라집니다. PlatAid GEO는 공식 API로 답변을 모아 언급 빈도와 인용 URL을 기록합니다. 콘텐츠를 수정한 뒤에는 같은 질문으로 변화를 확인합니다.</p>
           <dl class="pg-facts">
             <div><dt data-i18n="hero.f1k">관측 엔진</dt><dd data-i18n="hero.f1v">공식 API 3개</dd></div>
             <div><dt data-i18n="hero.f2k">첫 실측 수집 (공식 API)</dt><dd data-i18n="hero.f2v">관측 72건 (엔진당 24)</dd></div>
@@ -96,7 +96,7 @@
           </dl>
           <div class="dv-hero__actions">
             <a class="dv-btn dv-btn--accent" href="#products" data-i18n="hero.cta">제품 보기</a>
-            <a class="dv-btn" href="#experience" data-i18n="hero.cta2">체험관 열기</a>
+            <a class="dv-btn" href="#experience" data-i18n="hero.cta2">데모 열기</a>
           </div>
         </div>
       </div>
@@ -114,7 +114,7 @@
           </div>
           <ol class="dv-cine__steps">
             <li class="dv-step">
-              <h2 class="dv-sec__no" id="how-title" data-i18n="how.no">답은 어떻게 만들어지나</h2>
+              <h2 class="dv-sec__no" id="how-title" data-i18n="how.no">처리 과정</h2>
               <h3 class="dv-step__title" data-i18n="how.s1t">한 사람의 질문이 출발한다</h3>
               <p class="dv-step__body" data-i18n="how.s1b">측정 단위는 키워드가 아니라 실제 질문입니다. 질문마다 수요 가중치를 붙여, 많이 묻는 질문에서의 노출이 더 크게 계산됩니다.</p>
             </li>
@@ -139,7 +139,7 @@
     </div>
 
     <div class="co-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">AI 가 브랜드에 대해 하는 말을 <em>신뢰구간이 붙은 숫자</em>로 바꾸고, 무엇을 고치면 그 말이 바뀌는지 실험으로 증명하는 회사.</p>
+      <p class="co-glance__mission" data-i18n-html="ov.mission">브랜드 언급률에는 <em>표본 수와 신뢰구간</em>을 함께 표시합니다.</p>
       <div data-co-statusmix></div>
       <dl class="co-facts">
         <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">생성형 검색 최적화(GEO) · AI 답변 속 브랜드 노출 · 출처와 인용</dd></div>
@@ -155,15 +155,15 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">측정에서 증명까지, 여덟 개 모듈</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">각 모듈은 지금 코드가 뒷받침하는 상태로만 표시합니다. 로드맵에 있는 것을 출시된 것처럼 쓰지 않습니다.</p>
+        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">답변 수집과 분석 도구</h2>
+        <p class="dv-sec__lede" data-i18n="prod.lede">질문을 등록한 뒤 답변에서 브랜드와 인용 출처를 추출합니다. 같은 질문의 수집 결과를 비교해 콘텐츠 변경 전후의 차이를 봅니다.</p>
       </header>
       <div data-co-lineup>
         <ul class="co-lineup__list">
           <li class="co-product" id="p-visibility" data-status="prototype" data-co-tier="flagship">
             <p class="co-product__k">Flagship · M1</p>
             <h3 class="co-product__name">AI Visibility</h3>
-            <p class="co-product__what" data-i18n="prod.p1">ChatGPT·Gemini·Claude 의 실제 답을 공식 API 로 여러 번 수집하고, 수요 가중 노출률을 계층 부트스트랩 신뢰구간과 함께 계산합니다. 지표는 점 추정 · 구간 · 표본 수가 한 덩어리로만 나가고, 여러 엔진을 한 점수로 합치는 경로는 없습니다.</p>
+            <p class="co-product__what" data-i18n="prod.p1">ChatGPT·Gemini·Claude의 실제 답을 공식 API로 여러 번 수집하고, 수요 가중 노출률을 계층 부트스트랩 신뢰구간과 함께 계산합니다. 지표는 점 추정 · 구간 · 표본 수가 한 덩어리로만 나가고, 여러 엔진을 한 점수로 합치는 경로는 없습니다.</p>
             <ul class="co-product__specs">
               <li data-i18n="prod.p1s1">공식 API 3개 엔진 · 질문마다 반복 실행</li>
               <li data-i18n="prod.p1s2">수요 가중 · 질문→실행 계층 부트스트랩 95% 구간</li>
@@ -215,8 +215,8 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">질문이 파이프라인을 정하는 곳</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">고객 사례가 아니라 일반 시나리오입니다. 모두 사람들이 AI 에게 실제로 묻는 종류의 질문에서 시작하고, 목표 결과는 측정 전이라 목표로 씁니다.</p>
+        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">질문 유형별 분석</h2>
+        <p class="dv-sec__lede" data-i18n="sol.lede">예상 활용 사례입니다. 결과 항목에는 각 기능의 목표를 적었습니다.</p>
       </header>
       <div class="co-solutions" data-co-switcher>
         <section class="co-sol" data-co-industry="saas" data-co-default>
@@ -278,22 +278,22 @@
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">코드가 강제하는 정직함</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">이 제품의 규칙은 문서가 아니라 타입과 데이터베이스 제약에 들어 있습니다. 규칙마다 그것이 깨지면 실패하는 테스트가 붙어 있습니다. 아래 코드는 이해를 돕기 위해 줄인 의사코드입니다.</p>
+        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">인용 URL과 언급 빈도 집계</h2>
+        <p class="dv-sec__lede" data-i18n="tech.lede">Rust 타입과 데이터베이스 제약으로 수집값을 검사합니다. 잘못된 값이 들어왔을 때 어떤 기록이 남는지도 확인합니다.</p>
       </header>
       <article class="co-tech">
         <header class="co-tech__head">
           <p class="co-tech__k">T1 · Measurement</p>
-          <h3 class="co-tech__t" data-i18n="tech.t1">점수가 아니라 구간: 단일 점수를 만들 API 가 없다</h3>
+          <h3 class="co-tech__t" data-i18n="tech.t1">점수가 아니라 구간: 단일 점수를 만들 API가 없다</h3>
         </header>
         <div class="co-tech__body">
-          <p data-i18n="tech.t1p">AI 의 답은 실행할 때마다 달라집니다. 한 번 던진 결과를 확정값처럼 쓰면 잡음을 성과로 착각합니다. 그래서 모든 지표는 점 추정, 구간, 표본 수, 방법이 한 객체로만 직렬화되고, 여러 엔진이나 표면을 한 숫자로 합치는 메서드 자체가 없습니다.</p>
+          <p data-i18n="tech.t1p">AI의 답은 실행할 때마다 달라집니다. 한 번 던진 결과를 확정값처럼 쓰면 잡음을 성과로 착각합니다. 그래서 모든 지표는 점 추정, 구간, 표본 수, 방법이 한 객체로만 직렬화되고, 여러 엔진이나 표면을 한 숫자로 합치는 메서드 자체가 없습니다.</p>
           <ol class="co-algo">
             <li data-i18n="tech.t1a">질문을 먼저 재표집한다 (어떤 질문을 골랐는지의 불확실성)</li>
             <li data-i18n="tech.t1b">고른 질문 안에서 실행을 재표집한다 (같은 질문의 답 흔들림)</li>
             <li data-i18n="tech.t1c">수요 가중치로 노출률을 내고 백분위로 95% 구간을 잡는다</li>
           </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>왜 중요한가.</b> 엔진당 24건에서 12.5% 는 정직하게 "0 ~ 37.5% 사이"입니다. 화면이 구간을 지울 수 없게 만들어, 넓은 구간을 좁게 보이게 하는 실수를 막습니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t1w">엔진당 24건에서 12.5% 는 정직하게 "0 ~ 37.5% 사이"입니다. 화면이 구간을 지울 수 없게 만들어, 넓은 구간을 좁게 보이게 하는 실수를 막습니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">visibility.rs · simplified</figcaption>
@@ -347,9 +347,9 @@
           <ol class="co-algo">
             <li data-i18n="tech.t3a">개입 전에 처치·대조 질문과 지표를 등록한다</li>
             <li data-i18n="tech.t3b">개입 전 구간에서 평행추세를 검정하고 검정력은 데이터에서 잰다</li>
-            <li data-i18n="tech.t3c">아무것도 움직이지 않으면 효과 대신 NoVariance 를 돌려준다</li>
+            <li data-i18n="tech.t3c">아무것도 움직이지 않으면 효과 대신 NoVariance를 돌려준다</li>
           </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>왜 중요한가.</b> 상관이 아니라 원인을 보여 주는 기록이 쌓입니다. 실험을 만드는 입구는 지금 운영자용이고, 고객 화면의 실험 폼은 아직 없습니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t3w">상관이 아니라 원인을 보여 주는 기록이 쌓입니다. 실험을 만드는 입구는 지금 운영자용이고, 고객 화면의 실험 폼은 아직 없습니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">experiment · pseudocode</figcaption>
@@ -368,8 +368,8 @@ verdict(pre, post):
           <h3 class="co-tech__t" data-i18n="tech.t4">화면 = API = 에이전트 도구, 쓰기는 승인 뒤에만</h3>
         </header>
         <div class="co-tech__body">
-          <p data-i18n="tech.t4p">기능 하나를 등록하면 HTTP 라우트, 화면 폼 스키마, 에이전트 도구가 동시에 생깁니다. 등록을 잊으면 컴파일이 실패합니다. 외부에 무언가를 쓰는 작업은 승인 토큰 없이는 실행 경로가 아예 없고, HTTP 로 불러도 거절됩니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t4w"><b>왜 중요한가.</b> 채팅 도크의 에이전트가 할 수 있는 일과 화면이 할 수 있는 일이 어긋나지 않고, 에이전트가 사람 몰래 발행하는 경로가 없습니다.</p>
+          <p data-i18n="tech.t4p">기능 하나를 등록하면 HTTP 라우트, 화면 폼 스키마, 에이전트 도구가 동시에 생깁니다. 등록을 잊으면 컴파일이 실패합니다. 외부에 무언가를 쓰는 작업은 승인 토큰 없이는 실행 경로가 아예 없고, HTTP로 불러도 거절됩니다.</p>
+          <p class="co-tech__why" data-i18n-html="tech.t4w">채팅 도크의 에이전트가 할 수 있는 일과 화면이 할 수 있는 일이 어긋나지 않고, 에이전트가 사람 몰래 발행하는 경로가 없습니다.</p>
         </div>
         <figure class="co-callout">
           <figcaption class="co-callout__cap">ops.rs · simplified</figcaption>
@@ -389,14 +389,14 @@ op!(content.publish, WritesExternally);
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">공식 API 에서 실험 판정까지</h2>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">답변 수집과 실험 설계</h2>
         <p class="dv-sec__lede" data-i18n="arch.lede">책임마다 작은 크레이트로 나눈 Rust 워크스페이스입니다. 저장소는 Postgres 하나이고, 그 위에 React 웹앱과 에이전트 채팅 도크가 있습니다.</p>
       </header>
       <div class="co-arch dv-sec__body">
         <figure class="dv-arch">
           <div class="dv-arch__canvas">
             <svg viewBox="0 0 980 460" role="img" aria-labelledby="arch-svg-t">
-              <title id="arch-svg-t" data-i18n="arch.svg">답변 엔진의 답을 공식 API 로 수집해 Postgres 에 저장하고, 노출·인용·엔티티·브랜드 사실을 분석한 뒤 콘텐츠 브리프·실험·웹앱으로 이어집니다</title>
+              <title id="arch-svg-t" data-i18n="arch.svg">답변 엔진의 답을 공식 API로 수집해 Postgres에 저장하고, 노출·인용·엔티티·브랜드 사실을 분석한 뒤 콘텐츠 브리프·실험·웹앱으로 이어집니다</title>
               <defs><marker id="pg-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
 
               <rect x="10" y="20" width="222" height="420" rx="10" class="arch-zone"/>
@@ -466,7 +466,7 @@ op!(content.publish, WritesExternally);
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="lab-title" data-i18n="lab.title">답변 점유율 시뮬레이터</h2>
+        <h2 class="dv-sec__title" id="lab-title" data-i18n="lab.title">브랜드 언급 비율 계산</h2>
         <p class="dv-sec__lede" data-i18n="lab.lede">레버를 당기고 다시 샘플링해 보세요. 구간이 얼마나 넓은지가 핵심입니다. 실행할 때마다 달라지는 답의 잡음과 진짜 변화를 구분하는 것, 그게 제품이 하는 일과 같습니다.</p>
       </header>
 
@@ -520,7 +520,7 @@ op!(content.publish, WritesExternally);
 
       <div class="pg-lab__notes">
         <p class="dv-note" data-illustrative></p>
-        <p class="pg-lab__note" data-i18n="lab.note">실험실의 모든 것은 합성입니다. 브랜드도 확률도 지어낸 것이고, 실제 엔진 대신 엔진 A·B·C 를 씁니다. 진짜인 것은 계산입니다: 수요 가중치와, 질문을 먼저 재표집한 뒤 실행을 재표집하는 계층 부트스트랩. 표본 하나는 질문 8개 × 엔진 3개 × 3회 = 관측 72건입니다.</p>
+        <p class="pg-lab__note" data-i18n="lab.note">실험실의 모든 것은 합성입니다. 브랜드도 확률도 지어낸 것이고, 실제 엔진 대신 엔진 A·B·C를 씁니다. 진짜인 것은 계산입니다: 수요 가중치와, 질문을 먼저 재표집한 뒤 실행을 재표집하는 계층 부트스트랩. 표본 하나는 질문 8개 × 엔진 3개 × 3회 = 관측 72건입니다.</p>
       </div>
     </div>
   </section>
@@ -530,7 +530,7 @@ op!(content.publish, WritesExternally);
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">제품 갤러리</h2>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실행 화면</h2>
         <p class="dv-sec__lede" data-i18n="gal.lede">이 갤러리에는 실제 제품 화면만 올립니다. 소스 저장소가 비공개이고 아직 공개 캡처를 정리하지 않아 지금은 비어 있습니다. 화면을 지어내는 대신, 코드에 있는 화면이 무엇인지만 적습니다.</p>
       </header>
       <div class="pg-gal">
@@ -550,12 +550,12 @@ op!(content.publish, WritesExternally);
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">측정 원장</h2>
+        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
         <p class="dv-sec__lede" data-i18n="bm.lede">수치마다 조건과 출처를 붙였습니다. 모두 작은 내부 시험에서 나온 값이고, 상용 운영 성과나 다른 제품과의 비교가 아닙니다.</p>
       </header>
       <div class="co-bench">
         <table class="co-bench__table">
-          <caption data-i18n="bm.cap">PlatAid GEO 측정 원장</caption>
+          <caption data-i18n="bm.cap">PlatAid GEO 측정 기록</caption>
           <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
           <tbody>
             <tr data-co-tag="measured" id="bm-mention">
@@ -608,10 +608,10 @@ op!(content.publish, WritesExternally);
               <td class="co-bench__tag"></td>
             </tr>
             <tr data-co-tag="simulated">
-              <th scope="row" data-i18n="bm.r8">체험관 노출률과 구간</th>
+              <th scope="row" data-i18n="bm.r8">데모 노출률과 구간</th>
               <td class="co-bench__v" data-i18n="bm.r8v">실행마다 달라짐</td>
               <td class="co-bench__cond" data-i18n="bm.r8c">지어낸 브랜드·확률, 엔진 A·B·C. 계산(수요 가중 · 계층 부트스트랩)만 진짜</td>
-              <td class="co-bench__src"><a href="#experience" data-i18n="bm.r8s">체험관 시뮬레이터</a></td>
+              <td class="co-bench__src"><a href="#experience" data-i18n="bm.r8s">데모 시뮬레이터</a></td>
               <td class="co-bench__tag"></td>
             </tr>
           </tbody>
@@ -626,7 +626,7 @@ op!(content.publish, WritesExternally);
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">연구와 측정 기록</h2>
+        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
         <p class="dv-sec__lede" data-i18n="res.lede">출판된 논문은 없습니다. 제품을 받치는 비공개 측정 기록과 설계 노트이고, 각각 무엇을 보였고 무엇을 보이지 못했는지 함께 적습니다.</p>
       </header>
       <ol class="co-research dv-sec__body">
@@ -662,8 +662,8 @@ op!(content.publish, WritesExternally);
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">비즈니스 모델</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">매출 기록이 아니라 설계입니다. 아래 과금은 아직 누구에게도 청구된 적이 없습니다.</p>
+        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
+        <p class="dv-sec__lede" data-i18n="biz.lede">아래는 기획 단계의 과금 방식과 제공 범위입니다. 실제 판매 실적은 포함하지 않았습니다.</p>
       </header>
       <div class="co-biz">
         <ol class="co-biz__flow">
@@ -697,12 +697,12 @@ op!(content.publish, WritesExternally);
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">로드맵</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">지금 표식 위는 이미 한 일, 아래는 계획입니다. 계획의 순서는 방향이지 약속이 아닙니다.</p>
+        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
+        <p class="dv-sec__lede" data-i18n="road.lede">추가 검색 채널을 연결하고 실제 계정에서 수집한 결과를 검토할 예정입니다.</p>
       </header>
       <ol class="co-roadmap dv-sec__body">
-        <li class="co-mile" data-status="prototype"><time class="co-mile__when" datetime="2026-08-29">2026-08-29</time><h3 class="co-mile__t" data-i18n="road.t1">첫 실측 수집 · 실험 다리</h3><p class="co-mile__d" data-i18n="road.d1">공식 API 로 세 엔진 72건을 수집하고, 실관측을 실험 측정값으로 옮기는 경로를 붙였습니다. 운영 배포가 아니라 시험 수집입니다.</p></li>
-        <li class="co-mile" data-status="prototype"><time class="co-mile__when" datetime="2026-10-27">2026-10-27</time><h3 class="co-mile__t" data-i18n="road.t2">제품 표면</h3><p class="co-mile__d" data-i18n="road.d2">에이전트 채팅 도크, 계정 격리, 과금과 쿼터, React 웹앱.</p></li>
+        <li class="co-mile" data-status="prototype"><time class="co-mile__when" datetime="2026-08-29">2026-08-29</time><h3 class="co-mile__t" data-i18n="road.t1">첫 답변 수집과 실험 연동</h3><p class="co-mile__d" data-i18n="road.d1">공식 API로 세 엔진 72건을 수집하고, 실관측을 실험 측정값으로 옮기는 경로를 붙였습니다. 운영 배포가 아니라 시험 수집입니다.</p></li>
+        <li class="co-mile" data-status="prototype"><time class="co-mile__when" datetime="2026-10-27">2026-10-27</time><h3 class="co-mile__t" data-i18n="road.t2">사용자 화면 개발</h3><p class="co-mile__d" data-i18n="road.d2">에이전트 채팅 도크, 계정 격리, 과금과 쿼터, React 웹앱.</p></li>
         <li class="co-mile" data-status="dev" data-co-now><time class="co-mile__when" data-i18n="road.w3">지금</time><h3 class="co-mile__t" data-i18n="road.t3">남은 채널 관측 · 실계정 연결</h3><p class="co-mile__d" data-i18n="road.d3">Perplexity, 네이버 AI 브리핑, 소비자 앱 화면. Search Console 실계정은 외부 접근을 기다립니다.</p></li>
         <li class="co-mile" data-status="vision"><time class="co-mile__when" data-i18n="road.w4">다음</time><h3 class="co-mile__t" data-i18n="road.t4">클라우드 배포 · 유료 파일럿</h3><p class="co-mile__d" data-i18n="road.d4">지금은 로컬 스테이징 스택만 검증됐고 클라우드 배포 경로는 없습니다. 고객도 아직 없습니다.</p></li>
         <li class="co-mile" data-status="vision"><time class="co-mile__when" data-i18n="road.w5">이후</time><h3 class="co-mile__t" data-i18n="road.t5">로컬 디스커버리 · 아시아태평양 엔진</h3><p class="co-mile__d" data-i18n="road.d5">장소·지도 답변용 제품 화면, 일본·중국·동남아시아의 답변 엔진.</p></li>
