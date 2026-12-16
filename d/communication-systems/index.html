@@ -272,7 +272,6 @@
 <script type="module">
   import { initCompany } from "/assets/js/company-kit.js";
   import { STRINGS } from "./strings.js";
-  import { mountBench } from "./bench.js";
 
   const page = initCompany({
     slug: "communication-systems",
@@ -285,11 +284,6 @@
   const cine = page.cinematic?.(document.querySelector(".cs-cine"));
   page.scene?.then((s) => s && cine?.subscribe((p) => s.setProgress(p)));
 
-  try {
-    mountBench(document.querySelector(".cs-bench"), page.t);
-  } catch (e) {
-    console.warn("[communication-systems] bench chart unavailable", e);
-  }
 </script>
 </body>
 </html>

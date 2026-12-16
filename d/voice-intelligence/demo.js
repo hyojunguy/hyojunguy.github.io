@@ -124,8 +124,9 @@ export function createDemo(root, { t, lang, reducedMotion }) {
 
   const showEot = () => { eotOut.textContent = `${eot.value} ms`; };
   /* timing and verdict always follow the controls; the grounding/tool part needs a transcript */
-  let lastRetMs = 0;
-  const retime = () => (input.value.trim() ? run() : timing(lastRetMs));
+  // The timeline models the conversation without timing local lookups.
+  const lookupBudgetMs = 0;
+  const retime = () => (input.value.trim() ? run() : timing(lookupBudgetMs));
   eot.addEventListener("input", () => { showEot(); retime(); });
   filler.addEventListener("change", retime);
   presets.forEach((b) => b.addEventListener("click", () => {
@@ -154,7 +155,7 @@ export function createDemo(root, { t, lang, reducedMotion }) {
       bar.style.left = `${(at / scale) * 100}%`;
       bar.style.width = `${Math.max(0.6, (s.ms / scale) * 100)}%`;
       bar.style.setProperty("--d", `${i * 90}ms`);
-      bar.title = `${s.label} · ${Math.round(s.ms)} ms`;
+      bar.title = s.k === "ret" ? s.label : `${s.label} · ${Math.round(s.ms)} ms`;
       track.append(bar);
       at += s.ms;
     });
@@ -190,18 +191,12 @@ export function createDemo(root, { t, lang, reducedMotion }) {
     const text = input.value.trim().slice(0, 120);
     if (!text) { input.focus(); return; }
 
-    /* real: BM25 over the FAQ, timed in this browser */
-    const REPS = 200;
-    const t0 = performance.now();
-    let ranked;
-    for (let i = 0; i < REPS; i++) ranked = bm25(ix, text);
-    const perQueryMs = (performance.now() - t0) / REPS;
+    const ranked = bm25(ix, text);
     const intent = INTENTS.find((x) => x.re.test(text)) || null;
     const top = ranked[0]?.s > 0 ? ranked[0] : null;
     const when = extractWhen(text, L);
 
-    lastRetMs = perQueryMs;
-    const useFiller = timing(perQueryMs);
+    const useFiller = timing(lookupBudgetMs);
 
     /* trace */
     out.replaceChildren();
@@ -228,7 +223,7 @@ export function createDemo(root, { t, lang, reducedMotion }) {
       li.append(bar, el("span", "vx-hit__s", r.s.toFixed(2)));
       list.append(li);
     });
-    s2.append(list, el("p", "vx-tr__meta", t("demo.timed").replace("{us}", (perQueryMs * 1000).toFixed(1))));
+    s2.append(list);
 
     const s3 = step("act", t("demo.tr.action"));
     const call = intent?.tool

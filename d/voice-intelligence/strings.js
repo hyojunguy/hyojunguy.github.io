@@ -15,7 +15,7 @@ export const KO = {
   "demo.tr.filler": "필러 · 먼저 내보내는 소리",
   "demo.fillerLine": "네, 확인해 볼게요.",
   "demo.tr.ground": "근거 · BM25 상위 3개",
-  "demo.timed": "조회 1회 {us} µs · 이 브라우저에서 실제로 잰 값",
+
   "demo.tr.action": "행동 · 도구 호출",
   "demo.intent": "의도: {i}",
   "demo.noIntent": "의도를 특정하지 못해 안내만 합니다.",
@@ -104,7 +104,7 @@ export const EN = {
   "demo.tr.filler": "Filler · sent first",
   "demo.fillerLine": "Sure, let me check.",
   "demo.tr.ground": "Grounding · BM25 top 3",
-  "demo.timed": "one lookup {us} µs · measured in this browser",
+
   "demo.tr.action": "Action · tool call",
   "demo.intent": "intent: {i}",
   "demo.noIntent": "No intent matched, so it only answers.",
@@ -119,7 +119,7 @@ export const EN = {
   "demo.lead.hours": "Here is what I have.",
   "demo.lead.none": "I want to make sure I understood you.",
   "demo.noGround": "I couldn't find anything on that. Shall I connect you to a person?",
-  "demo.real": "Runs for real: tokenizing, BM25 grounding (timed in this browser), intent routing, date and time extraction, building the tool call. Assumed: the voice, the ASR, LLM and TTS themselves and their latencies (ASR 120 ms, LLM first token 380 ms, TTS first chunk 160 ms, filler 150 ms). The 3D stage draws this timeline.",
+
 
   "gal.title": "Product preview",
   "gal.lede": "Only screens that actually ran. The call loop itself is a headless server, so it is shown through the Experience Center and the benchmarks instead of a capture.",

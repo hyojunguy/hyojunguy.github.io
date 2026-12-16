@@ -36,7 +36,8 @@
 {
   "imports": {
     "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=products2",
-    "/d/voice-intelligence/strings.js": "/d/voice-intelligence/strings.js?v=products2",
+    "/d/voice-intelligence/strings.js": "/d/voice-intelligence/strings.js?v=products3",
+    "/d/voice-intelligence/demo.js": "/d/voice-intelligence/demo.js?v=products3",
     "/assets/js/divisions.js": "/assets/js/divisions.js?v=products2",
     "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
@@ -263,7 +264,7 @@
           <div class="dv-arch__canvas">
             <svg class="vx-arch-d" viewBox="0 0 960 420" role="img" aria-labelledby="arch-svg-t arch-svg-d">
               <title id="arch-svg-t">Voice agent architecture</title>
-              <desc id="arch-svg-d">Caller audio reaches an Asterisk SIP/RTP edge, then an AudioSocket server inside a single Rust agent binary, which runs turn-taking, streaming ASR, an agent core with in-process BM25 grounding and filler turns, tool calls and TTS back to the line. A carrier trunk is roadmap. Quality and measurement tools sit alongside.</desc>
+              <desc id="arch-svg-d">Caller audio reaches an Asterisk SIP/RTP edge, then an AudioSocket server inside a single Rust agent binary, which runs turn-taking, streaming ASR, an agent core with in-process BM25 grounding and filler turns, tool calls and TTS back to the line. A carrier trunk is roadmap. Voice tools sit alongside.</desc>
               <defs>
                 <marker id="vx-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker>
               </defs>
@@ -310,7 +311,7 @@
               <text x="40" y="364" class="arch-label">Digital-human overlay</text><text x="40" y="384" class="arch-sub">open-source base · tenants · batched lip-sync GPU scheduler</text>
 
               <rect x="490" y="306" width="460" height="104" rx="10" class="arch-zone"/>
-              <text x="506" y="328" class="arch-zone-label">QUALITY &amp; MEASUREMENT</text>
+              <text x="506" y="328" class="arch-zone-label">VOICE TOOLS</text>
               <rect x="505" y="340" width="135" height="56" rx="6" class="arch-box"/>
               <text x="519" y="364" class="arch-label">Load harness</text><text x="519" y="384" class="arch-sub">stub-model load</text>
               <rect x="660" y="340" width="130" height="56" rx="6" class="arch-box"/>
@@ -320,7 +321,7 @@
             </svg>
             <svg class="vx-arch-m" viewBox="0 0 320 880" role="img" aria-labelledby="arch-m-t arch-m-d">
               <title id="arch-m-t">Voice agent architecture (stacked)</title>
-              <desc id="arch-m-d">Top to bottom: caller, a roadmap SIP trunk and an Asterisk SIP/RTP simulation at the carrier edge; inside one Rust binary an AudioSocket server, turn-taking, streaming ASR, the agent core, tools and TTS, whose reply audio returns to the AudioSocket. Below sit a digital-human overlay and the quality and measurement tools.</desc>
+              <desc id="arch-m-d">Top to bottom: caller, a roadmap SIP trunk and an Asterisk SIP/RTP simulation at the carrier edge; inside one Rust binary an AudioSocket server, turn-taking, streaming ASR, the agent core, tools and TTS, whose reply audio returns to the AudioSocket. Below sit a digital-human overlay and the voice tools.</desc>
               <defs><marker id="vx-arr-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
               <rect x="8" y="8" width="304" height="186" rx="10" class="arch-zone"/><text x="22" y="28" class="arch-zone-label">CARRIER EDGE</text>
               <rect x="32" y="38" width="256" height="40" rx="6" class="arch-box"/><text x="44" y="63" class="arch-label">Caller</text><text x="276" y="63" class="arch-sub" text-anchor="end">phone audio</text>
@@ -343,7 +344,7 @@
               <path d="M32 520H18V260H30" class="arch-edge arch-edge--accent" marker-end="url(#vx-arr-m)"/>
               <rect x="8" y="570" width="304" height="102" rx="10" class="arch-zone"/><text x="22" y="590" class="arch-zone-label">ADJACENT RUNTIME</text>
               <rect x="32" y="598" width="256" height="62" rx="6" class="arch-box"/><text x="44" y="620" class="arch-label">Digital-human overlay</text><text x="44" y="637" class="arch-sub">open-source base · tenants</text><text x="44" y="652" class="arch-sub">batched lip-sync GPU scheduler</text>
-              <rect x="8" y="688" width="304" height="184" rx="10" class="arch-zone"/><text x="22" y="708" class="arch-zone-label">QUALITY &amp; MEASUREMENT</text>
+              <rect x="8" y="688" width="304" height="184" rx="10" class="arch-zone"/><text x="22" y="708" class="arch-zone-label">VOICE TOOLS</text>
               <rect x="32" y="716" width="256" height="40" rx="6" class="arch-box"/><text x="44" y="741" class="arch-label">Load harness</text><text x="276" y="741" class="arch-sub" text-anchor="end">stub-model load</text>
               <rect x="32" y="768" width="256" height="40" rx="6" class="arch-box"/><text x="44" y="793" class="arch-label">Latency budget</text><text x="276" y="793" class="arch-sub" text-anchor="end">live calculator</text>
               <rect x="32" y="820" width="256" height="40" rx="6" class="arch-box"/><text x="44" y="845" class="arch-label">Pronounce gate</text><text x="276" y="845" class="arch-sub" text-anchor="end">TTS → ASR trip</text>
