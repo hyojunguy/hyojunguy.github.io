@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ValuationProof · 기업 가치 평가 · 실사 · 한효정</title>
-<meta name="description" content="기업 가치가 달라졌을 때 어떤 가정이 바뀌었는지 확인하려면 계산에 쓴 자료가 남아 있어야 합니다. ValuationProof에서는 평가액을 구성하는 숫자를 재무제표의 행이나 계약서의 조항까지 거슬러 확인할 수 있도록 설계했습니다.">
+<meta name="description" content="매출 성장률을 바꾸면 기업 가치가 얼마나 달라질까요? 평가액에서 현금 흐름을 거쳐 계산에 쓴 재무제표 항목까지 확인할 수 있습니다.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#0c1411">
 <link rel="canonical" href="https://hyojunguy.github.io/d/valuationproof/">
@@ -16,8 +16,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
-<meta property="og:title" content="ValuationProof · 기업 가치 평가 · 실사 · 한효정">
-<meta property="og:description" content="기업 가치가 달라졌을 때 어떤 가정이 바뀌었는지 확인하려면 계산에 쓴 자료가 남아 있어야 합니다. ValuationProof에서는 평가액을 구성하는 숫자를 재무제표의 행이나 계약서의 조항까지 거슬러 확인할 수 있도록 설계했습니다.">
+<meta property="og:title" content="ValuationProof · 기업 가치와 계산 근거">
+<meta property="og:description" content="매출 성장률을 바꾸면 기업 가치가 얼마나 달라질까요? 평가액에서 현금 흐름을 거쳐 계산에 쓴 재무제표 항목까지 확인할 수 있습니다.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/valuationproof/">
 <meta property="og:image" content="https://hyojunguy.github.io/d/valuationproof/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,15 +29,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/division.css">
-<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/assets/css/company.css?v=products2">
 <link rel="stylesheet" href="./page.css">
 
 <script type="importmap">
 {
   "imports": {
-    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=3cc84a5",
-    "/d/valuationproof/content.js": "/d/valuationproof/content.js?v=3cc84a5",
-    "/assets/js/divisions.js": "/assets/js/divisions.js?v=3cc84a5",
+    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=products2",
+    "/d/valuationproof/content.js": "/d/valuationproof/content.js?v=products2",
+    "/assets/js/divisions.js": "/assets/js/divisions.js?v=products2",
     "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
   }
@@ -49,11 +49,9 @@
 <a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
 
 <header class="dv-head"></header>
-<nav class="co-nav" aria-label="회사 섹션"></nav>
+<nav class="co-nav" aria-label="페이지 메뉴"></nav>
 
 <main id="main">
-
-  <!-- 01 개요: 히어로 + 작동 방식 시네마틱이 하나의 고정 3D 세계(.vp-world)를 공유한다 -->
   <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
     <div class="vp-run">
       <div class="dv-stage vp-world" aria-hidden="true" data-phase="0">
@@ -99,15 +97,14 @@
             <span data-dv="groupKr">매출과 기업 가치를 만드는 AI</span>
           </p>
           <h1 class="dv-title" id="dv-title" data-dv="name">ValuationProof</h1>
-          <p class="dv-tag" lang="en" data-dv="tag">Tracing a valuation to its source documents</p>
-          <p class="dv-sub" data-dv="kr">기업 가치 평가와 실사</p>
-          <p class="lede" data-i18n="hero.lede">기업 가치가 달라졌을 때 어떤 가정이 바뀌었는지 확인하려면 계산에 쓴 자료가 남아 있어야 합니다. ValuationProof에서는 평가액을 구성하는 숫자를 재무제표의 행이나 계약서의 조항까지 거슬러 확인할 수 있도록 설계했습니다.</p>
-          <p class="vp-status"><span class="dv-badge" data-status="prototype"></span> <span data-i18n="hero.status">엔진은 테스트를 통과한 비공개 코드입니다. 실제 평가 업무로 검증하기 전 단계입니다.</span></p>
-          <div class="dv-hero__actions">
-            <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">직접 평가해 보기</a>
-            <a class="dv-btn" href="#how" data-i18n="hero.cta2">어떻게 동작하나</a>
-          </div>
+          <p class="dv-tag" lang="en" data-dv="tag">Valuation with source references</p>
+          <p class="dv-sub" data-dv="kr">기업 가치와 계산 근거</p>
+          <p class="lede" data-i18n="hero.lede">매출 성장률을 바꾸면 기업 가치가 얼마나 달라질까요? 평가액에서 현금 흐름을 거쳐 계산에 쓴 재무제표 항목까지 확인할 수 있습니다.</p>
+        <div class="dv-hero__actions">
+          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">기업 가치 계산하기</a>
+          <a class="dv-btn" href="#architecture" data-i18n="hero.cta2">구조도 보기</a>
         </div>
+      </div>
       </div>
 
       <section class="dv-cine vp-cine" id="how" aria-labelledby="how-title">
@@ -116,322 +113,37 @@
             <li class="dv-step">
               <h2 class="vp-how" id="how-title" data-i18n="how.no">처리 과정</h2>
               <p class="vp-step__code">STEP 1 / 4 · SOURCE</p>
-              <h3 class="dv-step__title" data-i18n="how.s1t">원천 문서를 증거 금고에 넣는다</h3>
-              <p class="dv-step__body" data-i18n="how.s1b">시산표, 재무제표, 차입·투자 계약서, 평가용 엑셀이 들어오면 먼저 버전과 지문을 붙여 보관합니다. 이후의 모든 계산은 이 원본을 가리킵니다. 고친 파일은 덮어쓰지 않고 새 버전이 됩니다.</p>
+              <h3 class="dv-step__title" data-i18n="how.s1t">원본 자료</h3>
+              <p class="dv-step__body" data-i18n="how.s1b">재무제표와 계약서의 버전을 구분해 평가에 쓴 문서를 찾습니다.</p>
             </li>
             <li class="dv-step">
               <p class="vp-step__code">STEP 2 / 4 · NORMALIZE</p>
-              <h3 class="dv-step__title" data-i18n="how.s2t">이익의 질을 다시 잰다</h3>
-              <p class="dv-step__body" data-i18n="how.s2b">실사 엔진이 일회성 손익을 걷어 낸 조정 EBITDA, 순운전자본, 순차입금을 계산합니다. 조정 항목마다 어느 계정의 어느 행에서 나왔는지 행 단위로 남고, 규칙에 걸린 위험 후보가 표시됩니다.</p>
+              <h3 class="dv-step__title" data-i18n="how.s2t">일회성 손익</h3>
+              <p class="dv-step__body" data-i18n="how.s2b">일회성 수익과 비용을 제외한 영업 실적을 확인합니다.</p>
             </li>
             <li class="dv-step">
               <p class="vp-step__code">STEP 3 / 4 · VALUE</p>
-              <h3 class="dv-step__title" data-i18n="how.s3t">가치를 층층이 쌓는다</h3>
-              <p class="dv-step__body" data-i18n="how.s3b">연도별 잉여현금흐름의 현재가치가 아래에서부터 쌓이고, 맨 위에 잔존가치가 얹힙니다. 대부분의 평가에서 가장 큰 층은 잔존가치입니다. 그래서 할인율과 영구성장률 민감도 표를 함께 냅니다.</p>
+              <h3 class="dv-step__title" data-i18n="how.s3t">현금 흐름</h3>
+              <p class="dv-step__body" data-i18n="how.s3b">연도별 현금 흐름과 잔존가치가 평가액에 기여하는 금액을 봅니다.</p>
             </li>
             <li class="dv-step">
               <p class="vp-step__code">STEP 4 / 4 · SEAL</p>
-              <h3 class="dv-step__title" data-i18n="how.s4t">결과를 사슬로 봉인한다</h3>
-              <p class="dv-step__body" data-i18n="how.s4b">모든 출력은 다시 계산할 수 있는 추적 기록을 갖고, 증거 원장에 해시 사슬로 이어 붙습니다. 원장은 덧붙이기만 됩니다. 나중에 누가 다시 열어도 같은 입력에서 같은 숫자가 나오는지 확인할 수 있습니다.</p>
+              <h3 class="dv-step__title" data-i18n="how.s4t">평가 근거</h3>
+              <p class="dv-step__body" data-i18n="how.s4b">평가액에서 원문까지 거슬러 올라가 변경된 가정을 찾습니다.</p>
             </li>
           </ol>
         </div>
       </section>
     </div>
 
-    <div class="co-glance vp-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">검토자는 평가액을 선택해 <em>계산에 사용한 원문</em>을 확인합니다. 최종 평가 의견은 검토자가 작성합니다.</p>
-      <div data-co-statusmix></div>
-      <dl class="co-facts">
-        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">기업 가치 평가 · 재무 실사 · 인수 후 회계</dd></div>
-        <div><dt data-i18n="ov.k2">대상 고객</dt><dd data-i18n="ov.v2">평가·자문 회계법인, 기업 인수합병 조직, 투자사 딜 팀</dd></div>
-        <div><dt data-i18n="ov.k3">동작 방식</dt><dd data-i18n="ov.v3">결정론 엔진 + 덧붙이기 전용 증거 원장. 외부 LLM·GPU 호출은 기본으로 꺼져 있음</dd></div>
-        <div><dt data-i18n="ov.k4">기반</dt><dd data-i18n="ov.v4">20년 이상의 시스템 설계와 엔지니어링 경험</dd></div>
-      </dl>
-    </div>
   </section>
 
-  <!-- 02 제품 라인업 -->
-  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">기업 가치 평가 도구</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">계산 엔진은 테스트를 마쳤습니다. 재무 자료를 넣고 보고서를 검토하기까지의 업무 흐름은 연결 중입니다.</p>
-      </header>
-      <div data-co-lineup>
-        <ul class="co-lineup__list">
-          <li class="co-product" id="p-valuation" data-status="prototype" data-co-tier="flagship">
-            <p class="co-product__k">VP-1 · Flagship engine</p>
-            <h3 class="co-product__name">Valuation Engine</h3>
-            <p class="co-product__what" data-i18n="prod.p1">할인현금흐름(DCF) 평가 엔진. WACC, 영구성장·출구 배수 잔존가치, 기업가치에서 주주가치로 가는 브리지, 유사기업 배수, 민감도 표를 계산합니다. 모든 출력이 다시 계산 가능한 추적 기록을 갖고, 평가용 워크북 값과 허용오차로 대조됩니다.</p>
-            <ul class="co-product__specs">
-              <li data-i18n="prod.p1s1">WACC × g, WACC × 출구 배수 민감도 표</li>
-              <li data-i18n="prod.p1s2">테스트 26개 (독립 재계산 포함)</li>
-              <li data-i18n="prod.p1s3">지원하지 않는 항목은 문서에 따로 명시</li>
-            </ul>
-          </li>
-          <li class="co-product" id="p-dd" data-status="prototype">
-            <span class="co-product__no">VP-2</span>
-            <div><p class="co-product__k">Due diligence</p><h3 class="co-product__name">Diligence Engine</h3></div>
-            <p class="co-product__what" data-i18n="prod.p2">이익의 질, EBITDA 조정, 순운전자본, 순차입금, 규칙 기반 위험 후보. 순수 함수이고 결과의 각 행이 원본 시산표의 행까지 거슬러 올라갑니다. 테스트 20개. 이 엔진을 부르는 에이전트 흐름은 연결 중입니다.</p>
-          </li>
-          <li class="co-product" id="p-ledger" data-status="prototype">
-            <span class="co-product__no">VP-3</span>
-            <div><p class="co-product__k">Evidence</p><h3 class="co-product__name">Evidence Ledger</h3></div>
-            <p class="co-product__what" data-i18n="prod.p3">덧붙이기 전용 BLAKE3 해시 사슬 원장, 재현 가능한 증거 묶음, 사슬 검증, 검토 사건 상태 기계. 원장 테스트 34개, 검토 사건 테스트 21개.</p>
-          </li>
-          <li class="co-product" id="p-deal" data-status="prototype">
-            <span class="co-product__no">VP-4</span>
-            <div><p class="co-product__k">Transaction</p><h3 class="co-product__name">PPA &amp; Derivatives</h3></div>
-            <p class="co-product__what" data-i18n="prod.p4">인수가격 배분(PPA)과 파생상품 평가(이항 모형, 시드 고정 몬테카를로, 전환사채 포함). 테스트 23개와 47개.</p>
-          </li>
-          <li class="co-product" id="p-audit" data-status="prototype">
-            <span class="co-product__no">VP-5</span>
-            <div><p class="co-product__k">Model audit</p><h3 class="co-product__name">Term Check &amp; Workbook Audit</h3></div>
-            <p class="co-product__what" data-i18n="prod.p5">전환사채·상환전환우선주 조건을 평가 엑셀과 대조하고, 날짜가 엇갈리면 결론 대신 사람 검토로 넘깁니다. 평가 엑셀의 수식, 하드코딩, 외부 링크, 숨은 시트, 버전 차이를 읽기 전용으로 감사합니다. 테스트 38개와 56개.</p>
-          </li>
-          <li class="co-product" id="p-flow" data-status="dev">
-            <span class="co-product__no">VP-6</span>
-            <div><p class="co-product__k">Workflow</p><h3 class="co-product__name">Engagement Workspace</h3></div>
-            <p class="co-product__what" data-i18n="prod.p6">엑셀 업로드, 버전 관리 증거 금고, 검토와 결정, 조서 연결, 보관까지 한 건을 끊김 없이 처리하는 업무 흐름. 엔진을 끝까지 엮는 통합이 진행 중이고, PDF·공시 추출 방식은 결정이 남아 있습니다.</p>
-          </li>
-          <li class="co-product" id="p-report" data-status="vision">
-            <span class="co-product__no">VP-7</span>
-            <div><p class="co-product__k">Reporting</p><h3 class="co-product__name">Report Draft &amp; AI Reviewer</h3></div>
-            <p class="co-product__what" data-i18n="prod.p7">추적 기록에서 평가 보고서 초안을 쓰고, 검토자가 근거 없는 문장을 막는 단계. 외부 모델은 명시적으로 켤 때만 씁니다. 아직 구현되지 않았습니다.</p>
-          </li>
-          <li class="co-product" id="p-scenario" data-status="vision">
-            <span class="co-product__no">VP-8</span>
-            <div><p class="co-product__k">Planning</p><h3 class="co-product__name">Scenario Simulator</h3></div>
-            <p class="co-product__what" data-i18n="prod.p8">지금 있는 것은 민감도 표와 파생상품용 몬테카를로뿐입니다. 사업 계획 여러 벌을 나란히 놓고 각 가정의 근거까지 비교하는 모듈은 아직 없습니다.</p>
-          </li>
-          <li class="co-product" id="p-intel" data-status="vision">
-            <span class="co-product__no">VP-9</span>
-            <div><p class="co-product__k">Intelligence</p><h3 class="co-product__name">Risk &amp; Financial Agents</h3></div>
-            <p class="co-product__what" data-i18n="prod.p9">조건 대조와 워크북 감사 엔진을 상시 위험 감시와 재무 분석 에이전트라는 독립 제품으로 키우는 계획입니다. 엔진은 있지만 제품은 아직 없습니다.</p>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 산업별 솔루션 -->
-  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">실사에서 확인할 항목</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">예상 활용 사례입니다. 결과 항목에는 각 기능의 목표를 적었습니다.</p>
-      </header>
-      <div class="co-solutions" data-co-switcher>
-        <section class="co-sol" data-co-industry="buyside" data-co-default>
-          <h3 class="co-sol__name" data-i18n="sol.a">인수 검토</h3>
-          <p class="co-sol__problem vp-ask" data-i18n="sol.ap">“이 회사의 진짜 EBITDA는 얼마이고, 얼마를 내야 하나?”</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">일회성 손익이 섞인 이익과, 근거가 흩어진 평가 엑셀</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">실사 엔진 → DCF · 유사기업 배수 → 증거 원장</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">조정 항목마다 원본 행이 붙은 조정 EBITDA와, 그 위에서 계산한 가치 범위</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-dd">Diligence Engine</a></li><li><a href="#p-valuation">Valuation Engine</a></li><li><a href="#p-ledger">Evidence Ledger</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="venture">
-          <h3 class="co-sol__name" data-i18n="sol.b">투자 라운드</h3>
-          <p class="co-sol__problem vp-ask" data-i18n="sol.bp">“전환사채와 우선주 조건이 평가 엑셀에 제대로 들어갔나?”</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">계약서의 조건과 엑셀의 가정이 서로 다른 날짜와 숫자를 말할 때</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">조건 대조 → 파생상품 평가 → 사람 검토</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">어긋난 조건은 자동 결론 없이 검토자 앞에 놓인다</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-audit">Term Check</a></li><li><a href="#p-deal">PPA &amp; Derivatives</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="ppa">
-          <h3 class="co-sol__name" data-i18n="sol.c">인수 후 회계</h3>
-          <p class="co-sol__problem vp-ask" data-i18n="sol.cp">“인수가격을 무형자산과 영업권에 어떻게 나누나?”</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">배분 결과를 몇 년 뒤 감사인이 다시 열어 봐야 한다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">PPA 엔진 → 추적 기록 → 보관 묶음</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">같은 입력에서 같은 배분이 나온다는 것을 원장으로 확인</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-deal">PPA &amp; Derivatives</a></li><li><a href="#p-ledger">Evidence Ledger</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="review">
-          <h3 class="co-sol__name" data-i18n="sol.d">평가 검토 · 감사 대응</h3>
-          <p class="co-sol__problem vp-ask" data-i18n="sol.dp">“받은 평가 모델에 하드코딩이나 끊긴 링크는 없나?”</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.dc">수식 사이에 숨은 하드코딩, 외부 링크, 숨은 시트, 버전 차이</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.dd">읽기 전용 워크북 감사 → 버전 비교 → 증거 원장</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.do">원본을 고치지 않고 발견 사항만 기록으로 남긴다</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-audit">Workbook Audit</a></li><li><a href="#p-ledger">Evidence Ledger</a></li></ul>
-        </section>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 기술 -->
-  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">평가 근거와 변경 이력</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">평가에 쓴 입력값과 계산식, 원본 문서의 위치를 함께 기록합니다. 예시는 의사코드입니다.</p>
-      </header>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T1 · Deterministic trace</p>
-          <h3 class="co-tech__t" data-i18n="tech.t1">모든 출력은 자기 계산서를 들고 다닌다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t1p">평가 엑셀의 숫자는 셀 하나를 고치면 근거가 사라집니다. 엔진은 순수 함수라서 같은 입력이면 같은 출력이 나오고, 출력마다 식과 입력과 출처를 담은 추적 기록이 붙습니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t1a">입력에 원본 버전과 지문을 붙인다</li>
-            <li data-i18n="tech.t1b">계산하면서 식과 입력을 추적 기록에 함께 쓴다</li>
-            <li data-i18n="tech.t1c">결과를 워크북 값과 허용오차로 대조한다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t1w">데모 계산기에서 줄을 누르면 펼쳐지는 추적이 바로 이 생각을 작게 옮긴 것입니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">trace.js · pseudocode</figcaption>
-<pre><code><span class="tk-k">function</span> pvTerminal(fcf5, wacc, g, src) {
-  <span class="tk-k">const</span> tv = fcf5 * (1 + g) / (wacc - g);
-  <span class="tk-k">const</span> pv = tv / (1 + wacc) ** 5;
-  <span class="tk-c">// the number never travels without its working</span>
-  <span class="tk-k">return</span> { value: pv,
-    trace: { formula: <span class="tk-s">"FCF5*(1+g)/(WACC-g)/(1+WACC)^5"</span>,
-             inputs: { fcf5, wacc, g }, source: src } };
-}</code></pre>
-        </figure>
-      </article>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T2 · Row-level lineage</p>
-          <h3 class="co-tech__t" data-i18n="tech.t2">조정 항목은 시산표의 행까지 내려간다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t2p">이익의 질을 다시 잴 때 가장 많이 다투는 것은 결론보다 조정 항목 하나하나의 근거입니다. 실사 엔진은 조정 EBITDA, 순운전자본, 순차입금의 각 행에 원본 계정과 행 번호를 남기고, 규칙에 걸린 항목은 결론이 아니라 위험 후보로 표시합니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t2a">시산표 행을 계정 체계로 정규화한다</li>
-            <li data-i18n="tech.t2b">일회성 항목을 걷어 내며 원본 행 번호를 붙인다</li>
-            <li data-i18n="tech.t2c">규칙에 걸린 항목은 위험 후보로만 올린다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>경계.</b> 조건 날짜가 서로 엇갈리면 엔진은 결론을 내지 않고 사람 검토로 넘깁니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">qoe.py · pseudocode</figcaption>
-<pre><code><span class="tk-k">def</span> adjusted_ebitda(rows, rules):
-    out = []
-    <span class="tk-k">for</span> r <span class="tk-k">in</span> rows:
-        hit = rules.match(r)
-        <span class="tk-k">if</span> hit:
-            <span class="tk-c"># keep the account and row it came from</span>
-            out.append(Adj(-r.amount, src=(r.account, r.row),
-                           flag=<span class="tk-s">"risk-candidate"</span>))
-    <span class="tk-k">return</span> sum(rows) + sum(out), out</code></pre>
-        </figure>
-      </article>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T3 · Append-only seal</p>
-          <h3 class="co-tech__t" data-i18n="tech.t3">원장은 자라기만 하고, 고치면 사슬이 끊긴다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t3p">평가는 몇 년 뒤 다시 열립니다. 증거 원장은 덧붙이기만 되고, 각 항목이 앞 항목의 BLAKE3 해시를 품습니다. 중간을 고치면 그 뒤 사슬 검증이 전부 실패합니다. 검토 사건은 상태 기계로 완결성과 보관 묶음 해시를 관리합니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t3a">추적 기록과 앞 항목 해시를 함께 해시한다</li>
-            <li data-i18n="tech.t3b">원장에 덧붙인다 (수정 · 삭제 없음)</li>
-            <li data-i18n="tech.t3c">다시 열 때 사슬 전체를 재계산해 대조한다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>해자.</b> 같은 입력에서 같은 숫자가 나온다는 기록이 쌓일수록 바꾸기 어려워집니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">ledger.py · pseudocode</figcaption>
-<pre><code><span class="tk-k">def</span> append(ledger, trace):
-    prev = ledger[-1].digest <span class="tk-k">if</span> ledger <span class="tk-k">else</span> ZERO
-    digest = blake3(prev + canonical(trace))
-    ledger.append(Entry(trace, prev, digest))   <span class="tk-c"># never update</span>
-
-<span class="tk-k">def</span> verify(ledger):
-    <span class="tk-k">return</span> all(e.digest == blake3(e.prev + canonical(e.trace))
-               <span class="tk-k">for</span> e <span class="tk-k">in</span> ledger)</code></pre>
-        </figure>
-      </article>
-    </div>
-  </section>
-
-  <!-- 05 아키텍처 -->
-  <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">원본 자료에서 평가 보고서까지</h2>
-        <p class="dv-sec__lede" data-i18n="arch.lede">엔진은 모두 순수 함수입니다. 같은 입력이면 같은 출력이 나오고, 외부 모델이나 GPU를 부르지 않습니다. 사람의 판단은 마지막 검토 단계에서 기록과 함께 들어갑니다.</p>
-      </header>
-      <div class="co-arch dv-sec__body">
-        <figure class="dv-arch">
-          <div class="dv-arch__canvas">
-            <svg viewBox="0 0 790 470" role="img" aria-labelledby="arch-svg-t">
-              <title id="arch-svg-t">Source documents flow into a versioned evidence vault, then deterministic engines, then traces sealed in an append-only evidence ledger, then human review and archive. Report drafting and scenario simulation are roadmap.</title>
-              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
-
-              <rect x="10" y="14" width="170" height="300" rx="10" class="arch-zone"/>
-              <text x="24" y="36" class="arch-zone-label">SOURCES</text>
-              <rect x="24" y="52" width="142" height="48" rx="6" class="arch-box"/><text x="36" y="73" class="arch-label">Trial balance</text><text x="36" y="90" class="arch-sub">statements</text>
-              <rect x="24" y="110" width="142" height="48" rx="6" class="arch-box"/><text x="36" y="131" class="arch-label">Contracts</text><text x="36" y="148" class="arch-sub">debt · CB · RCPS</text>
-              <rect x="24" y="168" width="142" height="48" rx="6" class="arch-box"/><text x="36" y="189" class="arch-label">Valuation Excel</text><text x="36" y="206" class="arch-sub">client workbooks</text>
-              <rect x="24" y="226" width="142" height="48" rx="6" class="arch-box arch-box--muted"/><text x="36" y="247" class="arch-label">PDF · disclosures</text><text x="36" y="264" class="arch-sub">extraction · open</text>
-
-              <rect x="212" y="112" width="124" height="100" rx="6" class="arch-box arch-box--accent"/>
-              <text x="224" y="138" class="arch-label">Evidence</text><text x="224" y="155" class="arch-label">vault</text><text x="224" y="179" class="arch-sub">versioned</text><text x="224" y="195" class="arch-sub">fingerprinted</text>
-
-              <rect x="364" y="14" width="224" height="300" rx="10" class="arch-zone"/>
-              <text x="378" y="36" class="arch-zone-label">DETERMINISTIC ENGINES</text>
-              <rect x="378" y="50" width="196" height="40" rx="6" class="arch-box"/><text x="390" y="68" class="arch-label">Due diligence</text><text x="390" y="83" class="arch-sub">QoE · NWC · net debt · risk</text>
-              <rect x="378" y="96" width="196" height="40" rx="6" class="arch-box arch-box--accent"/><text x="390" y="114" class="arch-label">DCF · comps</text><text x="390" y="129" class="arch-sub">WACC · TV · bridge · grids</text>
-              <rect x="378" y="142" width="196" height="40" rx="6" class="arch-box"/><text x="390" y="160" class="arch-label">PPA</text><text x="390" y="175" class="arch-sub">purchase price allocation</text>
-              <rect x="378" y="188" width="196" height="40" rx="6" class="arch-box"/><text x="390" y="206" class="arch-label">Derivatives</text><text x="390" y="221" class="arch-sub">binomial · seeded MC</text>
-              <rect x="378" y="234" width="196" height="34" rx="6" class="arch-box"/><text x="390" y="255" class="arch-label">Term check</text>
-              <rect x="378" y="274" width="196" height="34" rx="6" class="arch-box"/><text x="390" y="295" class="arch-label">Excel audit</text>
-
-              <rect x="626" y="92" width="150" height="64" rx="6" class="arch-box"/><text x="638" y="118" class="arch-label">Trace</text><text x="638" y="138" class="arch-sub">recomputable</text>
-              <rect x="626" y="188" width="150" height="86" rx="6" class="arch-box arch-box--accent"/><text x="638" y="212" class="arch-label">Evidence</text><text x="638" y="229" class="arch-label">ledger</text><text x="638" y="250" class="arch-sub">append-only</text><text x="638" y="265" class="arch-sub">hash chain</text>
-
-              <rect x="364" y="346" width="224" height="50" rx="6" class="arch-box"/><text x="378" y="368" class="arch-label">Human review</text><text x="378" y="386" class="arch-sub">decision · workpaper · archive</text>
-
-              <rect x="10" y="346" width="320" height="110" rx="10" class="arch-zone"/>
-              <text x="24" y="368" class="arch-zone-label">ROADMAP</text>
-              <rect x="24" y="380" width="140" height="62" rx="6" class="arch-box arch-box--muted"/><text x="36" y="406" class="arch-label">Report draft</text><text x="36" y="426" class="arch-sub">+ AI reviewer</text>
-              <rect x="176" y="380" width="140" height="62" rx="6" class="arch-box arch-box--muted"/><text x="188" y="406" class="arch-label">Scenario sim</text><text x="188" y="426" class="arch-sub">beyond grids</text>
-
-              <path d="M166 76C192 76 194 146 210 152" class="arch-edge" marker-end="url(#arr)"/>
-              <path d="M166 134C190 134 194 156 210 160" class="arch-edge" marker-end="url(#arr)"/>
-              <path d="M166 192C190 192 194 172 210 170" class="arch-edge" marker-end="url(#arr)"/>
-              <path d="M166 250C192 250 196 196 210 190" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
-              <path d="M336 162H376" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
-              <path d="M588 124H624" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
-              <path d="M701 156V186" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
-              <path d="M701 274C701 340 630 371 590 371" class="arch-edge" marker-end="url(#arr)"/>
-              <path d="M364 371H332" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
-            </svg>
-          </div>
-          <figcaption data-i18n="arch.cap">점선 상자는 계획이거나 결정이 남은 부분입니다. 외부 LLM과 GPU 호출은 기본적으로 꺼져 있습니다.</figcaption>
-        </figure>
-        <ul class="co-legend">
-          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">핵심 자체 기술</span><span class="co-legend__d" data-i18n="arch.l1d">증거 금고, DCF 엔진, 증거 원장</span></li>
-          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">구현된 엔진과 단계</span><span class="co-legend__d" data-i18n="arch.l2d">테스트를 통과한 순수 함수</span></li>
-          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">계획 · 결정 대기</span><span class="co-legend__d" data-i18n="arch.l3d">PDF 추출, 보고서 초안, 시나리오</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 체험관: 브라우저 DCF -->
   <section class="dv-sec vp-demo" id="experience" data-co-section="experience" aria-labelledby="xp-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="demo.title">가정 변경과 근거 조회</h2>
-        <p class="dv-sec__lede" data-i18n="demo.lede">가상 회사 하나를 할인현금흐름(DCF)으로 평가합니다. 성장률, 이익률, 할인율을 바꾸면 기업가치가 다시 계산되고, 계산서의 어떤 줄이든 누르면 그 숫자를 만든 식과 입력이 펼쳐집니다.</p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="demo.title">현금흐름할인법으로 보는 기업 가치</h2>
+        <p class="dv-sec__lede" data-i18n="demo.lede">가상 기업의 성장률과 할인율을 조정하고 금액을 선택해 계산 근거를 확인하세요.</p>
       </header>
 
       <div class="vp-lab">
@@ -506,205 +218,68 @@
       </div>
 
       <p class="dv-note" data-illustrative></p>
-      <p class="vp-note2" data-i18n="demo.note">이 계산기는 교과서식 DCF를 브라우저 자바스크립트로 다시 쓴 예시이고 회사도 가상입니다. 실제 엔진(결정론적 계산, 워크북 대조, 추적 기록)이 아니며, 맨 위 3D 타워도 같은 예시 값으로 다시 쌓입니다.</p>
+      
     </div>
   </section>
 
-  <!-- 07 제품 갤러리: 공개 가능한 실제 화면이 없으므로 빈 자리로 둔다 -->
-  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
+  <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실행 화면</h2>
-        <p class="dv-sec__lede" data-i18n="gal.lede">이 갤러리는 실제 제품 화면만 싣습니다. 엔진은 비공개 저장소에 있고 실제 평가 업무로 검증하기 전이라, 공개할 수 있는 화면 캡처가 아직 없습니다. 지어낸 화면 대신 빈 자리로 둡니다.</p>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">원본 자료에서 평가 보고서까지</h2>
+        
       </header>
-      <div class="vp-nocap">
-        <div class="vp-nocap__slip">
-          <p class="vp-nocap__stamp" lang="en">NO PUBLIC CAPTURE</p>
-          <p class="vp-nocap__t" data-i18n="gal.t">지금 이 페이지에서 실제로 돌아가는 것은 데모의 DCF 계산기 하나입니다.</p>
-          <p class="vp-nocap__d" data-i18n="gal.d">계산기는 가상 회사와 교과서식 DCF로 만든 예시라서 제품 화면으로 싣지 않습니다. 직접 돌려 보는 편이 캡처보다 정확합니다.</p>
-          <a class="dv-btn dv-btn--accent vp-nocap__go" href="#experience" data-i18n="gal.go">데모에서 직접 돌려 보기</a>
-        </div>
-        <div class="vp-nocap__next">
-          <p class="vp-panel__k" data-i18n="gal.nextK">검증 뒤에 실을 화면</p>
-          <ul class="vp-nocap__list">
-            <li><span class="dv-badge" data-status="roadmap"></span><span data-i18n="gal.n1">숫자를 눌러 원본 행까지 내려가는 추적 화면</span></li>
-            <li><span class="dv-badge" data-status="roadmap"></span><span data-i18n="gal.n2">증거 원장의 사슬 검증 결과</span></li>
-            <li><span class="dv-badge" data-status="roadmap"></span><span data-i18n="gal.n3">평가 워크북과 엔진 출력의 대조표</span></li>
-            <li><span class="dv-badge" data-status="roadmap"></span><span data-i18n="gal.n4">업로드에서 보관까지 이어지는 검토 사건 화면</span></li>
-          </ul>
-        </div>
+      <div class="co-arch dv-sec__body">
+        <figure class="dv-arch">
+          <div class="dv-arch__canvas">
+            <svg viewBox="0 0 790 470" role="img" aria-labelledby="arch-svg-t">
+              <title id="arch-svg-t">Source documents flow into a versioned evidence vault, then deterministic engines, then traces sealed in an append-only evidence ledger, then human review and archive. Report drafting and scenario simulation are roadmap.</title>
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
+
+              <rect x="10" y="14" width="170" height="300" rx="10" class="arch-zone"/>
+              <text x="24" y="36" class="arch-zone-label">SOURCES</text>
+              <rect x="24" y="52" width="142" height="48" rx="6" class="arch-box"/><text x="36" y="73" class="arch-label">Trial balance</text><text x="36" y="90" class="arch-sub">statements</text>
+              <rect x="24" y="110" width="142" height="48" rx="6" class="arch-box"/><text x="36" y="131" class="arch-label">Contracts</text><text x="36" y="148" class="arch-sub">debt · CB · RCPS</text>
+              <rect x="24" y="168" width="142" height="48" rx="6" class="arch-box"/><text x="36" y="189" class="arch-label">Valuation Excel</text><text x="36" y="206" class="arch-sub">client workbooks</text>
+              <rect x="24" y="226" width="142" height="48" rx="6" class="arch-box arch-box--muted"/><text x="36" y="247" class="arch-label">PDF · disclosures</text><text x="36" y="264" class="arch-sub">extraction · open</text>
+
+              <rect x="212" y="112" width="124" height="100" rx="6" class="arch-box arch-box--accent"/>
+              <text x="224" y="138" class="arch-label">Evidence</text><text x="224" y="155" class="arch-label">vault</text><text x="224" y="179" class="arch-sub">versioned</text><text x="224" y="195" class="arch-sub">fingerprinted</text>
+
+              <rect x="364" y="14" width="224" height="300" rx="10" class="arch-zone"/>
+              <text x="378" y="36" class="arch-zone-label">DETERMINISTIC ENGINES</text>
+              <rect x="378" y="50" width="196" height="40" rx="6" class="arch-box"/><text x="390" y="68" class="arch-label">Due diligence</text><text x="390" y="83" class="arch-sub">QoE · NWC · net debt · risk</text>
+              <rect x="378" y="96" width="196" height="40" rx="6" class="arch-box arch-box--accent"/><text x="390" y="114" class="arch-label">DCF · comps</text><text x="390" y="129" class="arch-sub">WACC · TV · bridge · grids</text>
+              <rect x="378" y="142" width="196" height="40" rx="6" class="arch-box"/><text x="390" y="160" class="arch-label">PPA</text><text x="390" y="175" class="arch-sub">purchase price allocation</text>
+              <rect x="378" y="188" width="196" height="40" rx="6" class="arch-box"/><text x="390" y="206" class="arch-label">Derivatives</text><text x="390" y="221" class="arch-sub">binomial · seeded MC</text>
+              <rect x="378" y="234" width="196" height="34" rx="6" class="arch-box"/><text x="390" y="255" class="arch-label">Term check</text>
+              <rect x="378" y="274" width="196" height="34" rx="6" class="arch-box"/><text x="390" y="295" class="arch-label">Excel audit</text>
+
+              <rect x="626" y="92" width="150" height="64" rx="6" class="arch-box"/><text x="638" y="118" class="arch-label">Trace</text><text x="638" y="138" class="arch-sub">recomputable</text>
+              <rect x="626" y="188" width="150" height="86" rx="6" class="arch-box arch-box--accent"/><text x="638" y="212" class="arch-label">Evidence</text><text x="638" y="229" class="arch-label">ledger</text><text x="638" y="250" class="arch-sub">append-only</text><text x="638" y="265" class="arch-sub">hash chain</text>
+
+              <rect x="364" y="346" width="224" height="50" rx="6" class="arch-box"/><text x="378" y="368" class="arch-label">Human review</text><text x="378" y="386" class="arch-sub">decision · workpaper · archive</text>
+
+              <rect x="10" y="346" width="320" height="110" rx="10" class="arch-zone"/>
+              <text x="24" y="368" class="arch-zone-label">ROADMAP</text>
+              <rect x="24" y="380" width="140" height="62" rx="6" class="arch-box arch-box--muted"/><text x="36" y="406" class="arch-label">Report draft</text><text x="36" y="426" class="arch-sub">+ AI reviewer</text>
+              <rect x="176" y="380" width="140" height="62" rx="6" class="arch-box arch-box--muted"/><text x="188" y="406" class="arch-label">Scenario sim</text><text x="188" y="426" class="arch-sub">beyond grids</text>
+
+              <path d="M166 76C192 76 194 146 210 152" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M166 134C190 134 194 156 210 160" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M166 192C190 192 194 172 210 170" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M166 250C192 250 196 196 210 190" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+              <path d="M336 162H376" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M588 124H624" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M701 156V186" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M701 274C701 340 630 371 590 371" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M364 371H332" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+            </svg>
+          </div>
+          
+        </figure>
+        
       </div>
-    </div>
-  </section>
-
-  <!-- 08 벤치마크: 테스트 원장(측정) + 체험관 계산기 출력(시뮬레이션) -->
-  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
-        <p class="dv-sec__lede" data-i18n="bm.lede">성능이나 정확도 수치는 없습니다. 아래 Measured 행은 엔진별 테스트 수이고, 손계산, 독립 재계산, 속성 테스트를 합친 것입니다. 정확도나 도입 실적을 뜻하지 않으며, 실제 평가 업무로 검증한 적은 아직 없습니다.</p>
-      </header>
-      <div class="co-bench">
-        <table class="co-bench__table">
-          <caption data-i18n="bm.cap">엔진별 테스트와 예시 계산기 출력</caption>
-          <thead><tr><th scope="col" data-i18n="bm.c1">대상</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
-          <tbody>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r1">DCF 엔진</th>
-              <td class="co-bench__v" data-i18n="bm.r1v">테스트 26개 통과</td>
-              <td class="co-bench__cond" data-i18n="bm.r1c">독립 재계산 포함, 워크북 값과 허용오차 대조</td>
-              <td class="co-bench__src" data-i18n="bm.src">비공개 저장소 테스트 실행 (공개 링크 없음)</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r2">실사 엔진</th>
-              <td class="co-bench__v" data-i18n="bm.r2v">테스트 20개 통과</td>
-              <td class="co-bench__cond" data-i18n="bm.r2c">결과 행마다 원본 시산표 행 추적</td>
-              <td class="co-bench__src" data-i18n="bm.src">비공개 저장소 테스트 실행 (공개 링크 없음)</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r3">PPA 엔진</th>
-              <td class="co-bench__v" data-i18n="bm.r3v">테스트 23개 통과</td>
-              <td class="co-bench__cond" data-i18n="bm.r3c">인수가격 배분</td>
-              <td class="co-bench__src" data-i18n="bm.src">비공개 저장소 테스트 실행 (공개 링크 없음)</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r4">파생상품 엔진</th>
-              <td class="co-bench__v" data-i18n="bm.r4v">테스트 47개 통과</td>
-              <td class="co-bench__cond" data-i18n="bm.r4c">이항 모형, 시드 고정 몬테카를로, 전환사채</td>
-              <td class="co-bench__src" data-i18n="bm.src">비공개 저장소 테스트 실행 (공개 링크 없음)</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r5">조건 대조</th>
-              <td class="co-bench__v" data-i18n="bm.r5v">테스트 38개 통과</td>
-              <td class="co-bench__cond" data-i18n="bm.r5c">날짜가 엇갈리면 사람 검토로 넘김</td>
-              <td class="co-bench__src" data-i18n="bm.src">비공개 저장소 테스트 실행 (공개 링크 없음)</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r6">워크북 감사기</th>
-              <td class="co-bench__v" data-i18n="bm.r6v">테스트 56개 통과</td>
-              <td class="co-bench__cond" data-i18n="bm.r6c">읽기 전용, 수식 · 하드코딩 · 외부 링크 · 숨은 시트</td>
-              <td class="co-bench__src" data-i18n="bm.src">비공개 저장소 테스트 실행 (공개 링크 없음)</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r7">증거 원장 · 검토 사건</th>
-              <td class="co-bench__v" data-i18n="bm.r7v">테스트 34개 + 21개 통과</td>
-              <td class="co-bench__cond" data-i18n="bm.r7c">해시 사슬 검증, 완결성 · 지문 · 보관 묶음</td>
-              <td class="co-bench__src" data-i18n="bm.src">비공개 저장소 테스트 실행 (공개 링크 없음)</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="simulated">
-              <th scope="row" data-i18n="bm.r8">예시 회사 주주가치</th>
-              <td class="co-bench__v" data-i18n="bm.r8v">1,449.9 (가상 단위)</td>
-              <td class="co-bench__cond" data-i18n="bm.r8c">기본 가정: 성장 8%, 이익률 18%, WACC 10%, 영구성장 2%</td>
-              <td class="co-bench__src"><a href="#experience" data-i18n="bm.xp">데모 계산기</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="simulated">
-              <th scope="row" data-i18n="bm.r9">잔존가치 비중</th>
-              <td class="co-bench__v" data-i18n="bm.r9v">71.1% · 출구 배수 8x 로는 73.6%</td>
-              <td class="co-bench__cond" data-i18n="bm.r9c">같은 기본 가정. “가장 큰 층은 잔존가치”라는 설명의 예시</td>
-              <td class="co-bench__src"><a href="#experience" data-i18n="bm.xp">데모 계산기</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 09 연구 -->
-  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
-        <p class="dv-sec__lede" data-i18n="res.lede">발표한 논문은 없고 저장소도 비공개입니다. 아래는 엔진을 받치는 검증 방법과, 아직 답이 없는 질문입니다.</p>
-      </header>
-      <ol class="co-research dv-sec__body">
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span lang="en">Test method</span><span data-i18n="res.m1">비공개</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t1">손계산 · 독립 재계산 · 속성 테스트</h3>
-          <p class="co-paper__d" data-i18n="res.d1">엔진마다 세 갈래로 확인합니다. 손으로 푼 예제, 같은 값을 다른 식으로 다시 계산한 결과, 입력을 흔들어도 지켜져야 하는 성질. 테스트 원장의 숫자가 이 셋을 합친 것입니다.</p>
-          <p class="co-paper__links"><a href="#benchmarks" data-i18n="res.l1">테스트 원장</a></p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span lang="en">Engine note</span><span data-i18n="res.m1">비공개</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t2">워크북 대조와 미지원 목록</h3>
-          <p class="co-paper__d" data-i18n="res.d2">엔진 출력을 실무자의 평가 워크북 값과 허용오차로 대조하고, 엔진이 지원하지 않는 항목은 문서에 따로 적어 둡니다. 순환 참조 WACC, 기중 잔존가치, 국가 위험 프리미엄, H-모형 성장, 이상치 제거, 통화 환산이 그 목록에 있습니다.</p>
-          <p class="co-paper__links"><a href="#technology" data-i18n="res.l2">기술 T1</a></p>
-        </li>
-        <li class="co-paper" data-status="dev">
-          <p class="co-paper__meta"><span lang="en">Open question</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t3">PDF와 공시 문서에서 무엇을, 어떻게 뽑을까</h3>
-          <p class="co-paper__d" data-i18n="res.d3">추출한 숫자도 원본의 쪽과 위치로 되짚을 수 있어야 합니다. 어떤 방식으로 뽑을지는 결정이 남아 있습니다.</p>
-        </li>
-        <li class="co-paper" data-status="vision">
-          <p class="co-paper__meta"><span lang="en">Open question</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t4">근거 없는 문장을 막는 보고서 검토자</h3>
-          <p class="co-paper__d" data-i18n="res.d4">보고서 초안의 문장마다 추적 기록을 요구하고, 기록이 없는 문장은 통과시키지 않는 검토자를 만들 수 있을까. 아직 구현하지 않았습니다.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 10 비즈니스 모델 -->
-  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">아래는 기획 단계의 과금 방식과 제공 범위입니다. 실제 판매 실적은 포함하지 않았습니다.</p>
-      </header>
-      <div class="co-biz">
-        <ol class="co-biz__flow">
-          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">같은 회사를 여러 번, 여러 사람이 다시 보는 곳</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f2k">제공</span><span class="co-biz__v" data-i18n="biz.f2">추적 기록이 붙은 계산과 봉인된 증거 원장</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f3k">과금 (가설)</span><span class="co-biz__v" data-i18n="biz.f3">검토 건 단위 작업공간 + 사용자 좌석</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">다시 열어도 같은 숫자가 나온다는 기록</span></li>
-        </ol>
-        <dl class="co-biz__canvas">
-          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">고객</dt><dd data-i18n="biz.v1">평가·자문 회계법인, 기업의 인수합병 조직, 투자사의 딜 팀. 한 번 낸 평가가 몇 년 뒤 감사인과 다음 거래 상대 앞에서 다시 열리는 곳입니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k2">가격 구조 (가설)</dt><dd data-i18n="biz.v2">검토 건 단위 작업공간과 사용자 좌석. 아직 시장에서 확인하지 않았습니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k3">하지 않는 것</dt><dd data-i18n="biz.v3">평가 의견 자체를 대신 내지 않습니다. 판단은 사람이, 계산과 기록은 엔진이 맡습니다.</dd></div>
-          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">가장 큰 리스크와 대응</dt><dd data-i18n="biz.v4">테스트를 통과한 엔진이 실제 업무에서도 맞는지 아직 모릅니다. 그래서 로드맵은 날짜가 아니라 순서로 적고, 앞 단계가 실제 업무에서 검증되어야 다음으로 갑니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k5">단위 경제성</dt><dd data-i18n="biz.v5">엔진은 결정론 계산이고 외부 모델과 GPU를 기본으로 부르지 않으므로, 검토 건당 계산 비용은 모델 호출에 묶이지 않습니다. 숫자는 아직 없습니다.</dd></div>
-        </dl>
-        <aside class="dv-bench" aria-labelledby="ref-title">
-          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.ref">Benchmark references</h3>
-          <ul class="dv-bench__list">
-            <li><span class="dv-bench__name" data-i18n="biz.n1">재무 실사 분석 소프트웨어</span><span class="dv-bench__why" data-i18n="biz.b1">시산표에서 조정 EBITDA까지의 화면 흐름</span></li>
-            <li><span class="dv-bench__name" data-i18n="biz.n2">가치평가 관리 플랫폼</span><span class="dv-bench__why" data-i18n="biz.b2">평가 이력과 검토 승인 기록</span></li>
-            <li><span class="dv-bench__name" data-i18n="biz.n3">스프레드시트 평가 모델</span><span class="dv-bench__why" data-i18n="biz.b3">실무자가 이미 익숙한 계산서 배치</span></li>
-          </ul>
-          <p class="dv-bench__caveat"></p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11 로드맵 -->
-  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">실제 평가 건으로 계산 과정을 검토한 뒤 보고서 초안 작성을 자동화할 계획입니다.</p>
-      </header>
-      <ol class="co-roadmap dv-sec__body">
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when" lang="en">DONE</span><h3 class="co-mile__t" data-i18n="road.t0">결정론 엔진과 증거 원장</h3><p class="co-mile__d" data-i18n="road.d0">DCF, 실사, PPA, 파생상품, 조건 대조, 워크북 감사, 해시 사슬 원장이 테스트를 통과했습니다.</p></li>
-        <li class="co-mile" data-status="dev" data-co-now><span class="co-mile__when" lang="en">NOW</span><h3 class="co-mile__t" data-i18n="road.t1">엔진을 업무 흐름 끝까지 연결</h3><p class="co-mile__d" data-i18n="road.d1">업로드부터 보관까지 한 건을 끊김 없이 처리하고, PDF·공시 추출 방식을 정합니다.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when" lang="en">NEXT</span><h3 class="co-mile__t" data-i18n="road.t2">DCF가 아직 못 하는 것</h3><p class="co-mile__d" data-i18n="road.d2">순환 참조 WACC, 기중 잔존가치, 국가 위험 프리미엄, H-모형 성장, 이상치 제거, 통화 환산.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when" lang="en">THEN</span><h3 class="co-mile__t" data-i18n="road.t3">보고서 초안과 AI 검토자</h3><p class="co-mile__d" data-i18n="road.d3">추적 기록에서 문장을 쓰고, 근거 없는 문장은 검토자가 막습니다. 외부 모델은 명시적으로 켤 때만 씁니다.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when" lang="en">LATER</span><h3 class="co-mile__t" data-i18n="road.t4">시나리오 시뮬레이터</h3><p class="co-mile__d" data-i18n="road.d4">민감도 표를 넘어, 사업 계획 여러 벌을 나란히 놓고 각 가정의 근거까지 비교합니다.</p></li>
-      </ol>
     </div>
   </section>
 

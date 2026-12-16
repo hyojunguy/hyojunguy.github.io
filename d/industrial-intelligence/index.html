@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Industrial Intelligence · 한효정</title>
-<meta name="description" content="데이터센터 냉각 조건을 조정할 때는 전력 사용량과 장비의 허용 온도를 함께 봐야 합니다. 냉각과 설비 진동을 분석하는 모델, 모델이 제안한 운전 조건이 물리적 한계를 지키는지 검사하는 절차를 연구합니다.">
+<meta name="description" content="서버 부하가 급증할 때 가장 먼저 뜨거워지는 랙을 찾으세요. 냉각 방식을 바꾸면 최고 온도와 전력 사용량이 어떻게 달라지는지 한눈에 보입니다.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#0d1119">
 <link rel="canonical" href="https://hyojunguy.github.io/d/industrial-intelligence/">
@@ -16,8 +16,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
-<meta property="og:title" content="Industrial Intelligence · 한효정">
-<meta property="og:description" content="데이터센터 냉각 조건을 조정할 때는 전력 사용량과 장비의 허용 온도를 함께 봐야 합니다. 냉각과 설비 진동을 분석하는 모델, 모델이 제안한 운전 조건이 물리적 한계를 지키는지 검사하는 절차를 연구합니다.">
+<meta property="og:title" content="Industrial Intelligence · 서버 랙별 온도와 냉각 전력">
+<meta property="og:description" content="서버 부하가 급증할 때 가장 먼저 뜨거워지는 랙을 찾으세요. 냉각 방식을 바꾸면 최고 온도와 전력 사용량이 어떻게 달라지는지 한눈에 보입니다.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/industrial-intelligence/">
 <meta property="og:image" content="https://hyojunguy.github.io/d/industrial-intelligence/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,15 +29,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/division.css">
-<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/assets/css/company.css?v=products2">
 <link rel="stylesheet" href="/d/industrial-intelligence/page.css">
 
 <script type="importmap">
 {
   "imports": {
-    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=3cc84a5",
-    "/d/industrial-intelligence/strings.js": "/d/industrial-intelligence/strings.js?v=3cc84a5",
-    "/assets/js/divisions.js": "/assets/js/divisions.js?v=3cc84a5",
+    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=products2",
+    "/d/industrial-intelligence/strings.js": "/d/industrial-intelligence/strings.js?v=products2",
+    "/assets/js/divisions.js": "/assets/js/divisions.js?v=products2",
     "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
   }
@@ -49,11 +49,9 @@
 <a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
 
 <header class="dv-head"></header>
-<nav class="co-nav" aria-label="회사 섹션"></nav>
+<nav class="co-nav" aria-label="페이지 메뉴"></nav>
 
 <main id="main">
-
-  <!-- 01 개요: 액체냉각 랙 홀 -->
   <section class="co-overview ii-hero" id="overview" data-co-section="overview" aria-labelledby="dv-title">
     <div class="dv-hero">
       <div class="dv-stage" aria-hidden="true">
@@ -78,237 +76,124 @@
           <span data-dv="groupKr">보안과 현실 세계의 AI</span>
         </p>
         <h1 class="dv-title" id="dv-title" data-dv="name">Industrial Intelligence</h1>
-        <p class="dv-tag" lang="en" data-dv="tag">Thermal limits and equipment monitoring</p>
-        <p class="dv-sub" data-dv="kr">산업 설비 분석과 냉각 최적화</p>
-        <p class="lede" data-i18n="hero.lede">데이터센터 냉각 조건을 조정할 때는 전력 사용량과 장비의 허용 온도를 함께 봐야 합니다. 냉각과 설비 진동을 분석하는 모델, 모델이 제안한 운전 조건이 물리적 한계를 지키는지 검사하는 절차를 연구합니다.</p>
+        <p class="dv-tag" lang="en" data-dv="tag">Rack temperatures and cooling power</p>
+        <p class="dv-sub" data-dv="kr">서버 랙별 온도와 냉각 전력</p>
+        <p class="lede" data-i18n="hero.lede">서버 부하가 급증할 때 가장 먼저 뜨거워지는 랙을 찾으세요. 냉각 방식을 바꾸면 최고 온도와 전력 사용량이 어떻게 달라지는지 한눈에 보입니다.</p>
         <div class="dv-hero__actions">
-          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">냉각 루프 직접 돌려보기</a>
-          <a class="dv-btn" href="#products" data-i18n="hero.cta2">제품 보기</a>
-        </div>
-        <div class="ii-legend" aria-hidden="true">
-          <span class="ii-legend__bar"></span>
-          <span class="ii-legend__lab"><span data-i18n="hero.legCold">냉각수 입구</span><span data-i18n="hero.legLimit">한계 45</span><span data-i18n="hero.legHot">과열</span></span>
+          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">냉각 방식 바꾸기</a>
+          <a class="dv-btn" href="#gallery" data-i18n="hero.cta2">제품 화면 보기</a>
         </div>
       </div>
     </div>
-    <div class="co-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">현재 실제로 측정한 대상은 <em>인력 근무표</em>입니다. 설비 제어는 연구 단계입니다.</p>
-      <div data-co-statusmix></div>
-      <dl class="co-facts">
-        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">제약 스케줄링 · 냉각 · 설비 신호</dd></div>
-        <div><dt data-i18n="ov.k2">고객 (계획)</dt><dd data-i18n="ov.v2">공정·설비 엔지니어링, 데이터센터 운영</dd></div>
-        <div><dt data-i18n="ov.k3">배포 형태 (계획)</dt><dd data-i18n="ov.v3">진단 프로젝트, 이후 현장별 구독</dd></div>
-        <div><dt data-i18n="ov.k4">기반</dt><dd data-i18n="ov.v4">20년 이상의 엔지니어링 경험</dd></div>
-      </dl>
-    </div>
+    
   </section>
 
-  <!-- 02 제품 라인업 -->
-  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
+  <section class="dv-sec ii-bench-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">설비 모델과 일정 최적화</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">현재 측정 결과가 있는 분야는 인력 근무표입니다. 냉각과 설비 관련 항목에는 각각의 개발 단계를 표시했습니다.</p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">12개 랙의 온도 지도</h2>
+        <p class="dv-sec__lede" data-i18n="xp.lede">시뮬레이션에서 유량과 제어 방식을 선택하세요. 실제 설비와 연결되지 않습니다.</p>
       </header>
-      <div data-co-lineup>
-        <ul class="co-lineup__list">
-          <li class="co-product" id="p-gate" data-status="prototype" data-co-tier="flagship">
-            <p class="co-product__k">Flagship · Evaluation harness</p>
-            <h3 class="co-product__name">Schedule Gate</h3>
-            <p class="co-product__what" data-i18n="prod.p1">스케줄러가 아니라 스케줄러를 재는 자입니다. 공식 채점기로 하드 제약과 중복 배정을 확인하고, 알려진 최적해 대비 격차, 반복 재현성, 시간 예산, 유효한 기준선 대비 개선을 판정해 종료 코드로 냅니다. 공개 간호사 근무표(NRP) 벤치마크로 돌렸고, 팹 데이터나 팹 모델로 검증한 적은 없습니다.</p>
-            <ul class="co-product__specs">
-              <li data-i18n="prod.p1s1">5축: 실행 가능성 · 격차 · 재현성 · 시간 · 기준선</li>
-              <li data-i18n="prod.p1s2">판정을 종료 코드로 내서 CI에 그대로 꽂힘</li>
-              <li data-i18n="prod.p1s3">게이트 자체 테스트 8/8</li>
-            </ul>
-          </li>
-          <li class="co-product" id="p-solver" data-status="prototype">
-            <span class="co-product__no">P2</span>
-            <div><p class="co-product__k">Constraint model</p><h3 class="co-product__name">Roster Solver</h3></div>
-            <p class="co-product__what" data-i18n="prod.p2">제약 프로그래밍(CP-SAT) 근무표 모델. 모델과 별개로 해를 다시 확인하는 검증기, 영역 생성기, 정책 회귀 테스트를 갖췄습니다.</p>
-          </li>
-          <li class="co-product" id="p-signature" data-status="prototype">
-            <span class="co-product__no">P3</span>
-            <div><p class="co-product__k">Edge engine</p><h3 class="co-product__name">Signature Engine</h3></div>
-            <p class="co-product__what" data-i18n="prod.p3">회전설비의 음향·진동 시그니처를 학습 없이 지문처럼 맞춰 보는 엣지 박스 엔진. 공개 베어링 데이터셋을 기준으로 설계했고, 측정 결과는 아직 공개하지 않습니다.</p>
-          </li>
-          <li class="co-product" id="p-alloc" data-status="prototype">
-            <span class="co-product__no">P4</span>
-            <div><p class="co-product__k">Research</p><h3 class="co-product__name">Compute Allocator</h3></div>
-            <p class="co-product__what" data-i18n="prod.p4">큰 스케줄링 문제에서 솔버 연산을 "넓게 여러 후보"와 "깊게 한 후보" 사이에 어떻게 나눌지 정하는 연구. 여기서 저수지(reservoir)는 탐색 후보를 담아 두는 풀이지 유체나 지층이 아닙니다. 합성 환경 프로토타입 단계입니다.</p>
-          </li>
-          <li class="co-product" id="p-explain" data-status="dev">
-            <span class="co-product__no">P5</span>
-            <div><p class="co-product__k">Gate layer</p><h3 class="co-product__name">Gate Explain</h3></div>
-            <p class="co-product__what" data-i18n="prod.p5">게이트가 왜 통과시키거나 막았는지를 사람이 읽는 설명으로 바꾸는 층. 지금 만들고 있습니다.</p>
-          </li>
-          <li class="co-product" id="p-thermal" data-status="vision">
-            <span class="co-product__no">P6</span>
-            <div><p class="co-product__k">Cooling control</p><h3 class="co-product__name">Thermal Optimizer</h3></div>
-            <p class="co-product__what" data-i18n="prod.p6">물리 대리 모델로 랙과 장비의 온도를 예측하고 최소 유량과 설정점을 푸는 제어. 구현은 아직 없고, 데모은 개념을 보여 주는 장난감 모델입니다.</p>
-          </li>
-          <li class="co-product" id="p-joint" data-status="vision">
-            <span class="co-product__no">P7</span>
-            <div><p class="co-product__k">Joint optimization</p><h3 class="co-product__name">Schedule × Cooling</h3></div>
-            <p class="co-product__what" data-i18n="prod.p7">스케줄과 냉각을 함께 푸는 결합 최적화. 방향만 정했습니다.</p>
-          </li>
-        </ul>
+
+      <div class="ii-bench" data-bench>
+        <div class="ii-bench__screen">
+          <div class="ii-bench__bar">
+            <span class="ii-bench__tag">SIM</span>
+            <span><span data-i18n="bench.clock">시뮬레이션 시각</span> <output data-out="time">0</output> s</span>
+          </div>
+          <canvas class="ii-bench__canvas" role="img" aria-label="랙 온도, 냉각수 흐름, 최고 온도와 유량 추이" data-i18n-attr="aria-label:bench.canvasLabel"></canvas>
+          <dl class="ii-read">
+            <div class="ii-read__cell ii-read__cell--big"><dt data-i18n="bench.rTmax">최고 랙 온도</dt><dd><output data-out="tmax">0</output><span class="ii-unit">°</span></dd></div>
+            <div class="ii-read__cell"><dt data-i18n="bench.rFlow">냉각수 유량</dt><dd><output data-out="flow">0</output><span class="ii-unit">%</span></dd></div>
+            <div class="ii-read__cell"><dt data-i18n="bench.rPump">펌프 전력</dt><dd><output data-out="pump">0</output><span class="ii-unit">kW</span></dd></div>
+            <div class="ii-read__cell"><dt data-i18n="bench.rOver">한계 초과 누적</dt><dd><output data-out="over">0</output><span class="ii-unit">s</span></dd></div>
+            <div class="ii-read__cell"><dt data-i18n="bench.rEnergy">펌프 에너지</dt><dd><output data-out="energy">0</output><span class="ii-unit">kWh</span></dd></div>
+            <div class="ii-read__cell ii-read__cell--wide"><dt data-i18n="bench.rState">정상상태 판정</dt><dd><output data-out="state">-</output></dd></div>
+          </dl>
+        </div>
+
+        <div class="ii-bench__ctl">
+          
+          <div class="ii-mini" aria-hidden="true">
+            <span class="ii-mini__k" data-i18n="bench.mini">실시간</span>
+            <span><span data-i18n="bench.miniT">최고</span> <output data-mini="tmax">0</output>°</span>
+            <span><span data-i18n="bench.miniF">유량</span> <output data-mini="flow">0</output>%</span>
+            <output class="ii-mini__state" data-mini="state">-</output>
+          </div>
+          <fieldset class="ii-seg">
+            <legend data-i18n="bench.modeLegend">제어기</legend>
+            <label><input type="radio" name="mode" value="fixed"><span data-i18n="bench.mode.fixed">고정 유량</span></label>
+            <label><input type="radio" name="mode" value="reactive"><span data-i18n="bench.mode.reactive">온도조절</span></label>
+            <label><input type="radio" name="mode" value="predict" checked><span data-i18n="bench.mode.predict">물리 예측</span></label>
+          </fieldset>
+          <p class="ii-seg__hint" data-i18n="bench.modeHint">고정 유량은 90%를 유지합니다. 온도조절은 20초 전의 온도에 따라, 물리 예측은 부하에 따라 유량을 조절합니다.</p>
+
+          <label class="ii-range">
+            <span class="ii-range__k"><span data-i18n="bench.workload">작업 부하</span> <output data-out="workload">70</output>%</span>
+            <input type="range" name="workload" min="30" max="100" step="5" value="70">
+          </label>
+          <label class="ii-range">
+            <span class="ii-range__k"><span data-i18n="bench.tin">냉각수 입구 온도</span> <output data-out="tin">18</output>°</span>
+            <input type="range" name="tin" min="14" max="26" step="1" value="18">
+          </label>
+
+          <div class="ii-actions">
+            <button type="button" class="dv-btn" data-act="play" aria-pressed="true">일시정지</button>
+            <label class="ii-rack"><span class="ii-rack__k" data-i18n="bench.rackPick">랙</span><select name="rack"></select></label>
+            <button type="button" class="dv-btn" data-act="spike" data-i18n="bench.spike">선택한 랙에 작업 몰기</button>
+            <button type="button" class="dv-btn" data-act="reset" data-i18n="bench.reset">초기화</button>
+          </div>
+          <button type="button" class="dv-btn dv-btn--accent ii-run" data-act="bench" data-i18n="bench.run">10분 시뮬레이션</button>
+          <p class="ii-run__hint" data-i18n="bench.runHint">부하가 세 번 급증하는 동안 각 냉각 방식의 온도 변화를 비교합니다.</p>
+        </div>
+
+        <div class="ii-runs" hidden>
+          <table class="ii-runs__t">
+            <caption data-i18n="bench.runsCap">최근 6회 비교</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="bench.cMode">제어기</th>
+              <th scope="col" data-i18n="bench.cSet">부하 · 입구</th>
+              <th scope="col" data-i18n="bench.cOver">초과s</th>
+              <th scope="col" data-i18n="bench.cPeak">최고 °</th>
+              <th scope="col" data-i18n="bench.cEnergy">kWh</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="ii-bench__live" role="status" aria-live="polite"></p>
       </div>
+
     </div>
   </section>
 
-  <!-- 03 분야별 솔루션 -->
-  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
+  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">설비별 운전 조건</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">분야마다 상태를 적었습니다. 실제로 측정한 것은 인력 근무표뿐입니다.</p>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">제품 화면</h2>
+        
       </header>
-      <div class="co-solutions" data-co-switcher>
-        <section class="co-sol" data-co-industry="workforce" data-co-default>
-          <h3 class="co-sol__name" data-i18n="sol.a">인력 · 교대 근무</h3>
-          <p class="co-sol__problem" data-i18n="sol.ap">하드 제약과 선호가 섞인 근무표 문제. 같은 솔버와 게이트를 공개 근무표 벤치마크에서 실제로 측정했습니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">한 번 잘 나온 계획이 다음 실행에서도 버틴다는 보장이 없다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">CP-SAT 근무표 모델 + 5축 게이트</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">하드 제약 위반 0에 모든 축을 통과한 계획 (목표)</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-gate">Schedule Gate</a></li><li><a href="#p-solver">Roster Solver</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="semiconductor">
-          <h3 class="co-sol__name" data-i18n="sol.b">반도체 공정</h3>
-          <p class="co-sol__problem" data-i18n="sol.bp">레시피 제약, 장비 자격, 대기 시간 한계가 얽힌 스케줄.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">현장이 믿을 수 있는 계획인지 실행 전에 확인해야 한다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">제약 솔버 + 평가 게이트 (Vision)</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">지금 근거는 공개 벤치마크 하네스뿐이고, 팹 데이터로 돌린 결과는 없습니다</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-gate">Schedule Gate</a></li><li><a href="#p-joint">Schedule × Cooling</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="datacenter">
-          <h3 class="co-sol__name" data-i18n="sol.c">데이터센터 냉각</h3>
-          <p class="co-sol__problem" data-i18n="sol.cp">GPU 랙의 발열이 커질수록 냉각은 고정 설정으로 버티기 어렵습니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">펌프 전력은 유량의 세제곱에 비례해서, 남겨 둔 여유가 곧 낭비된 에너지다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">물리 대리 모델 + 예측 유량 제어 (Vision)</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">부하 예측과 유량 제어를 하나의 모델로 묶기. 데모이 그 장난감 버전</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-thermal">Thermal Optimizer</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="rotating">
-          <h3 class="co-sol__name" data-i18n="sol.d">회전설비</h3>
-          <p class="co-sol__problem" data-i18n="sol.dp">펌프와 모터는 고장 전에 소리와 진동으로 먼저 신호를 냅니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.dc">현장에서 고장 라벨 데이터를 모으기 어렵다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.dd">학습 없는 시그니처 엔진, 엣지 박스</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.do">엣지에서 시그니처 비교 (프로토타입, 공개 측정 없음)</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-signature">Signature Engine</a></li></ul>
-        </section>
-      </div>
+      <ul class="co-gallery">
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/industrial-intelligence/media/bench.webp" width="814" height="741" loading="lazy" decoding="async" alt="랙 12개의 온도, 냉각수 유량, 추이 그래프가 보이는 체험관 화면 캡처" data-i18n-attr="alt:gal.a2"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c2">랙별 냉각 상태</span>
+              <span class="co-shot__proves" data-i18n="gal.p2">서버 부하에 따른 온도 변화</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- 04 기술 딥다이브 -->
-  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">열과 진동 모델</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">모델이 예측한 값이 현장 제약을 만족하는지 검사합니다. 아래 알고리즘은 의사코드로 간략히 표현했습니다.</p>
-      </header>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T1 · Evaluation gate</p>
-          <h3 class="co-tech__t" data-i18n="tech.t1">5축 게이트: 믿기 전에 잰다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t1p">솔버가 한 번 잘 돈 것은 성능이 아닙니다. 같은 입력이라도 워커 4개에서 목적값이 최대 23.3% 달라졌습니다. 그래서 계획을 좋다고 부르기 전에 게이트가 다섯 가지를 묻습니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t1a">실행 가능성: 공식 채점기로 하드 제약 위반과 중복 배정 0</li>
-            <li data-i18n="tech.t1b">격차: 알려진 최적해와의 거리</li>
-            <li data-i18n="tech.t1c">재현성: 반복 실행에서도 결과가 버티는가</li>
-            <li data-i18n="tech.t1d">시간 예산: 한도 안에 끝나는가</li>
-            <li data-i18n="tech.t1e">기준선: 유효한 기준선을 이기는가</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t1w">다섯 번째 축은 실패에서 나왔습니다. 41일 걸린 탐색 파이프라인이 좋아 보였던 건 워커 1개와 비교했기 때문이었습니다(벤치마크 참고).</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">gate.py · pseudocode</figcaption>
-<pre><code><span class="tk-k">def</span> gate(plan, runs, ref, budget):
-    <span class="tk-c"># 1 feasibility: official scorer, no exceptions</span>
-    <span class="tk-k">if</span> score(plan).hard_violations &gt; <span class="tk-s">0</span>: <span class="tk-k">return</span> <span class="tk-s">1</span>
-    <span class="tk-c"># 2 gap · 3 repeatability · 4 time</span>
-    gaps = [gap(r, ref.best_known) <span class="tk-k">for</span> r <span class="tk-k">in</span> runs]
-    <span class="tk-k">if</span> spread(gaps) &gt; ref.max_spread: <span class="tk-k">return</span> <span class="tk-s">3</span>
-    <span class="tk-k">if</span> max(r.seconds <span class="tk-k">for</span> r <span class="tk-k">in</span> runs) &gt; budget: <span class="tk-k">return</span> <span class="tk-s">4</span>
-    <span class="tk-c"># 5 must beat a *valid* baseline, not a weak one</span>
-    <span class="tk-k">return</span> <span class="tk-s">0</span> <span class="tk-k">if</span> median(gaps) &lt; ref.baseline_gap <span class="tk-k">else</span> <span class="tk-s">5</span></code></pre>
-        </figure>
-      </article>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T2 · Solver + verifier</p>
-          <h3 class="co-tech__t" data-i18n="tech.t2">솔버와 검증기를 따로 쓴다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t2p">솔버가 스스로 보고한 값을 믿지 않습니다. 모델과 따로 쓴 검증기가 모든 해를 규칙대로 다시 확인하고, 정책 회귀 테스트가 기존 규칙을 깨는 변경을 잡습니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>검증.</b> 인스턴스 1은 알려진 최적값 607에서 최적임을 증명했고, 핵심 테스트 10/10 통과.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">roster.py · pseudocode</figcaption>
-<pre><code>model = CpModel()
-x = {(n, d, s): model.NewBoolVar(...) <span class="tk-k">for</span> n, d, s <span class="tk-k">in</span> cells}
-<span class="tk-k">for</span> n, d <span class="tk-k">in</span> nurse_days:              <span class="tk-c"># one shift a day</span>
-    model.AddAtMostOne(x[n, d, s] <span class="tk-k">for</span> s <span class="tk-k">in</span> shifts)
-add_rest_and_cover(model, x, rules)    <span class="tk-c"># hard rules</span>
-model.Minimize(weighted(preferences))  <span class="tk-c"># soft, on top</span>
-sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-s">5</span>)
-<span class="tk-k">assert</span> verify(sol, rules).ok          <span class="tk-c"># written apart from the model</span></code></pre>
-        </figure>
-      </article>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T3 · Physics control · Roadmap</p>
-          <h3 class="co-tech__t" data-i18n="tech.t3">물리 제어: 한계를 지키는 가장 적은 유량</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t3p">에너지 보존과 열전달 관계로 묶인 대리 모델이 현재 부하로 랙마다 정상상태 온도를 예측하고, 모든 랙이 한계 아래에 머무는 가장 낮은 유량을 이분 탐색으로 찾습니다. 최대 유량으로도 안 되면 그 사실부터 알립니다. 이 모듈은 구현이 없고, 오른쪽 코드는 데모에서 실제로 도는 장난감 모델입니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t3a">감지: 랙별 부하와 냉각수 입구 온도</li>
-            <li data-i18n="tech.t3b">예측: 주어진 유량에서의 정상상태 온도</li>
-            <li data-i18n="tech.t3c">제어: 한계 아래 최소 유량을 이분 탐색</li>
-            <li data-i18n="tech.t3d">검증: 실행 전에 게이트 통과</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>상태.</b> 로드맵. 데모에서 이 제어기는 시뮬레이터와 똑같은 식을 받으므로 결과는 측정이 아니라 이론상 상한입니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">sim.js · predictFlow (toy model)</figcaption>
-<pre><code><span class="tk-k">export function</span> predictFlow(q, tin, margin = <span class="tk-s">2</span>) {
-  <span class="tk-k">const</span> target = LIMIT - margin;
-  <span class="tk-k">if</span> (steady(q, <span class="tk-s">1</span>, tin) &gt; target) <span class="tk-k">return</span> { flow: <span class="tk-s">1</span>, feasible: <span class="tk-k">false</span> };
-  <span class="tk-k">let</span> lo = F_MIN, hi = <span class="tk-s">1</span>;
-  <span class="tk-k">if</span> (steady(q, lo, tin) &lt;= target) <span class="tk-k">return</span> { flow: lo, feasible: <span class="tk-k">true</span> };
-  <span class="tk-k">for</span> (<span class="tk-k">let</span> k = <span class="tk-s">0</span>; k &lt; <span class="tk-s">24</span>; k++) {   <span class="tk-c">// bisection</span>
-    <span class="tk-k">const</span> mid = (lo + hi) / <span class="tk-s">2</span>;
-    <span class="tk-k">if</span> (steady(q, mid, tin) &lt;= target) hi = mid; <span class="tk-k">else</span> lo = mid;
-  }
-  <span class="tk-k">return</span> { flow: hi, feasible: <span class="tk-k">true</span> };
-}</code></pre>
-        </figure>
-      </article>
-    </div>
-  </section>
-
-  <!-- 05 아키텍처 -->
   <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
         <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">모델 출력과 운전 조건 검사</h2>
-        <p class="dv-sec__lede" data-i18n="arch.lede">물리 대리 모델, 신호 시그니처, 제약 솔버가 각자 답을 냅니다. 무엇을 현장에 보낼지는 하나의 평가 게이트가 정합니다.</p>
+        
       </header>
       <div class="co-arch dv-sec__body">
         <figure class="dv-arch">
@@ -362,323 +247,10 @@ sol = solve(model, workers=<span class="tk-s">4</span>, seconds=<span class="tk-
               <path d="M574 222L612 246" class="arch-edge arch-edge--flow" marker-end="url(#ii-arr)"/>
             </svg>
           </div>
-          <figcaption data-i18n="arch.cap">점선 상자는 계획 단계입니다. 강조된 경로(작업 큐 → 제약 솔버 → 평가 게이트)가 공개 벤치마크로 실제 측정한 부분입니다.</figcaption>
+          
         </figure>
-        <ul class="co-legend">
-          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">구현 · 측정</span><span class="co-legend__d" data-i18n="arch.l1d">솔버와 게이트 (공개 벤치마크)</span></li>
-          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">프로토타입</span><span class="co-legend__d" data-i18n="arch.l2d">시그니처 엔진</span></li>
-          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">계획</span><span class="co-legend__d" data-i18n="arch.l3d">물리 대리 모델, 설정점, 스케줄 발행</span></li>
-        </ul>
+        
       </div>
-    </div>
-  </section>
-
-  <!-- 06 체험관: 냉각 루프 벤치 (2D 캔버스, WebGL 없이도 동작) -->
-  <section class="dv-sec ii-bench-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">설비 조건 시뮬레이션</h2>
-        <p class="dv-sec__lede" data-i18n="xp.lede">랙 12개가 한 냉각 루프에 물려 있습니다. 고정 유량, 늦게 반응하는 온도조절, 물리 모델로 미리 푸는 제어 중 하나를 고르고 부하를 흔들어 보세요. 랙에 작업을 몰아 비교할 수 있습니다.</p>
-      </header>
-
-      <div class="ii-bench" data-bench>
-        <div class="ii-bench__screen">
-          <div class="ii-bench__bar">
-            <span class="ii-bench__tag">SIM</span>
-            <span><span data-i18n="bench.clock">시뮬레이션 시각</span> <output data-out="time">0</output> s</span>
-          </div>
-          <canvas class="ii-bench__canvas" role="img" aria-label="랙 온도, 냉각수 흐름, 최고 온도와 유량 추이" data-i18n-attr="aria-label:bench.canvasLabel"></canvas>
-          <dl class="ii-read">
-            <div class="ii-read__cell ii-read__cell--big"><dt data-i18n="bench.rTmax">최고 랙 온도</dt><dd><output data-out="tmax">0</output><span class="ii-unit">°</span></dd></div>
-            <div class="ii-read__cell"><dt data-i18n="bench.rFlow">냉각수 유량</dt><dd><output data-out="flow">0</output><span class="ii-unit">%</span></dd></div>
-            <div class="ii-read__cell"><dt data-i18n="bench.rPump">펌프 전력</dt><dd><output data-out="pump">0</output><span class="ii-unit">kW</span></dd></div>
-            <div class="ii-read__cell"><dt data-i18n="bench.rOver">한계 초과 누적</dt><dd><output data-out="over">0</output><span class="ii-unit">s</span></dd></div>
-            <div class="ii-read__cell"><dt data-i18n="bench.rEnergy">펌프 에너지</dt><dd><output data-out="energy">0</output><span class="ii-unit">kWh</span></dd></div>
-            <div class="ii-read__cell ii-read__cell--wide"><dt data-i18n="bench.rState">정상상태 판정</dt><dd><output data-out="state">-</output></dd></div>
-          </dl>
-        </div>
-
-        <div class="ii-bench__ctl">
-          <!-- 좁은 화면: 캔버스가 위로 멀어져도 조작하는 자리에서 결과가 보이게 -->
-          <div class="ii-mini" aria-hidden="true">
-            <span class="ii-mini__k" data-i18n="bench.mini">실시간</span>
-            <span><span data-i18n="bench.miniT">최고</span> <output data-mini="tmax">0</output>°</span>
-            <span><span data-i18n="bench.miniF">유량</span> <output data-mini="flow">0</output>%</span>
-            <output class="ii-mini__state" data-mini="state">-</output>
-          </div>
-          <fieldset class="ii-seg">
-            <legend data-i18n="bench.modeLegend">제어기</legend>
-            <label><input type="radio" name="mode" value="fixed"><span data-i18n="bench.mode.fixed">고정 유량</span></label>
-            <label><input type="radio" name="mode" value="reactive"><span data-i18n="bench.mode.reactive">온도조절</span></label>
-            <label><input type="radio" name="mode" value="predict" checked><span data-i18n="bench.mode.predict">물리 예측</span></label>
-          </fieldset>
-          <p class="ii-seg__hint" data-i18n="bench.modeHint">고정: 유량 90% 유지 · 온도조절: 20초 늦은 측정값으로 조절 · 물리 예측: 시뮬레이터와 같은 식으로 최소 유량을 풂 (완전 모델, 모델 오차 0)</p>
-
-          <label class="ii-range">
-            <span class="ii-range__k"><span data-i18n="bench.workload">작업 부하</span> <output data-out="workload">70</output>%</span>
-            <input type="range" name="workload" min="30" max="100" step="5" value="70">
-          </label>
-          <label class="ii-range">
-            <span class="ii-range__k"><span data-i18n="bench.tin">냉각수 입구 온도</span> <output data-out="tin">18</output>°</span>
-            <input type="range" name="tin" min="14" max="26" step="1" value="18">
-          </label>
-
-          <div class="ii-actions">
-            <button type="button" class="dv-btn" data-act="play" aria-pressed="true">일시정지</button>
-            <label class="ii-rack"><span class="ii-rack__k" data-i18n="bench.rackPick">랙</span><select name="rack"></select></label>
-            <button type="button" class="dv-btn" data-act="spike" data-i18n="bench.spike">선택한 랙에 작업 몰기</button>
-            <button type="button" class="dv-btn" data-act="reset" data-i18n="bench.reset">초기화</button>
-          </div>
-          <button type="button" class="dv-btn dv-btn--accent ii-run" data-act="bench" data-i18n="bench.run">10분 벤치마크 실행</button>
-          <p class="ii-run__hint" data-i18n="bench.runHint">같은 시나리오(정해진 시각에 세 번의 부하 급증)를 현재 설정으로 600초 돌려 기록합니다. 제어기를 바꿔 가며 비교해 보세요.</p>
-        </div>
-
-        <div class="ii-runs" hidden>
-          <table class="ii-runs__t">
-            <caption data-i18n="bench.runsCap">내 벤치마크 기록 (최근 6회)</caption>
-            <thead><tr>
-              <th scope="col" data-i18n="bench.cMode">제어기</th>
-              <th scope="col" data-i18n="bench.cSet">부하 · 입구</th>
-              <th scope="col" data-i18n="bench.cOver">초과s</th>
-              <th scope="col" data-i18n="bench.cPeak">최고 °</th>
-              <th scope="col" data-i18n="bench.cEnergy">kWh</th>
-            </tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="ii-bench__live" role="status" aria-live="polite"></p>
-      </div>
-
-      <p class="dv-note" data-illustrative data-i18n="bench.note">예시 데모입니다. 브라우저 안에서 단순화한 집중 정수 열 모델(랙 12개, 냉각수 1루프)을 실제로 계산하지만, 검증된 설비 모델이 아니고 배포된 제품도 아닙니다. 온도와 전력은 모두 시뮬레이션 단위입니다. 부하가 높고 입구 온도가 높으면 어떤 제어기도 한계를 못 지키는데, 그 경우 물리 예측은 "최대 유량으로도 불가"라고 먼저 알려 줍니다. 물리 예측 제어기에는 시뮬레이터와 똑같은 식과 실제 랙 부하를 그대로 주었으므로(모델 오차 0) 여기서 보이는 차이는 이론상 상한이며 측정 결과가 아닙니다. 이 제어기의 구현은 없습니다.</p>
-    </div>
-  </section>
-
-  <!-- 07 제품 갤러리: 실제 화면만 -->
-  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실행 화면</h2>
-        <p class="dv-sec__lede" data-i18n="gal.lede">실제 화면만 씁니다. 화면마다 무엇을 증명하는지 한 줄을 붙였습니다. 게이트 하네스 자체의 화면은 코드가 비공개라 싣지 않습니다.</p>
-      </header>
-      <ul class="co-gallery">
-        <li class="co-shot" data-co-size="lead">
-          <figure>
-            <div class="co-shot__frame"><img src="/assets/img/demos/19-nurse-roster.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="간호사 수, 편성 기간, 연속 근무일 상한을 조작하는 근무표 편성 데모 화면" data-i18n-attr="alt:gal.a1"></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c1">간호사 근무표 편성 · 공개 웹 데모</span>
-              <span class="co-shot__proves" data-i18n="gal.p1">같은 계열의 제약 모델(CP-SAT)이 하드 규칙을 건 근무표를 브라우저에서 바로 푼다는 것. 합성 데이터로 도는 별도의 공개 데모이며 게이트 하네스 자체는 아닙니다.</span>
-              <a class="ii-shot__link" href="https://2icorp.github.io/demos/19-nurse-roster/" rel="noopener" data-i18n="gal.l1">데모 열기</a>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="co-shot">
-          <figure>
-            <div class="co-shot__frame"><img src="/d/industrial-intelligence/media/bench.webp" width="814" height="741" loading="lazy" decoding="async" alt="랙 12개의 온도, 냉각수 유량, 추이 그래프가 보이는 체험관 화면 캡처" data-i18n-attr="alt:gal.a2"></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c2">냉각 루프 벤치 · 데모 캡처</span>
-              <span class="co-shot__proves" data-i18n="gal.p2">장난감 열 모델과 세 제어기가 브라우저에서 실제로 계산된다는 것. 시뮬레이션 단위이며, 물리 예측은 완전 모델 상한입니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 08 벤치마크 -->
-  <section class="dv-sec ii-ev" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
-        <p class="dv-sec__lede" data-i18n="bm.lede">수치는 모두 공개 벤치마크 인스턴스에서 잰 것입니다. 코드는 비공개라 링크하지 않습니다. 실패한 연구도 결과로 적었습니다.</p>
-      </header>
-
-      <ul class="ii-metrics">
-        <li class="ii-metric"><span class="ii-metric__v">8/8</span><span class="ii-metric__l" data-i18n="bm.k1">공개 NRP 인스턴스에서 하드 제약 위반 0, 5초 예산</span></li>
-        <li class="ii-metric"><span class="ii-metric__v">607</span><span class="ii-metric__l" data-i18n="bm.k2">인스턴스 1, 알려진 최적값을 최적으로 증명</span></li>
-        <li class="ii-metric"><span class="ii-metric__v">±23.3%</span><span class="ii-metric__l" data-i18n="bm.k3">워커 4개에서 같은 입력의 목적값이 흔들린 폭</span></li>
-      </ul>
-
-      <div class="co-bench">
-        <table class="co-bench__table">
-          <caption data-i18n="bm.cap">측정 기록</caption>
-          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
-          <tbody>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r1">실행 가능성 (하드 제약)</th>
-              <td class="co-bench__v" data-i18n="bm.r1v">8/8 인스턴스, 위반 0</td>
-              <td class="co-bench__cond" data-i18n="bm.r1c">공개 NRP(Curtois) 8개 인스턴스 · 5초 예산 · 공식 채점기</td>
-              <td class="co-bench__src"><a href="#research" data-i18n="bm.src">게이트 실행 기록 (비공개 코드)</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r2">알려진 최적해 대비 격차</th>
-              <td class="co-bench__v" data-i18n="bm.r2v">1.22% ~ 약 102–149%</td>
-              <td class="co-bench__cond" data-i18n="bm.r2c">인스턴스 4의 1.22% 부터 실행에 따라 인스턴스 8의 약 102~149% 까지 · 워커 4개 비결정 실행</td>
-              <td class="co-bench__src"><a href="#research" data-i18n="bm.src">게이트 실행 기록 (비공개 코드)</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r3">최적성 증명</th>
-              <td class="co-bench__v" data-i18n="bm.r3v">인스턴스 1 · 607</td>
-              <td class="co-bench__cond" data-i18n="bm.r3c">알려진 최적값 607에서 최적임을 증명</td>
-              <td class="co-bench__src"><a href="#research" data-i18n="bm.src2">근무표 모델 실행 기록 (비공개 코드)</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r4">재현성</th>
-              <td class="co-bench__v" data-i18n="bm.r4v">최대 23.3% 흔들림</td>
-              <td class="co-bench__cond" data-i18n="bm.r4c">같은 입력, 워커 4개. 워커 1개도 완전히 결정적이지 않음</td>
-              <td class="co-bench__src"><a href="#research" data-i18n="bm.src">게이트 실행 기록 (비공개 코드)</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r5">기본 CP-SAT · 워커 1개</th>
-              <td class="co-bench__v" data-i18n="bm.r5v">9개 중 1개 실행 가능 · 격차 중앙값 499%</td>
-              <td class="co-bench__cond" data-i18n="bm.r5c">인스턴스 9개 · 같은 70초</td>
-              <td class="co-bench__src"><a href="#lesson-title" data-i18n="bm.src3">LNS 사후 분석</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r6">기본 CP-SAT · 워커 8개</th>
-              <td class="co-bench__v" data-i18n="bm.r6v">9개 중 8개 실행 가능 · 격차 중앙값 22%</td>
-              <td class="co-bench__cond" data-i18n="bm.r6c">인스턴스 9개 · 같은 70초</td>
-              <td class="co-bench__src"><a href="#lesson-title" data-i18n="bm.src3">LNS 사후 분석</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r7">테스트 묶음</th>
-              <td class="co-bench__v" data-i18n="bm.r7v">게이트 8/8 · 근무표 모델 핵심 10/10</td>
-              <td class="co-bench__cond" data-i18n="bm.r7c">게이트 자체 테스트와 모델 핵심 테스트</td>
-              <td class="co-bench__src"><a href="#research" data-i18n="bm.src">게이트 실행 기록 (비공개 코드)</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r8">가장 좋은 재계획 주기</th>
-              <td class="co-bench__v" data-i18n="bm.r8v">2 → 12 → 24</td>
-              <td class="co-bench__cond" data-i18n="bm.r8c">합성 환경 · 후보 생성 비용이 커질수록 이동</td>
-              <td class="co-bench__src"><a href="#research" data-i18n="bm.src4">탐색 연산 배분 실험 기록</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <aside class="ii-lesson" aria-labelledby="lesson-title">
-        <p class="ii-lesson__k" data-i18n="ev.lessonK">Negative result · 배운 것</p>
-        <h3 class="ii-lesson__t" id="lesson-title" data-i18n="ev.lessonT">41일 걸린 탐색 파이프라인은 기준선을 잘못 잡은 것이었다</h3>
-        <div class="ii-lesson__grid">
-          <p class="ii-lesson__d" data-i18n="ev.lessonD">탄력적 이웃 탐색(LNS) 파이프라인을 만들었지만, 워커 8개로 돌린 평범한 CP-SAT에게 9개 인스턴스 모두에서 졌습니다. 사후 분석에서 원인은 비교 기준을 워커 1개로 잡은 것이었습니다. 같은 70초에 워커 1개는 9개 중 1개만 실행 가능한 해를 찾았고(격차 중앙값 499%), 워커 8개는 8개를 찾았습니다(22%). 그 뒤로 게이트에 "유효한 기준선을 이기는가" 축이 들어갔습니다.</p>
-          <dl class="ii-vs" aria-label="Plain CP-SAT, same 70 s, 9 instances">
-            <div><dt>workers = 1</dt><dd><b>1/9</b> <span data-i18n="ev.feasible">실행 가능</span></dd><dd class="ii-vs__gap">gap 499%</dd></div>
-            <div><dt>workers = 8</dt><dd><b>8/9</b> <span data-i18n="ev.feasible2">실행 가능</span></dd><dd class="ii-vs__gap">gap 22%</dd></div>
-          </dl>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- 09 연구 -->
-  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
-        <p class="dv-sec__lede" data-i18n="res.lede">제품을 받치는 기술 노트와 실험 기록입니다. 코드는 비공개라 각 항목은 수치가 있는 섹션으로 연결합니다.</p>
-      </header>
-      <ol class="co-research dv-sec__body">
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.k1">기술 노트</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t1">스케줄링 5축 평가 게이트</h3>
-          <p class="co-paper__d" data-i18n="res.d1">스케줄러를 실행 가능성, 격차, 재현성, 시간, 기준선으로 판정하는 게이트를 정의하고 공개 NRP 8개 인스턴스에서 돌렸습니다.</p>
-          <p class="co-paper__links"><a href="#benchmarks" data-i18n="res.lb">벤치마크의 수치</a> <a href="#technology" data-i18n="res.lt">관련 기술</a></p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.k2">실험 기록</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t2">독립 검증기가 붙은 CP-SAT 근무표 모델</h3>
-          <p class="co-paper__d" data-i18n="res.d2">검증기, 영역 생성기, 정책 회귀 테스트. 인스턴스 1을 607에서 최적으로 증명.</p>
-          <p class="co-paper__links"><a href="#p-solver" data-i18n="res.lp">관련 제품</a></p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.k2">실험 기록</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t3">재현성 축이 찾아낸 솔버 비결정성</h3>
-          <p class="co-paper__d" data-i18n="res.d3">워커 4개에서 목적값이 최대 23.3% 흔들렸고, 워커 1개도 완전히 결정적이지 않았습니다.</p>
-          <p class="co-paper__links"><a href="#benchmarks" data-i18n="res.lb">벤치마크의 수치</a></p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.k3">Negative result</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t4">41일짜리 LNS 파이프라인과 잘못 잡은 기준선</h3>
-          <p class="co-paper__d" data-i18n="res.d4">워커 8개 기본 CP-SAT에게 9개 인스턴스 모두에서 졌습니다. 원인은 워커 1개 비교 기준이었습니다.</p>
-          <p class="co-paper__links"><a href="#lesson-title" data-i18n="res.lb">벤치마크의 수치</a></p>
-        </li>
-        <li class="co-paper" data-status="dev">
-          <p class="co-paper__meta"><span data-i18n="res.k4">진행 중인 연구</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t5">탐색 연산 배분: 넓게 또는 깊게</h3>
-          <p class="co-paper__d" data-i18n="res.d5">합성 환경에서 가장 좋은 재계획 주기가 2 → 12 → 24로 옮겨 갔습니다. 실제 문제(NRP, RCPSP) 검증은 남아 있습니다.</p>
-          <p class="co-paper__links"><a href="#p-alloc" data-i18n="res.lp">관련 제품</a></p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.k5">엔진 노트</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t6">학습 없는 음향·진동 시그니처</h3>
-          <p class="co-paper__d" data-i18n="res.d6">공개 베어링 데이터셋을 기준으로 설계하고 테스트를 갖춘 엣지 엔진. 측정 결과는 아직 공개하지 않습니다.</p>
-          <p class="co-paper__links"><a href="#p-signature" data-i18n="res.lp">관련 제품</a></p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 10 비즈니스 모델 -->
-  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">고객 계약과 매출은 아직 없습니다. 다음은 검토 중인 제공 방식입니다.</p>
-      </header>
-      <div class="co-biz">
-        <ol class="co-biz__flow">
-          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">공정·설비 엔지니어링 팀, 데이터센터 운영 팀</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f2k">진입</span><span class="co-biz__v" data-i18n="biz.f2">이미 쓰는 스케줄러나 제어기를 5축 게이트로 재 주기</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.f3">진단은 프로젝트 단위, 이후 현장별 구독 (계획)</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">현장마다 쌓이는 검증된 제약 모델과 게이트 기록</span></li>
-        </ol>
-        <dl class="co-biz__canvas">
-          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원 (계획)</dt><dd data-i18n="biz.v1">진단 프로젝트가 먼저이고, 솔버·게이트·모델은 그 뒤에 현장별 구독으로 붙입니다. 판매한 것은 아직 없습니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k2">결정권자</dt><dd data-i18n="biz.v2">가동률과 에너지 비용을 함께 책임지는 사람.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k3">왜 게이트부터</dt><dd data-i18n="biz.v3">고객의 기존 시스템을 재는 진단은 교체가 필요 없어서 가장 가볍게 들어가는 길입니다.</dd></div>
-          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">리스크와 대응</dt><dd data-i18n="biz.v4">지금 근거는 공개 벤치마크뿐이고 현장 데이터 결과가 없습니다. 그래서 주장 대신 재는 법을 먼저 넣고, 현장 결과는 실제 공정 데이터를 가진 파트너와 검증합니다(로드맵).</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k5">쌓이는 것</dt><dd data-i18n="biz.v5">시간이 갈수록 "무엇을 믿어도 되는가"의 근거가 고객 쪽에 남습니다.</dd></div>
-        </dl>
-        <aside class="dv-bench" aria-labelledby="bench-ref-title">
-          <h3 class="dv-bench__title" id="bench-ref-title" data-i18n="biz.bench">Benchmark references</h3>
-          <ul class="dv-bench__list">
-            <li><span class="dv-bench__name">Siemens Xcelerator</span><span class="dv-bench__why" data-i18n="biz.b1">설계부터 운영까지 한 흐름으로 묶는 산업 소프트웨어의 범위와 통합 수준</span></li>
-            <li><span class="dv-bench__name">PhysicsX</span><span class="dv-bench__why" data-i18n="biz.b2">엔지니어가 물리 AI를 시뮬레이션 대신 쓰는 작업 흐름과 화면 경험</span></li>
-            <li><span class="dv-bench__name">Aspen</span><span class="dv-bench__why" data-i18n="biz.b3">공정 산업에서 최적화 결과를 현장이 믿고 쓰게 만드는 모델링 관행</span></li>
-          </ul>
-          <p class="dv-bench__caveat"></p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11 로드맵 -->
-  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">먼저 기존 방식과 결과를 비교하고, 판정 이유를 현장에서 확인할 수 있게 하는 것이 목표입니다.</p>
-      </header>
-      <ol class="co-roadmap dv-sec__body">
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when">DONE</span><h3 class="co-mile__t" data-i18n="road.t1">5축 게이트와 근무표 모델</h3><p class="co-mile__d" data-i18n="road.d1">공개 NRP 8개 인스턴스에서 측정. 모델과 분리된 검증기.</p></li>
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when">DONE</span><h3 class="co-mile__t" data-i18n="road.t2">게이트에 기준선 축 추가</h3><p class="co-mile__d" data-i18n="road.d2">LNS negative result 뒤에 들어갔습니다.</p></li>
-        <li class="co-mile" data-status="dev" data-co-now><span class="co-mile__when">NOW</span><h3 class="co-mile__t" data-i18n="road.t3">게이트를 설명 가능하게</h3><p class="co-mile__d" data-i18n="road.d3">게이트 판정 이유를 사람이 읽는 설명 층, 기존 근무표를 최소한만 바꾸는 재배치, 탐색 배분 연구의 실제 문제(NRP, RCPSP) 검증과 레짐 전환 게이트.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when">NEXT</span><h3 class="co-mile__t" data-i18n="road.t4">물리 대리 모델과 측정된 이상 탐지</h3><p class="co-mile__d" data-i18n="road.d4">냉각 루프용 물리 기반 대리 모델과 예측 제어, 시그니처 엔진의 공개 데이터셋 측정 결과 공개.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when">LATER</span><h3 class="co-mile__t" data-i18n="road.t5">현장 규모 스케줄링</h3><p class="co-mile__d" data-i18n="road.d5">실제 공정 데이터를 가진 파트너와 팹 규모 스케줄링 검증, 스케줄과 냉각을 함께 푸는 결합 최적화.</p></li>
-      </ol>
     </div>
   </section>
 

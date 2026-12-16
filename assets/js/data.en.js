@@ -11,9 +11,9 @@ export const profile = {
   tagline: "From Recognition to AI Infrastructure",
   grad: "AI Infrastructure",
   sub: "Computer vision · Search · Model serving",
-  lead: "I started building face and music recognition engines and search systems in 2007. Today I work on training platforms and inference across GPU clusters. This portfolio groups my projects and experiments into 22 areas.",
+  lead: "I build recognition engines, search systems and AI platforms. Watch a finished ad, download a document app, plan shifts or estimate GPU costs.",
   metaTitle: "Hyojung Han · AI Systems Architect — Recognition and AI Infrastructure",
-  metaDesc: "Hyojung Han’s engineering portfolio covers 22 areas of work since 2007, including recognition, search and AI infrastructure.",
+  metaDesc: "Explore 22 areas of work by Hyojung Han, including the NUBO COFFEE film, hanji document app, shift planner and GPU cost calculator.",
   photo: { webp: "assets/img/profile-480.webp", jpg: "assets/img/profile-480.jpg", alt: "Hyojung Han" },
   location: "Seoul, Korea",
   education: "M.S. Computer Science, Yonsei University, 2007",
@@ -39,31 +39,31 @@ export const hub = {
     fallbackNote: "Use the list below to open a project."
   },
   proof: {
-    eyebrow: "Selected projects",
-    h2: "Tools for everyday work",
-    lede: "Booking a family outing and scheduling a shift call for different kinds of oversight. These four projects show which decisions the software makes and where a person steps in.",
-    note: "Each page identifies public tools and features under test.",
-    proves: "Design choice",
-    open: "View project"
+    eyebrow: "Featured products",
+    h2: "Featured work",
+    lede: "Watch the film, download the document app or open an interactive tool.",
+    note: "The roster and cluster placement demos use sample data.",
+    proves: "Available",
+    open: "Open"
   },
   systems: {
-    eyebrow: "Systems engineering",
-    h2: "Large-scale systems",
-    lede: "Model calls drive video inference costs. Queue time matters for GPU workloads. Each project describes the measurements behind its design.",
-    scope: "Components"
+    eyebrow: "Interactive demos",
+    h2: "Interactive systems",
+    lede: "Change camera sensitivity or server load to see events and thermal maps update.",
+    scope: "Views"
   },
   divisions: {
-    eyebrow: "Project index",
-    h2: "22 divisions",
-    lede: "Browse five groups covering personal tools, business software, infrastructure, security and industrial systems, and AI research.",
-    flagship: "Featured project",
-    system: "System design"
+    eyebrow: "All products",
+    h2: "All 22 divisions",
+    lede: "Select an area to find apps, videos and interactive demos.",
+    flagship: "Featured",
+    system: "Demo"
   },
   arch: {
     eyebrow: "Architecture",
-    h2: "Technologies used across projects",
-    lede: "Rostering uses an optimization solver. Phone bookings rely on speech recognition and search. This diagram groups the technologies by their role in each project.",
-    caption: "See each project’s architecture for its specific components.",
+    h2: "Technology by product",
+    lede: "Phone bookings use speech recognition and search. Shift planning uses mathematical optimization. Explore the technology behind each product.",
+    caption: "Each division includes a diagram of its design.",
     tiers: [
       { key: "products", label: "Products", sub: "What customers touch",
         items: ["CompanyOS", "Merchant AI", "Scheduler", "Security", "Voice AI", "GEO", "Revenue AI", "Valuation"] },
@@ -77,40 +77,52 @@ export const hub = {
         items: ["Algorithms", "Mathematics", "Systems", "Physics"] }
     ]
   },
-  flagship: ["personal-ai", "agent-companyos", "platAid-geo", "optimization-os"],
-  showcase: ["video-vision", "communication-systems", "autonomous-soc", "armada-cloud"],
+  flagship: ["generative-media-studio","document-knowledge-ai","optimization-os","armada-cloud"],
+  showcase: ["video-vision","2i-storage","industrial-intelligence","resilience-engineering"],
   copy: {
-    "agent-companyos": {
-      d: "Payroll and tax calculations run in code. Each action records the approver and outcome.",
-      proves: "Single-use approvals for payroll tasks"
+    "generative-media-studio": {
+      "d": "A morning coffee follows one character from the kitchen to the city and a café, across eight changes of scene.",
+      "proves": "43-second ad · 8 shots"
     },
-    "platAid-geo": {
-      d: "I compare which brands and sources appear when multiple AI services answer the same questions.",
-      proves: "Repeated sampling with confidence intervals"
-    },
-    "personal-ai": {
-      d: "Jarvis splits an outing request into venue research and booking. The user approves the reservation.",
-      proves: "Separate memory permissions and booking approval"
+    "document-knowledge-ai": {
+      "d": "Open a Korean document in hanji or try the separate document assistant to trace an answer to the original paragraph.",
+      "proves": "Download hanji · Search demo"
     },
     "optimization-os": {
-      d: "At Toss I cut roster preparation from 2 weeks to 5 minutes. I separated scheduling rules so the solver can also handle dispatch and league fixtures.",
-      proves: "Independent checks for constraint violations"
-    },
-    "video-vision": {
-      d: "A CPU filter selects clips for a vision model. Tests on public footage compare model calls and missed events.",
-      scope: ["Stream ingest", "Edge inference", "Event records", "Video search"]
-    },
-    "communication-systems": {
-      d: "I compare receiver outputs under different transmitter and channel conditions, primarily with synthetic signals.",
-      scope: ["RF fingerprints", "Channel models", "Receiver chain", "GPU signal processing"]
-    },
-    "autonomous-soc": {
-      d: "Analysts review related alerts and logs together. Response actions are simulated.",
-      scope: ["Alert triage", "Investigation agent", "Approved response", "Audit trail"]
+      "d": "Mark time off or a sick day and see the revised shifts and remaining staffing gaps.",
+      "proves": "8 people · 14-day roster demo"
     },
     "armada-cloud": {
-      d: "The capacity and cost calculators are public. A scheduler for multiple GPU clusters is in development.",
-      scope: ["Multi-cluster scheduling", "GPU queues", "GitOps delivery", "Model gateway"]
+      "d": "Check model fit and find the usage level where hosting on your own GPUs costs less than an API.",
+      "proves": "GPU calculator · Placement demo"
+    },
+    "video-vision": {
+      "d": "Find people and vehicles on a timeline shared by six cameras.",
+      "scope": [
+        "Activity timeline",
+        "Event filters"
+      ]
+    },
+    "2i-storage": {
+      "d": "Change disk count and redundancy to preview available space and the impact of a failure.",
+      "scope": [
+        "Usable capacity",
+        "Replica placement"
+      ]
+    },
+    "industrial-intelligence": {
+      "d": "Compare rack temperatures and cooling power across a dozen server racks.",
+      "scope": [
+        "Thermal map",
+        "Pump power"
+      ]
+    },
+    "resilience-engineering": {
+      "d": "Follow requests during a site outage and see when service resumes.",
+      "scope": [
+        "Failover",
+        "Data recovery"
+      ]
     }
   }
 };

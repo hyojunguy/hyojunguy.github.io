@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Founder Engineering · 한효정</title>
-<meta name="description" content="채용을 한 달 앞당기면 남은 자금으로 몇 달을 버틸 수 있을까요? 창업자가 인건비와 고정비를 바꿔 가며 자금이 떨어지는 시점을 계산하고, 설립에 필요한 서류와 법령을 찾아볼 수 있게 했습니다.">
+<meta name="description" content="다음 직원을 지금 채용하면 운영 자금이 언제까지 남을까요? 보유 현금과 월 지출을 바꿔 채용 전후의 운영 가능 기간을 비교하세요.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#0d1119">
 <link rel="canonical" href="https://hyojunguy.github.io/d/founder-engineering/">
@@ -16,8 +16,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
-<meta property="og:title" content="Founder Engineering · 한효정">
-<meta property="og:description" content="채용을 한 달 앞당기면 남은 자금으로 몇 달을 버틸 수 있을까요? 창업자가 인건비와 고정비를 바꿔 가며 자금이 떨어지는 시점을 계산하고, 설립에 필요한 서류와 법령을 찾아볼 수 있게 했습니다.">
+<meta property="og:title" content="Founder Engineering · 채용 계획에 따른 자금 소진일">
+<meta property="og:description" content="다음 직원을 지금 채용하면 운영 자금이 언제까지 남을까요? 보유 현금과 월 지출을 바꿔 채용 전후의 운영 가능 기간을 비교하세요.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/founder-engineering/">
 <meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,15 +29,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/division.css">
-<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/assets/css/company.css?v=products2">
 <link rel="stylesheet" href="/d/founder-engineering/page.css">
 
 <script type="importmap">
 {
   "imports": {
-    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=3cc84a5",
-    "/d/founder-engineering/content.js": "/d/founder-engineering/content.js?v=3cc84a5",
-    "/assets/js/divisions.js": "/assets/js/divisions.js?v=3cc84a5",
+    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=products2",
+    "/d/founder-engineering/content.js": "/d/founder-engineering/content.js?v=products2",
+    "/assets/js/divisions.js": "/assets/js/divisions.js?v=products2",
     "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
   }
@@ -49,11 +49,9 @@
 <a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
 
 <header class="dv-head"></header>
-<nav class="co-nav" aria-label="회사 섹션"></nav>
+<nav class="co-nav" aria-label="페이지 메뉴"></nav>
 
 <main id="main">
-
-  <!-- 01 개요: 발사대 청사진 히어로 -->
   <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
     <div class="dv-hero fe-hero">
       <div class="dv-stage" aria-hidden="true">
@@ -83,397 +81,108 @@
           <span data-dv="groupKr">기업 인텔리전스</span>
         </p>
         <h1 class="dv-title" id="dv-title" data-dv="name">Founder Engineering</h1>
-        <p class="dv-tag" lang="en" data-dv="tag">Startup costs and cash runway</p>
-        <p class="dv-sub" data-dv="kr">창업 비용과 자금 계획</p>
-        <p class="lede" data-i18n="hero.lede">채용을 한 달 앞당기면 남은 자금으로 몇 달을 버틸 수 있을까요? 창업자가 인건비와 고정비를 바꿔 가며 자금이 떨어지는 시점을 계산하고, 설립에 필요한 서류와 법령을 찾아볼 수 있게 했습니다.</p>
-        <div class="fe-hero__meta">
-          <span class="dv-badge" data-status="prototype"></span>
-          <p class="fe-gauge"><span class="fe-gauge__n">52</span><span class="fe-gauge__l" data-i18n="hero.gauge">계산기 · 테스트 6,415 통과 · 실패 0</span></p>
-        </div>
+        <p class="dv-tag" lang="en" data-dv="tag">Hiring costs and cash runway</p>
+        <p class="dv-sub" data-dv="kr">채용 계획에 따른 자금 소진일</p>
+        <p class="lede" data-i18n="hero.lede">다음 직원을 지금 채용하면 운영 자금이 언제까지 남을까요? 보유 현금과 월 지출을 바꿔 채용 전후의 운영 가능 기간을 비교하세요.</p>
         <div class="dv-hero__actions">
-          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">운영 자금 계산하기</a>
-          <a class="dv-btn" href="#products" data-i18n="hero.cta2">제품 라인업</a>
+          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">운영 기간 계산하기</a>
+          <a class="dv-btn" href="#gallery" data-i18n="hero.cta2">AI 비용 계산기</a>
         </div>
       </div>
     </div>
-    <div class="co-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">창업 비용을 한 번 계산한 뒤 <em>채용 시기와 지출 계획</em>을 바꿔 다시 비교할 수 있습니다.</p>
-      <ol class="fe-sheet-strip">
-        <li><span class="fe-sheet-strip__no">S/01</span><span class="fe-sheet-strip__t" data-i18n="ov.s1">숫자는 엔진과 법령 원장에서만</span></li>
-        <li><span class="fe-sheet-strip__no">S/02</span><span class="fe-sheet-strip__t" data-i18n="ov.s2">사양서 예제가 곧 테스트</span></li>
-        <li><span class="fe-sheet-strip__no">S/03</span><span class="fe-sheet-strip__t" data-i18n="ov.s3">게이트를 통과한 것만 공개</span></li>
-      </ol>
-      <div data-co-statusmix></div>
-      <dl class="co-facts">
-        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">창업 의사결정 계산 · 설립 · 지원사업</dd></div>
-        <div><dt data-i18n="ov.k2">고객</dt><dd data-i18n="ov.v2">예비·초기 창업가와 1인 사업자</dd></div>
-        <div><dt data-i18n="ov.k3">배포 형태</dt><dd data-i18n="ov.v3">비공개 코드베이스 2개, 미배포 · 공개 도구 3종</dd></div>
-        <div><dt data-i18n="ov.k4">기반</dt><dd data-i18n="ov.v4">20년 이상의 엔지니어링 경험</dd></div>
-      </dl>
-    </div>
+    
   </section>
 
-  <!-- 02 제품 라인업 -->
-  <section class="dv-sec fe-grid-bg" id="products" data-co-section="products" aria-labelledby="prod-title">
+  <section class="dv-sec fe-grid-bg" id="experience" data-co-section="experience" aria-labelledby="xp-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">창업 준비 도구</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">AI 비용 계산기는 공개했습니다. 법인 설립과 지원사업 조사 도구는 두 개의 비공개 저장소에서 개발하고 있습니다.</p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="demo.title">자금 소진일 계산기</h2>
+        <p class="dv-sec__lede" data-i18n="demo.lede">현재 보유한 현금과 매달 들어오고 나가는 금액을 입력하세요.</p>
       </header>
-      <div data-co-lineup>
-        <ul class="co-lineup__list">
-          <li class="co-product" id="p-lab" data-status="prototype" data-co-tier="flagship">
-            <p class="co-product__k">Flagship engine</p>
-            <h3 class="co-product__name">Calculator Lab</h3>
-            <p class="co-product__what" data-i18n="prod.p1">사업 의사결정 계산기 52개를 7개 선반에 세웠습니다. 계산기마다 입력 정의, 수식 ID, 사양서 예제, 법령 근거와 확인 날짜가 붙어 있고, 같은 엔진을 화면·API·에이전트 도구가 함께 부릅니다.</p>
-            <ul class="co-product__specs">
-              <li data-i18n="prod.p1s1">사양서 예제가 곧 테스트</li>
-              <li data-i18n="prod.p1s2">화면·API·에이전트 도구 동등성 테스트</li>
-              <li data-i18n="prod.p1s3">계산기 테스트 6,415 통과 · 실패 0 · 건너뜀 4</li>
-            </ul>
-          </li>
-          <li class="co-product" id="p-plan" data-status="prototype">
-            <span class="co-product__no">P2</span>
-            <div><p class="co-product__k">Plan · Profitability</p><h3 class="co-product__name" data-i18n="prod.n2">사업계획 · 수익성</h3></div>
-            <p class="co-product__what" data-i18n="prod.p2">손익분기, 런웨이, 13주 현금흐름, 단위 경제성, 회수 기간, 채용 비용, 100일 계획 계산기와 창업 계획 입력 화면. 별도의 사업계획서 작성기는 아직 없습니다.</p>
-          </li>
-          <li class="co-product" id="p-setup" data-status="prototype">
-            <span class="co-product__no">P3</span>
-            <div><p class="co-product__k">Company setup · Equity</p><h3 class="co-product__name" data-i18n="prod.n3">설립 · 법인 운영</h3></div>
-            <p class="co-product__what" data-i18n="prod.p3">설립 안내와 체크리스트, 설립 비용·일정·지역, 자본금, 공동창업자 지분, 베스팅, SAFE·전환사채 계산.</p>
-          </li>
-          <li class="co-product" id="p-grants" data-status="prototype">
-            <span class="co-product__no">P4</span>
-            <div><p class="co-product__k">Grants · R&amp;D</p><h3 class="co-product__name" data-i18n="prod.n4">정부 R&amp;D 지원사업</h3></div>
-            <p class="co-product__what" data-i18n="prod.p4">공고 출처 어댑터 4종(기업마당, K-Startup 등), 동의 기반 매칭, 항목별 출처, 할 일 목록, 지원사업 계산기 4종, 그리고 공고부터 정산 준비까지 이어지는 R&amp;D 과제 흐름. 지금은 테스트 데이터로만 돌고 실제 출처 연결은 확인 전입니다.</p>
-          </li>
-          <li class="co-product" id="p-news" data-status="prototype">
-            <span class="co-product__no">P5</span>
-            <div><p class="co-product__k">Newsroom</p><h3 class="co-product__name">AI Newsroom</h3></div>
-            <p class="co-product__what" data-i18n="prod.p5">피드·공시 수집과 분류, 숫자·번역·법적 근거 게이트, 편집 선별. 사업자용 추천기는 고정 주제 사전으로만 질의를 만들고 언어 모델을 부르지 않습니다. 공개 승인된 기사는 아직 0건입니다.</p>
-          </li>
-          <li class="co-product" id="p-blog" data-status="prototype">
-            <span class="co-product__no">P6</span>
-            <div><p class="co-product__k">Content automation</p><h3 class="co-product__name" data-i18n="prod.n6">기술 블로그 · 콘텐츠 자동화</h3></div>
-            <p class="co-product__what" data-i18n="prod.p6">460편 백로그와 상태 원장, 편집 에이전트 15종, 콘텐츠 게이트, 법령 변경 감시. 글 본문의 예시 숫자는 빌드 때 엔진으로 계산합니다. 공개 승인된 글은 아직 0편입니다.</p>
-          </li>
-          <li class="co-product" id="p-shared" data-status="prototype">
-            <span class="co-product__no">P7</span>
-            <div><p class="co-product__k">Shared engines</p><h3 class="co-product__name" data-i18n="prod.n7">대표 보수 · 가족 자산 엔진</h3></div>
-            <p class="co-product__what" data-i18n-html="prod.p7">대표 보수 설계와 오너 현금 흐름, 상속·증여·승계 계산 엔진은 같은 개인 저장소에서 나왔습니다. 자산 쪽 쓰임새는 <a href="/d/personal-wealth-os/">Personal Wealth OS</a> 에서 다루고, 상태 표기는 두 페이지가 같습니다.</p>
-          </li>
-          <li class="co-product" id="p-tools" data-status="shipped">
-            <span class="co-product__no">P8</span>
-            <div><p class="co-product__k">Open tools</p><h3 class="co-product__name" data-i18n="prod.n8">AI 비용 계산기 3종</h3></div>
-            <p class="co-product__what" data-i18n="prod.p8">AI 비용을 결정해야 하는 창업가용 공개 도구. 자체 호스팅 대 API 비용, 파인튜닝 방법과 메모리, 멀티에이전트 모델 라우팅 비용. 브라우저에서만 돌고 키가 필요 없습니다.</p>
-          </li>
-          <li class="co-product" id="p-market" data-status="dev">
-            <span class="co-product__no">P9</span>
-            <div><p class="co-product__k">Market research</p><h3 class="co-product__name" data-i18n="prod.n9">시장 · 경쟁 조사</h3></div>
-            <p class="co-product__what" data-i18n="prod.p9">국내외 경쟁 서비스 데이터셋과 정기 보고서 초안 8편이 쌓였지만 모두 검토 대기입니다.</p>
-          </li>
-          <li class="co-product" id="p-copilot" data-status="dev">
-            <span class="co-product__no">P10</span>
-            <div><p class="co-product__k">Copilot</p><h3 class="co-product__name" data-i18n="prod.n10">창업가 코파일럿</h3></div>
-            <p class="co-product__what" data-i18n="prod.p10">계산 엔진을 도구로 쓰는 대화형 도우미. 예산·서버 테스트가 아직 실패하고 있습니다.</p>
-          </li>
-          <li class="co-product" id="p-report" data-status="vision">
-            <span class="co-product__no">P11</span>
-            <div><p class="co-product__k">Reporting</p><h3 class="co-product__name" data-i18n="prod.n11">정기 경영 보고서</h3></div>
-            <p class="co-product__what" data-i18n="prod.p11">회사 숫자로 매달 다시 계산되는 경영 보고서. 아직 코드가 없습니다.</p>
-          </li>
-          <li class="co-product" id="p-office" data-status="vision">
-            <span class="co-product__no">P12</span>
-            <div><p class="co-product__k">White-label</p><h3 class="co-product__name" data-i18n="prod.n12">사무소용 화이트라벨</h3></div>
-            <p class="co-product__what" data-i18n="prod.p12">세무·회계 사무소가 고객에게 자기 이름으로 여는 Calculator Lab과 지원사업 알림. 계획 단계입니다.</p>
-          </li>
-        </ul>
-      </div>
 
-      <div class="fe-shelf" aria-labelledby="lab-title">
-        <h3 class="fe-shelf__title" id="lab-title" data-i18n="lab.title">Calculator Lab · 52개 계산기, 7개 선반</h3>
-        <div class="fe-tape" role="img" aria-label="52개 계산기의 선반별 비율: 확장 12, 세무 8, 스타트업 8, 외식업 8, 사업 일반 6, 커머스 6, 지원사업·R&amp;D 4" data-i18n-attr="aria-label:lab.tapeAria">
-          <span style="--n:12" class="fe-tape__s fe-tape__s--a"></span>
-          <span style="--n:8" class="fe-tape__s fe-tape__s--b"></span>
-          <span style="--n:8" class="fe-tape__s fe-tape__s--c"></span>
-          <span style="--n:8" class="fe-tape__s fe-tape__s--d"></span>
-          <span style="--n:6" class="fe-tape__s fe-tape__s--e"></span>
-          <span style="--n:6" class="fe-tape__s fe-tape__s--f"></span>
-          <span style="--n:4" class="fe-tape__s fe-tape__s--g"></span>
+      <div class="fe-lab" data-lab>
+        <p class="fe-lab__tag" data-i18n="demo.tag">실제 수식 · 축약 이식 · 실행 버튼 없음</p>
+        <div class="fe-lab__bar">
+          <p class="fe-lab__k" id="fe-presets-k" data-i18n="demo.presets">사양서 예제</p>
+          <div class="fe-seg" role="group" aria-labelledby="fe-presets-k">
+            <button type="button" class="fe-seg__b" data-preset="spec" aria-pressed="true" data-i18n="demo.p1">기본: 3억 · 월 2,500만 소진</button>
+            <button type="button" class="fe-seg__b" data-preset="hire" aria-pressed="false" data-i18n="demo.p2">3명 채용 후</button>
+            <button type="button" class="fe-seg__b" data-preset="seed" aria-pressed="false" data-i18n="demo.p3">6개월차 투자 5억</button>
+            <button type="button" class="fe-seg__b" data-preset="late" aria-pressed="false" data-i18n="demo.p4">투자 8개월 지연</button>
+            <button type="button" class="fe-seg__b" data-preset="revdelay" aria-pressed="false" data-i18n="demo.p5">매출 3개월 지연</button>
+          </div>
         </div>
-        <ol class="fe-shelves">
-          <li class="fe-shelf__row"><span class="fe-shelf__n">12</span><div><h4 class="fe-shelf__t" data-i18n="lab.c1">확장 · 의사결정</h4><p class="fe-shelf__d" data-i18n="lab.d1">인수 경제성, AI 자동화 ROI, 클라우드 크레딧 소진, 외주 대 내재화, 다점포 확장, 대표 보수 설계, 세금 적립</p></div></li>
-          <li class="fe-shelf__row"><span class="fe-shelf__n">8</span><div><h4 class="fe-shelf__t" data-i18n="lab.c2">스타트업</h4><p class="fe-shelf__d" data-i18n="lab.d2">런웨이, 채용 계획, SaaS 매출, 단위 경제성, 지분 희석, 스톡옵션, 기업가치, AI 인프라 비용</p></div></li>
-          <li class="fe-shelf__row"><span class="fe-shelf__n">8</span><div><h4 class="fe-shelf__t" data-i18n="lab.c3">세무</h4><p class="fe-shelf__d" data-i18n="lab.d3">법인세, 종합소득세, 부가세, 원천징수, 급여, 퇴직금, 4대보험, 결손금 이월</p></div></li>
-          <li class="fe-shelf__row"><span class="fe-shelf__n">8</span><div><h4 class="fe-shelf__t" data-i18n="lab.c4">외식업</h4><p class="fe-shelf__d" data-i18n="lab.d4">메뉴 원가와 가격, 배달 수익, 월 손익, 손익분기 좌석, 임대료 영향, 인건비, 개점 투자</p></div></li>
-          <li class="fe-shelf__row"><span class="fe-shelf__n">6</span><div><h4 class="fe-shelf__t" data-i18n="lab.c5">사업 일반</h4><p class="fe-shelf__d" data-i18n="lab.d5">현금흐름, 투자 수익률, 대출 상환, 재고 회전, 비용 절감, 입지 분석</p></div></li>
-          <li class="fe-shelf__row"><span class="fe-shelf__n">6</span><div><h4 class="fe-shelf__t" data-i18n="lab.c6">커머스</h4><p class="fe-shelf__d" data-i18n="lab.d6">ROAS 손익분기, SKU 수익성, 마켓 수수료 구조, 할인 프로모션, 반품 손실, 결제 경로</p></div></li>
-          <li class="fe-shelf__row"><span class="fe-shelf__n">4</span><div><h4 class="fe-shelf__t" data-i18n="lab.c7">지원사업 · R&amp;D</h4><p class="fe-shelf__d" data-i18n="lab.d7">지원 자격 점검, R&amp;D 예산 편성, 연구개발 세액공제, 사업 구조 비교</p></div></li>
-        </ol>
+        <div class="fe-lab__grid">
+          <fieldset class="fe-lab__in">
+            <legend class="fe-lab__k" data-i18n="demo.inputs">입력 · 단위 백만원</legend>
+            <div class="fe-fields" data-inputs></div>
+          </fieldset>
+          <div class="fe-lab__out" aria-live="polite">
+            <div class="fe-readout" data-tone="short">
+              <p class="fe-lab__k" data-i18n="demo.runway">런웨이</p>
+              <p class="fe-readout__n" data-o="runway">12개월</p>
+              <p class="fe-readout__note" data-o="runwayNote"></p>
+            </div>
+            <dl class="fe-kv">
+              <div><dt data-i18n="demo.burn">1개월차 순소진</dt><dd data-o="burn"></dd></div>
+              <div><dt data-i18n="demo.need">목표까지 필요한 추가 자금</dt><dd data-o="need"></dd></div>
+              <div><dt data-i18n="demo.cut">또는 월 비용 감축</dt><dd data-o="cut"></dd></div>
+            </dl>
+            <div class="fe-chart" data-o="chart"></div>
+            <div class="fe-check" data-o="check"></div>
+          </div>
+        </div>
       </div>
+      
     </div>
   </section>
 
-  <!-- 03 솔루션: 카운트다운의 다섯 순간 -->
-  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
+  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">설립과 채용 시점의 비용</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">아래 예시는 설계 단계에서 정한 적용 분야와 목표입니다.</p>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">AI 비용 계산기</h2>
+        
       </header>
-      <div class="co-solutions" data-co-switcher>
-        <section class="co-sol" data-co-industry="structure" data-co-default>
-          <h3 class="co-sol__name" data-i18n="sol.a">사업 구조</h3>
-          <p class="fe-t" aria-hidden="true">T−4</p>
-          <p class="co-sol__problem" data-i18n="sol.ap">개인사업자로 할까, 법인으로 할까. 한 번 정하면 세금, 대표 보수, 투자 받는 방식이 모두 그 위에 쌓입니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">같은 가정으로 두 구조를 나란히 비교하기</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">사업 구조 비교 · 설립 비용과 일정 · 대표 보수 설계</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">어느 쪽을 고르든 그 근거 수식과 가정이 남는 결정</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-lab">Calculator Lab</a></li><li><a href="#p-setup" data-i18n="sol.uSetup">설립 · 법인 운영</a></li><li><a href="#p-shared" data-i18n="sol.uShared">대표 보수 엔진</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="hire">
-          <h3 class="co-sol__name" data-i18n="sol.b">첫 채용</h3>
-          <p class="fe-t" aria-hidden="true">T−3</p>
-          <p class="co-sol__problem" data-i18n="sol.bp">한 사람을 뽑으면 월급만 나가는 것이 아닙니다. 4대보험과 퇴직급여 적립까지 더한 부담이 런웨이를 줄입니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">1인 월 부담과 채용 후 런웨이를 미리 보기</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">채용 비용 · 급여와 4대보험 · 런웨이 역산</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">채용 후 런웨이가 몇 개월 줄어드는지 알고 뽑기</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-plan" data-i18n="sol.uPlan">사업계획 · 수익성</a></li><li><a href="#experience" data-i18n="sol.uXp">런웨이 데모</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="round">
-          <h3 class="co-sol__name" data-i18n="sol.c">투자 라운드</h3>
-          <p class="fe-t" aria-hidden="true">T−2</p>
-          <p class="co-sol__problem" data-i18n="sol.cp">라운드를 거칠수록 지분표는 읽기 어려워집니다. SAFE 전환, 스톡옵션 과세, 우선주가 쌓인 엑시트 분배가 한꺼번에 얽힙니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">라운드별 희석과 엑시트 분배를 시나리오로 돌리기</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">지분 희석 · SAFE·전환사채 · 스톡옵션 · 기업가치</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">서명하기 전에 지분이 어떻게 바뀌는지 숫자로 보기</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-setup" data-i18n="sol.uSetup">설립 · 법인 운영</a></li><li><a href="#p-lab">Calculator Lab</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="rnd">
-          <h3 class="co-sol__name" data-i18n="sol.d">정부 R&amp;D</h3>
-          <p class="fe-t" aria-hidden="true">T−1</p>
-          <p class="co-sol__problem" data-i18n="sol.dp">과제는 선정보다 그 뒤가 깁니다. 예산과 인력, 집행과 영수증, 정산 준비까지 이어져야 합니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.dc">자격 점검부터 정산 준비까지 한 흐름으로</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.dd">지원 자격 점검 · R&amp;D 예산 · 세액공제 · 과제 흐름 · 동의 기반 매칭</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.do">출처가 남는 할 일 목록. 선정은 기관이 결정하고 대리 신청은 하지 않음</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-grants" data-i18n="sol.uGrants">정부 R&amp;D 지원사업</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="shop">
-          <h3 class="co-sol__name" data-i18n="sol.e">외식 · 커머스</h3>
-          <p class="fe-t" aria-hidden="true">T−0</p>
-          <p class="co-sol__problem" data-i18n="sol.ep">가게를 연 다음의 결정도 계산입니다. 메뉴 원가, 배달 수수료, 광고비가 남는 돈을 정합니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ec">메뉴와 상품마다 남는 돈 보기</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ed">외식업 선반 8개 · 커머스 선반 6개</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.eo">손익분기 좌석과 ROAS 손익분기를 같은 엔진으로</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-lab">Calculator Lab</a></li></ul>
-        </section>
-      </div>
+      <ul class="co-gallery">
+        <li class="co-shot" data-co-size="lead">
+          <figure>
+            <div class="co-shot__frame"><img src="/assets/img/demos/llm-selfhost-calculator.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="LLM 셀프호스팅 계산기 화면: 모델, 양자화, 하드웨어 입력과 GPU 메모리 적합 결과, 추정 속도, API 대비 비용" data-i18n-attr="alt:gal.a1"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n-html="gal.c1"><a href="https://hyojunguy.github.io/llm-selfhost-calculator/">LLM 운영 비용 ↗</a></span>
+              <span class="co-shot__proves" data-i18n="gal.p1">GPU 구입 비용과 API 사용료 비교</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/assets/img/demos/finetune-method-picker.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="파인튜닝 방법 계산기 화면: 데이터셋, 모델, 튜닝 방식 입력과 학습 VRAM, 학습 시간, 비용 결과" data-i18n-attr="alt:gal.a2"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n-html="gal.c2"><a href="https://hyojunguy.github.io/finetune-method-picker/">파인튜닝 비용 ↗</a></span>
+              <span class="co-shot__proves" data-i18n="gal.p2">학습 방식별 메모리와 소요 시간</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/assets/img/demos/agent-cost-sim.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Agent Cost Sim 화면: 파이프라인 유형을 골라 역할별 모델 라우팅의 비용 차이를 보는 화면" data-i18n-attr="alt:gal.a3"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n-html="gal.c3"><a href="https://hyojunguy.github.io/agent-cost-sim/">에이전트 비용 ↗</a></span>
+              <span class="co-shot__proves" data-i18n="gal.p3">담당 업무에 따른 모델 조합</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- 04 기술: 청사진 시네마틱 + 기술 노트 -->
-  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">비용 계산과 법령 확인</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">예상 비용을 계산할 때 쓰는 값과 조사한 자료를 공개하기 전에 확인할 항목을 구분했습니다.</p>
-      </header>
-    </div>
-
-    <div class="dv-cine fe-cine">
-      <div class="dv-cine__in">
-        <div class="dv-cine__stage fe-stage" aria-hidden="true">
-          <svg viewBox="0 0 420 340" class="fe-bp">
-            <defs>
-              <pattern id="fe-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="fe-bp__grid"/></pattern>
-            </defs>
-            <rect width="420" height="340" fill="url(#fe-grid)"/>
-            <text x="14" y="22" class="fe-bp__title">LAUNCH STACK · SHEET 01</text>
-            <path d="M70 300H350" class="fe-bp__ground"/>
-            <path d="M130 300l6 -10h148l6 10" class="fe-bp__pad"/>
-            <path d="M100 300V70M118 300V70M100 70h18M100 110l18 30M100 170l18 30M100 230l18 30" class="fe-bp__tower"/>
-            <g class="fe-r fe-r--4">
-              <rect x="180" y="238" width="60" height="50" class="fe-r__body"/>
-              <path d="M180 288l-16 12V270zM240 288l16 12V270z" class="fe-r__body"/>
-              <path d="M246 263h40" class="fe-r__call"/><text x="290" y="267" class="fe-r__k">GRANTS · R&amp;D</text>
-              <path d="M196 290l14 26l14 -26" class="fe-r__flame"/>
-            </g>
-            <g class="fe-r fe-r--3">
-              <rect x="182" y="196" width="56" height="38" class="fe-r__body"/>
-              <rect x="184" y="160" width="52" height="32" class="fe-r__body"/>
-              <path d="M244 214h40M242 176h50" class="fe-r__call"/><text x="288" y="218" class="fe-r__k">CONTENT</text><text x="296" y="180" class="fe-r__k">MARKET MAP</text>
-            </g>
-            <g class="fe-r fe-r--2">
-              <rect x="184" y="122" width="52" height="34" class="fe-r__body"/>
-              <path d="M242 139h40" class="fe-r__call"/><text x="286" y="143" class="fe-r__k">COMPANY SETUP</text>
-            </g>
-            <g class="fe-r fe-r--1">
-              <rect x="186" y="88" width="48" height="30" class="fe-r__body"/>
-              <rect x="188" y="58" width="44" height="26" class="fe-r__body"/>
-              <path d="M238 103h40M236 71h50" class="fe-r__call"/><text x="282" y="107" class="fe-r__k">UNIT ECONOMICS</text><text x="290" y="75" class="fe-r__k">BUSINESS PLAN</text>
-            </g>
-            <g class="fe-r fe-r--0">
-              <path d="M188 58L210 26L232 58" class="fe-r__body"/>
-              <circle cx="210" cy="16" r="8" class="fe-r__idea"/>
-              <path d="M220 16h58" class="fe-r__call"/><text x="282" y="20" class="fe-r__k">IDEA</text>
-            </g>
-          </svg>
-          <span class="dv-cine__meter"></span>
-        </div>
-        <ol class="dv-cine__steps">
-          <li class="dv-step">
-            <p class="dv-step__no">01</p>
-            <h3 class="dv-step__title" data-i18n="how.s1t">아이디어: 가정을 입력으로 바꾼다</h3>
-            <p class="dv-step__body" data-i18n="how.s1b">창업 아이디어는 숫자가 되기 전까지 검증할 수 없습니다. 매출, 비용, 인원, 자금 일정을 입력으로 받아 계산할 수 있는 모델로 바꿉니다. 성장률이나 시장 규모는 지어내지 않고 사용자가 직접 넣은 가정으로만 계산합니다.</p>
-          </li>
-          <li class="dv-step">
-            <p class="dv-step__no">02</p>
-            <h3 class="dv-step__title" data-i18n="how.s2t">사업계획과 수익성: 거꾸로 계산한다</h3>
-            <p class="dv-step__body" data-i18n="how.s2b">손익분기, 번레이트와 런웨이, 13주 현금흐름, 단위 경제성, 회수 기간, 채용 비용을 계산하고, 목표 런웨이를 맞추려면 얼마를 더 모으거나 얼마를 줄여야 하는지 역산합니다. 모든 결과에 수식과 가정이 따라붙습니다.</p>
-          </li>
-          <li class="dv-step">
-            <p class="dv-step__no">03</p>
-            <h3 class="dv-step__title" data-i18n="how.s3t">회사 설립과 운영: 지분부터 정산까지</h3>
-            <p class="dv-step__body" data-i18n="how.s3b">설립 비용과 일정, 자본금 설계, 공동창업자 지분, 베스팅, 희석, SAFE와 전환사채를 계산합니다. 정부 R&amp;D 과제는 공고, 사전 점검, 과제, 예산과 인력, 집행과 영수증, 정산 준비까지 한 흐름으로 다룹니다.</p>
-          </li>
-          <li class="dv-step">
-            <p class="dv-step__no">04</p>
-            <h3 class="dv-step__title" data-i18n="how.s4t">시장과 콘텐츠: 근거가 살아 있는 것만 나간다</h3>
-            <p class="dv-step__body" data-i18n="how.s4b">뉴스룸은 피드와 공시를 모아 분류하고, 숫자·번역·법적 근거를 확인하는 게이트를 통과한 것만 추천합니다. 기술 블로그는 검토자가 승인했고 인용한 법령 근거가 모두 현행인 글만 공개 빌드에 넣습니다.</p>
-          </li>
-          <li class="dv-step">
-            <p class="dv-step__no">05</p>
-            <h3 class="dv-step__title" data-i18n="how.s5t">지원사업과 R&amp;D: 동의 위에서 매칭한다</h3>
-            <p class="dv-step__body" data-i18n="how.s5b">회사 프로필과 공고를 맞춰 보되, 동의가 없으면 매칭을 시작하지 않습니다. 항목마다 출처를 남기고 할 일 목록을 만듭니다. 선정은 기관이 결정하며 대리 신청은 하지 않는다는 문구가 결과에 고정으로 붙습니다.</p>
-          </li>
-        </ol>
-      </div>
-    </div>
-
-    <div class="dv-sec__in fe-tech">
-      <article class="co-tech" id="t-engine">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T1 · Deterministic engine</p>
-          <h3 class="co-tech__t" data-i18n="tech.t1">결정론 계산 엔진: 사양서 예제가 곧 테스트</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t1p">계산기 하나는 입력 정의, 수식 ID, 사양서 예제, 법령 근거로 이루어집니다. 같은 입력이면 언제나 같은 결과가 나오고, 결과에는 수식과 가정이 따라붙습니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t1a">사양서에 적힌 예제의 입력과 기대값이 그대로 테스트가 된다</li>
-            <li data-i18n="tech.t1b">화면, API, 에이전트 도구가 같은 엔진을 부르고, 셋의 결과가 같은지 동등성 테스트로 확인한다</li>
-            <li data-i18n="tech.t1c">언어 모델은 문장을 다루고 숫자는 만들지 않는다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>검증.</b> 2026-12-15 재실행에서 계산기 테스트 6,419개 중 6,415개 통과, 실패 0, 건너뜀 4. <a href="#bm-lab">벤치마크</a></p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">calculator contract · pseudocode</figcaption>
-<pre><code><span class="tk-k">for</span> calc <span class="tk-k">in</span> registry:
-  <span class="tk-k">for</span> ex <span class="tk-k">in</span> calc.spec.examples:
-    out = engine.run(calc.formula_id, ex.inputs)
-    <span class="tk-k">assert</span> out == ex.expected       <span class="tk-c"># spec example = test</span>
-    <span class="tk-k">assert</span> api(calc, ex.inputs) == out
-    <span class="tk-k">assert</span> agent_tool(calc, ex.inputs) == out</code></pre>
-        </figure>
-      </article>
-
-      <article class="co-tech" id="t-runway">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T2 · Runway, solved backwards</p>
-          <h3 class="co-tech__t" data-i18n="tech.t2">런웨이 역산: 얼마를 더 모으거나 얼마를 줄이나</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t2p">런웨이 계산기의 규칙입니다. 데모의 축약 이식판이 이 규칙 그대로 돌아갑니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t2a">사용 가능 현금 = 잔액 − 사용제한 자금, 월별 잔액을 36개월 누적</li>
-            <li data-i18n="tech.t2b">런웨이 = 잔액이 처음 0 아래로 내려가기 전까지의 개월 수</li>
-            <li data-i18n="tech.t2c">필요 자금 = 목표 기간 안 최저 잔액의 부호 반전</li>
-            <li data-i18n="tech.t2d">필요 감축액 = 목표 기간 안에서 max ceil(−잔액ₜ ÷ t)</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>검증.</b> 사양서 예제 5개를 브라우저에서 그대로 재현합니다. <a href="#experience">데모에서 확인</a></p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">demo.js · simulate() excerpt</figcaption>
-<pre><code><span class="tk-k">let</span> bal = usable;
-<span class="tk-k">for</span> (<span class="tk-k">let</span> t = 1; t &lt;= 36; t++) {
-  bal += revAt(t) - opex + (t === raiseAt ? raise : 0);
-  path.push(bal);
-}
-<span class="tk-k">const</span> firstNeg = path.findIndex((b) =&gt; b &lt; 0);
-<span class="tk-k">const</span> runway = firstNeg &lt; 0 ? 36 : firstNeg;
-<span class="tk-k">const</span> need = -Math.min(0, ...path.slice(0, T));
-<span class="tk-c">// cut = max over t ≤ T of ceil(-path[t-1] / t)</span></code></pre>
-        </figure>
-      </article>
-
-      <article class="co-tech" id="t-registry">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T3 · Evidence registry</p>
-          <h3 class="co-tech__t" data-i18n="tech.t3">법령 값 원장: 확인 날짜가 붙은 숫자</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t3p">세율, 공제 한도 같은 법령 값은 원문을 확인한 날짜와 함께 원장에 둡니다. 값마다 현행(CURRENT)인지 재검토(REVIEW)가 필요한지 표시가 붙습니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t3a">계산기와 글은 법령 값을 직접 적지 않고 원장을 참조한다</li>
-            <li data-i18n="tech.t3b">법이 바뀌면 원장이 표시하고, 영향받는 계산기와 글이 함께 다시 검사된다</li>
-            <li data-i18n="tech.t3c">글 본문의 예시 숫자는 빌드 때 엔진으로 계산한다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>원칙.</b> 숫자가 나오는 곳은 원장과 엔진 두 군데뿐입니다. <a href="#architecture">아키텍처</a></p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">registry entry · pseudocode</figcaption>
-<pre><code>value  = registry.get(<span class="tk-s">"statute.key"</span>)
-<span class="tk-k">if</span> value.status != CURRENT:
-    block_publish(dependents(value))   <span class="tk-c"># calculators + articles</span>
-<span class="tk-k">return</span> value.amount, value.source, value.checked_on</code></pre>
-        </figure>
-      </article>
-
-      <article class="co-tech" id="t-gates">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T4 · Publish gates · consent</p>
-          <h3 class="co-tech__t" data-i18n="tech.t4">게이트와 동의: 밖으로 나가기 전에 멈춘다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t4p">뉴스, 글, 지원사업 매칭은 각자의 게이트를 통과해야 밖으로 나갑니다. 통과하지 못하면 공개 빌드에 들어가지 않습니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t4a">뉴스: 숫자 · 번역 · 법적 근거 게이트. 사업자용 추천기는 고정 주제 사전으로만 질의를 만든다</li>
-            <li data-i18n="tech.t4b">블로그: 검토자 승인 + 인용한 법령 근거가 모두 현행일 때만 공개</li>
-            <li data-i18n="tech.t4c">지원사업: 동의가 없으면 매칭 요청을 거부하고, 항목별 출처를 기록한다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t4w"><b>현재.</b> 게이트가 엄격해서 공개 승인된 글과 기사는 아직 0건입니다. <a href="#bm-gate">벤치마크</a></p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">grant match · pseudocode</figcaption>
-<pre><code><span class="tk-k">def</span> match(profile, notices):
-    <span class="tk-k">if not</span> profile.consent:
-        <span class="tk-k">raise</span> ConsentRequired
-    items = [(n, source_of(n)) <span class="tk-k">for</span> n <span class="tk-k">in</span> eligible(profile, notices)]
-    <span class="tk-k">return</span> todo_list(items) + NOTICE  <span class="tk-c"># agency decides; no filing on your behalf</span></code></pre>
-        </figure>
-      </article>
-    </div>
-  </section>
-
-  <!-- 05 아키텍처 -->
   <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
         <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">계산 결과 검토와 공개 절차</h2>
-        <p class="dv-sec__lede" data-i18n="arch.lede">숫자가 나오는 곳은 두 군데뿐입니다. 원문을 확인한 법령 값의 원장과 결정론 계산 엔진. 글, 뉴스, 지원사업 매칭은 모두 그 위에 올라가고, 밖으로 나가기 전에 각자의 게이트를 지납니다.</p>
+        
       </header>
       <div class="co-arch dv-sec__body">
         <figure class="dv-arch">
@@ -517,269 +226,10 @@
               <path d="M80 300V252" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
             </svg>
           </div>
-          <figcaption data-i18n="arch.cap">점선 상자는 아직 개발 중인 부분입니다. 언어 모델은 문장을 다루고, 숫자는 엔진과 원장에서만 옵니다.</figcaption>
+          
         </figure>
-        <ul class="co-legend">
-          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">강조 상자</span><span class="co-legend__d" data-i18n="arch.l1d">테스트가 통과하는 Working prototype</span></li>
-          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">일반 상자</span><span class="co-legend__d" data-i18n="arch.l2d">구현됐지만 테스트 데이터로만 돌거나 공개 승인이 0건</span></li>
-          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">점선 상자</span><span class="co-legend__d" data-i18n="arch.l3d">개발 중, 테스트가 아직 실패</span></li>
-        </ul>
+        
       </div>
-    </div>
-  </section>
-
-  <!-- 06 체험관: 런웨이 랩 (원본 수식의 축약 이식) -->
-  <section class="dv-sec fe-grid-bg" id="experience" data-co-section="experience" aria-labelledby="xp-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="demo.title">운영 자금 계산기</h2>
-        <p class="dv-sec__lede" data-i18n="demo.lede">52개 계산기 중 런웨이 계산기의 핵심 수식을 이 페이지로 옮겼습니다. 프리셋은 원본 사양서의 검증 예제이고, 기대값과 지금 브라우저가 계산한 값을 나란히 보여줍니다. 슬라이더를 움직이면 그 자리에서 다시 계산합니다.</p>
-      </header>
-
-      <div class="fe-lab" data-lab>
-        <p class="fe-lab__tag" data-i18n="demo.tag">실제 수식 · 축약 이식 · 실행 버튼 없음</p>
-        <div class="fe-lab__bar">
-          <p class="fe-lab__k" id="fe-presets-k" data-i18n="demo.presets">사양서 예제</p>
-          <div class="fe-seg" role="group" aria-labelledby="fe-presets-k">
-            <button type="button" class="fe-seg__b" data-preset="spec" aria-pressed="true" data-i18n="demo.p1">기본: 3억 · 월 2,500만 소진</button>
-            <button type="button" class="fe-seg__b" data-preset="hire" aria-pressed="false" data-i18n="demo.p2">3명 채용 후</button>
-            <button type="button" class="fe-seg__b" data-preset="seed" aria-pressed="false" data-i18n="demo.p3">6개월차 투자 5억</button>
-            <button type="button" class="fe-seg__b" data-preset="late" aria-pressed="false" data-i18n="demo.p4">투자 8개월 지연</button>
-            <button type="button" class="fe-seg__b" data-preset="revdelay" aria-pressed="false" data-i18n="demo.p5">매출 3개월 지연</button>
-          </div>
-        </div>
-        <div class="fe-lab__grid">
-          <fieldset class="fe-lab__in">
-            <legend class="fe-lab__k" data-i18n="demo.inputs">입력 · 단위 백만원</legend>
-            <div class="fe-fields" data-inputs></div>
-          </fieldset>
-          <div class="fe-lab__out" aria-live="polite">
-            <div class="fe-readout" data-tone="short">
-              <p class="fe-lab__k" data-i18n="demo.runway">런웨이</p>
-              <p class="fe-readout__n" data-o="runway">12개월</p>
-              <p class="fe-readout__note" data-o="runwayNote"></p>
-            </div>
-            <dl class="fe-kv">
-              <div><dt data-i18n="demo.burn">1개월차 순소진</dt><dd data-o="burn"></dd></div>
-              <div><dt data-i18n="demo.need">목표까지 필요한 추가 자금</dt><dd data-o="need"></dd></div>
-              <div><dt data-i18n="demo.cut">또는 월 비용 감축</dt><dd data-o="cut"></dd></div>
-            </dl>
-            <div class="fe-chart" data-o="chart"></div>
-            <div class="fe-check" data-o="check"></div>
-          </div>
-        </div>
-      </div>
-      <p class="dv-note" data-illustrative data-i18n="demo.note">축약 이식판입니다. 계산 규칙(사용 가능 현금, 월별 잔액 누적, 런웨이, 필요 자금, 필요 감축액)은 원본과 같고 원본 사양서 예제 가운데 5개를 그대로 재현하지만, 원본에 있는 현금 이벤트 표, 사용제한 자금 해제, 스트레스 시나리오, 분포 입력 모의실험, 엑셀 보고서는 빠져 있습니다. 원본 계산기는 비공개 저장소에 있습니다.</p>
-    </div>
-  </section>
-
-  <!-- 07 제품 갤러리 -->
-  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실행 화면</h2>
-        <p class="dv-sec__lede" data-i18n="gal.lede">공개되어 있는 AI 비용 계산기 3종의 실제 화면입니다. Calculator Lab, 뉴스룸, 블로그, 지원사업 화면은 비공개 저장소에 있고 배포 전이라 싣지 않았습니다. 화면을 그려 내지 않습니다.</p>
-      </header>
-      <ul class="co-gallery">
-        <li class="co-shot" data-co-size="lead">
-          <figure>
-            <div class="co-shot__frame"><img src="/assets/img/demos/llm-selfhost-calculator.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="LLM 셀프호스팅 계산기 화면: 모델, 양자화, 하드웨어 입력과 GPU 메모리 적합 결과, 추정 속도, API 대비 비용" data-i18n-attr="alt:gal.a1"></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n-html="gal.c1">LLM Self-hosting Calculator · <a href="https://hyojunguy.github.io/llm-selfhost-calculator/" rel="noopener">열기</a></span>
-              <span class="co-shot__proves" data-i18n="gal.p1">자체 호스팅 대 API 비용을 키 없이 브라우저에서 계산하는 공개 도구가 실제로 돌아간다는 것. 화면의 속도는 추정치입니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="co-shot">
-          <figure>
-            <div class="co-shot__frame"><img src="/assets/img/demos/finetune-method-picker.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="파인튜닝 방법 계산기 화면: 데이터셋, 모델, 튜닝 방식 입력과 학습 VRAM, 학습 시간, 비용 결과" data-i18n-attr="alt:gal.a2"></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n-html="gal.c2">Finetune Method Picker · <a href="https://hyojunguy.github.io/finetune-method-picker/" rel="noopener">열기</a></span>
-              <span class="co-shot__proves" data-i18n="gal.p2">파인튜닝 방식별로 메모리와 시간을 비교하고 각 수치의 계산식을 펼쳐 볼 수 있습니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="co-shot">
-          <figure>
-            <div class="co-shot__frame"><img src="/assets/img/demos/agent-cost-sim.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Agent Cost Sim 화면: 파이프라인 유형을 골라 역할별 모델 라우팅의 비용 차이를 보는 화면" data-i18n-attr="alt:gal.a3"></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n-html="gal.c3">Agent Cost Sim · <a href="https://hyojunguy.github.io/agent-cost-sim/" rel="noopener">열기</a></span>
-              <span class="co-shot__proves" data-i18n="gal.p3">파이프라인 유형만 고르면 역할별 모델 라우팅의 비용 차이를 배포 전에 계산한다는 것. 품질은 예측하지 않습니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 08 벤치마크 -->
-  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
-        <p class="dv-sec__lede" data-i18n="bm.lede">성능 수치가 아니라 검증 수치입니다. 테스트 수치는 2026-12-15에 다시 돌린 값이고, 코드는 비공개라 링크 대신 무엇을 돌렸는지 적었습니다.</p>
-      </header>
-      <div class="co-bench">
-        <table class="co-bench__table">
-          <caption data-i18n="bm.cap">테스트 재실행 · 사양서 예제 · 공개 게이트</caption>
-          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
-          <tbody>
-            <tr data-co-tag="measured" id="bm-lab">
-              <th scope="row" data-i18n="bm.r1">Calculator Lab 계산기 테스트</th>
-              <td class="co-bench__v" data-i18n="bm.r1v">6,415 / 6,419 통과 · 실패 0 · 건너뜀 4</td>
-              <td class="co-bench__cond" data-i18n="bm.r1c">2026-12-15 재실행. 이전 실행의 그래프·API 경로 동등성 실패 1건은 이번에 통과</td>
-              <td class="co-bench__src" data-i18n="bm.src1">비공개 저장소 테스트 재실행</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r2">계산기 수</th>
-              <td class="co-bench__v" data-i18n="bm.r2v">52개 · 선반 7개</td>
-              <td class="co-bench__cond" data-i18n="bm.r2c">확장 12, 세무 8, 스타트업 8, 외식업 8, 사업 일반 6, 커머스 6, 지원사업 4</td>
-              <td class="co-bench__src" data-i18n="bm.src2">선반별 사양서 디렉터리 52개</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r3">블로그·뉴스룸 코드베이스 테스트</th>
-              <td class="co-bench__v" data-i18n="bm.r3v">1,831 / 1,857 통과 · 실패 5</td>
-              <td class="co-bench__cond" data-i18n="bm.r3c">실패: 코파일럿 서버, 편집 에이전트 실행기, 원장 통합 검사, 데이터셋 생성기</td>
-              <td class="co-bench__src" data-i18n="bm.src1">비공개 저장소 테스트 재실행</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r4">R&amp;D 과제 흐름 테스트</th>
-              <td class="co-bench__v" data-i18n="bm.r4v">24 / 24 통과</td>
-              <td class="co-bench__cond" data-i18n="bm.r4c">동의 없는 매칭 요청 거부, 항목별 출처 기록 포함. 테스트 데이터만 사용</td>
-              <td class="co-bench__src" data-i18n="bm.src1">비공개 저장소 테스트 재실행</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured" id="bm-demo">
-              <th scope="row" data-i18n="bm.r5">런웨이 사양서 예제 재현</th>
-              <td class="co-bench__v" data-i18n="bm.r5v">5 / 5 일치</td>
-              <td class="co-bench__cond" data-i18n="bm.r5c">기본 12개월·필요 자금 1.5억·감축 8,333,334원, 3명 채용 6개월, 6개월차 투자 32개월, 투자 지연 12개월, 매출 지연 10개월·순소진 3,500만원</td>
-              <td class="co-bench__src"><a href="#experience" data-i18n="bm.src5">이 페이지의 데모, 브라우저에서 계산</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured" id="bm-gate">
-              <th scope="row" data-i18n="bm.r6">공개 승인</th>
-              <td class="co-bench__v" data-i18n="bm.r6v">글 0 / 460 · 뉴스 0 / 80</td>
-              <td class="co-bench__cond" data-i18n="bm.r6c">검토자 승인과 근거 현행 게이트를 통과한 것만 공개 빌드에 들어감</td>
-              <td class="co-bench__src" data-i18n="bm.src6">콘텐츠 상태 원장</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 09 연구 -->
-  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
-        <p class="dv-sec__lede" data-i18n="res.lede">발표한 논문은 없습니다. 제품을 받치는 설계 노트와, 실제로 열리는 공개 도구만 적었습니다.</p>
-      </header>
-      <ol class="co-research dv-sec__body">
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span>Design note</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t1">사양서 예제를 테스트로 쓰기</h3>
-          <p class="co-paper__d" data-i18n="res.d1">계산기 52개의 사양서 예제가 그대로 테스트가 되고, 화면·API·에이전트 도구가 같은 답을 내는지 동등성으로 확인하는 구조.</p>
-          <p class="co-paper__links"><a href="#t-engine" data-i18n="res.l1">T1 결정론 엔진</a></p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span>Design note</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t2">언어 모델이 숫자를 만들지 않게 하기</h3>
-          <p class="co-paper__d" data-i18n="res.d2">숫자는 법령 원장과 엔진에서만 나오고, 글의 예시 숫자도 빌드 때 엔진이 계산합니다. 법이 바뀌면 의존하는 글과 계산기를 함께 다시 검사합니다.</p>
-          <p class="co-paper__links"><a href="#t-registry" data-i18n="res.l2">T3 법령 값 원장</a></p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span>Design note</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t3">동의가 먼저인 지원사업 매칭</h3>
-          <p class="co-paper__d" data-i18n="res.d3">동의 없이는 매칭하지 않고, 항목마다 출처를 남기며, 선정은 기관이 결정한다는 문구를 결과에 고정합니다.</p>
-          <p class="co-paper__links"><a href="#t-gates" data-i18n="res.l3">T4 게이트와 동의</a></p>
-        </li>
-        <li class="co-paper" data-status="dev">
-          <p class="co-paper__meta"><span>Report drafts</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t4">시장 · 경쟁 조사 보고서</h3>
-          <p class="co-paper__d" data-i18n="res.d4">국내외 경쟁 서비스 데이터셋과 정기 보고서 초안 8편. 모두 검토 대기라 공개하지 않습니다. 경쟁 서비스는 기준점으로만 씁니다.</p>
-        </li>
-        <li class="co-paper" data-status="shipped">
-          <p class="co-paper__meta"><span>Open tool</span></p>
-          <h3 class="co-paper__t">llm-selfhost-calculator</h3>
-          <p class="co-paper__d" data-i18n="res.d5">자체 호스팅 대 API 비용, GPU 메모리 적합성.</p>
-          <p class="co-paper__links"><a href="https://hyojunguy.github.io/llm-selfhost-calculator/" rel="noopener" data-i18n="res.open">열기</a></p>
-        </li>
-        <li class="co-paper" data-status="shipped">
-          <p class="co-paper__meta"><span>Open tool</span></p>
-          <h3 class="co-paper__t">finetune-method-picker</h3>
-          <p class="co-paper__d" data-i18n="res.d6">파인튜닝 방법별 메모리, 시간, 비용.</p>
-          <p class="co-paper__links"><a href="https://hyojunguy.github.io/finetune-method-picker/" rel="noopener" data-i18n="res.open">열기</a></p>
-        </li>
-        <li class="co-paper" data-status="shipped">
-          <p class="co-paper__meta"><span>Open tool</span></p>
-          <h3 class="co-paper__t">agent-cost-sim</h3>
-          <p class="co-paper__d" data-i18n="res.d7">멀티에이전트 파이프라인의 역할별 모델 라우팅 비용.</p>
-          <p class="co-paper__links"><a href="https://hyojunguy.github.io/agent-cost-sim/" rel="noopener" data-i18n="res.open">열기</a></p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 10 비즈니스 모델 -->
-  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">고객 계약과 매출은 아직 없습니다. 다음은 검토 중인 제공 방식입니다.</p>
-      </header>
-      <div class="co-biz">
-        <ol class="co-biz__flow">
-          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">예비·초기 창업가, 1인 사업자</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f2k">제공</span><span class="co-biz__v" data-i18n="biz.f2">계산기 · 글 · 지원사업 매칭</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.f3">저장 · 보고서 · 알림 구독 (가설)</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">확인 날짜가 붙은 법령 원장과 테스트되는 엔진</span></li>
-        </ol>
-        <dl class="co-biz__canvas">
-          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원</dt><dd data-i18n="biz.v1">가설: 계산기와 글은 무료로 열어 두고, 시나리오 저장과 보고서 내보내기, 지원사업 알림과 매칭, 사무소용 고객 관리 좌석을 구독으로 받습니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k2">채널</dt><dd data-i18n="biz.v2">창업가를 돕는 세무·회계 사무소 (가설)</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k3">지금</dt><dd data-i18n="biz.v3">매출 0, 고객 0, 배포 전. 공개된 것은 무료 도구 3종뿐입니다.</dd></div>
-          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">해자</dt><dd data-i18n="biz.v4">확인 날짜가 붙은 법령 값 원장과, 사양서 예제가 곧 테스트인 계산 엔진. 법이 바뀌면 원장이 표시하고 영향받는 계산기와 글이 함께 다시 검사됩니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k5">리스크</dt><dd data-i18n="biz.v5">세무·법률 판단으로 읽힐 위험. 결과는 계산이지 자문이 아니라는 문구와 근거 표시로 대응합니다.</dd></div>
-        </dl>
-        <aside class="dv-bench" aria-labelledby="ref-title">
-          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.bench">Benchmark references</h3>
-          <ul class="dv-bench__list">
-            <li><span class="dv-bench__name">Stripe Atlas</span><span class="dv-bench__why" data-i18n="biz.b1">법인 설립을 한 흐름의 온보딩으로 만드는 방식의 기준점</span></li>
-            <li><span class="dv-bench__name">Carta</span><span class="dv-bench__why" data-i18n="biz.b2">지분과 희석을 누구나 읽게 보여주는 방식의 기준점</span></li>
-            <li><span class="dv-bench__name">FounderOS</span><span class="dv-bench__why" data-i18n="biz.b3">창업가의 운영 업무를 한 화면에 모으는 방식의 기준점</span></li>
-          </ul>
-          <p class="dv-bench__caveat"></p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11 로드맵 -->
-  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">공고 원문을 연결하고 지원사업 알림과 정기 보고서를 추가할 계획입니다.</p>
-      </header>
-      <ol class="co-roadmap dv-sec__body">
-        <li class="co-mile" data-status="shipped"><span class="co-mile__when" data-i18n="road.w1">공개</span><h3 class="co-mile__t" data-i18n="road.t1">AI 비용 계산기 3종</h3><p class="co-mile__d" data-i18n="road.d1">자체 호스팅, 파인튜닝, 에이전트 라우팅 비용. 브라우저 전용.</p></li>
-        <li class="co-mile" data-status="prototype" data-co-now><time class="co-mile__when" datetime="2026-12">2026-12</time><h3 class="co-mile__t" data-i18n="road.t2">Calculator Lab과 R&amp;D 과제 흐름</h3><p class="co-mile__d" data-i18n="road.d2">계산기 52개 테스트 통과, 과제 흐름 24/24, 뉴스룸과 블로그 게이트 구현. 배포 전.</p></li>
-        <li class="co-mile" data-status="dev"><span class="co-mile__when" data-i18n="road.wNext">다음</span><h3 class="co-mile__t" data-i18n="road.t3">남은 실패를 고치고 첫 글 공개</h3><p class="co-mile__d" data-i18n="road.d3">남은 테스트 실패를 고치고, 검토자가 승인한 글부터 블로그 공개 빌드에 올리기.</p></li>
-        <li class="co-mile" data-status="dev"><span class="co-mile__when" data-i18n="road.wNext">다음</span><h3 class="co-mile__t" data-i18n="road.t4">시장 조사 공개 · 창업가 코파일럿</h3><p class="co-mile__d" data-i18n="road.d4">시장·경쟁 조사 보고서 검토와 공개, 계산 엔진을 도구로 쓰는 코파일럿.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when" data-i18n="road.wLater">이후</span><h3 class="co-mile__t" data-i18n="road.t5">실제 공고 출처와 지원사업 알림</h3><p class="co-mile__d" data-i18n="road.d5">출처별 이용 조건을 확인한 뒤 실제 공고 출처를 연결합니다.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when" data-i18n="road.wLater">이후</span><h3 class="co-mile__t" data-i18n="road.t6">정기 경영 보고서 · 공개 배포 · 화이트라벨</h3><p class="co-mile__d" data-i18n="road.d6">회사 숫자로 매달 다시 계산되는 보고서, Calculator Lab 공개 배포, 사무소용 화이트라벨.</p></li>
-      </ol>
     </div>
   </section>
 

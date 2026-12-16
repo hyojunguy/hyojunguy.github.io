@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Generative Media Studio · 한효정</title>
-<meta name="description" content="콘티를 촬영 단위로 나누고 각 장면에 쓸 영상과 음악, 목소리를 생성합니다. 생성 결과를 다시 검사하는 코드도 함께 만들었습니다. 아래에 검사 기준을 통과하지 못한 사례와 측정 조건을 남겼습니다.">
+<meta name="description" content="같은 인물이 다른 장소와 조명 아래 등장하는 43초 광고입니다. 여덟 장면을 이어 보고, 다음 장면에 쓸 카메라 구도와 생성 프롬프트도 만들어 보세요.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#140d10">
 <link rel="canonical" href="https://hyojunguy.github.io/d/generative-media-studio/">
@@ -16,8 +16,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
-<meta property="og:title" content="Generative Media Studio · 한효정">
-<meta property="og:description" content="콘티를 촬영 단위로 나누고 각 장면에 쓸 영상과 음악, 목소리를 생성합니다. 생성 결과를 다시 검사하는 코드도 함께 만들었습니다. 아래에 검사 기준을 통과하지 못한 사례와 측정 조건을 남겼습니다.">
+<meta property="og:title" content="Generative Media Studio · 한 인물로 이어지는 광고 영상">
+<meta property="og:description" content="같은 인물이 다른 장소와 조명 아래 등장하는 43초 광고입니다. 여덟 장면을 이어 보고, 다음 장면에 쓸 카메라 구도와 생성 프롬프트도 만들어 보세요.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/generative-media-studio/">
 <meta property="og:image" content="https://hyojunguy.github.io/d/generative-media-studio/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,15 +29,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/division.css">
-<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/assets/css/company.css?v=products2">
 <link rel="stylesheet" href="/d/generative-media-studio/page.css">
 
 <script type="importmap">
 {
   "imports": {
-    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=3cc84a5",
-    "/d/generative-media-studio/strings.js": "/d/generative-media-studio/strings.js?v=3cc84a5",
-    "/assets/js/divisions.js": "/assets/js/divisions.js?v=3cc84a5",
+    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=products2",
+    "/d/generative-media-studio/strings.js": "/d/generative-media-studio/strings.js?v=products2",
+    "/assets/js/divisions.js": "/assets/js/divisions.js?v=products2",
     "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
   }
@@ -49,11 +49,9 @@
 <a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
 
 <header class="dv-head"></header>
-<nav class="co-nav" aria-label="회사 섹션"></nav>
+<nav class="co-nav" aria-label="페이지 메뉴"></nav>
 
 <main id="main">
-
-  <!-- 01 개요: 밤의 사운드 스테이지 (히어로 3D) + 한눈에 -->
   <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
     <div class="dv-hero gm-hero">
       <div class="dv-stage" aria-hidden="true">
@@ -91,300 +89,54 @@
           <span data-dv="groupKr">모델 · 문서 · 미디어 연구</span>
         </p>
         <h1 class="dv-title" id="dv-title" data-dv="name">Generative Media Studio</h1>
-        <p class="dv-tag" lang="en" data-dv="tag">Shot planning and automated media checks</p>
-        <p class="lede" data-i18n="hero.lede">콘티를 촬영 단위로 나누고 각 장면에 쓸 영상과 음악, 목소리를 생성합니다. 생성 결과를 다시 검사하는 코드도 함께 만들었습니다. 아래에 검사 기준을 통과하지 못한 사례와 측정 조건을 남겼습니다.</p>
+        <p class="dv-tag" lang="en" data-dv="tag">A recurring character across eight shots</p>
+        <p class="lede" data-i18n="hero.lede">같은 인물이 다른 장소와 조명 아래 등장하는 43초 광고입니다. 여덟 장면을 이어 보고, 다음 장면에 쓸 카메라 구도와 생성 프롬프트도 만들어 보세요.</p>
         <div class="dv-hero__actions">
-          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">샷 직접 잡아 보기</a>
-          <a class="dv-btn" href="#products" data-i18n="hero.cta2">제품 보기</a>
+          <a class="dv-btn dv-btn--accent" href="#gallery" data-i18n="hero.cta">광고 영상 보기</a>
+          <a class="dv-btn" href="#experience" data-i18n="hero.cta2">장면 구성하기</a>
         </div>
       </div>
     </div>
-    <div class="co-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">생성 모델을 바꿔도 같은 장면을 비교할 수 있도록 <em>장면별 제작 조건</em>을 기록합니다.</p>
-      <div data-co-statusmix></div>
-      <dl class="co-facts">
-        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">영상 · 캐릭터 · 음악 · 음성 생성 파이프라인</dd></div>
-        <div><dt data-i18n="ov.k2">고객 (가설)</dt><dd data-i18n="ov.v2">브랜드·커머스 마케팅, 교육 콘텐츠, 게임·IP 스튜디오</dd></div>
-        <div><dt data-i18n="ov.k3">단계</dt><dd data-i18n="ov.v3">Working prototype · 광고 필름 서비스는 Vision</dd></div>
-        <div><dt data-i18n="ov.k4">기반</dt><dd data-i18n="ov.v4">20년 이상의 엔지니어링 경험</dd></div>
-      </dl>
-    </div>
+    
   </section>
 
-  <!-- 02 제품 라인업: 스튜디오의 부서들 -->
-  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
+  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">영상 제작 도구</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">43초 광고 영상 제작에 사용한 도구와 음성·음악 생성 실험을 정리했습니다. 별도 서비스로 출시하지는 않았습니다.</p>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">NUBO COFFEE · 43초 광고</h2>
+        
       </header>
-      <div data-co-lineup>
-        <ul class="co-lineup__list">
-          <li class="co-product" id="p-shot" data-status="prototype" data-co-tier="flagship">
-            <p class="co-product__k">Flagship · Video</p>
-            <h3 class="co-product__name">Shot Pipeline</h3>
-            <p class="co-product__what" data-i18n="prod.p1">구조화된 샷 설계를 영상 생성기 입력으로 넘기고, 레퍼런스 조건 영상 LoRA로 여러 샷에 같은 얼굴을 붙잡습니다. 오픈 웨이트 MoE 영상 DiT 위로 옮긴 학습 레시피로 합성 인물 두 명을 학습해 43초짜리 8샷 광고 필름까지 만들었습니다.</p>
-            <ul class="co-product__specs">
-              <li data-i18n="prod.p1s1">레퍼런스 조건 영상 LoRA · identity +70%</li>
-              <li data-i18n="prod.p1s2">합성 인물 데이터셋 빌더 · GPU 없는 스모크 하네스</li>
-              <li data-i18n="prod.p1s3">사전등록 게이트 (ArcFace · CLIP-T)</li>
-            </ul>
-          </li>
-          <li class="co-product" id="p-character" data-status="dev">
-            <span class="co-product__no">P2</span>
-            <div><p class="co-product__k">Character</p><h3 class="co-product__name">Character Forge</h3></div>
-            <p class="co-product__what" data-i18n="prod.p2">표정 124종, 동작 145종 온톨로지를 코드로 만들고 검증기로 지킵니다. 1차 어댑터를 폐기한 뒤 잘림 게이트를 통과한 데이터로 다시 학습하는 중입니다.</p>
-          </li>
-          <li class="co-product" id="p-sound" data-status="prototype">
-            <span class="co-product__no">P3</span>
-            <div><p class="co-product__k">Music</p><h3 class="co-product__name">Sound Logo</h3></div>
-            <p class="co-product__what" data-i18n="prod.p3">음과 리듬은 코드가 정한 소닉 로고에 음악 모델 편곡을 입힙니다. 창작에 쓰기 전에 로딩, 실시간 계수, 에너지, 메모리, 동시 처리 확장을 먼저 쟀습니다.</p>
-          </li>
-          <li class="co-product" id="p-voice" data-status="prototype">
-            <span class="co-product__no">P4</span>
-            <div><p class="co-product__k">Voice</p><h3 class="co-product__name">Voice Bench</h3></div>
-            <p class="co-product__what" data-i18n="prod.p4">다국어 TTS 벤치 하네스(120문장, 지금까지 4종 실측)와, 합성한 뒤 다시 알아듣고 코드로 비교하는 발음 왕복 검증. 사람 목소리는 사람이 듣고 승인하기 전에는 내보내지 않습니다.</p>
-          </li>
-          <li class="co-product" id="p-lens" data-status="prototype">
-            <span class="co-product__no">P5</span>
-            <div><p class="co-product__k">Prompt</p><h3 class="co-product__name">Lens Rig</h3></div>
-            <p class="co-product__what" data-i18n="prod.p5">WebGL 렌즈 리그가 입력 장치인 시네마틱 프롬프트 빌더. 초점거리와 조리개를 돌리면 프롬프트가 바뀌고, 프롬프트를 고치면 리그가 따라 움직입니다. 아래 데모은 이 아이디어를 축소한 예시입니다.</p>
-          </li>
-          <li class="co-product" id="p-shorts" data-status="dev">
-            <span class="co-product__no">P6</span>
-            <div><p class="co-product__k">Short-form IP</p><h3 class="co-product__name">Series Engine</h3></div>
-            <p class="co-product__what" data-i18n="prod.p6">설정, 캐릭터, 로어 그래프를 공유 엔진 위에 둔 숏폼 IP 시스템. 제작 엔진과 시청 데이터 루프를 만드는 중입니다.</p>
-          </li>
-          <li class="co-product" id="p-adfilm" data-status="vision">
-            <span class="co-product__no">P7</span>
-            <div><p class="co-product__k">Service</p><h3 class="co-product__name">Ad Film Studio</h3></div>
-            <p class="co-product__what" data-i18n="prod.p7">브리프를 넣으면 게이트를 통과한 4샷 이상의 광고 필름이 나오는 서비스. 파이프라인은 있지만 제품으로 출시하지 않았습니다.</p>
-          </li>
-        </ul>
-      </div>
+      <video controls playsinline preload="metadata" style="display:block;width:100%;max-height:76vh;background:#08090c;border-radius:12px;margin-bottom:2rem" aria-label="NUBO COFFEE" src="/demos/ref2va/media/nubo-film-a.mp4"></video>
+      <ul class="co-gallery">
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/demos/ref2va/media/character-ad-film-a-shots.jpg" width="1640" height="490" loading="lazy" decoding="async" alt="가상 커피 브랜드 광고에 들어간 8개 샷의 스틸. 주방, 거리, 사무실, 카페, 클로즈업에서 같은 인물이 나온다." data-i18n-attr="alt:gal.a3"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c3">NUBO COFFEE</span>
+              <span class="co-shot__proves" data-i18n="gal.p3">가상 커피 브랜드 광고의 여덟 장면</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><video controls playsinline preload="none" poster="/assets/video/10-mediagen.jpg" width="1920" height="1080" aria-label="생성 미디어 파이프라인 소개 영상, 33초" data-i18n-attr="aria-label:gal.a4"><source src="/assets/video/10-mediagen.mp4" type="video/mp4"></video></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c4">스튜디오 소개 영상</span>
+              <span class="co-shot__proves" data-i18n="gal.p4">한국어 자막 포함 · 33초</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- 03 산업별 솔루션 (적용 시나리오, 납품 사례 아님) -->
-  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">제작 분야별 활용 예</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">업무별로 기대하는 효과를 정리했습니다. 현장 측정은 아직 진행하지 않았습니다.</p>
-      </header>
-      <div class="co-solutions" data-co-switcher>
-        <section class="co-sol" data-co-industry="commerce" data-co-default>
-          <h3 class="co-sol__name" data-i18n="sol.a">커머스</h3>
-          <p class="co-sol__problem" data-i18n="sol.ap">상품 하나에 비율과 길이가 다른 컷이 여러 벌 필요한데, 소재는 늘 모자라고 만드는 데는 오래 걸립니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">세로 숏폼, 가로 배너, 짧은 범퍼마다 처음부터 다시 찍는다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">한 번 쓴 샷 설계 · 같은 캐릭터 · 같은 사운드 로고</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">설계 재사용으로 여러 규격의 컷을 한 흐름에서 뽑는다</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-shot">Shot Pipeline</a></li><li><a href="#p-sound">Sound Logo</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="education">
-          <h3 class="co-sol__name" data-i18n="sol.b">교육</h3>
-          <p class="co-sol__problem" data-i18n="sol.bp">강의 클립에 여러 언어의 내레이션을 붙이면 고유명사 발음이 가장 먼저 틀립니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">언어마다 맞는 음성 모델을 감으로 고른다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">TTS 벤치로 언어별 모델 선택 · 발음 왕복 검증</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">잘못 읽은 고유명사를 내보내기 전에 코드가 잡는다</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-voice">Voice Bench</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="games">
-          <h3 class="co-sol__name" data-i18n="sol.c">게임 · IP</h3>
-          <p class="co-sol__problem" data-i18n="sol.cp">오리지널 캐릭터가 컷마다 다른 얼굴로 나오면 IP가 쌓이지 않습니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">잘린 학습 클립이 캐릭터를 조용히 망가뜨린다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">표정·동작 온톨로지 · 잘림 게이트를 통과한 데이터로만 학습</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">흔들리지 않는 오리지널 스포츠 아키타입 캐릭터</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-character">Character Forge</a></li><li><a href="#p-shot">Shot Pipeline</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="brand">
-          <h3 class="co-sol__name" data-i18n="sol.d">브랜드 사운드</h3>
-          <p class="co-sol__problem" data-i18n="sol.dp">음악 모델에 매번 맡기면 브랜드 소리가 매번 달라집니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.dc">같은 브랜드인데 로고 사운드가 일정하지 않다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.dd">음과 리듬은 코드가 정하고, 편곡만 모델에 맡긴다</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.do">어떤 편곡에서도 알아들을 수 있는 같은 모티프</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-sound">Sound Logo</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="shortform">
-          <h3 class="co-sol__name" data-i18n="sol.e">숏폼 시리즈</h3>
-          <p class="co-sol__problem" data-i18n="sol.ep">세계관이 있는 시리즈는 회차가 늘수록 설정이 어긋납니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ec">설정과 캐릭터가 회차마다 다른 문서에 흩어져 있다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ed">설정 · 캐릭터 · 로어 그래프를 공유하는 엔진 (개발 중)</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.eo">시청 데이터가 다음 회차 설계로 돌아오는 루프</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-shorts">Series Engine</a></li></ul>
-        </section>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 기술 -->
-  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">생성 결과 검사</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">장면이 바뀌어도 인물의 외형을 유지하는 방법과 생성된 파일의 형식, 품질을 검사하는 방법을 다룹니다.</p>
-      </header>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T1 · Identity</p>
-          <h3 class="co-tech__t" data-i18n="tech.t1">레퍼런스를 시퀀스 앞에 고정해 같은 얼굴을 붙잡는다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t1p">레퍼런스 스틸을 VAE latent로 인코딩해 디노이징 시퀀스 앞에 노이즈 없이 고정하고 손실에서 뺍니다. 매 샘플을 확률 p로만 조건화하고 나머지는 일반 학습으로 둡니다. p를 1.0으로 올리면 오히려 identity가 무너졌고, 피크는 p=0.8~0.9였습니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t1a">레퍼런스 스틸 4장을 latent로 인코딩한다</li>
-            <li data-i18n="tech.t1b">확률 p로 시퀀스 앞에 붙이고, 그 부분은 손실에서 뺀다</li>
-            <li data-i18n="tech.t1c">나머지 샘플은 조건 없이 학습해 결합을 유지한다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>이식하며 찾은 것.</b> GPU를 쓰기 전에 실제 config 클래스를 축소한 스모크가 MoE 계약 3건을 잡았습니다. 타임스텝은 프레임이 아니라 토큰 단위로 받고, bf16 체크포인트에서도 time embedder와 norm은 fp32로 두며, MoE 라우팅은 스텝 단위라 레퍼런스 앵커는 임베딩 태그로만 작동합니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">train_step · pseudocode</figcaption>
-<pre><code><span class="tk-k">def</span> train_step(clip, refs, p):
-    x = vae.encode(clip)
-    <span class="tk-k">if</span> random() &lt; p:
-        r = vae.encode(refs)            <span class="tk-c"># frozen, no noise</span>
-        seq = concat(r, add_noise(x))
-        <span class="tk-k">return</span> denoise_loss(model, seq, skip=len(r))
-    <span class="tk-c"># keep plain training in the mix</span>
-    <span class="tk-k">return</span> denoise_loss(model, add_noise(x))</code></pre>
-        </figure>
-      </article>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T2 · Gates</p>
-          <h3 class="co-tech__t" data-i18n="tech.t2">코드가 다시 잰다, 통과한 것만 나간다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t2p">잘린 학습 클립, 정체성 점수, 프롬프트 충실도, 발음을 코드가 측정합니다. 1차 캐릭터 어댑터는 학습 클립 48개 중 79%가 잘려 있던 것을 데이터 감사로 찾아내 전량 폐기했고, 그 뒤로 잘림 게이트가 학습 앞에 섭니다. 게이트에서 떨어지면 프롬프트를 손보는 대신 샷 설계로 돌아갑니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t2w">모든 게이트가 일관성만 물으면, 나쁜 레퍼런스에 대한 높은 일관성도 통과합니다. 그래서 쓸 만한지를 묻는 게이트를 먼저 둡니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">ship_gate · pseudocode</figcaption>
-<pre><code><span class="tk-k">def</span> ship(take):
-    <span class="tk-k">if</span> subject_touches_frame_edge(take):
-        <span class="tk-k">return</span> <span class="tk-s">"reject: cropped"</span>
-    <span class="tk-k">if</span> take.kind == <span class="tk-s">"voice"</span>:
-        heard = asr(take.audio)       <span class="tk-c"># round trip</span>
-        <span class="tk-k">if</span> <span class="tk-k">not</span> same_words(heard, take.script):
-            <span class="tk-k">return</span> <span class="tk-s">"reject: pronunciation"</span>
-        <span class="tk-k">return</span> <span class="tk-s">"hold: human listen"</span>
-    <span class="tk-k">return</span> <span class="tk-s">"pass"</span></code></pre>
-        </figure>
-      </article>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T3 · Shot spec</p>
-          <h3 class="co-tech__t" data-i18n="tech.t3">콘티가 설계를 소유하고, 형식은 코드가 쥔다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t3p">샷마다 피사체, 카메라 움직임, 렌즈, 조명을 구조화된 필드로 적습니다. 모델에게 매번 산문으로 부탁하지 않으니 같은 설계에서 같은 프롬프트가 나옵니다. 화각은 풀프레임 광학 공식으로 계산합니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>직접 확인.</b> 오른쪽 코드는 이 페이지 데모이 실제로 돌리는 조립 함수의 발췌입니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">demo.js · excerpt</figcaption>
-<pre><code><span class="tk-k">export function</span> buildPrompt(s) {
-  <span class="tk-k">return</span> <span class="tk-s">`${FRAMING(s.lens)} on a ${s.lens}mm lens, `</span> +
-    <span class="tk-s">`${APERTURE(s.lens)}. Subject: ${SUBJECT[s.subject]}, `</span> +
-    <span class="tk-s">`Camera: ${MOVE[s.move].txt}. `</span> +
-    <span class="tk-s">`Light: ${LIGHT[s.light].txt}. ...`</span>;
-}
-<span class="tk-c">// vertical FOV, full frame (24 mm tall)</span>
-<span class="tk-k">const</span> lensFov = (mm) =&gt;
-  2 * Math.atan(24 / (2 * mm)) * 180 / Math.PI;</code></pre>
-        </figure>
-      </article>
-    </div>
-  </section>
-
-  <!-- 05 아키텍처 -->
-  <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">콘티부터 최종 편집까지</h2>
-        <p class="dv-sec__lede" data-i18n="arch.lede">생성기는 갈아 끼울 수 있는 부품입니다. 바뀌지 않는 것은 샷 설계 형식과 출고 전 게이트입니다.</p>
-      </header>
-      <div class="co-arch dv-sec__body">
-        <figure class="dv-arch">
-          <div class="dv-arch__canvas">
-            <svg viewBox="0 0 760 340" role="img" aria-labelledby="arch-svg-t arch-svg-d">
-              <title id="arch-svg-t">Brief to shot spec to generators to gates to delivery</title>
-              <desc id="arch-svg-d">A brief becomes a structured shot spec. Video, character, music and voice generators read the spec. Code gates measure crops, identity, prompt fidelity and pronunciation, with a human listening gate for audio. Passing takes are assembled into one mux. The ad-film service is a vision and the audience feedback loop is in development.</desc>
-              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
-
-              <rect x="10" y="14" width="150" height="250" rx="10" class="arch-zone"/>
-              <text x="24" y="36" class="arch-zone-label">DESIGN</text>
-              <rect x="26" y="60" width="118" height="62" rx="6" class="arch-box"/>
-              <text x="40" y="88" class="arch-label">Brief</text><text x="40" y="107" class="arch-sub">story · brand</text>
-              <rect x="26" y="160" width="118" height="78" rx="6" class="arch-box arch-box--accent"/>
-              <text x="40" y="188" class="arch-label">Shot spec</text><text x="40" y="207" class="arch-sub">subject · move</text><text x="40" y="224" class="arch-sub">lens · light</text>
-              <path d="M85 122V158" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
-
-              <rect x="190" y="14" width="200" height="250" rx="10" class="arch-zone"/>
-              <text x="204" y="36" class="arch-zone-label">GENERATE</text>
-              <rect x="206" y="50" width="168" height="44" rx="6" class="arch-box"/><text x="220" y="70" class="arch-label">Video DiT</text><text x="220" y="86" class="arch-sub">+ ref-conditioned LoRA</text>
-              <rect x="206" y="102" width="168" height="44" rx="6" class="arch-box"/><text x="220" y="122" class="arch-label">Character</text><text x="220" y="138" class="arch-sub">124 expr · 145 actions</text>
-              <rect x="206" y="154" width="168" height="44" rx="6" class="arch-box"/><text x="220" y="174" class="arch-label">Music</text><text x="220" y="190" class="arch-sub">code logo + model score</text>
-              <rect x="206" y="206" width="168" height="44" rx="6" class="arch-box"/><text x="220" y="226" class="arch-label">Voice (TTS)</text><text x="220" y="242" class="arch-sub">bench · 4 measured</text>
-              <path d="M144 199H204" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
-
-              <rect x="420" y="14" width="170" height="250" rx="10" class="arch-zone"/>
-              <text x="434" y="36" class="arch-zone-label">GATE</text>
-              <rect x="436" y="50" width="138" height="200" rx="6" class="arch-box arch-box--accent"/>
-              <text x="450" y="74" class="arch-label">Measured in code</text>
-              <text x="450" y="100" class="arch-sub">crop gate</text>
-              <text x="450" y="122" class="arch-sub">identity (ArcFace)</text>
-              <text x="450" y="144" class="arch-sub">prompt (CLIP-T)</text>
-              <text x="450" y="166" class="arch-sub">ASR round-trip</text>
-              <text x="450" y="188" class="arch-sub">RTF · VRAM · energy</text>
-              <text x="450" y="216" class="arch-label">Human listen</text>
-              <text x="450" y="236" class="arch-sub">before audio ships</text>
-              <path d="M374 150H434" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
-              <path d="M505 250 V300 H85 V240" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
-              <text x="210" y="318" class="arch-sub">fail → back to the shot spec, not a prompt tweak</text>
-
-              <rect x="620" y="50" width="126" height="62" rx="6" class="arch-box"/>
-              <text x="634" y="76" class="arch-label">Assemble</text><text x="634" y="95" class="arch-sub">one mux · compress</text>
-              <path d="M574 81H618" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
-              <rect x="620" y="140" width="126" height="56" rx="6" class="arch-box arch-box--muted"/>
-              <text x="634" y="164" class="arch-label">Ad-film service</text><text x="634" y="182" class="arch-sub">vision</text>
-              <rect x="620" y="210" width="126" height="56" rx="6" class="arch-box arch-box--muted"/>
-              <text x="634" y="234" class="arch-label">Audience loop</text><text x="634" y="252" class="arch-sub">in development</text>
-              <path d="M683 112V138" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
-            </svg>
-          </div>
-          <figcaption data-i18n="arch.cap">실선은 구현된 경로, 흐린 상자는 아직 비전이거나 개발 중인 부분입니다. 게이트에서 떨어지면 프롬프트를 손보는 대신 샷 설계로 돌아갑니다.</figcaption>
-        </figure>
-        <ul class="co-legend">
-          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">자체 설계</span><span class="co-legend__d" data-i18n="arch.l1d">샷 설계 형식 · 측정 게이트</span></li>
-          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">갈아 끼우는 생성기</span><span class="co-legend__d" data-i18n="arch.l2d">오픈 웨이트 모델 위에</span></li>
-          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">비전 · 개발 중</span><span class="co-legend__d" data-i18n="arch.l3d">서비스와 시청 데이터 루프</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 체험관: 샷 컴포저. 같은 무대를 샷 카메라 시점으로 -->
   <section class="dv-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">장면 구성 실습</h2>
-        <p class="dv-sec__lede" data-i18n="xp.lede">고르는 대로 무대의 카메라가 움직이고, 생성 모델에 넘길 샷 설계와 프롬프트가 코드로 조립됩니다. 화면에 가까워질 때 불러오고, 화면 밖이면 멈춥니다.</p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">카메라 구도와 프롬프트</h2>
+        <p class="dv-sec__lede" data-i18n="xp.lede">카메라 위치와 장면 조건을 고르면 미리보기와 프롬프트가 함께 바뀝니다. 영상 생성은 포함되지 않습니다.</p>
       </header>
       <div class="co-xp gm-xp" data-co-xp>
         <div class="co-xp__stage">
@@ -468,239 +220,72 @@
             <button type="button" class="dv-btn" data-act="copy" data-i18n="xp.copy">프롬프트 복사</button>
           </div>
           <p class="gm-status" role="status" data-out="status"></p>
-          <p class="dv-note" data-illustrative data-i18n="xp.note">이 데모은 생성 모델을 돌리지 않는 시뮬레이션입니다. 무대의 카메라 움직임은 3D 블로킹(사전 동선 연습)이고, 프롬프트는 코드가 규칙대로 조립하며, 사운드 로고는 브라우저 WebAudio가 그 자리에서 합성합니다. 3D를 쓸 수 없는 브라우저에서도 프롬프트 조립과 사운드 로고는 동작합니다. 실제 생성 결과는 아래 갤러리에 있습니다.</p>
+          
         </form>
       </div>
     </div>
   </section>
 
-  <!-- 07 갤러리: 파이프라인이 실제로 만든 것만 -->
-  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
+  <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">제작 결과물</h2>
-        <p class="dv-sec__lede" data-i18n="gal.lede">실제 생성 결과만 싣습니다. 인물은 전부 합성이고 브랜드는 가상입니다. 장마다 무엇을 증명하는지 한 줄을 붙였습니다.</p>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">콘티부터 최종 편집까지</h2>
+        
       </header>
-      <ul class="co-gallery">
-        <li class="co-shot" data-co-size="lead">
-          <figure>
-            <div class="co-shot__frame"><img src="/demos/ref2va/media/ref2va-reference-video-lora-before-after.jpg" width="1412" height="762" loading="lazy" decoding="async" alt="합성 인물 두 명의 레퍼런스 이미지, 베이스라인 LoRA 출력, 레퍼런스 조건 LoRA 출력을 세 열로 비교한 그림. 조건 출력은 얼굴을 지키지만 배경이 프롬프트 대신 레퍼런스 쪽으로 끌려간다." data-i18n-attr="alt:gal.a1"></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c1">전후 비교 · 낯선 배경의 홀드아웃 프롬프트</span>
-              <span class="co-shot__proves" data-i18n="gal.p1">얼굴은 지켰고 프롬프트 추종을 내줬다는 것. 오른쪽 열에서 배경이 레퍼런스 쪽으로 끌려간 것이 그 대가입니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="co-shot">
-          <figure>
-            <div class="co-shot__frame"><img src="/demos/ref2va/media/ref2va-reference-video-lora-refs.jpg" width="1640" height="644" loading="lazy" decoding="async" alt="학습에 들어간 두 합성 인물의 레퍼런스 스틸 각 4장" data-i18n-attr="alt:gal.a2"></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c2">학습 입력 · 합성 인물 레퍼런스 스틸</span>
-              <span class="co-shot__proves" data-i18n="gal.p2">실존 인물 사진을 쓰지 않고 합성 데이터로 학습했습니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="co-shot">
-          <figure>
-            <div class="co-shot__frame"><img src="/demos/ref2va/media/character-ad-film-a-shots.jpg" width="1640" height="490" loading="lazy" decoding="async" alt="가상 커피 브랜드 광고에 들어간 8개 샷의 스틸. 주방, 거리, 사무실, 카페, 클로즈업에서 같은 인물이 나온다." data-i18n-attr="alt:gal.a3"></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c3">43초 광고 필름 · 8샷 스틸</span>
-              <span class="co-shot__proves" data-i18n="gal.p3">장소와 조명이 다른 8개 장면에서 같은 인물의 외형을 비교할 수 있습니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="co-shot" data-co-size="wide">
-          <figure>
-            <div class="co-shot__frame"><video controls playsinline preload="none" poster="/assets/video/10-mediagen.jpg" width="1920" height="1080" aria-label="생성 미디어 파이프라인 소개 영상, 33초" data-i18n-attr="aria-label:gal.a4"><source src="/assets/video/10-mediagen.mp4" type="video/mp4"></video></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c4">파이프라인이 만든 33초 소개 영상</span>
-              <span class="co-shot__proves" data-i18n="gal.p4">콘티에서 완성 영상까지 이 파이프라인으로 끝까지 간다는 것. 자막은 한국어로 영상에 들어가 있고, 재생을 누를 때만 내려받습니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-      </ul>
-    </div>
-  </section>
+      <div class="co-arch dv-sec__body">
+        <figure class="dv-arch">
+          <div class="dv-arch__canvas">
+            <svg viewBox="0 0 760 340" role="img" aria-labelledby="arch-svg-t arch-svg-d">
+              <title id="arch-svg-t">Brief to shot spec to generators to gates to delivery</title>
+              <desc id="arch-svg-d">A brief becomes a structured shot spec. Video, character, music and voice generators read the spec. Code gates measure crops, identity, prompt fidelity and pronunciation, with a human listening gate for audio. Passing takes are assembled into one mux. The ad-film service is a vision and the audience feedback loop is in development.</desc>
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
 
-  <!-- 08 벤치마크 -->
-  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
-        <p class="dv-sec__lede" data-i18n="bm.lede">수치마다 조건과 출처를 붙이고, 측정한 값인지 시뮬레이션 값인지 표시합니다. 게이트를 넘지 못한 숫자도 같이 적습니다.</p>
-      </header>
-      <div class="co-bench">
-        <table class="co-bench__table">
-          <caption data-i18n="bm.cap">측정 기록</caption>
-          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
-          <tbody>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r1">얼굴 유지 (ArcFace)</th>
-              <td class="co-bench__v">0.286 → 0.487 <span class="gm-up">+70%</span></td>
-              <td class="co-bench__cond" data-i18n="bm.r1c">홀드아웃 프롬프트 20개 · 합성 인물 2명 · 사전등록 게이트 G1 통과</td>
-              <td class="co-bench__src"><a href="/demos/ref2va/" data-i18n="bm.sRef">공개 데모</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r2">프롬프트 충실도 (CLIP-T)</th>
-              <td class="co-bench__v">0.264 → 0.215 <span class="gm-down">−19%</span></td>
-              <td class="co-bench__cond" data-i18n="bm.r2c">같은 홀드아웃 · 운용점 전체에서 −11~19% · 게이트 G2 미충족</td>
-              <td class="co-bench__src"><a href="/demos/ref2va/" data-i18n="bm.sRef">공개 데모</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r3">얼굴 유지 · 인물 B</th>
-              <td class="co-bench__v">0.168 → 0.449</td>
-              <td class="co-bench__cond" data-i18n="bm.r3c">데이터 천장(자기유사도 0.606)이 낮은 인물에서도 같은 방향</td>
-              <td class="co-bench__src"><a href="/demos/ref2va/" data-i18n="bm.sRef">공개 데모</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r4">광고 필름 제작</th>
-              <td class="co-bench__v" data-i18n="bm.r4v">43초 · 8샷</td>
-              <td class="co-bench__cond" data-i18n="bm.r4c">8샷 × 어댑터 강도 2벌 = 16클립 · GPU 1장 약 80분</td>
-              <td class="co-bench__src"><a href="/demos/ref2va/" data-i18n="bm.sRef">공개 데모</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r5">음악 생성 동시 처리</th>
-              <td class="co-bench__v" data-i18n="bm.r5v">2개 1.99배 · 4개 3.02배</td>
-              <td class="co-bench__cond" data-i18n="bm.r5c">단일 GPU 처리량 · 4개일 때 GPU 사용률 71.5% · 정상 상태 실시간 계수는 순서 효과로 미확정</td>
-              <td class="co-bench__src" data-i18n="bm.sPriv">비공개 실험 원장</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r6">TTS 실시간 계수 (RTF)</th>
-              <td class="co-bench__v" data-i18n="bm.r6v">0.100 ~ 2.497 · 4종</td>
-              <td class="co-bench__cond" data-i18n="bm.r6c">4종 실측 · GPU와 CPU 수치가 섞여 있어 품질 순위가 아님 · 아래 막대</td>
-              <td class="co-bench__src" data-i18n="bm.sPriv">비공개 실험 원장</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r7">학습 데이터 감사</th>
-              <td class="co-bench__v" data-i18n="bm.r7v">클립 48개 중 79% 잘림</td>
-              <td class="co-bench__cond" data-i18n="bm.r7c">1차 캐릭터 어댑터 전량 폐기 · 잘림 게이트 도입</td>
-              <td class="co-bench__src" data-i18n="bm.sPriv">비공개 실험 원장</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="simulated">
-              <th scope="row" data-i18n="bm.r8">데모 화각</th>
-              <td class="co-bench__v">50mm → 27.0°</td>
-              <td class="co-bench__cond" data-i18n="bm.r8c">풀프레임 세로 24mm 기준 광학 공식 · 무대 블로킹용 계산값</td>
-              <td class="co-bench__src"><a href="#experience" data-i18n="bm.sXp">데모</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-          </tbody>
-        </table>
-        <figure class="gm-rtf" aria-labelledby="rtf-cap">
-          <ul class="gm-rtf__list">
-            <li style="--v:0.100"><span class="gm-rtf__n">VoxCPM2 <i>GPU</i></span><span class="gm-rtf__bar"></span><span class="gm-rtf__v">0.100</span></li>
-            <li style="--v:0.640"><span class="gm-rtf__n">Kokoro-82M <i>CPU</i></span><span class="gm-rtf__bar"></span><span class="gm-rtf__v">0.640</span></li>
-            <li style="--v:1.196"><span class="gm-rtf__n">Qwen3-TTS <i>GPU</i></span><span class="gm-rtf__bar"></span><span class="gm-rtf__v">1.196</span></li>
-            <li style="--v:2.497"><span class="gm-rtf__n">Supertonic-3 <i>CPU</i></span><span class="gm-rtf__bar"></span><span class="gm-rtf__v">2.497</span></li>
-          </ul>
-          <figcaption id="rtf-cap" data-i18n="bm.rtfcap">TTS 실시간 계수. 세로선이 1.0(실시간)이고, 막대가 짧을수록 빠릅니다. 1보다 작으면 실시간보다 빠릅니다.</figcaption>
+              <rect x="10" y="14" width="150" height="250" rx="10" class="arch-zone"/>
+              <text x="24" y="36" class="arch-zone-label">DESIGN</text>
+              <rect x="26" y="60" width="118" height="62" rx="6" class="arch-box"/>
+              <text x="40" y="88" class="arch-label">Brief</text><text x="40" y="107" class="arch-sub">story · brand</text>
+              <rect x="26" y="160" width="118" height="78" rx="6" class="arch-box arch-box--accent"/>
+              <text x="40" y="188" class="arch-label">Shot spec</text><text x="40" y="207" class="arch-sub">subject · move</text><text x="40" y="224" class="arch-sub">lens · light</text>
+              <path d="M85 122V158" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+
+              <rect x="190" y="14" width="200" height="250" rx="10" class="arch-zone"/>
+              <text x="204" y="36" class="arch-zone-label">GENERATE</text>
+              <rect x="206" y="50" width="168" height="44" rx="6" class="arch-box"/><text x="220" y="70" class="arch-label">Video DiT</text><text x="220" y="86" class="arch-sub">+ ref-conditioned LoRA</text>
+              <rect x="206" y="102" width="168" height="44" rx="6" class="arch-box"/><text x="220" y="122" class="arch-label">Character</text><text x="220" y="138" class="arch-sub">124 expr · 145 actions</text>
+              <rect x="206" y="154" width="168" height="44" rx="6" class="arch-box"/><text x="220" y="174" class="arch-label">Music</text><text x="220" y="190" class="arch-sub">code logo + model score</text>
+              <rect x="206" y="206" width="168" height="44" rx="6" class="arch-box"/><text x="220" y="226" class="arch-label">Voice (TTS)</text><text x="220" y="242" class="arch-sub">Voice tracks</text>
+              <path d="M144 199H204" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+
+              <rect x="420" y="14" width="170" height="250" rx="10" class="arch-zone"/>
+              <text x="434" y="36" class="arch-zone-label">GATE</text>
+              <rect x="436" y="50" width="138" height="200" rx="6" class="arch-box arch-box--accent"/>
+              <text x="450" y="74" class="arch-label">Media checks</text>
+              <text x="450" y="100" class="arch-sub">crop gate</text>
+              <text x="450" y="122" class="arch-sub">identity (ArcFace)</text>
+              <text x="450" y="144" class="arch-sub">prompt (CLIP-T)</text>
+              <text x="450" y="166" class="arch-sub">ASR round-trip</text>
+              <text x="450" y="188" class="arch-sub">RTF · VRAM · energy</text>
+              <text x="450" y="216" class="arch-label">Human listen</text>
+              <text x="450" y="236" class="arch-sub">before audio ships</text>
+              <path d="M374 150H434" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M505 250 V300 H85 V240" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+              <text x="210" y="318" class="arch-sub">fail → back to the shot spec, not a prompt tweak</text>
+
+              <rect x="620" y="50" width="126" height="62" rx="6" class="arch-box"/>
+              <text x="634" y="76" class="arch-label">Assemble</text><text x="634" y="95" class="arch-sub">one mux · compress</text>
+              <path d="M574 81H618" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <rect x="620" y="140" width="126" height="56" rx="6" class="arch-box arch-box--muted"/>
+              <text x="634" y="164" class="arch-label">Ad-film service</text><text x="634" y="182" class="arch-sub">vision</text>
+              <rect x="620" y="210" width="126" height="56" rx="6" class="arch-box arch-box--muted"/>
+              <text x="634" y="234" class="arch-label">Audience loop</text><text x="634" y="252" class="arch-sub">in development</text>
+              <path d="M683 112V138" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+            </svg>
+          </div>
+          
         </figure>
+        
       </div>
-    </div>
-  </section>
-
-  <!-- 09 연구 -->
-  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
-        <p class="dv-sec__lede" data-i18n="res.lede">공개 링크가 없는 것은 비공개 저장소의 작업입니다. 결론이 없는 것은 질문으로 적습니다.</p>
-      </header>
-      <ol class="co-research dv-sec__body">
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><time datetime="2026-08">2026</time><span>Experiment · Public demo</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t1">레퍼런스 조건 영상 LoRA: 학습부터 광고 한 편까지</h3>
-          <p class="co-paper__d" data-i18n="res.d1">피사체 일관성 학습 레시피를 오픈 웨이트 MoE 영상 DiT로 옮겨 학습, 사전등록 측정, 추론 운용점, 43초 광고 필름까지 실측했습니다. 트레이드오프 곡선도 그대로 공개합니다.</p>
-          <p class="co-paper__links"><a href="/demos/ref2va/" data-i18n="res.l1">공개 데모 보기</a></p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><time datetime="2026-08">2026</time><span>Benchmark gallery</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t2">모션그래픽 T2V 벤치</h3>
-          <p class="co-paper__d" data-i18n="res.d2">구조화된 모션그래픽 프롬프트를 오픈 T2V 모델(Wan2.2 A14B, LTX-2.3)로 돌려 나란히 비교한 갤러리입니다.</p>
-          <p class="co-paper__links"><a href="/demos/motion-gfx/" data-i18n="res.l2">벤치 갤러리 보기</a></p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><time datetime="2026">2026</time><span>Tech note · private</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t3">다국어 TTS 벤치 하네스</h3>
-          <p class="co-paper__d" data-i18n="res.d3">120문장(6범주 × 5문장 × 4언어), 라이선스 확인, 10단계 사전 점검, 전력·실시간 계수·UTMOS·ASR 어댑터. 지금까지 4종을 실측했고, 실측하지 않은 후보는 순위에 올리지 않습니다.</p>
-        </li>
-        <li class="co-paper" data-status="dev">
-          <p class="co-paper__meta"><time datetime="2026">2026</time><span>Open question</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t4">음악 생성의 정상 상태 실시간 계수는 얼마인가</h3>
-          <p class="co-paper__d" data-i18n="res.d4">동시 처리 확장은 쟀지만, 정상 상태 실시간 계수는 측정 순서 효과를 떼어 내지 못해 아직 답이 없습니다. 재측정 대상입니다.</p>
-        </li>
-        <li class="co-paper" data-status="dev">
-          <p class="co-paper__meta"><time datetime="2026">2026</time><span>Post-mortem</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t5">일관성은 품질이 아니다: 캐릭터 어댑터 폐기 기록</h3>
-          <p class="co-paper__d" data-i18n="res.d5">모든 게이트가 일관적인지를 물었고 쓸 만한지를 묻지 않았습니다. 학습 클립의 79%가 잘려 있던 어댑터를 폐기하고, 잘림 게이트를 통과한 데이터로 다시 학습하고 있습니다.</p>
-          <p class="co-paper__links"><a href="#technology" data-i18n="res.l5">관련 기술 블록</a></p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 10 비즈니스 모델 (가설) -->
-  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">아래는 기획 단계의 과금 방식과 제공 범위입니다. 실제 판매 실적은 포함하지 않았습니다.</p>
-      </header>
-      <div class="co-biz">
-        <ol class="co-biz__flow">
-          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">브랜드·커머스 마케팅팀, 교육 콘텐츠 제작자, 게임·IP 스튜디오</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f2k">제공</span><span class="co-biz__v" data-i18n="biz.f2">브랜드 캐릭터와 사운드 로고, 게이트를 통과한 컷</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f3k">과금 (가설)</span><span class="co-biz__v" data-i18n="biz.f3">초기 세팅비 + 완성 분량 기준 사용량</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">실패에서 증류한 게이트와 캐릭터 온톨로지</span></li>
-        </ol>
-        <dl class="co-biz__canvas">
-          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원 (가설)</dt><dd data-i18n="biz.v1">브랜드 캐릭터와 사운드 로고를 세팅하는 초기 비용에, 완성 분량 기준 사용량 과금을 더하는 구조를 가정합니다. 검증한 가격은 아직 없습니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k2">원가</dt><dd data-i18n="biz.v2">오픈 웨이트 모델을 직접 서빙하므로 GPU 시간이 원가입니다. 동시 처리 확장을 먼저 재는 이유입니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k3">해자</dt><dd data-i18n="biz.v3">모델은 바뀌어도 검수 게이트와 캐릭터 온톨로지는 쌓입니다.</dd></div>
-          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">리스크와 대응</dt><dd data-i18n="biz.v4">얼굴을 지키면 프롬프트 추종이 11~19% 내려가는 트레이드오프는 어느 운용점에서도 닫지 못했습니다. 그래서 광고 필름에서는 샷마다 어댑터 강도 1.0과 0.7을 뽑아 고르는 식으로 용도별 운용점을 씁니다. 목소리는 공개 체험에서 복제하지 않고, 사람 목소리가 들어간 오디오는 사람이 듣고 승인하기 전에는 내보내지 않습니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k5">단위 경제성</dt><dd data-i18n="biz.v5">단일 GPU에서 동시 처리를 늘리면 처리량이 늘어나는 것은 쟀지만, 완성 분량당 원가는 아직 계산하지 않았습니다.</dd></div>
-        </dl>
-        <aside class="dv-bench" aria-labelledby="ref-title">
-          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.ref">Benchmark references</h3>
-          <ul class="dv-bench__list">
-            <li><span class="dv-bench__name">Runway</span><span class="dv-bench__why" data-i18n="biz.r1">영상 생성과 편집을 한 화면에 둔 작업 흐름의 기준점</span></li>
-            <li><span class="dv-bench__name">Pika</span><span class="dv-bench__why" data-i18n="biz.r2">짧은 클립을 처음 만드는 데까지 걸리는 시간의 기준점</span></li>
-            <li><span class="dv-bench__name">ElevenLabs</span><span class="dv-bench__why" data-i18n="biz.r3">음성 품질과 보이스 관리 경험의 기준점</span></li>
-            <li><span class="dv-bench__name">Suno</span><span class="dv-bench__why" data-i18n="biz.r4">곡 하나를 완성하는 경험의 기준점</span></li>
-          </ul>
-          <p class="dv-bench__caveat"></p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11 로드맵: 촬영 일정표 -->
-  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">검사를 통과한 영상으로 캐릭터 어댑터를 다시 학습하고 장면 간 차이를 비교할 계획입니다.</p>
-      </header>
-      <ol class="co-roadmap dv-sec__body">
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when">DONE</span><h3 class="co-mile__t" data-i18n="road.t1">레퍼런스 조건 LoRA 이식과 43초 광고 필름</h3><p class="co-mile__d" data-i18n="road.d1">identity +70%, 프롬프트 추종 하락까지 공개했습니다.</p></li>
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when">DONE</span><h3 class="co-mile__t" data-i18n="road.t2">TTS 4종 실측과 음악 동시 처리 측정</h3><p class="co-mile__d" data-i18n="road.d2">창작에 쓰기 전에 소리를 먼저 쟀습니다.</p></li>
-        <li class="co-mile" data-status="dev" data-co-now><span class="co-mile__when">NOW</span><h3 class="co-mile__t" data-i18n="road.t3">게이트를 통과한 클립으로 캐릭터 어댑터 재학습</h3><p class="co-mile__d" data-i18n="road.d3">음악 생성의 정상 상태 실시간 계수 재측정(순서 효과 제거)도 함께 진행합니다.</p></li>
-        <li class="co-mile" data-status="dev"><span class="co-mile__when">NEXT</span><h3 class="co-mile__t" data-i18n="road.t4">숏폼 IP 제작 엔진과 시청 데이터 루프</h3><p class="co-mile__d" data-i18n="road.d4">설정 · 캐릭터 · 로어 그래프 위에서 개발 중입니다.</p></li>
-        <li class="co-mile" data-status="dev"><span class="co-mile__when">NEXT</span><h3 class="co-mile__t" data-i18n="road.t5">동작 온톨로지에서 바로 영상으로</h3><p class="co-mile__d" data-i18n="road.d5">동작 이름이 곧 샷 설계가 되게 합니다. 나머지 TTS 후보 실측도 이 단계에 둡니다.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when">LATER</span><h3 class="co-mile__t" data-i18n="road.t6">광고 필름을 서비스로</h3><p class="co-mile__d" data-i18n="road.d6">브리프를 넣으면 게이트를 통과한 4샷 이상의 필름이 나옵니다.</p></li>
-      </ol>
-      <p class="gm-policy" data-i18n="road.policy">하지 않기로 한 것: 공개 인터랙티브 데모에서의 음성 복제. 사람 목소리가 들어간 생성 오디오는 사람이 직접 듣고 승인하기 전에는 내보내지 않습니다.</p>
     </div>
   </section>
 

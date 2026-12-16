@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Voice Intelligence · 한효정</title>
-<meta name="description" content="예약 변경 전화를 예로 들어 음성을 인식하고, 예약 정보를 조회하고, 처리 결과를 읽어 주는 과정을 Rust 실행 파일 하나에 구현했습니다. 현재는 SIP 시뮬레이션으로 시험한 프로토타입입니다. 실제 전화망 연동은 다음 단계입니다.">
+<meta name="description" content="“금요일 예약을 다음 주로 옮겨 주세요.” 전화 접수 도우미가 요청에서 날짜와 시간을 찾아 예약을 조회하고 변경 결과를 안내합니다.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#120f1c">
 <link rel="canonical" href="https://hyojunguy.github.io/d/voice-intelligence/">
@@ -16,8 +16,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
-<meta property="og:title" content="Voice Intelligence · 한효정">
-<meta property="og:description" content="예약 변경 전화를 예로 들어 음성을 인식하고, 예약 정보를 조회하고, 처리 결과를 읽어 주는 과정을 Rust 실행 파일 하나에 구현했습니다. 현재는 SIP 시뮬레이션으로 시험한 프로토타입입니다. 실제 전화망 연동은 다음 단계입니다.">
+<meta property="og:title" content="Voice Intelligence · 전화로 처리하는 예약 변경">
+<meta property="og:description" content="“금요일 예약을 다음 주로 옮겨 주세요.” 전화 접수 도우미가 요청에서 날짜와 시간을 찾아 예약을 조회하고 변경 결과를 안내합니다.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/voice-intelligence/">
 <meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,15 +29,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/division.css">
-<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/assets/css/company.css?v=products2">
 <link rel="stylesheet" href="/d/voice-intelligence/page.css">
 
 <script type="importmap">
 {
   "imports": {
-    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=3cc84a5",
-    "/d/voice-intelligence/strings.js": "/d/voice-intelligence/strings.js?v=3cc84a5",
-    "/assets/js/divisions.js": "/assets/js/divisions.js?v=3cc84a5",
+    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=products2",
+    "/d/voice-intelligence/strings.js": "/d/voice-intelligence/strings.js?v=products2",
+    "/assets/js/divisions.js": "/assets/js/divisions.js?v=products2",
     "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
   }
@@ -49,11 +49,9 @@
 <a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
 
 <header class="dv-head"></header>
-<nav class="co-nav" aria-label="회사 섹션"></nav>
+<nav class="co-nav" aria-label="페이지 메뉴"></nav>
 
 <main id="main">
-
-  <!-- 01 개요: 히어로와 "한 턴" 시네마틱이 하나의 3D 콜 트레이스를 공유한다 (sticky 월드) -->
   <section class="co-overview vx-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
     <div class="vx-journey">
       <div class="vx-world" aria-hidden="true">
@@ -79,28 +77,14 @@
             <span data-dv="groupKr">기업과 소상공인의 AI 전환</span>
           </p>
           <h1 class="dv-title" id="dv-title" data-dv="name">Voice Intelligence</h1>
-          <p class="dv-tag" lang="en" data-dv="tag">A Rust voice agent tested over simulated SIP</p>
-          <p class="dv-sub" data-dv="kr">전화 상담과 예약 처리</p>
-          <p class="lede" data-i18n="hero.lede">예약 변경 전화를 예로 들어 음성을 인식하고, 예약 정보를 조회하고, 처리 결과를 읽어 주는 과정을 Rust 실행 파일 하나에 구현했습니다. 현재는 SIP 시뮬레이션으로 시험한 프로토타입입니다. 실제 전화망 연동은 다음 단계입니다.</p>
-          <div class="dv-hero__actions">
-            <a class="dv-btn dv-btn--accent" href="#how" data-i18n="hero.cta">통화 한 턴 따라가기</a>
-            <a class="dv-btn" href="#experience" data-i18n="hero.cta2">데모에서 걸어 보기</a>
-          </div>
-          <dl class="vx-readout">
-            <div class="vx-readout__row">
-              <dt data-i18n="hero.r1k">회선 프레임</dt>
-              <dd><span class="vx-readout__v">8 kHz · 20 ms</span> <span class="vx-readout__u" data-i18n="hero.r1u">μ-law, AudioSocket 직접 수신</span></dd>
-            </div>
-            <div class="vx-readout__row">
-              <dt data-i18n="hero.r2k">턴 종료 대기</dt>
-              <dd><span class="vx-readout__v">700 / 920 ms</span> <span class="vx-readout__u" data-i18n="hero.r2u">설계한 응답 예산의 76%, 가장 큰 항</span></dd>
-            </div>
-            <div class="vx-readout__row">
-              <dt data-i18n="hero.r3k">근거 조회</dt>
-              <dd><span class="vx-readout__v">43–115 µs</span> <span class="vx-readout__u" data-i18n="hero.r3u">프로세스 내 BM25, 문서 10개 기준</span></dd>
-            </div>
-          </dl>
+          <p class="dv-tag" lang="en" data-dv="tag">Appointment changes by phone</p>
+          <p class="dv-sub" data-dv="kr">전화로 처리하는 예약 변경</p>
+          <p class="lede" data-i18n="hero.lede">“금요일 예약을 다음 주로 옮겨 주세요.” 전화 접수 도우미가 요청에서 날짜와 시간을 찾아 예약을 조회하고 변경 결과를 안내합니다.</p>
+        <div class="dv-hero__actions">
+          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">예약 전화 데모</a>
+          <a class="dv-btn" href="/voice-latency-budget/" data-i18n="hero.cta2">응답 시간 계산기</a>
         </div>
+      </div>
       </div>
 
       <div class="dv-cine vx-cine" id="how" role="region" aria-labelledby="how-title">
@@ -120,305 +104,159 @@
           <ol class="dv-cine__steps">
             <li class="dv-step">
               <h2 class="dv-sec__no" id="how-title" data-i18n="how.no">처리 과정</h2>
-              <h3 class="dv-step__title" data-i18n="how.s1t">회선: 20 ms 단위로 목소리가 들어온다</h3>
-              <p class="dv-step__body" data-i18n="how.s1b">에이전트는 Asterisk의 AudioSocket을 직접 받는 자체 서버를 가집니다. 8 kHz μ-law 오디오가 20 ms 프레임으로 도착하고, 실제 통신사 없이도 SIP/RTP 다이얼플랜 시뮬레이션으로 통화 전체를 재현합니다.</p>
+              <h3 class="dv-step__title" data-i18n="how.s1t">전화 접수</h3>
+              <p class="dv-step__body" data-i18n="how.s1b">“예약 시간을 바꾸고 싶어요.” 고객의 말이 접수 화면에 들어옵니다.</p>
             </li>
             <li class="dv-step">
               <p class="dv-step__no">02</p>
-              <h3 class="dv-step__title" data-i18n="how.s2t">턴: 말이 끝난 순간을 판단한다</h3>
-              <p class="dv-step__body" data-i18n="how.s2b">턴 감지는 직접 구현했습니다. 700 ms 침묵 대기가 920 ms 응답 예산의 76%를 차지해 가장 큰 지연 항입니다. 그래서 판단이 끝나는 즉시 짧은 필러 응답을 먼저 내보내 침묵을 메웁니다.</p>
+              <h3 class="dv-step__title" data-i18n="how.s2t">대화 순서</h3>
+              <p class="dv-step__body" data-i18n="how.s2b">고객이 잠시 쉬었다가 말을 이어 갈 때는 답변을 기다립니다.</p>
             </li>
             <li class="dv-step">
               <p class="dv-step__no">03</p>
-              <h3 class="dv-step__title" data-i18n="how.s3t">받아쓰기: 토큰이 흘러나온다</h3>
-              <p class="dv-step__body" data-i18n="how.s3b">음성 인식 결과는 토큰 단위로 흘러나오고, 확정 전의 가설은 흐리게 남았다가 굳어집니다. 로컬 실측에서 2.72초 발화 하나를 받아쓰는 데 828 ms(RTF 0.305)가 걸렸습니다.</p>
+              <h3 class="dv-step__title" data-i18n="how.s3t">요청 확인</h3>
+              <p class="dv-step__body" data-i18n="how.s3b">“다음 주 금요일 오후로요.” 원하는 날짜와 시간을 정리합니다.</p>
             </li>
             <li class="dv-step">
               <p class="dv-step__no">04</p>
-              <h3 class="dv-step__title" data-i18n="how.s4t">판단: 근거를 먼저 찾는다</h3>
-              <p class="dv-step__body" data-i18n="how.s4b">벡터 저장소 없이 프로세스 안의 BM25로 근거 문서를 찾습니다. 문서 10개 기준 조회가 43–115 µs라 응답 예산에서 거의 보이지 않습니다. 모델은 찾은 근거 위에서만 답합니다.</p>
+              <h3 class="dv-step__title" data-i18n="how.s4t">예약 조회</h3>
+              <p class="dv-step__body" data-i18n="how.s4b">기존 예약을 찾아 변경할 일정을 확인합니다.</p>
             </li>
             <li class="dv-step">
               <p class="dv-step__no">05</p>
-              <h3 class="dv-step__title" data-i18n="how.s5t">행동: 말하기 전에 일을 끝낸다</h3>
-              <p class="dv-step__body" data-i18n="how.s5b">의도와 날짜·시간이 정해지면 예약 변경 같은 도구 호출을 먼저 실행합니다. 답으로 약속하는 내용은 이미 처리된 일이어야 하기 때문입니다.</p>
+              <h3 class="dv-step__title" data-i18n="how.s5t">일정 변경</h3>
+              <p class="dv-step__body" data-i18n="how.s5b">선택한 시간으로 예약 변경을 요청합니다.</p>
             </li>
             <li class="dv-step">
               <p class="dv-step__no">06</p>
-              <h3 class="dv-step__title" data-i18n="how.s6t">응답: 합성한 목소리가 같은 회선으로 돌아간다</h3>
-              <p class="dv-step__body" data-i18n="how.s6b">TTS로 합성한 답을 같은 회선으로 돌려보냅니다. 부하 하네스로 재 보면 동시 통화의 천장은 에이전트 코드가 아니라 음성 합성기에서 생깁니다.</p>
+              <h3 class="dv-step__title" data-i18n="how.s6t">결과 안내</h3>
+              <p class="dv-step__body" data-i18n="how.s6b">변경 여부와 예약 시간을 음성으로 안내합니다.</p>
             </li>
           </ol>
         </div>
       </div>
     </div>
 
-    <div class="co-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">통화 중 고객이 기다린 시간을 분석하려고 <em>발화 종료부터 응답 시작까지</em> 걸린 시간을 구간별로 측정합니다.</p>
-      <div data-co-statusmix></div>
-      <dl class="co-facts">
-        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">한국어 전화 상담 · 접수</dd></div>
-        <div><dt data-i18n="ov.k2">겨냥하는 고객</dt><dd data-i18n="ov.v2">전화가 매출 창구인 사업장 · 컨택센터</dd></div>
-        <div><dt data-i18n="ov.k3">배포 형태</dt><dd data-i18n="ov.v3">Rust 단일 바이너리 · 설치형</dd></div>
-        <div><dt data-i18n="ov.k4">공개된 것</dt><dd data-i18n="ov.v4">지연 예산 계산기 · 오픈소스</dd></div>
-      </dl>
-    </div>
   </section>
 
-  <!-- 02 제품 라인업 -->
-  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
+  <section class="dv-sec vx-demo" id="experience" data-co-section="experience" aria-labelledby="xp-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">통화 처리 모듈</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">지연 시간 계산기는 공개했습니다. 통화 처리와 측정 도구는 프로토타입이며 접수와 상담센터 서비스는 기획 단계입니다.</p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">치과 예약 전화</h2>
+        <p class="dv-sec__lede" data-i18n="xp.lede">가상의 치과에 전할 말을 입력하세요. 전화 연결 없이 접수 과정과 답변이 표시됩니다.</p>
       </header>
-      <div data-co-lineup>
-        <ul class="co-lineup__list">
-          <li class="co-product" id="p-agent" data-status="prototype" data-co-tier="flagship">
-            <p class="co-product__k">Flagship runtime</p>
-            <h3 class="co-product__name">Voice Agent</h3>
-            <p class="co-product__what" data-i18n="prod.p1">한국어 전화 상담 에이전트. 턴 감지, STT→LLM→TTS, 필러 응답, 프로세스 내 BM25 근거 검색을 Rust 단일 바이너리에 담았습니다. 통신사 없이 SIP/RTP 다이얼플랜 시뮬레이션으로 통화 전체가 돕니다.</p>
-            <ul class="co-product__specs">
-              <li data-i18n="prod.p1s1">자체 AudioSocket 서버 · 8 kHz μ-law</li>
-              <li data-i18n="prod.p1s2">직접 구현한 턴 감지와 필러 응답</li>
-              <li data-i18n="prod.p1s3">테스트 117개 · 경계 게이트 통과</li>
-            </ul>
-          </li>
-          <li class="co-product" id="p-budget" data-status="shipped">
-            <span class="co-product__no">P2</span>
-            <div><p class="co-product__k">Planning tool</p><h3 class="co-product__name">Latency Budget</h3></div>
-            <p class="co-product__what" data-i18n="prod.p2">VAD·ASR·LLM 첫 토큰·TTS·재생에 ms를 나눠 주고 병목과 판정 구간을 알려 주는 계산기. 누구나 열어 볼 수 있습니다.</p>
-            <p class="vx-links"><a class="vx-linkchip" href="https://hyojunguy.github.io/voice-latency-budget/" data-i18n="prod.p2live">라이브 페이지</a><a class="vx-linkchip" href="https://github.com/hyojunguy/voice-latency-budget" data-i18n="prod.p2src">소스</a></p>
-          </li>
-          <li class="co-product" id="p-speech" data-status="prototype">
-            <span class="co-product__no">P3</span>
-            <div><p class="co-product__k">Speech layer</p><h3 class="co-product__name">Speech Runtime</h3></div>
-            <p class="co-product__what" data-i18n="prod.p3">ASR·TTS·VAD 계층. 다국어 TTS 벤치 하네스(RTF, 오디오 1초당 에너지, 감정 추종, ASR 왕복)와 로컬 실측 프리셋을 갖췄습니다.</p>
-          </li>
-          <li class="co-product" id="p-quality" data-status="prototype">
-            <span class="co-product__no">P4</span>
-            <div><p class="co-product__k">Quality gate</p><h3 class="co-product__name">Pronounce Gate</h3></div>
-            <p class="co-product__what" data-i18n="prod.p4">합성한 발음을 다시 받아써 왕복이 일치하는 용어만 통과시키는 품질 게이트. 고유명사가 많은 상담 스크립트용입니다.</p>
-          </li>
-          <li class="co-product" id="p-avatar" data-status="prototype">
-            <span class="co-product__no">P5</span>
-            <div><p class="co-product__k">Adjacent runtime</p><h3 class="co-product__name">Digital Human Overlay</h3></div>
-            <p class="co-product__what" data-i18n="prod.p5">오픈소스 실시간 디지털 휴먼 런타임 위에 얹은 멀티테넌트 계층. 인증·테넌트 격리·쿼터·배치 립싱크 GPU 스케줄러. 실제 호스트에는 아직 배포하지 않았습니다.</p>
-          </li>
-          <li class="co-product" id="p-bridge" data-status="dev">
-            <span class="co-product__no">P6</span>
-            <div><p class="co-product__k">Telephony</p><h3 class="co-product__name">Telephony Bridge</h3></div>
-            <p class="co-product__what" data-i18n="prod.p6">Asterisk AudioSocket 서버와 SIP/RTP 시뮬레이션은 동작합니다. 통신사 트렁크 연결은 아직 하지 않았습니다.</p>
-          </li>
-          <li class="co-product" id="p-reception" data-status="vision">
-            <span class="co-product__no">P7</span>
-            <div><p class="co-product__k">Front desk</p><h3 class="co-product__name">AI Receptionist</h3></div>
-            <p class="co-product__what" data-i18n="prod.p7">예약, 문의, 전달을 받는 접수 제품으로 묶는 일. 아래 데모의 병원 접수 시나리오가 그 모양입니다.</p>
-          </li>
-          <li class="co-product" id="p-center" data-status="vision">
-            <span class="co-product__no">P8</span>
-            <div><p class="co-product__k">Contact center</p><h3 class="co-product__name">Contact Center AI</h3></div>
-            <p class="co-product__what" data-i18n="prod.p8">상담원 연결, 콜백, 통화 품질 채점을 갖춘 컨택센터 구성.</p>
-          </li>
-        </ul>
+
+      <div class="vx-lab" data-demo>
+        <div class="co-xp vx-xp" data-co-xp>
+          <div class="co-xp__stage">
+            <span class="co-xp__badge" data-i18n="xp.badge">Simulation</span>
+            <div class="co-xp__fallback" aria-hidden="true">
+              <svg viewBox="0 0 400 300" class="vx-xpfb">
+                <path class="vx-xpfb__wave" d="M20 150l6-22 6 40 6-56 6 70 6-44 6 30 6-60 6 76 6-40 6 20"/>
+                <path class="vx-xpfb__axis" d="M90 210H385"/>
+                <rect class="vx-xpfb__eot" x="90" y="160" width="140" height="40"/>
+                <rect class="vx-xpfb__asr" x="230" y="160" width="24" height="40"/>
+                <rect class="vx-xpfb__llm" x="256" y="160" width="76" height="40"/>
+                <rect class="vx-xpfb__tts" x="332" y="160" width="32" height="40"/>
+                <path class="vx-xpfb__budget" d="M274 70V230"/>
+                <path class="vx-xpfb__filler" d="M260 100V230"/>
+              </svg>
+            </div>
+            <canvas class="co-xp__canvas" role="img" data-i18n-attr="aria-label:xp.aria" aria-label="말이 끝난 뒤 턴 종료 대기, 받아쓰기, 근거 검색, LLM 첫 토큰, TTS 첫 청크가 시간선 위 블록으로 쌓이고, 920 ms 예산 벽과 필러 기둥이 함께 그려지는 3D 시뮬레이션"></canvas>
+          </div>
+
+          <form class="co-xp__panel vx-panel" novalidate aria-labelledby="xp-panel-t">
+            <h3 id="xp-panel-t" data-i18n="xp.panel">전화 걸기</h3>
+            <fieldset class="vx-presets">
+              <legend class="vx-lbl" data-i18n="demo.presets">발신자의 한마디</legend>
+              <button type="button" class="vx-chip" data-q aria-pressed="false" data-i18n="demo.q1">예약을 모레 오후 3시로 바꾸고 싶어요</button>
+              <button type="button" class="vx-chip" data-q aria-pressed="false" data-i18n="demo.q2">주차 되나요? 몇 시간 무료예요?</button>
+              <button type="button" class="vx-chip" data-q aria-pressed="false" data-i18n="demo.q3">토요일에도 진료하세요?</button>
+              <button type="button" class="vx-chip" data-q aria-pressed="false" data-i18n="demo.q4">다음 주 화요일 예약 취소할게요</button>
+            </fieldset>
+
+            <div class="vx-field">
+              <label class="vx-lbl" for="vx-q" data-i18n="demo.own">직접 말하기</label>
+              <div class="vx-say">
+                <input id="vx-q" type="text" maxlength="120" autocomplete="off" data-i18n-attr="placeholder:demo.ph" placeholder="예: 내일 오전 10시에 새로 예약할 수 있나요">
+                <button type="submit" class="dv-btn dv-btn--accent" data-i18n="demo.call">통화</button>
+              </div>
+            </div>
+
+            <div class="vx-field">
+              <div class="vx-range__head">
+                <label class="vx-lbl" for="vx-eot" data-i18n="demo.eot">턴 종료 대기</label>
+                <output id="vx-eot-out" for="vx-eot" class="vx-range__out">700 ms</output>
+              </div>
+              <input id="vx-eot" class="vx-range" type="range" min="200" max="1200" step="50" value="700" data-co-control="eot">
+            </div>
+
+            <label class="vx-switch">
+              <input id="vx-filler" type="checkbox" checked data-co-control="filler">
+              <span class="vx-switch__ui" aria-hidden="true"></span>
+              <span data-i18n="demo.filler">필러 응답 먼저 보내기</span>
+            </label>
+          </form>
+        </div>
+
+        <div class="vx-desk__out">
+          <div class="vx-first" aria-live="polite">
+            <p class="vx-lbl" data-i18n="demo.firstK">말이 끝난 뒤 첫 응답 음성까지</p>
+            <p class="vx-first__v"><span data-out="first">0</span><span class="vx-first__u">ms</span></p>
+            <p class="vx-first__verdict" data-out="verdict"></p>
+          </div>
+          <div class="vx-track" data-out="track"></div>
+          <ul class="vx-legend">
+            <li class="vx-legend__i vx-legend__i--eot" data-i18n="demo.seg.eot">턴 종료 대기</li>
+            <li class="vx-legend__i vx-legend__i--asr" data-i18n="demo.seg.asr">ASR 확정</li>
+            <li class="vx-legend__i vx-legend__i--ret" data-i18n="demo.seg.ret">BM25 근거</li>
+            <li class="vx-legend__i vx-legend__i--llm" data-i18n="demo.seg.llm">LLM 첫 토큰</li>
+            <li class="vx-legend__i vx-legend__i--tts" data-i18n="demo.seg.tts">TTS 첫 청크</li>
+          </ul>
+          <ol class="vx-trace" data-out="trace"></ol>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- 03 산업별 솔루션 -->
-  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
+  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">전화로 처리하는 업무</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">아래 예시는 설계 단계에서 정한 적용 분야와 목표입니다.</p>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">제품 화면</h2>
+        
       </header>
-      <div class="co-solutions" data-co-switcher>
-        <section class="co-sol" data-co-industry="clinic" data-co-default>
-          <h3 class="co-sol__name" data-i18n="sol.a">병원 접수</h3>
-          <p class="co-sol__problem" data-i18n="sol.ap">예약 변경·취소·진료 시간 문의가 전화의 대부분인데, 진료가 끝난 밤에는 받을 사람이 없습니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">반복 문의가 접수 인력을 묶어 둔다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">병원 안내문 몇 장의 근거 문서와 예약 시스템 호출 하나</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">통화 안에서 예약 변경이 끝나는 것. 데모이 이 시나리오입니다</dd></div>
-          </dl>
-          <p class="vx-flow" aria-hidden="true"><span>ASR</span><span>BM25</span><span>reschedule_booking</span><span>TTS</span></p>
-          <ul class="co-sol__uses"><li><a href="#p-agent">Voice Agent</a></li><li><a href="#p-reception">AI Receptionist</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="field">
-          <h3 class="co-sol__name" data-i18n="sol.b">현장 서비스</h3>
-          <p class="co-sol__problem" data-i18n="sol.bp">고장 접수 전화는 증상, 주소, 가능한 시간을 모두 받아야 배차가 됩니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">한 통에서 빠진 정보가 다시 거는 전화를 부른다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">증상 안내 근거 문서와 기사 일정 도구 호출</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">전화 한 통이 작업 지시서 한 장으로 끝나는 것</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-agent">Voice Agent</a></li><li><a href="#p-bridge">Telephony Bridge</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="helpdesk">
-          <h3 class="co-sol__name" data-i18n="sol.c">사내 헬프데스크</h3>
-          <p class="co-sol__problem" data-i18n="sol.cp">비밀번호 초기화, 장비 신청, 장애 접수처럼 절차가 정해진 요청이 1차 응대의 많은 부분을 차지합니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">정해진 절차와 사람이 판단할 일을 가르는 것</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">절차 문서 근거, 처리 도구 호출, 상담원 전달</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">정해진 요청은 끝까지 처리하고, 나머지는 맥락을 붙여 사람에게</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-agent">Voice Agent</a></li><li><a href="#p-center">Contact Center AI</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="public">
-          <h3 class="co-sol__name" data-i18n="sol.d">공공 민원 안내</h3>
-          <p class="co-sol__problem" data-i18n="sol.dp">운영 시간, 필요한 서류, 절차처럼 안내문에 답이 있는 문의가 1차 안내의 대부분입니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.dc">답은 근거 문서에 있어야 하고 지어내면 안 된다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.dd">근거 위에서만 답하는 에이전트와 발음 게이트를 거친 용어</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.do">근거를 찾은 질문만 답하고 나머지는 담당자 연결</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-agent">Voice Agent</a></li><li><a href="#p-quality">Pronounce Gate</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="retail">
-          <h3 class="co-sol__name" data-i18n="sol.e">매장 예약과 주문 확인</h3>
-          <p class="co-sol__problem" data-i18n="sol.ep">바쁜 시간대의 매장 전화는 응대하는 사이에 손님을 놓칩니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ec">예약과 주문 상태 확인이 같은 전화로 몰린다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ed">예약 도구 호출과 매장 안내 근거 문서</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.eo">통화 안에서 예약이 잡히고 답이 전달되는 것</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-reception">AI Receptionist</a></li></ul>
-        </section>
-      </div>
+      <ul class="co-gallery">
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/assets/img/demos/voice-latency-budget.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="음성 지연 예산 계산기 화면. ASR 280, TTFT 200, TTS 130 ms 막대가 이어지고 합계 650 ms가 Acceptable 구간으로 판정되며, 병목으로 ASR 처리가 표시된다" data-i18n-attr="alt:gal.a1"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c1">통화 응답 시간 계산기</span>
+              <span class="co-shot__proves" data-i18n="gal.p1">고객이 말을 마친 뒤 음성이 들리기까지</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/voice-intelligence/media/pronounce-gate-export.jpg" width="940" height="280" loading="lazy" decoding="async" alt="발음 게이트의 용어 목록 일부와 내보내기 영역. 용어마다 unverified 표시가 붙어 있고, 0 of 3 entries verified라 내보낼 사전에 실리는 항목이 없다는 안내가 보인다" data-i18n-attr="alt:gal.a2"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c2">발음 사전</span>
+              <span class="co-shot__proves" data-i18n="gal.p2">음성 합성에 사용할 발음 정보 내보내기</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- 04 기술 -->
-  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">응답 지연과 발화 처리</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">발화가 끝난 시점부터 첫 음성이 재생될 때까지 구간별 지연을 확인합니다. 비공개 처리 로직은 의사코드로 요약했습니다.</p>
-      </header>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T1 · Turn-taking</p>
-          <h3 class="co-tech__t" data-i18n="tech.t1">침묵 대기를 필러로 메운다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t1p">말이 끝났는지 판단하려면 침묵을 기다려야 합니다. 700 ms 대기는 920 ms 응답 예산의 76%로 가장 큰 지연 항입니다. 대기를 줄이면 발신자가 숨 쉬는 사이에 말을 끊게 됩니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t1a">20 ms 프레임마다 음성 활동을 판정한다</li>
-            <li data-i18n="tech.t1b">침묵이 대기 시간을 넘으면 턴을 닫는다</li>
-            <li data-i18n="tech.t1c">짧은 필러를 즉시 내보내고, 답 생성은 그 뒤에서 이어 간다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t1w">대기 시간을 지키면서도 발신자가 듣는 첫 소리는 대기 직후에 나갑니다. 데모에서 필러를 켜고 끄며 차이를 볼 수 있습니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap" data-i18n="tech.t1cap">turn.rs · 의사코드 (비공개 소스의 동작 요약)</figcaption>
-<pre><code><span class="tk-k">for</span> frame <span class="tk-k">in</span> line.frames() {      <span class="tk-c">// 8 kHz μ-law, 20 ms</span>
-    <span class="tk-k">if</span> vad.is_speech(&amp;frame) { silence = <span class="tk-s">0</span>; <span class="tk-k">continue</span>; }
-    silence += <span class="tk-s">20</span>;
-    <span class="tk-k">if</span> silence &gt;= eot_wait_ms {       <span class="tk-c">// end of turn</span>
-        line.play(filler);             <span class="tk-c">// first sound now</span>
-        spawn(answer(transcript.take()));
-    }
-}</code></pre>
-        </figure>
-      </article>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T2 · Grounding</p>
-          <h3 class="co-tech__t" data-i18n="tech.t2">벡터 저장소 없이, 프로세스 안의 BM25</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t2p">상담 근거는 안내문 몇 장인 경우가 많습니다. 그 규모에서는 외부 검색 서비스를 부르는 왕복이 검색 자체보다 비쌉니다. 프로세스 안의 BM25로 문서 10개를 43–115 µs에 조회해, 근거 찾기가 응답 예산에서 거의 보이지 않습니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t2a">질문을 토큰으로 나눈다 (한국어는 조사·어미를 떼고 두 글자씩)</li>
-            <li data-i18n="tech.t2b">문서마다 BM25 점수를 매긴다</li>
-            <li data-i18n="tech.t2c">점수가 있는 근거가 없으면 지어내지 않고 사람에게 넘긴다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>검증.</b> 데모은 이 함수를 이 브라우저에서 돌리고 조회 시간을 그 자리에서 잽니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap" data-i18n="tech.t2cap">demo.js · 데모에서 실제로 도는 코드</figcaption>
-<pre><code><span class="tk-k">function</span> bm25(ix, query, k1 = <span class="tk-s">1.2</span>, b = <span class="tk-s">0.75</span>) {
-  <span class="tk-k">const</span> q = tokensFor(query, ix.lang);
-  <span class="tk-k">return</span> ix.docs.map((d, i) =&gt; {
-    <span class="tk-k">let</span> s = <span class="tk-s">0</span>;
-    q.forEach((t) =&gt; {
-      <span class="tk-k">const</span> f = ix.tf[i].get(t);
-      <span class="tk-k">if</span> (!f) <span class="tk-k">return</span>;
-      <span class="tk-k">const</span> n = ix.df.get(t);
-      <span class="tk-k">const</span> idf = Math.log(<span class="tk-s">1</span> + (ix.n - n + <span class="tk-s">0.5</span>) / (n + <span class="tk-s">0.5</span>));
-      s += idf * (f * (k1 + <span class="tk-s">1</span>)) /
-        (f + k1 * (<span class="tk-s">1</span> - b + b * ix.rows[i].length / ix.avg));
-    });
-    <span class="tk-k">return</span> { d, s };
-  }).sort((a, b2) =&gt; b2.s - a.s);
-}</code></pre>
-        </figure>
-      </article>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T3 · Act first</p>
-          <h3 class="co-tech__t" data-i18n="tech.t3">약속하기 전에 도구를 먼저 부른다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t3p">음성 에이전트가 "바꿔 드렸어요"라고 말한 뒤에 예약 변경이 실패하면 그 통화는 거짓말이 됩니다. 그래서 의도와 날짜·시간이 정해지면 도구 호출을 먼저 실행하고, 답은 처리된 결과 위에서 만듭니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t3a">의도를 정해진 목록에서 고른다 (취소, 변경, 새 예약, 상담원 연결, 안내)</li>
-            <li data-i18n="tech.t3b">날짜와 시간을 뽑아 도구 인자로 넣는다</li>
-            <li data-i18n="tech.t3c">도구가 없는 의도는 근거 문서로만 답한다</li>
-          </ol>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap" data-i18n="tech.t3cap">demo.js · 의도 라우팅 (데모 코드)</figcaption>
-<pre><code><span class="tk-k">const</span> intent = INTENTS.find((x) =&gt; x.re.test(text)) || <span class="tk-k">null</span>;
-<span class="tk-k">const</span> top = ranked[<span class="tk-s">0</span>]?.s &gt; <span class="tk-s">0</span> ? ranked[<span class="tk-s">0</span>] : <span class="tk-k">null</span>;
-<span class="tk-k">const</span> when = extractWhen(text, L);
-<span class="tk-k">const</span> call = intent?.tool
-  ? { tool: intent.tool, ...(intent.tool === <span class="tk-s">"transfer_to_human"</span>
-      ? { reason: top?.d.id || <span class="tk-s">"unspecified"</span> }
-      : { when: when || <span class="tk-k">null</span> }) }
-  : { tool: <span class="tk-s">"answer_only"</span>, grounded_on: top ? top.d.id : <span class="tk-k">null</span> };</code></pre>
-        </figure>
-      </article>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T4 · Pronunciation</p>
-          <h3 class="co-tech__t" data-i18n="tech.t4">귀 대신 왕복 일치로 발음을 판정한다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t4p">고유명사와 숫자는 사람이 듣고 넘어가면 조용히 틀립니다. 용어와 원하는 읽기를 등록하면 로컬 TTS로 합성하고, 그 소리를 다시 받아써 돌아온 문자열이 기준을 넘을 때만 통과로 칩니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t4a">용어를 문맥 문장에 넣어 합성한다</li>
-            <li data-i18n="tech.t4b">합성음을 다시 받아쓴다</li>
-            <li data-i18n="tech.t4c">기준을 넘은 항목만 사전으로 내보낸다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t4w"><b>검증.</b> 제품 갤러리의 내보내기 화면에서 미검증 항목이 사전에서 빠지는 것을 볼 수 있습니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap" data-i18n="tech.t4cap">gate.py · 의사코드</figcaption>
-<pre><code><span class="tk-k">def</span> verify(entry, tts, asr):
-    audio = tts.synthesize(entry.context.format(term=entry.reading))
-    heard = asr.transcribe(audio)
-    entry.passed = similarity(heard, entry.reading) &gt;= entry.threshold
-    <span class="tk-k">return</span> entry
-
-<span class="tk-k">def</span> export(entries):
-    <span class="tk-c"># a failed or unchecked entry never ships</span>
-    <span class="tk-k">return</span> [e <span class="tk-k">for</span> e <span class="tk-k">in</span> entries <span class="tk-k">if</span> e.passed <span class="tk-k">is</span> <span class="tk-k">True</span>]</code></pre>
-        </figure>
-      </article>
-    </div>
-  </section>
-
-  <!-- 05 아키텍처 -->
   <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
         <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">Rust 통화 처리 구조</h2>
-        <p class="dv-sec__lede" data-i18n="arch.lede">통화의 실시간 경로는 하나의 Rust 프로세스 안에서 닫힙니다. 품질과 측정 도구는 그 옆에서 같은 경로를 두드립니다.</p>
+        
       </header>
       <div class="co-arch dv-sec__body">
         <figure class="dv-arch">
@@ -511,293 +349,10 @@
               <rect x="32" y="820" width="256" height="40" rx="6" class="arch-box"/><text x="44" y="845" class="arch-label">Pronounce gate</text><text x="276" y="845" class="arch-sub" text-anchor="end">TTS → ASR trip</text>
             </svg>
           </div>
-          <figcaption data-i18n="arch.cap">점선 상자(SIP 트렁크)는 아직 연결하지 않은 Roadmap입니다. 지금은 Asterisk 다이얼플랜 시뮬레이션이 통신사 자리를 대신합니다.</figcaption>
+          
         </figure>
-        <ul class="co-legend">
-          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">직접 만든 실시간 경로</span><span class="co-legend__d" data-i18n="arch.l1d">AudioSocket, 턴 감지, 에이전트 코어, 도구 호출</span></li>
-          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">표준 구성 요소와 측정 도구</span><span class="co-legend__d" data-i18n="arch.l2d">Asterisk, ASR·TTS 모델, 오픈소스 기반 위의 오버레이</span></li>
-          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">Roadmap</span><span class="co-legend__d" data-i18n="arch.l3d">실제 통신사 SIP 트렁크</span></li>
-        </ul>
+        
       </div>
-    </div>
-  </section>
-
-  <!-- 06 체험관: 콜 데스크 (BM25·의도·도구 호출은 실제로 돌고, 음성과 모델 지연은 가정값) -->
-  <section class="dv-sec vx-demo" id="experience" data-co-section="experience" aria-labelledby="xp-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">통화 한 턴 재생</h2>
-        <p class="dv-sec__lede" data-i18n="xp.lede">가상의 동네 치과 접수 전화입니다. 발신자의 한마디를 고르거나 직접 쓰고, 턴 종료 대기와 필러 응답을 바꿔 보세요. 3D 무대가 그 턴의 시간선을 그리고, 아래에 어떤 근거로 무엇을 실행하는지가 나옵니다. 실제 전화는 걸리지 않습니다.</p>
-      </header>
-
-      <div class="vx-lab" data-demo>
-        <div class="co-xp vx-xp" data-co-xp>
-          <div class="co-xp__stage">
-            <span class="co-xp__badge" data-i18n="xp.badge">Simulation</span>
-            <div class="co-xp__fallback" aria-hidden="true">
-              <svg viewBox="0 0 400 300" class="vx-xpfb">
-                <path class="vx-xpfb__wave" d="M20 150l6-22 6 40 6-56 6 70 6-44 6 30 6-60 6 76 6-40 6 20"/>
-                <path class="vx-xpfb__axis" d="M90 210H385"/>
-                <rect class="vx-xpfb__eot" x="90" y="160" width="140" height="40"/>
-                <rect class="vx-xpfb__asr" x="230" y="160" width="24" height="40"/>
-                <rect class="vx-xpfb__llm" x="256" y="160" width="76" height="40"/>
-                <rect class="vx-xpfb__tts" x="332" y="160" width="32" height="40"/>
-                <path class="vx-xpfb__budget" d="M274 70V230"/>
-                <path class="vx-xpfb__filler" d="M260 100V230"/>
-              </svg>
-            </div>
-            <canvas class="co-xp__canvas" role="img" data-i18n-attr="aria-label:xp.aria" aria-label="말이 끝난 뒤 턴 종료 대기, 받아쓰기, 근거 검색, LLM 첫 토큰, TTS 첫 청크가 시간선 위 블록으로 쌓이고, 920 ms 예산 벽과 필러 기둥이 함께 그려지는 3D 시뮬레이션"></canvas>
-          </div>
-
-          <form class="co-xp__panel vx-panel" novalidate aria-labelledby="xp-panel-t">
-            <h3 id="xp-panel-t" data-i18n="xp.panel">전화 걸기</h3>
-            <fieldset class="vx-presets">
-              <legend class="vx-lbl" data-i18n="demo.presets">발신자의 한마디</legend>
-              <button type="button" class="vx-chip" data-q aria-pressed="false" data-i18n="demo.q1">예약을 모레 오후 3시로 바꾸고 싶어요</button>
-              <button type="button" class="vx-chip" data-q aria-pressed="false" data-i18n="demo.q2">주차 되나요? 몇 시간 무료예요?</button>
-              <button type="button" class="vx-chip" data-q aria-pressed="false" data-i18n="demo.q3">토요일에도 진료하세요?</button>
-              <button type="button" class="vx-chip" data-q aria-pressed="false" data-i18n="demo.q4">다음 주 화요일 예약 취소할게요</button>
-            </fieldset>
-
-            <div class="vx-field">
-              <label class="vx-lbl" for="vx-q" data-i18n="demo.own">직접 말하기</label>
-              <div class="vx-say">
-                <input id="vx-q" type="text" maxlength="120" autocomplete="off" data-i18n-attr="placeholder:demo.ph" placeholder="예: 내일 오전 10시에 새로 예약할 수 있나요">
-                <button type="submit" class="dv-btn dv-btn--accent" data-i18n="demo.call">통화</button>
-              </div>
-            </div>
-
-            <div class="vx-field">
-              <div class="vx-range__head">
-                <label class="vx-lbl" for="vx-eot" data-i18n="demo.eot">턴 종료 대기</label>
-                <output id="vx-eot-out" for="vx-eot" class="vx-range__out">700 ms</output>
-              </div>
-              <input id="vx-eot" class="vx-range" type="range" min="200" max="1200" step="50" value="700" data-co-control="eot">
-            </div>
-
-            <label class="vx-switch">
-              <input id="vx-filler" type="checkbox" checked data-co-control="filler">
-              <span class="vx-switch__ui" aria-hidden="true"></span>
-              <span data-i18n="demo.filler">필러 응답 먼저 보내기</span>
-            </label>
-          </form>
-        </div>
-
-        <div class="vx-desk__out">
-          <div class="vx-first" aria-live="polite">
-            <p class="vx-lbl" data-i18n="demo.firstK">말이 끝난 뒤 첫 응답 음성까지</p>
-            <p class="vx-first__v"><span data-out="first">0</span><span class="vx-first__u">ms</span></p>
-            <p class="vx-first__verdict" data-out="verdict"></p>
-          </div>
-          <div class="vx-track" data-out="track"></div>
-          <ul class="vx-legend">
-            <li class="vx-legend__i vx-legend__i--eot" data-i18n="demo.seg.eot">턴 종료 대기</li>
-            <li class="vx-legend__i vx-legend__i--asr" data-i18n="demo.seg.asr">ASR 확정</li>
-            <li class="vx-legend__i vx-legend__i--ret" data-i18n="demo.seg.ret">BM25 근거</li>
-            <li class="vx-legend__i vx-legend__i--llm" data-i18n="demo.seg.llm">LLM 첫 토큰</li>
-            <li class="vx-legend__i vx-legend__i--tts" data-i18n="demo.seg.tts">TTS 첫 청크</li>
-          </ul>
-          <ol class="vx-trace" data-out="trace"></ol>
-        </div>
-
-        <p class="vx-real" data-i18n="demo.real">실제로 실행되는 부분: 토큰화, BM25 근거 검색(시간도 이 브라우저에서 잽니다), 의도 분류, 날짜·시간 추출, 도구 호출 생성. 가정값인 부분: 음성, ASR·LLM·TTS 자체와 그 지연(ASR 120 ms, LLM 첫 토큰 380 ms, TTS 첫 청크 160 ms, 필러 150 ms). 3D 무대는 이 시간선을 그린 것입니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 07 제품 갤러리: 실제 화면만 -->
-  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실행 화면</h2>
-        <p class="dv-sec__lede" data-i18n="gal.lede">실제로 실행한 화면만 씁니다. 통화 루프 자체는 화면이 없는 서버라 캡처 대신 데모과 벤치마크로 보여 드립니다.</p>
-      </header>
-      <ul class="co-gallery">
-        <li class="co-shot" data-co-size="lead">
-          <figure>
-            <div class="co-shot__frame"><img src="/assets/img/demos/voice-latency-budget.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="음성 지연 예산 계산기 화면. ASR 280, TTFT 200, TTS 130 ms 막대가 이어지고 합계 650 ms가 Acceptable 구간으로 판정되며, 병목으로 ASR 처리가 표시된다" data-i18n-attr="alt:gal.a1"></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c1">Latency Budget · 공개 배포된 계산기 (Shipped)</span>
-              <span class="co-shot__proves" data-i18n="gal.p1">발화가 끝난 뒤 첫 응답이 들리기까지 어느 구간에서 가장 오래 걸렸는지 표시합니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="co-shot" data-co-size="wide">
-          <figure>
-            <div class="co-shot__frame"><img src="/d/voice-intelligence/media/pronounce-gate-export.jpg" width="940" height="280" loading="lazy" decoding="async" alt="발음 게이트의 용어 목록 일부와 내보내기 영역. 용어마다 unverified 표시가 붙어 있고, 0 of 3 entries verified라 내보낼 사전에 실리는 항목이 없다는 안내가 보인다" data-i18n-attr="alt:gal.a2"></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c2">Pronounce Gate · 내보내기 화면 일부 (Prototype, 소스 비공개)</span>
-              <span class="co-shot__proves" data-i18n="gal.p2">왕복 검증을 통과하지 않은 용어는 사전에 실리지 않는다는 것. 미검증 항목이 있으면 내보내기에서 빠집니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 08 벤치마크 -->
-  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
-        <p class="dv-sec__lede" data-i18n="bm.lede">수치마다 조건과 출처를 붙입니다. 부하 하네스 수치는 에이전트 코드만 떼어 본 격리 테스트라 처리 용량이 아닙니다. 실제 모델을 붙인 동시 통화 용량은 음성 합성기가 정합니다.</p>
-      </header>
-      <div class="co-bench">
-        <table class="co-bench__table">
-          <caption data-i18n="bm.cap">측정 기록</caption>
-          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
-          <tbody>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r1">ASR 발화 1개 받아쓰기</th>
-              <td class="co-bench__v">828 ms · RTF 0.305</td>
-              <td class="co-bench__cond" data-i18n="bm.r1c">Qwen3-ASR, 2.72초 발화, 로컬 머신</td>
-              <td class="co-bench__src"><a href="https://github.com/hyojunguy/voice-latency-budget" data-i18n="bm.r1s">계산기 로컬 프리셋</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r2">TTS 문장 1개 합성</th>
-              <td class="co-bench__v" data-i18n="bm.r2v">약 7.2 s</td>
-              <td class="co-bench__cond" data-i18n="bm.r2c">VoxCPM2, 비스트리밍, 로컬 머신</td>
-              <td class="co-bench__src"><a href="https://github.com/hyojunguy/voice-latency-budget" data-i18n="bm.r2s">계산기 로컬 프리셋</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r3">근거 조회 (BM25)</th>
-              <td class="co-bench__v">43–115 µs</td>
-              <td class="co-bench__cond" data-i18n="bm.r3c">프로세스 내 인덱스, 문서 10개</td>
-              <td class="co-bench__src" data-i18n="bm.r3s">에이전트 테스트 기록 · 소스 비공개</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r4">에이전트 코드 몫의 응답 지연 p90</th>
-              <td class="co-bench__v" data-i18n="bm.r4v">약 780 ms, 동시 1–32통에서 평탄</td>
-              <td class="co-bench__cond" data-i18n="bm.r4c">즉답 스텁 모델 격리 테스트. 침묵 유지 700 ms 포함, 에이전트 몫 약 80 ms. 처리 용량 수치 아님</td>
-              <td class="co-bench__src" data-i18n="bm.r4s">부하 하네스 실행 기록 · 소스 비공개</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r5">통화 런타임 테스트</th>
-              <td class="co-bench__v" data-i18n="bm.r5v">117개 통과 · 경계 게이트 통과</td>
-              <td class="co-bench__cond" data-i18n="bm.r5c">Rust 단일 바이너리, SIP/RTP 시뮬레이션</td>
-              <td class="co-bench__src" data-i18n="bm.r5s">테스트 실행 기록 · 소스 비공개</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r6">디지털 휴먼 오버레이 검증</th>
-              <td class="co-bench__v" data-i18n="bm.r6v">회귀 테스트 80개 · 런타임 e2e 49/49</td>
-              <td class="co-bench__cond" data-i18n="bm.r6c">로컬 실행, 실제 호스트 미배포</td>
-              <td class="co-bench__src" data-i18n="bm.r6s">테스트 실행 기록 · 소스 비공개</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="simulated">
-              <th scope="row" data-i18n="bm.r7">턴 종료 대기의 예산 비중</th>
-              <td class="co-bench__v">700 / 920 ms = 76%</td>
-              <td class="co-bench__cond" data-i18n="bm.r7c">설계한 응답 예산. ASR·LLM·TTS 지연은 가정값</td>
-              <td class="co-bench__src"><a href="#experience" data-i18n="bm.r7s">데모 시간선</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 09 연구 -->
-  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
-        <p class="dv-sec__lede" data-i18n="res.lede">논문은 아직 없습니다. 제품을 받치는 것은 측정 하네스와 공개 도구, 그리고 아직 답을 못 낸 질문입니다.</p>
-      </header>
-      <ol class="co-research dv-sec__body">
-        <li class="co-paper" data-status="shipped">
-          <p class="co-paper__meta"><span data-i18n="res.m1">공개 도구 · 오픈소스</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t1">음성 에이전트 지연 예산 계산기</h3>
-          <p class="co-paper__d" data-i18n="res.d1">VAD·ASR·LLM 첫 토큰·TTS·재생에 ms를 나눠 주고 병목과 판정 구간을 알려 줍니다. 로컬 스택 프리셋은 직접 잰 값이고, 참조 구간에는 출처를 달았습니다.</p>
-          <p class="co-paper__links vx-links"><a class="vx-linkchip" href="https://hyojunguy.github.io/voice-latency-budget/" data-i18n="res.l1a">라이브 페이지</a><a class="vx-linkchip" href="https://github.com/hyojunguy/voice-latency-budget" data-i18n="res.l1b">소스</a></p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.m2">측정 하네스</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t2">동시 통화의 천장은 어디서 생기는가</h3>
-          <p class="co-paper__d" data-i18n="res.d2">에이전트 코드만 떼어 즉답 스텁 모델로 부하를 걸면 1통에서 32통까지 지연이 평탄했습니다. 같은 하네스로 실제 모델을 붙이면 천장은 음성 합성기에 있다는 것을 확인했습니다.</p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.m3">측정 하네스</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t3">다국어 TTS 벤치</h3>
-          <p class="co-paper__d" data-i18n="res.d3">RTF, 오디오 1초당 에너지, UTMOS, 감정 추종 지수, ASR 왕복을 한 번에 재고, 실행 전 프리플라이트와 어댑터 스모크 테스트를 거칩니다. 12개 모델 중 4개를 측정했습니다. UTMOS는 영어에만 보정된 지표라 언어 간 비교에 쓰지 않습니다.</p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.m4">품질 방법</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t4">발음 왕복 검증</h3>
-          <p class="co-paper__d" data-i18n="res.d4">사람의 귀 대신 합성→받아쓰기 왕복 일치로 발음을 판정합니다. 검증을 통과한 용어만 사전으로 내보냅니다.</p>
-          <p class="co-paper__links"><a href="#technology" data-i18n="res.l4">기술 블록 T4</a></p>
-        </li>
-        <li class="co-paper" data-status="dev">
-          <p class="co-paper__meta"><span data-i18n="res.m5">열린 질문</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t5">실제 기기에서 에코는 얼마나 남는가</h3>
-          <p class="co-paper__d" data-i18n="res.d5">지금까지의 에코 수치는 시뮬레이션 귀환 경로로 잰 것입니다. 실제 기기 측정이 남아 있어 결론을 쓰지 않습니다.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 10 비즈니스 모델 -->
-  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">고객 계약과 매출은 아직 없습니다. 다음은 검토 중인 제공 방식입니다.</p>
-      </header>
-      <div class="co-biz">
-        <ol class="co-biz__flow">
-          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">전화가 매출 창구인 작은 사업장(클리닉, 매장, 현장 서비스)과 상담 물량을 가진 컨택센터</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f2k">제공</span><span class="co-biz__v" data-i18n="biz.f2">통화 안에서 일을 끝내는 음성 에이전트와 업종별 근거 문서</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.f3">번호·좌석 구독에 통화 분 단위 사용량</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">통화마다 쌓이는 업종별 근거 문서와 턴 감지 튜닝 데이터</span></li>
-        </ol>
-        <dl class="co-biz__canvas">
-          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원 (계획)</dt><dd data-i18n="biz.v1">번호·좌석 구독과 통화 분 단위 사용량. 고객 서버에 두는 설치형은 연간 라이선스로 받습니다. 단일 바이너리라 고객 서버에 그대로 놓입니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k2">볼 지표</dt><dd data-i18n="biz.v2">통화 안에서 끝난 요청의 비율, 첫 응답 음성까지 시간, 사람에게 넘긴 비율.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k3">단위 경제성</dt><dd data-i18n="biz.v3">정성적으로만: 부하 하네스에서 에이전트 코드 몫은 작았고, 통화당 비용과 용량은 음성 합성이 정합니다.</dd></div>
-          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">리스크와 대응</dt><dd data-i18n="biz.v4">동시 통화 용량이 음성 합성기에 묶여 있습니다. 그래서 스트리밍·배치 TTS 서빙(목표 RTF 0.35)을 개발 중입니다. 실제 통신사 트렁크 계약은 런타임이 준비될 때까지 의도적으로 미뤘습니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k5">첫 시장 가설</dt><dd data-i18n="biz.v5">예약 변경·취소·안내가 대부분인 병원 접수. 근거 문서가 짧고 행동이 도구 호출 하나라 검증하기 쉽습니다.</dd></div>
-        </dl>
-        <aside class="dv-bench" aria-labelledby="ref-title">
-          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.ref">Benchmark references</h3>
-          <ul class="dv-bench__list">
-            <li><span class="dv-bench__name">Retell AI</span><span class="dv-bench__why" data-i18n="biz.b1">에이전트 구성과 통화 흐름 편집 경험의 기준점</span></li>
-            <li><span class="dv-bench__name">Vapi</span><span class="dv-bench__why" data-i18n="biz.b2">개발자 API와 도구 호출 연결의 기준점</span></li>
-            <li><span class="dv-bench__name">ElevenLabs</span><span class="dv-bench__why" data-i18n="biz.b3">합성 음성 품질의 기준점</span></li>
-            <li><span class="dv-bench__name">Genesys</span><span class="dv-bench__why" data-i18n="biz.b4">엔터프라이즈 컨택센터 운영과 라우팅의 기준점</span></li>
-          </ul>
-          <p class="dv-bench__caveat"></p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11 로드맵 -->
-  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">실제 기기에서 에코를 측정하고 SIP 트렁크로 전화망에 연결하는 시험이 남았습니다.</p>
-      </header>
-      <ol class="co-roadmap dv-sec__body">
-        <li class="co-mile" data-status="shipped"><span class="co-mile__when">DONE</span><h3 class="co-mile__t" data-i18n="road.t1">지연 예산 계산기 공개</h3><p class="co-mile__d" data-i18n="road.d1">라이브 페이지와 소스를 공개했습니다.</p></li>
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when">DONE</span><h3 class="co-mile__t" data-i18n="road.t2">통신사 없이 전 구간이 도는 통화 루프</h3><p class="co-mile__d" data-i18n="road.d2">Rust 단일 바이너리, SIP/RTP 시뮬레이션, 테스트 117개.</p></li>
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when">DONE</span><h3 class="co-mile__t" data-i18n="road.t3">측정 도구 세트</h3><p class="co-mile__d" data-i18n="road.d3">동시 통화 부하 하네스, TTS 벤치, 발음 왕복 게이트.</p></li>
-        <li class="co-mile" data-status="dev" data-co-now><span class="co-mile__when">NOW</span><h3 class="co-mile__t" data-i18n="road.t4">스트리밍·배치 TTS 서빙과 실제 기기 에코 측정</h3><p class="co-mile__d" data-i18n="road.d4">동시 통화를 늘리려면 음성 합성기가 실시간보다 충분히 빨라져야 합니다 (목표 RTF 0.35).</p></li>
-        <li class="co-mile" data-status="dev"><span class="co-mile__when">NEXT</span><h3 class="co-mile__t" data-i18n="road.t5">디지털 휴먼 립싱크 품질 측정과 실호스트 배포</h3><p class="co-mile__d" data-i18n="road.d5">오버레이는 테스트를 통과했지만 실제 호스트에는 아직 올리지 않았습니다.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when">LATER</span><h3 class="co-mile__t" data-i18n="road.t6">실제 SIP 트렁크로 전화망 연결</h3><p class="co-mile__d" data-i18n="road.d6">시뮬레이션 자리에 실제 통신사를 붙입니다.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when">LATER</span><h3 class="co-mile__t" data-i18n="road.t7">AI 접수·컨택센터 제품과 통화 품질 대시보드</h3><p class="co-mile__d" data-i18n="road.d7">런타임을 업종별 제품으로 묶고, 통화 품질 채점을 붙입니다.</p></li>
-      </ol>
     </div>
   </section>
 

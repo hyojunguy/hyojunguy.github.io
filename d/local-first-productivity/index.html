@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Local-First Productivity · 한효정</title>
-<meta name="description" content="개인정보가 든 문서를 외부 사이트에 올리지 않고 변환하려고 만든 도구입니다. 파일은 기기에서 처리합니다. 테스트에서는 변환 중 외부 요청이 한 건이라도 발생하는지 확인합니다.">
+<meta name="description" content="파일을 창에 끌어다 놓고 원하는 형식으로 저장하세요. 문서에 포함된 이름이나 연락처를 외부 서비스에 보내지 않고 기기에서 처리합니다.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#120d0c">
 <link rel="canonical" href="https://hyojunguy.github.io/d/local-first-productivity/">
@@ -16,8 +16,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
-<meta property="og:title" content="Local-First Productivity · 한효정">
-<meta property="og:description" content="개인정보가 든 문서를 외부 사이트에 올리지 않고 변환하려고 만든 도구입니다. 파일은 기기에서 처리합니다. 테스트에서는 변환 중 외부 요청이 한 건이라도 발생하는지 확인합니다.">
+<meta property="og:title" content="Local-First Productivity · 내 기기에서 문서 변환과 개인정보 가리기">
+<meta property="og:description" content="파일을 창에 끌어다 놓고 원하는 형식으로 저장하세요. 문서에 포함된 이름이나 연락처를 외부 서비스에 보내지 않고 기기에서 처리합니다.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/local-first-productivity/">
 <meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,15 +29,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/division.css">
-<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/assets/css/company.css?v=products2">
 <link rel="stylesheet" href="/d/local-first-productivity/page.css">
 
 <script type="importmap">
 {
   "imports": {
-    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=3cc84a5",
-    "/d/local-first-productivity/content.js": "/d/local-first-productivity/content.js?v=3cc84a5",
-    "/assets/js/divisions.js": "/assets/js/divisions.js?v=3cc84a5",
+    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=products2",
+    "/d/local-first-productivity/content.js": "/d/local-first-productivity/content.js?v=products2",
+    "/assets/js/divisions.js": "/assets/js/divisions.js?v=products2",
     "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
   }
@@ -49,11 +49,9 @@
 <a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
 
 <header class="dv-head"></header>
-<nav class="co-nav" aria-label="회사 섹션"></nav>
+<nav class="co-nav" aria-label="페이지 메뉴"></nav>
 
 <main id="main">
-
-  <!-- 01 개요: 봉인된 유리 작업대 -->
   <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
     <div class="dv-hero lfp-hero">
       <div class="dv-stage" aria-hidden="true">
@@ -82,266 +80,106 @@
           <span data-dv="groupKr">개인의 지능을 위한 AI</span>
         </p>
         <h1 class="dv-title" id="dv-title" data-dv="name">Local-First Productivity</h1>
-        <p class="dv-tag" lang="en" data-dv="tag">Offline conversion and redaction</p>
-        <p class="lede" data-i18n="hero.lede">개인정보가 든 문서를 외부 사이트에 올리지 않고 변환하려고 만든 도구입니다. 파일은 기기에서 처리합니다. 테스트에서는 변환 중 외부 요청이 한 건이라도 발생하는지 확인합니다.</p>
-        <div class="lfp-hero__meta">
-          <span class="dv-badge" data-status="prototype"></span>
-          <span class="lfp-zero" role="img" aria-label="외부 요청 0건, 종단 테스트가 지키는 값" data-i18n-attr="aria-label:hero.zeroAria"><span class="lfp-zero__n" aria-hidden="true">0</span><span class="lfp-zero__l" aria-hidden="true" data-i18n="hero.zero">외부 요청 · 종단 테스트가 지키는 값</span></span>
-        </div>
+        <p class="dv-tag" lang="en" data-dv="tag">Private document conversion</p>
+        <p class="lede" data-i18n="hero.lede">파일을 창에 끌어다 놓고 원하는 형식으로 저장하세요. 문서에 포함된 이름이나 연락처를 외부 서비스에 보내지 않고 기기에서 처리합니다.</p>
         <div class="dv-hero__actions">
-          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">개인정보 가려 보기</a>
-          <a class="dv-btn" href="#products" data-i18n="hero.cta2">제품 보기</a>
+          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">개인정보 가리기</a>
+          <a class="dv-btn" href="/hanji-download/" data-i18n="hero.cta2">hanji 내려받기</a>
         </div>
       </div>
     </div>
-    <div class="co-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">문서를 변환하는 동안 <em>외부 요청이 0건</em>인지 네트워크 기록으로 확인합니다.</p>
-      <div data-co-statusmix></div>
-      <dl class="co-facts">
-        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">한글 문서 변환 · 개인정보 보호 · 온디바이스 추론</dd></div>
-        <div><dt data-i18n="ov.k2">고객</dt><dd data-i18n="ov.v2">문서를 밖으로 보낼 수 없는 조직과 개인</dd></div>
-        <div><dt data-i18n="ov.k3">배포 형태</dt><dd data-i18n="ov.v3">브라우저와 데스크톱이 같은 번들 · 정식 배포판은 아직</dd></div>
-        <div><dt data-i18n="ov.k4">기반</dt><dd data-i18n="ov.v4">20년 이상의 엔지니어링 경험</dd></div>
-      </dl>
-    </div>
+    
   </section>
 
-  <!-- 02 제품 라인업 -->
-  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
+  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">문서 변환 도구</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">변환과 가림 처리는 프로토타입에서 시험했습니다. 정식 설치판은 아직 배포하지 않았습니다.</p>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">제품 화면</h2>
+        
       </header>
-      <div data-co-lineup>
-        <ul class="co-lineup__list">
-          <li class="co-product" id="p-hanji" data-status="prototype" data-co-tier="flagship">
-            <p class="co-product__k">Flagship · viewer &amp; converter</p>
-            <h3 class="co-product__name">hanji</h3>
-            <p class="co-product__what" data-i18n="prod.p1">한글(HWP·HWPX·HML)·PDF·이미지·영상을 한 창에서 열고 바꾸는 뷰어 겸 변환기. 브라우저와 데스크톱이 같은 번들을 쓰고, 파일은 업로드되지 않고 탭과 앱의 메모리 안에서만 열립니다. 공개 저장소(MIT)에 코드와 종단 테스트가 있습니다.</p>
-            <ul class="co-product__specs">
-              <li data-i18n="prod.p1s1">창 전체가 받는 끌어다 놓기</li>
-              <li data-i18n="prod.p1s2">브라우저 + 데스크톱(Tauri v2) 같은 번들</li>
-              <li data-i18n="prod.p1s3">바깥 요청을 세는 '전송 0' 배지</li>
-            </ul>
-            <p class="lfp-prod__link"><a href="https://github.com/hyojunguy/hanji" rel="noopener">github.com/hyojunguy/hanji</a></p>
-          </li>
-          <li class="co-product" id="p-convert" data-status="prototype">
-            <span class="co-product__no">P2</span>
-            <div><p class="co-product__k">Convert</p><h3 class="co-product__name" data-i18n="prod.n2">HWP · PDF 변환</h3></div>
-            <p class="co-product__what" data-i18n="prod.p2">HWP ↔ HWPX ↔ HML, 한글 → PDF/PNG, PDF → PNG/JPEG, PDF 나누기·회전·합치기. 변환 결과를 다시 열어 쪽 배치가 살아남았는지 테스트합니다.</p>
-          </li>
-          <li class="co-product" id="p-analyze" data-status="prototype">
-            <span class="co-product__no">P3</span>
-            <div><p class="co-product__k">Analyze</p><h3 class="co-product__name" data-i18n="prod.n3">파일 분석</h3></div>
-            <p class="co-product__what" data-i18n="prod.p3">로컬 문서를 오프라인으로 마크다운으로 바꿔 검색과 요약에 넣습니다. 파서는 오픈소스를 감싼 것이고 자체 엔진이 아닙니다.</p>
-          </li>
-          <li class="co-product" id="p-ondevice" data-status="prototype">
-            <span class="co-product__no">P4</span>
-            <div><p class="co-product__k">On-device</p><h3 class="co-product__name" data-i18n="prod.n4">로컬 AI 추론</h3></div>
-            <p class="co-product__what" data-i18n="prod.p4">작은 인코더와 의도 분류기를 휴대폰 위에서 돌려 질의가 기기를 떠나지 않게 하는 연구 프로토타입. 측정 산출물과 검증 게이트를 공개했고 논문은 아직 출판 전입니다.</p>
-          </li>
-          <li class="co-product" id="p-proof" data-status="prototype">
-            <span class="co-product__no">P5</span>
-            <div><p class="co-product__k">Build proof</p><h3 class="co-product__name" data-i18n="prod.n5">개발 자동화</h3></div>
-            <p class="co-product__what" data-i18n="prod.p5">보안 스캔(gitleaks·npm audit·OSV), 라이선스 보고, 재현 가능한 데모 녹화를 CI로 돌립니다. 갤러리의 녹화가 이 스크립트로 만들어집니다.</p>
-          </li>
-          <li class="co-product" id="p-office" data-status="vision">
-            <span class="co-product__no">P6</span>
-            <div><p class="co-product__k">Convert</p><h3 class="co-product__name" data-i18n="prod.n6">Office 문서 변환</h3></div>
-            <p class="co-product__what" data-i18n="prod.p6">브라우저 안 docx·pptx 변환. 첫 버전 범위에서 일부러 뺐고, 계획으로만 남아 있습니다.</p>
-          </li>
-          <li class="co-product" id="p-org" data-status="vision">
-            <span class="co-product__no">P7</span>
-            <div><p class="co-product__k">Organization</p><h3 class="co-product__name" data-i18n="prod.n7">조직용 배포 관리</h3></div>
-            <p class="co-product__what" data-i18n="prod.p7">조직 단위 배포 관리, 비식별화 정책 팩, 감사 기록. 사업 모델의 가설이며 아직 만들지 않았습니다.</p>
-          </li>
-        </ul>
+      <ul class="co-gallery">
+        <li class="co-shot" data-co-size="lead">
+          <figure>
+            <div class="co-shot__frame"><video src="/d/local-first-productivity/media/hanji-demo.mp4" poster="/d/local-first-productivity/media/hanji-poster.jpg" width="1280" height="720" muted playsinline loop preload="none" controls aria-label="hanji 실제 녹화: 끌어다 놓기, 열기, HWPX 저장" data-i18n-attr="aria-label:gal.a1"></video></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c1">HWPX로 저장</span>
+              <span class="co-shot__proves" data-i18n="gal.p1">파일을 열고 다른 형식으로 저장하는 과정</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/local-first-productivity/media/frame-done.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="HWPX 저장됨 표시와 '전송 0' 배지가 보이는 완료 화면" data-i18n-attr="alt:gal.a3"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c3">변환한 문서</span>
+              <span class="co-shot__proves" data-i18n="gal.p3">저장한 파일과 외부 전송 내역</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="co-shot">
+          <figure>
+            <div class="co-shot__frame"><img src="/d/local-first-productivity/media/frame-drop.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="'문서를 끌어다 놓으세요' 라는 큰 문구와 지원 형식 목록이 보이는 첫 화면" data-i18n-attr="alt:gal.a4"></div>
+            <figcaption>
+              <span class="co-shot__cap" data-i18n="gal.c4">파일 열기</span>
+              <span class="co-shot__proves" data-i18n="gal.p4">창에 끌어다 놓을 수 있는 파일 형식</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dv-sec lfp-demo" id="experience" data-co-section="experience" aria-labelledby="xp-title">
+    <div class="dv-sec__in">
+      <header class="dv-sec__head">
+        <p class="dv-sec__no" data-co-no></p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="demo.title">공유 전 개인정보 확인</h2>
+        <p class="dv-sec__lede" data-i18n="demo.lede">예시 문장에서 가릴 정보를 선택하세요. 민감한 원문을 입력할 필요가 없습니다.</p>
+      </header>
+
+      <div class="lfp-bench" data-bench>
+        <div class="lfp-bench__bar">
+          <div class="lfp-seg" role="group" aria-label="예시 문서" data-i18n-attr="aria-label:demo.samplesAria">
+            <button type="button" class="lfp-seg__b" data-sample="0" aria-pressed="true" data-i18n="demo.s0">인사 메모</button>
+            <button type="button" class="lfp-seg__b" data-sample="1" aria-pressed="false" data-i18n="demo.s1">결제 문의</button>
+            <button type="button" class="lfp-seg__b" data-sample="2" aria-pressed="false" data-i18n="demo.s2">계약 발췌</button>
+          </div>
+          <div class="lfp-seg" role="group" aria-label="가리는 방식" data-i18n-attr="aria-label:demo.modeAria">
+            <button type="button" class="lfp-seg__b" data-mode="mask" aria-pressed="true" data-i18n="demo.mMask">마스킹</button>
+            <button type="button" class="lfp-seg__b" data-mode="synth" aria-pressed="false" data-i18n="demo.mSynth">가상값</button>
+            <button type="button" class="lfp-seg__b" data-mode="hash" aria-pressed="false" data-i18n="demo.mHash">해시</button>
+          </div>
+        </div>
+
+        <div class="lfp-bench__grid">
+          <div class="lfp-pane">
+            <label class="lfp-pane__k" for="lfp-in" data-i18n="demo.inLabel">원문</label>
+            <textarea id="lfp-in" class="lfp-in" rows="9" spellcheck="false"></textarea>
+          </div>
+          <div class="lfp-pane lfp-pane--out">
+            <p class="lfp-pane__k" id="lfp-out-k" data-i18n="demo.outLabel">결과 · 저장될 파일</p>
+            <div class="lfp-out" id="lfp-out" role="region" aria-labelledby="lfp-out-k" aria-live="polite" tabindex="0"></div>
+          </div>
+          <aside class="lfp-meter" aria-labelledby="lfp-meter-k">
+            <p class="lfp-pane__k" id="lfp-meter-k" data-i18n="demo.meterLabel">바깥으로 나간 요청</p>
+            <p class="lfp-meter__n"><output id="lfp-net" aria-live="polite">0</output></p>
+            <p class="lfp-meter__d" data-i18n="demo.meterNote">이 도구는 입력한 문장을 브라우저 안에서 처리합니다.</p>
+            <ul class="lfp-find" id="lfp-find" aria-label="찾은 항목" data-i18n-attr="aria-label:demo.findAria"></ul>
+          </aside>
+        </div>
       </div>
+      
+      
     </div>
   </section>
 
-  <!-- 03 솔루션 -->
-  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">외부 전송이 제한된 문서</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">아래 예시는 설계 단계에서 정한 적용 분야와 목표입니다.</p>
-      </header>
-      <div class="co-solutions" data-co-switcher>
-        <section class="co-sol" data-co-industry="public" data-co-default>
-          <h3 class="co-sol__name" data-i18n="sol.a">공공기관</h3>
-          <p class="co-sol__problem" data-i18n="sol.ap">개방형 문서 형식으로 옮겨야 하는 HWP 결재 서류를 바꾸려면 외부 변환 사이트에 올려야 했습니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">HWP를 HWPX로 바꾸고 인쇄하기</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">hanji와 HWP · PDF 변환</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">서류가 기관 밖으로 나가지 않는 변환</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-hanji">hanji</a></li><li><a href="#p-convert" data-i18n="prod.n2">HWP · PDF 변환</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="people">
-          <h3 class="co-sol__name" data-i18n="sol.b">인사 · 법무 · 고객지원</h3>
-          <p class="co-sol__problem" data-i18n="sol.bp">이력서, 계약서, 문의 메일은 개인정보를 가린 뒤에야 공유하거나 AI에 넣을 수 있습니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">가리기 전에 문서를 밖으로 보내지 않기</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">경계 안 가리기(데모의 축약판)와 조직용 정책 팩(Vision)</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">가린 결과만 파일로 남기기</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#experience" data-i18n="nav.xp">데모</a></li><li><a href="#p-org" data-i18n="prod.n7">조직용 배포 관리</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="airgap">
-          <h3 class="co-sol__name" data-i18n="sol.c">폐쇄망 조직</h3>
-          <p class="co-sol__problem" data-i18n="sol.cp">인터넷이 끊긴 환경에서는 온라인 변환기도 클라우드 AI도 쓸 수 없습니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">네트워크 없이 같은 도구를 쓰기</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">설치 후 네트워크 없이 도는 데스크톱 앱, 기기 위 추론</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">현장 안에서 끝나는 문서 처리</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-hanji">hanji</a></li><li><a href="#p-ondevice" data-i18n="prod.n4">로컬 AI 추론</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="everyday">
-          <h3 class="co-sol__name" data-i18n="sol.d">일상의 문서 폴더</h3>
-          <p class="co-sol__problem" data-i18n="sol.dp">HWP, PDF, 사진이 섞인 폴더를 열려면 프로그램 여러 개가 필요했습니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.dc">섞인 형식을 한 창에서 열고 묶기</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.dd">hanji의 여러 장 묶기(PDF · GIF)</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.do">업로드 없이 끝나는 일상 작업</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-hanji">hanji</a></li><li><a href="#p-analyze" data-i18n="prod.n3">파일 분석</a></li></ul>
-        </section>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 기술 -->
-  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">로컬 처리와 통신 테스트</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">원문을 읽어 가릴 부분을 찾고, 처리한 결과를 새 파일로 저장합니다.</p>
-      </header>
-
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T1 · Lazy engines</p>
-          <h3 class="co-tech__t" data-i18n="tech.t1">엔진은 필요할 때만 온다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t1p">문서 도구가 무거운 이유는 모든 형식의 엔진을 처음부터 싣기 때문입니다. 첫 화면은 gzip 기준 5kB 아래로 두고, 한글 엔진(WASM, gzip 2.7MB)과 PDF 엔진은 그 형식의 파일을 실제로 열 때 동적으로 불러옵니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t1a">놓인 파일의 형식을 확장자와 첫 바이트로 판별한다</li>
-            <li data-i18n="tech.t1b">그 형식의 엔진만 동적 import로 불러온다</li>
-            <li data-i18n="tech.t1c">한 번 불러온 엔진은 다음 파일에서 다시 쓴다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>측정.</b> 실제 2쪽 시험지 기준 HWP 해석은 처음 약 50ms, 이후 약 5ms. 갤러리의 녹화 화면에도 "2쪽, 51ms 만에 해석" 이 찍혀 있습니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">open.js · simplified</figcaption>
-<pre><code><span class="tk-k">const</span> engines = { hwp: <span class="tk-k">null</span>, pdf: <span class="tk-k">null</span> };
-<span class="tk-k">export async function</span> open(file) {
-  <span class="tk-k">const</span> kind = sniff(file);           <span class="tk-c">// ext + magic bytes</span>
-  engines[kind] ??= <span class="tk-k">await</span> load(kind); <span class="tk-c">// first time only</span>
-  <span class="tk-k">return</span> engines[kind].parse(<span class="tk-k">await</span> file.arrayBuffer());
-}</code></pre>
-        </figure>
-      </article>
-
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T2 · Checksum-gated redaction</p>
-          <h3 class="co-tech__t" data-i18n="tech.t2">형식만 맞는 숫자는 가리지 않는다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t2p">정규식만으로 가리면 주문번호도 카드번호로 오인합니다. 형식이 있는 개인정보는 체크섬까지 확인해 판정합니다. 16자리라도 Luhn이 맞지 않으면 카드가 아니라고 보고 남기고, 주민번호 형식인데 체크섬이 틀리면 오타일 수 있어 낮은 확신으로 가립니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t2a">형식 규칙으로 후보를 찾는다</li>
-            <li data-i18n="tech.t2b">체크섬으로 후보를 판정한다</li>
-            <li data-i18n="tech.t2c">마스킹 · 가상값 · 해시 중 하나로 바꾼다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>직접 확인.</b> 오른쪽 코드는 데모에서 지금 도는 코드 그대로입니다. 비식별화 엔진을 업무로 만든 경험이 이 설계의 바탕이지만, 그 엔진은 비공개이고 이 라인업에 들어 있지 않습니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">demo.js · luhnValid</figcaption>
-<pre><code><span class="tk-k">export function</span> luhnValid(s) {
-  <span class="tk-k">const</span> d = digits(s);
-  <span class="tk-k">if</span> (d.length &lt; 13 || d.length &gt; 19) <span class="tk-k">return false</span>;
-  <span class="tk-k">let</span> sum = 0;
-  <span class="tk-k">for</span> (<span class="tk-k">let</span> i = 0; i &lt; d.length; i++) {
-    <span class="tk-k">let</span> v = Number(d[d.length - 1 - i]);
-    <span class="tk-k">if</span> (i % 2 === 1) { v *= 2; <span class="tk-k">if</span> (v &gt; 9) v -= 9; }
-    sum += v;
-  }
-  <span class="tk-k">return</span> sum % 10 === 0;
-}</code></pre>
-        </figure>
-      </article>
-
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T3 · Network-zero meter</p>
-          <h3 class="co-tech__t" data-i18n="tech.t3">보내지 않는다는 말을 숫자로 만든다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t3p">"업로드하지 않습니다" 는 문구로는 확인할 수 없습니다. fetch · XMLHttpRequest · sendBeacon을 감싸 원래 출처 밖으로 나간 호출을 세고, 그 수를 화면 배지로 보여 줍니다. 종단 테스트는 같은 검사를 돌려 한 건이라도 나가면 실패합니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t3a">요청을 만드는 세 통로를 감싼다</li>
-            <li data-i18n="tech.t3b">주소의 출처가 페이지 출처와 다르면 센다</li>
-            <li data-i18n="tech.t3c">배지는 사람에게, 테스트는 빌드에게 알린다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>구조로 막기.</b> 세는 것과 별개로 브라우저 판은 CSP(connect-src 'self')로 다른 출처 연결을 막고, 데스크톱 셸에는 HTTP 클라이언트 의존성이 없습니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">demo.js · installNetMeter (excerpt)</figcaption>
-<pre><code><span class="tk-k">const</span> bump = (url) =&gt; {
-  <span class="tk-k">const</span> o = <span class="tk-k">new</span> URL(String(url), location.href).origin;
-  <span class="tk-k">if</span> (o !== location.origin) onChange(++count);
-};
-<span class="tk-k">const</span> f = window.fetch;
-window.fetch = <span class="tk-k">function</span> (input, init) {
-  bump(<span class="tk-k">typeof</span> input === <span class="tk-s">"string"</span> ? input : input?.url);
-  <span class="tk-k">return</span> f.call(<span class="tk-k">this</span>, input, init);
-};</code></pre>
-        </figure>
-      </article>
-
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T4 · Upstream engine patch</p>
-          <h3 class="co-tech__t" data-i18n="tech.t4">남의 엔진의 회귀를 찾아 고친다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t4p">한글 해석은 오픈소스 엔진 위에 있습니다. 상류에서 표가 밀리는 렌더링 회귀가 생겨, 358개 커밋을 이분 탐색해 원인 커밋을 특정하고 한 파일만 패치했습니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t4a">정상인 커밋과 깨진 커밋 사이를 이분 탐색한다</li>
-            <li data-i18n="tech.t4b">원인 커밋을 특정해 한 파일만 고친다</li>
-            <li data-i18n="tech.t4c">상류 테스트 전체와 표 위치로 회귀를 확인한다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t4w"><b>검증.</b> 패치 후 상류 엔진 테스트 2933/2933 통과, 브라우저 렌더와 패치된 CLI의 표 위치 차 0.3px 이내.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">bisect · pseudocode</figcaption>
-<pre><code><span class="tk-k">def</span> find_regression(good, bad, renders_ok):
-    <span class="tk-c"># 358 commits -&gt; about 9 builds</span>
-    <span class="tk-k">while</span> bad - good &gt; 1:
-        mid = (good + bad) // 2
-        <span class="tk-k">if</span> renders_ok(mid): good = mid
-        <span class="tk-k">else</span>: bad = mid
-    <span class="tk-k">return</span> bad  <span class="tk-c"># first broken commit</span></code></pre>
-        </figure>
-      </article>
-    </div>
-  </section>
-
-  <!-- 05 아키텍처 -->
   <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
         <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">파일을 읽고 저장하는 과정</h2>
-        <p class="dv-sec__lede" data-i18n="arch.lede">보내지 않는다는 말의 가장 강한 형태는 보낼 코드가 없는 것입니다. 점선 상자는 연구 단계이거나 경계 밖입니다.</p>
+        
       </header>
       <div class="co-arch dv-sec__body">
         <figure class="dv-arch">
@@ -382,277 +220,10 @@ window.fetch = <span class="tk-k">function</span> (input, init) {
               <path d="M596 168l16 24M612 168l-16 24" class="lfp-arch-x"/>
             </svg>
           </div>
-          <figcaption data-i18n="arch.cap">문서는 공유 번들 안에서 형식별 엔진을 거쳐 파일로 남습니다. 문서 흐름에서 네트워크로 가는 선은 끊겨 있고, 데스크톱 셸에는 HTTP 클라이언트 의존성이 없습니다.</figcaption>
+          
         </figure>
-        <ul class="co-legend">
-          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">핵심 자체 기술</span><span class="co-legend__d" data-i18n="arch.l1d">공유 번들과 네트워크 0 배지</span></li>
-          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">오픈소스 위에 얹은 부분</span><span class="co-legend__d" data-i18n="arch.l2d">패치한 한글 엔진, pdf-lib, Tauri</span></li>
-          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">연구 · 경계 밖</span><span class="co-legend__d" data-i18n="arch.l3d">온디바이스 모델, 네트워크</span></li>
-        </ul>
+        
       </div>
-    </div>
-  </section>
-
-  <!-- 06 체험관: 브라우저 안에서 실제로 도는 가리기 (3D 시뮬레이션 아님) -->
-  <section class="dv-sec lfp-demo" id="experience" data-co-section="experience" aria-labelledby="xp-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="demo.title">개인정보 가리기</h2>
-        <p class="dv-sec__lede" data-i18n="demo.lede">아래 문장은 지어낸 예시입니다. 직접 고쳐 써도 됩니다. 가리기는 지금 이 브라우저 안에서 실제로 돌고, '바깥으로 나간 요청' 계기는 이 데모가 원래 출처 밖으로 보낸 요청을 셉니다.</p>
-      </header>
-
-      <div class="lfp-bench" data-bench>
-        <div class="lfp-bench__bar">
-          <div class="lfp-seg" role="group" aria-label="예시 문서" data-i18n-attr="aria-label:demo.samplesAria">
-            <button type="button" class="lfp-seg__b" data-sample="0" aria-pressed="true" data-i18n="demo.s0">인사 메모</button>
-            <button type="button" class="lfp-seg__b" data-sample="1" aria-pressed="false" data-i18n="demo.s1">결제 문의</button>
-            <button type="button" class="lfp-seg__b" data-sample="2" aria-pressed="false" data-i18n="demo.s2">계약 발췌</button>
-          </div>
-          <div class="lfp-seg" role="group" aria-label="가리는 방식" data-i18n-attr="aria-label:demo.modeAria">
-            <button type="button" class="lfp-seg__b" data-mode="mask" aria-pressed="true" data-i18n="demo.mMask">마스킹</button>
-            <button type="button" class="lfp-seg__b" data-mode="synth" aria-pressed="false" data-i18n="demo.mSynth">가상값</button>
-            <button type="button" class="lfp-seg__b" data-mode="hash" aria-pressed="false" data-i18n="demo.mHash">해시</button>
-          </div>
-        </div>
-
-        <div class="lfp-bench__grid">
-          <div class="lfp-pane">
-            <label class="lfp-pane__k" for="lfp-in" data-i18n="demo.inLabel">입력 · 경계 안</label>
-            <textarea id="lfp-in" class="lfp-in" rows="9" spellcheck="false"></textarea>
-          </div>
-          <div class="lfp-pane lfp-pane--out">
-            <p class="lfp-pane__k" id="lfp-out-k" data-i18n="demo.outLabel">결과 · 저장될 파일</p>
-            <div class="lfp-out" id="lfp-out" role="region" aria-labelledby="lfp-out-k" aria-live="polite" tabindex="0"></div>
-          </div>
-          <aside class="lfp-meter" aria-labelledby="lfp-meter-k">
-            <p class="lfp-pane__k" id="lfp-meter-k" data-i18n="demo.meterLabel">바깥으로 나간 요청</p>
-            <p class="lfp-meter__n"><output id="lfp-net" aria-live="polite">0</output></p>
-            <p class="lfp-meter__d" data-i18n="demo.meterNote">이 페이지의 fetch·XMLHttpRequest·sendBeacon을 가로채 셉니다. hanji의 배지와 같은 방식입니다. 포트폴리오 페이지가 따로 불러오는 글꼴과 3D 라이브러리는 데모 트래픽이 아니라 세지 않습니다.</p>
-            <ul class="lfp-find" id="lfp-find" aria-label="찾은 항목" data-i18n-attr="aria-label:demo.findAria"></ul>
-          </aside>
-        </div>
-      </div>
-      <p class="lfp-xp-real"><span data-i18n-html="demo.realK"><b>실제 코드</b> 형식 규칙 · 주민번호 체크섬 · Luhn · 요청 계기</span><span data-i18n-html="demo.illK"><b>예시</b> 문장 세 개는 지어낸 것 · 이름처럼 모델이 필요한 항목은 다루지 않음</span></p>
-      <p class="dv-note" data-illustrative data-i18n="demo.note">예시 데모입니다. 가리기는 이 브라우저 안에서 실제로 실행되지만 형식 규칙과 체크섬(주민번호, Luhn)만 쓰는 축약판이고, 이름처럼 모델이 필요한 항목은 다루지 않습니다. 실제 제품의 가리기 기능이 아닙니다.</p>
-    </div>
-  </section>
-
-  <!-- 07 갤러리: 실제 녹화와 그 녹화에서 뽑은 프레임 -->
-  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실행 화면</h2>
-        <p class="dv-sec__lede" data-i18n="gal.lede">손으로 찍은 영상이 아닙니다. 공개 저장소의 demo-record.py가 실제 앱에 실제 드롭과 변환을 통과시켜 만든 녹화와, 그 녹화에서 뽑은 프레임입니다. 기능이 망가지면 이 화면도 같이 망가집니다.</p>
-      </header>
-      <ul class="co-gallery">
-        <li class="co-shot" data-co-size="lead">
-          <figure>
-            <div class="co-shot__frame"><video src="/d/local-first-productivity/media/hanji-demo.mp4" poster="/d/local-first-productivity/media/hanji-poster.jpg" width="1280" height="720" muted playsinline loop preload="none" controls aria-label="hanji 실제 녹화: 끌어다 놓기, 열기, HWPX 저장" data-i18n-attr="aria-label:gal.a1"></video></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c1">실제 녹화 · 놓기부터 HWPX 저장까지 15초</span>
-              <span class="co-shot__proves" data-i18n="gal.p1">파일을 끌어다 놓고 다른 형식으로 저장할 때까지 전송 건수는 0이었습니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="co-shot">
-          <figure>
-            <div class="co-shot__frame"><img src="/d/local-first-productivity/media/frame-save.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="열린 2쪽 시험지 위에 '2쪽, 51ms 만에 해석' 과 HWPX · PDF · PNG 저장 버튼이 보이는 화면" data-i18n-attr="alt:gal.a2"></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c2">해석 시간과 저장 형식</span>
-              <span class="co-shot__proves" data-i18n="gal.p2">2쪽짜리 시험지를 해석하는 데 51ms가 걸렸습니다. 버튼 아래에는 저장 형식마다 누락되는 항목을 표시했습니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="co-shot">
-          <figure>
-            <div class="co-shot__frame"><img src="/d/local-first-productivity/media/frame-done.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="HWPX 저장됨 표시와 '전송 0' 배지가 보이는 완료 화면" data-i18n-attr="alt:gal.a3"></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c3">저장 완료 · 전송 0</span>
-              <span class="co-shot__proves" data-i18n="gal.p3">변환을 마친 시점의 외부 요청은 0건입니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="co-shot">
-          <figure>
-            <div class="co-shot__frame"><img src="/d/local-first-productivity/media/frame-drop.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="'문서를 끌어다 놓으세요' 라는 큰 문구와 지원 형식 목록이 보이는 첫 화면" data-i18n-attr="alt:gal.a4"></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c4">첫 화면 · 창 전체가 받는 곳</span>
-              <span class="co-shot__proves" data-i18n="gal.p4">창 어디에나 파일을 놓을 수 있습니다. 지원 형식은 첫 화면에 표시했습니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="co-shot" data-co-size="wide">
-          <figure>
-            <div class="co-shot__frame"><img src="/assets/img/demos/hanji-download.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="'문서가 이 기기를 벗어나지 않습니다' 라는 제목과 내려받기 버튼이 있는 소개 페이지" data-i18n-attr="alt:gal.a5"></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c5">소개 · 내려받기 페이지</span>
-              <span class="co-shot__proves" data-i18n="gal.p5">제품의 약속을 첫 문장으로 내세운 소개 페이지가 있다는 것. 버튼이 가리키는 배포 파일은 아직 공개 전이라 로드맵의 '지금' 단계에 있습니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 08 벤치마크 -->
-  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
-        <p class="dv-sec__lede" data-i18n="bm.lede">모두 hanji 저장소의 테스트와 기록에서 나온 값입니다. 다른 제품과 비교한 수치가 아닙니다.</p>
-      </header>
-      <div class="lfp-zerohero" aria-hidden="true"><span class="lfp-zerohero__n">0</span><span class="lfp-zerohero__l" data-i18n="bm.zero">원래 출처 밖으로 나간 요청</span></div>
-      <div class="co-bench">
-        <table class="co-bench__table">
-          <caption data-i18n="bm.cap">측정 기록</caption>
-          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
-          <tbody>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r1">원래 출처 밖으로 나간 요청</th>
-              <td class="co-bench__v">0</td>
-              <td class="co-bench__cond" data-i18n="bm.r1c">보기 · 변환 · 편집 · 영상 경로, 실제 Chromium 종단 테스트의 외부 요청 검사</td>
-              <td class="co-bench__src"><a href="https://github.com/hyojunguy/hanji" rel="noopener" data-i18n="bm.srcRepo">hanji 저장소 · 종단 테스트</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r2">HWP 해석 시간</th>
-              <td class="co-bench__v" data-i18n="bm.r2v">처음 약 50ms · 이후 약 5ms</td>
-              <td class="co-bench__cond" data-i18n="bm.r2c">실제 2쪽 시험지 한 건</td>
-              <td class="co-bench__src"><a href="https://github.com/hyojunguy/hanji" rel="noopener" data-i18n="bm.srcRec">hanji 저장소 · 녹화 화면</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r3">첫 화면 무게</th>
-              <td class="co-bench__v" data-i18n="bm.r3v">5kB 미만 (gzip)</td>
-              <td class="co-bench__cond" data-i18n="bm.r3c">엔진을 부르기 전 첫 화면 JS + CSS</td>
-              <td class="co-bench__src"><a href="https://github.com/hyojunguy/hanji" rel="noopener" data-i18n="bm.srcBuild">hanji 저장소 · 빌드 기록</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r4">한글 엔진 크기</th>
-              <td class="co-bench__v" data-i18n="bm.r4v">2.7MB (gzip)</td>
-              <td class="co-bench__cond" data-i18n="bm.r4c">WASM, HWP를 열 때만 불러옴</td>
-              <td class="co-bench__src"><a href="https://github.com/hyojunguy/hanji" rel="noopener" data-i18n="bm.srcBuild">hanji 저장소 · 빌드 기록</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r5">패치 후 상류 엔진 테스트</th>
-              <td class="co-bench__v">2933 / 2933</td>
-              <td class="co-bench__cond" data-i18n="bm.r5c">358커밋 이분 탐색으로 찾은 표 밀림 회귀, 한 파일 패치</td>
-              <td class="co-bench__src"><a href="https://github.com/hyojunguy/hanji" rel="noopener" data-i18n="bm.srcDec">hanji 저장소 · 설계 결정 기록</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r6">표 위치 차</th>
-              <td class="co-bench__v" data-i18n="bm.r6v">0.3px 이내</td>
-              <td class="co-bench__cond" data-i18n="bm.r6c">브라우저 렌더 대 패치된 CLI</td>
-              <td class="co-bench__src"><a href="https://github.com/hyojunguy/hanji" rel="noopener" data-i18n="bm.srcDec">hanji 저장소 · 설계 결정 기록</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r7">데스크톱 앱 크기</th>
-              <td class="co-bench__v">9.3MB</td>
-              <td class="co-bench__cond" data-i18n="bm.r7c">macOS .app, ffmpeg 없이 브라우저 영상 기능으로 GIF · 스틸 생성</td>
-              <td class="co-bench__src"><a href="https://github.com/hyojunguy/hanji" rel="noopener" data-i18n="bm.srcBuild">hanji 저장소 · 빌드 기록</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 09 연구 -->
-  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
-        <p class="dv-sec__lede" data-i18n="res.lede">출판된 논문은 아직 없습니다. 공개한 것은 코드, 측정 산출물, 검증 게이트입니다.</p>
-      </header>
-      <ol class="co-research dv-sec__body">
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span>Repository · MIT</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t1">hanji: 문서가 떠나지 않는 뷰어 겸 변환기</h3>
-          <p class="co-paper__d" data-i18n="res.d1">소스, 실제 Chromium 종단 테스트, 데모 녹화 스크립트, 보안 CI가 함께 있습니다. CI는 아직 초안(draft) 릴리스만 만듭니다.</p>
-          <p class="co-paper__links"><a href="https://github.com/hyojunguy/hanji" rel="noopener">github.com/hyojunguy/hanji</a></p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span>Tech note</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t2">상류 렌더링 회귀의 이분 탐색과 한 파일 패치</h3>
-          <p class="co-paper__d" data-i18n="res.d2">358커밋 사이에서 원인 커밋을 특정하고, 패치 후 상류 테스트 2933/2933과 표 위치 0.3px 이내(브라우저 렌더 대 패치된 CLI)를 확인한 기록.</p>
-          <p class="co-paper__links"><a href="#technology" data-i18n="res.l2">기술 블록 T4</a></p>
-        </li>
-        <li class="co-paper" data-status="dev">
-          <p class="co-paper__meta"><span>Evidence repo · paper unpublished</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t3">온디바이스 의도 추론: 측정 산출물과 검증 게이트</h3>
-          <p class="co-paper__d" data-i18n="res.d3">게이트가 PASS · FAIL · UNMEASURED를 그대로 출력합니다. 논문은 아직 출판 전입니다.</p>
-          <p class="co-paper__links"><a href="https://github.com/hyojunguy/ondevice-intent-evidence" rel="noopener">github.com/hyojunguy/ondevice-intent-evidence</a></p>
-        </li>
-        <li class="co-paper" data-status="dev">
-          <p class="co-paper__meta"><span>Benchmark · in progress</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t4">실제 한글 문서 25종으로 만드는 충실도 말뭉치</h3>
-          <p class="co-paper__d" data-i18n="res.d4">넘침 검사와 왕복 변환 검사 도구는 있고, 공개 벤치마크로 정리하는 중입니다.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 10 비즈니스 모델 -->
-  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">고객 계약과 매출은 아직 없습니다. 다음은 검토 중인 제공 방식입니다.</p>
-      </header>
-      <div class="co-biz">
-        <ol class="co-biz__flow">
-          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">문서를 밖으로 보낼 수 없는 조직과 개인</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f2k">제공</span><span class="co-biz__v" data-i18n="biz.f2">기기 안에서 끝나는 열기 · 변환 · 가리기</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.f3">개인 무료 · 조직 구독 (가설)</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">충실도 말뭉치와 검증할 수 있는 네트워크 0</span></li>
-        </ol>
-        <dl class="co-biz__canvas">
-          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원 (가설)</dt><dd data-i18n="biz.v1">개인용 뷰어 · 변환기는 무료 오픈소스로 두고, 조직용 배포 관리 · 비식별화 정책 팩 · 감사 기록을 구독으로 받는 구조. 셋 다 아직 만들지 않았습니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k2">고객</dt><dd data-i18n="biz.v2">공공기관, 규제 산업, 폐쇄망 조직. 그리고 업로드가 찜찜한 개인.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k3">채널</dt><dd data-i18n="biz.v3">공개 저장소와 무료 개인판이 먼저 신뢰를 만들고, 조직 도입은 그 위에 얹는 순서(가설).</dd></div>
-          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">리스크와 대응</dt><dd data-i18n="biz.v4">가장 큰 리스크는 "업로드하지 않는다" 가 흔한 광고 문구라는 점입니다. 대응은 문구 대신 검사입니다. 요청 계기, CSP, HTTP 클라이언트가 없는 셸, 종단 테스트를 누구나 열어 볼 수 있게 둡니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k5">단위 경제성</dt><dd data-i18n="biz.v5">처리는 사용자의 기기에서 일어나 문서마다 드는 서버 비용이 구조적으로 없습니다. 숫자는 고객이 생긴 뒤에 씁니다.</dd></div>
-        </dl>
-        <aside class="dv-bench" aria-labelledby="ref-title">
-          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.ref">Benchmark references</h3>
-          <ul class="dv-bench__list">
-            <li><span class="dv-bench__name">Obsidian</span><span class="dv-bench__why" data-i18n="biz.b1">파일이 내 디스크에 남는 로컬 퍼스트 소유감의 기준점</span></li>
-            <li><span class="dv-bench__name">Raycast</span><span class="dv-bench__why" data-i18n="biz.b2">한 동작으로 끝나는 데스크톱 유틸리티 속도감의 기준점</span></li>
-            <li><span class="dv-bench__name">Apple Intelligence (on-device)</span><span class="dv-bench__why" data-i18n="biz.b3">기기 위 처리를 기본값으로 설명하는 방식의 기준점</span></li>
-          </ul>
-          <p class="dv-bench__caveat"></p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11 로드맵 -->
-  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">한글 문서의 편집과 저장, PDF의 텍스트 선택 기능이 남아 있습니다.</p>
-      </header>
-      <ol class="co-roadmap dv-sec__body">
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when" data-i18n="road.w1">완료</span><h3 class="co-mile__t" data-i18n="road.t1">공개 저장소와 종단 테스트</h3><p class="co-mile__d" data-i18n="road.d1">뷰어 · 변환기 코드, 외부 요청 검사, 데모 녹화, 보안 CI.</p></li>
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when" data-i18n="road.w1">완료</span><h3 class="co-mile__t" data-i18n="road.t2">상류 한글 엔진 패치</h3><p class="co-mile__d" data-i18n="road.d2">표 밀림 회귀를 찾아 한 파일로 고침.</p></li>
-        <li class="co-mile" data-status="dev" data-co-now><span class="co-mile__when" data-i18n="road.w2">지금</span><h3 class="co-mile__t" data-i18n="road.t3">공개 웹 배포와 정식 데스크톱 릴리스</h3><p class="co-mile__d" data-i18n="road.d3">지금 CI는 초안 릴리스만 만들고, 웹 버전 주소도 공개 전입니다. 내려받기 페이지를 실제 배포 파일에 잇는 일.</p></li>
-        <li class="co-mile" data-status="dev"><span class="co-mile__when" data-i18n="road.w2">지금</span><h3 class="co-mile__t" data-i18n="road.t4">온디바이스 질의 인코더 v3</h3><p class="co-mile__d" data-i18n="road.d4">문맥형 인코더. 정적 v2는 폴백으로 고정합니다.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when" data-i18n="road.w3">비전</span><h3 class="co-mile__t" data-i18n="road.t5">글자를 고를 수 있는 벡터 PDF</h3><p class="co-mile__d" data-i18n="road.d5">지금의 PDF 내보내기는 이미지 PDF 입니다.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when" data-i18n="road.w3">비전</span><h3 class="co-mile__t" data-i18n="road.t6">HWP 본문 편집과 다시 저장, 쪽 순서 바꾸기, HEIC → JPEG</h3><p class="co-mile__d" data-i18n="road.d6">편집 범위를 넓히는 계획.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when" data-i18n="road.w3">비전</span><h3 class="co-mile__t" data-i18n="road.t7">공개 HWP 충실도 벤치마크와 설치 없는 오프라인 웹 앱(PWA)</h3><p class="co-mile__d" data-i18n="road.d7">말뭉치를 공개 기준으로 만들고, 설치 없이도 네트워크 없이 도는 판.</p></li>
-      </ol>
     </div>
   </section>
 

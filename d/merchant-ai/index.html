@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Merchant AI · 한효정</title>
-<meta name="description" content="빵집에 들어오는 문의 중에는 메뉴만 확인하면 답할 수 있는 것도 있고, 사장님이 직접 주문을 확정해야 하는 것도 있습니다. 매장별로 답변에 쓸 정보와 승인이 필요한 업무를 구분했습니다.">
+<meta name="description" content="“오늘 몇 시까지 픽업할 수 있나요?” 영업시간과 메뉴를 바탕으로 손님에게 답하고, 사장님의 확인이 필요한 주문은 따로 남깁니다.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#160f10">
 <link rel="canonical" href="https://hyojunguy.github.io/d/merchant-ai/">
@@ -16,8 +16,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
-<meta property="og:title" content="Merchant AI · 한효정">
-<meta property="og:description" content="빵집에 들어오는 문의 중에는 메뉴만 확인하면 답할 수 있는 것도 있고, 사장님이 직접 주문을 확정해야 하는 것도 있습니다. 매장별로 답변에 쓸 정보와 승인이 필요한 업무를 구분했습니다.">
+<meta property="og:title" content="Merchant AI · 매장 정보로 답하는 주문 도우미">
+<meta property="og:description" content="“오늘 몇 시까지 픽업할 수 있나요?” 영업시간과 메뉴를 바탕으로 손님에게 답하고, 사장님의 확인이 필요한 주문은 따로 남깁니다.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/merchant-ai/">
 <meta property="og:image" content="https://hyojunguy.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,15 +29,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/division.css">
-<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/assets/css/company.css?v=products2">
 <link rel="stylesheet" href="/d/merchant-ai/page.css">
 
 <script type="importmap">
 {
   "imports": {
-    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=3cc84a5",
-    "/d/merchant-ai/strings.js": "/d/merchant-ai/strings.js?v=3cc84a5",
-    "/assets/js/divisions.js": "/assets/js/divisions.js?v=3cc84a5",
+    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=products2",
+    "/d/merchant-ai/strings.js": "/d/merchant-ai/strings.js?v=products2",
+    "/assets/js/divisions.js": "/assets/js/divisions.js?v=products2",
     "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
   }
@@ -49,11 +49,9 @@
 <a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
 
 <header class="dv-head"></header>
-<nav class="co-nav" aria-label="회사 섹션" data-i18n-attr="aria-label:nav.aria"></nav>
+<nav class="co-nav" aria-label="페이지 메뉴" data-i18n-attr="aria-label:nav.aria"></nav>
 
 <main id="main">
-
-  <!-- 01 개요 -->
   <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
     <div class="dv-hero ma-hero">
       <div class="dv-stage" aria-hidden="true">
@@ -83,268 +81,95 @@
           <span data-dv="groupKr">기업과 소상공인의 AI 전환</span>
         </p>
         <h1 class="dv-title" id="dv-title" data-dv="name">Merchant AI</h1>
-        <p class="dv-tag ma-tag" lang="en" data-dv="tag">Shop enquiries, orders and daily sales</p>
-        <p class="lede" data-i18n="hero.lede">빵집에 들어오는 문의 중에는 메뉴만 확인하면 답할 수 있는 것도 있고, 사장님이 직접 주문을 확정해야 하는 것도 있습니다. 매장별로 답변에 쓸 정보와 승인이 필요한 업무를 구분했습니다.</p>
+        <p class="dv-tag ma-tag" lang="en" data-dv="tag">A front desk for your shop</p>
+        <p class="lede" data-i18n="hero.lede">“오늘 몇 시까지 픽업할 수 있나요?” 영업시간과 메뉴를 바탕으로 손님에게 답하고, 사장님의 확인이 필요한 주문은 따로 남깁니다.</p>
         <div class="dv-hero__actions">
-          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">프런트 데스크 체험</a>
-          <a class="dv-btn" href="#products" data-i18n="hero.cta2">제품 보기</a>
+          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">매장에 물어보기</a>
+          <a class="dv-btn" href="#architecture" data-i18n="hero.cta2">구조도 보기</a>
         </div>
-        <p class="ma-hero__status">
-          <span class="dv-badge" data-status="prototype"></span>
-          <span data-i18n="hero.status">비공개 저장소의 프로토타입. 합성 데이터와 실물 태블릿 시연으로 검증했고, 실제 매장 영업에는 아직 쓰이지 않았습니다.</span>
-        </p>
       </div>
     </div>
 
-    <div class="co-glance ma-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">주문 상태를 묻는 손님에게는 <em>매장에 기록된 주문 정보</em>를 기준으로 답합니다.</p>
-      <div data-co-statusmix></div>
-      <dl class="co-facts">
-        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">손님 응대 · 주문 · 매출 분석 · 승인 게이트</dd></div>
-        <div><dt data-i18n="ov.k2">고객</dt><dd data-i18n="ov.v2">같은 질문을 하루 수십 번 받는 1~3인 매장</dd></div>
-        <div><dt data-i18n="ov.k3">배포 형태</dt><dd data-i18n="ov.v3">텍스트 채팅 · 태블릿 POS 화면 (프로토타입)</dd></div>
-        <div><dt data-i18n="ov.k4">단계</dt><dd data-i18n="ov.v4">비공개 저장소 3곳 · 합성 데이터 · 실매장 운영 전</dd></div>
-      </dl>
-    </div>
   </section>
 
-  <!-- 02 제품 -->
-  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
+  <section class="dv-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">매장 운영 도구</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">메뉴 문의와 주문 접수는 시연용 데이터를 사용합니다. 실제 매장의 재고와 결제 시스템 연동은 계획 단계입니다.</p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">매장별 상담 데모</h2>
+        <p class="dv-sec__lede" data-i18n="xp.lede">업종을 바꾼 뒤 같은 질문을 해보세요. 답변 옆에서 어떤 매장 정보를 참고했는지 볼 수 있습니다.</p>
       </header>
-      <div data-co-lineup>
-        <ul class="co-lineup__list">
-          <li class="co-product" id="p-desk" data-status="prototype" data-co-tier="flagship">
-            <p class="co-product__k">AI Front Desk</p>
-            <h3 class="co-product__name" data-i18n="prod.n1">AI 리셉셔니스트 · 손님 챗봇</h3>
-            <p class="co-product__what" data-i18n="prod.p1">영업시간, 일행 수, 결제수단, 휴무일 같은 손님 문의에 가게 정보 카드로만 답합니다. 카드에 없는 것은 지어내지 않고 직원에게 넘깁니다. 지금은 텍스트 채팅만 있습니다.</p>
-            <ul class="co-product__specs">
-              <li data-i18n="prod.p1s1">가게 사실을 프롬프트에 넣고, 나온 답을 같은 데이터로 다시 채점</li>
-              <li data-i18n="prod.p1s2">기계 판정 응답 규칙 준수율 83~92% (판정 + 재생성, 12문항 × 3회)</li>
-              <li data-i18n="prod.p1s3">사실 근거 답변 8문항 중 8문항 첫 시도 통과 (n = 8 예시 측정)</li>
-            </ul>
-          </li>
-          <li class="co-product" id="p-owner" data-status="prototype">
-            <span class="co-product__no">M2</span>
-            <div><p class="co-product__k">Owner Ops Chatbot</p><h3 class="co-product__name" data-i18n="prod.n2">빵집 운영 챗봇 (사장님용)</h3></div>
-            <p class="co-product__what" data-i18n="prod.p2">가상의 온라인 빵집 사장님이 재구매, 구독 전환, 공동구매, 매출 진단을 대화로 처리합니다. 화면 기능 = API = 에이전트 도구로 한 번만 정의합니다. 테스트 함수 약 1,900개, 12년치 합성 주문으로 돌아갑니다.</p>
-          </li>
-          <li class="co-product" id="p-order" data-status="prototype">
-            <span class="co-product__no">M3</span>
-            <div><p class="co-product__k">Order Agent</p><h3 class="co-product__name" data-i18n="prod.n3">주문 에이전트 · 관찰형 POS</h3></div>
-            <p class="co-product__what" data-i18n="prod.p3">배달 주문 접수, 탭 · 음성 수락, 거절, 준비 시간 제안. 기존 POS 쓰는 방식을 관찰해 새 POS 화면을 만들고, 실물 태블릿 두 대에서 시연했습니다. 결제는 목업입니다.</p>
-          </li>
-          <li class="co-product" id="p-book" data-status="dev">
-            <span class="co-product__no">M4</span>
-            <div><p class="co-product__k">Reservation Agent</p><h3 class="co-product__name" data-i18n="prod.n4">예약 에이전트</h3></div>
-            <p class="co-product__what" data-i18n="prod.p4">일행 수, 날짜, 오전 · 오후 시간 문의에 답하는 부분까지 만드는 중입니다. 실제 예약 확정과 테이블 관리는 계획입니다.</p>
-          </li>
-          <li class="co-product" id="p-analytics" data-status="prototype">
-            <span class="co-product__no">M5</span>
-            <div><p class="co-product__k">POS Analytics</p><h3 class="co-product__name" data-i18n="prod.n5">POS 데이터 분석</h3></div>
-            <p class="co-product__what" data-i18n="prod.p5">RFM, 구매 주기, 객단가, 코호트, 휴면, 구독 퍼널을 결정론적 코드로 계산합니다. 합성 주문 데이터에서 돌아갑니다.</p>
-          </li>
-          <li class="co-product" id="p-forecast" data-status="prototype">
-            <span class="co-product__no">M6</span>
-            <div><p class="co-product__k">Demand Forecast</p><h3 class="co-product__name" data-i18n="prod.n6">수요 예측</h3></div>
-            <p class="co-product__what" data-i18n="prod.p6">전년 같은 달 × 선형 추세로 월 매출을 예측하고, 80% 구간과 오래된 데이터 경고를 붙여 주간 브리핑에 띄웁니다. 품목별 수요 예측은 계획입니다.</p>
-          </li>
-          <li class="co-product" id="p-copilot" data-status="dev">
-            <span class="co-product__no">M7</span>
-            <div><p class="co-product__k">Profit Copilot</p><h3 class="co-product__name" data-i18n="prod.n7">수익 코파일럿</h3></div>
-            <p class="co-product__what" data-i18n="prod.p7">원가 이하 가격 경고, 올린 가격표로 마진 재계산, 승인 뒤에만 실행되는 가격 변경까지 있습니다. 통합 손익 에이전트는 아직 없습니다.</p>
-          </li>
-          <li class="co-product" id="p-commerce" data-status="dev">
-            <span class="co-product__no">M8</span>
-            <div><p class="co-product__k">Commerce Connectors</p><h3 class="co-product__name" data-i18n="prod.n8">커머스 · POS 연동</h3></div>
-            <p class="co-product__what" data-i18n="prod.p8">쇼핑몰 플랫폼 커넥터를 테스트 픽스처로 검증하는 중입니다. 실계정으로 확인한 적은 없고, 정산 · 환불 · 할인은 막아 두었습니다.</p>
-          </li>
-          <li class="co-product" id="p-stock" data-status="vision">
-            <span class="co-product__no">M9</span>
-            <div><p class="co-product__k">Inventory AI</p><h3 class="co-product__name" data-i18n="prod.n9">재고 AI</h3></div>
-            <p class="co-product__what" data-i18n="prod.p9">재고 모델은 아직 어디에도 없습니다. 품절 사유로 주문을 거절하는 정도만 있습니다.</p>
-          </li>
-          <li class="co-product" id="p-multi" data-status="vision">
-            <span class="co-product__no">M10</span>
-            <div><p class="co-product__k">Multi-store View</p><h3 class="co-product__name" data-i18n="prod.n10">다점포 · 프랜차이즈 뷰</h3></div>
-            <p class="co-product__what" data-i18n="prod.p10">매장별 사용량 계측, 월 청구 같은 멀티테넌트 기반만 있고, 여러 매장을 묶어 보는 기능은 계획입니다.</p>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 솔루션 -->
-  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">업종별 문의와 주문</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">예상 활용 사례입니다. 결과 항목에는 각 기능의 목표를 적었습니다.</p>
-      </header>
-      <div class="co-solutions" data-co-switcher>
-        <section class="co-sol" data-co-industry="bakery" data-co-default>
-          <h3 class="co-sol__name" data-i18n="sol.a">빵집 · 카페</h3>
-          <p class="co-sol__problem" data-i18n="sol.ap">굽고 진열하는 손으로 "몇 시까지 해요?", "소금빵 남았어요?" 같은 질문에 계속 답해야 하고, 단골이 언제 끊겼는지는 매출표를 봐도 잘 안 보입니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">카드에 있는 사실로만 답하고, 재구매 주기와 휴면 고객을 숫자로 보는 것</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">손님 챗봇 + 사장님 운영 챗봇 + POS 분석</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">반복 문의를 덜고, 매출이 빠진 이유를 코드가 계산한 숫자로 설명</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-desk">Front Desk</a></li><li><a href="#p-owner">Owner Ops</a></li><li><a href="#p-analytics">Analytics</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="restaurant">
-          <h3 class="co-sol__name" data-i18n="sol.b">식당</h3>
-          <p class="co-sol__problem" data-i18n="sol.bp">점심 배달 주문이 몰리는 시간에 수락과 준비 시간 안내가 밀리고, 원가가 오르면 메뉴 가격이 언제 손해로 넘어갔는지 늦게 압니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">주문 상태를 모델이 아니라 상태기계가 쥐고, 원가 이하 가격을 먼저 경고하는 것</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">주문 에이전트 + 수익 코파일럿 (예약은 개발 중)</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">탭 한 번으로 수락, 가격 변경은 승인 뒤에만</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-order">Order Agent</a></li><li><a href="#p-copilot">Profit Copilot</a></li><li><a href="#p-book">Reservation</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="office">
-          <h3 class="co-sol__name" data-i18n="sol.c">동네 의원 · 사무소</h3>
-          <p class="co-sol__problem" data-i18n="sol.cp">진료 시간, 주차, 휴진일처럼 답이 정해진 문의가 많지만, 틀리게 답하면 신뢰가 바로 깎이고 예약 확정은 사람이 해야 합니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">카드 밖 질문과 예약 확정은 반드시 직원에게 넘기는 것</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">손님 챗봇 + 상담 요청 접수 + 승인 뒤 발송</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">정해진 답은 바로, 판단이 필요한 일은 사람에게</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-desk">Front Desk</a></li><li><a href="#p-copilot">Approval gate</a></li></ul>
-        </section>
-      </div>
-
-      <h3 class="ma-sub" data-i18n="day.title">빵집의 하루로 읽기</h3>
-      <ol class="ma-clock">
-        <li class="ma-clock__i">
-          <time class="ma-clock__t">07:40</time>
-          <div class="ma-clock__b"><h4 data-i18n="day.t1">"오늘 몇 시까지 해요?"</h4><p data-i18n="day.d1">문 열기 전 채팅 문의에 영업시간과 휴무일을 카드 그대로 답합니다.</p></div>
-          <span class="dv-badge" data-status="prototype"></span>
-        </li>
-        <li class="ma-clock__i">
-          <time class="ma-clock__t">11:20</time>
-          <div class="ma-clock__b"><h4 data-i18n="day.t2">점심 배달 주문이 몰린다</h4><p data-i18n="day.d2">태블릿에서 탭이나 음성으로 수락하고 준비 시간을 제안받습니다. 결제는 아직 목업입니다.</p></div>
-          <span class="dv-badge" data-status="prototype"></span>
-        </li>
-        <li class="ma-clock__i">
-          <time class="ma-clock__t">15:00</time>
-          <div class="ma-clock__b"><h4 data-i18n="day.t3">"지난달 매출이 왜 빠졌지?"</h4><p data-i18n="day.d3">사장님 챗봇이 재구매 주기와 휴면 고객을 코드로 계산해 진단합니다. 합성 데이터에서만 돌려 봤습니다.</p></div>
-          <span class="dv-badge" data-status="prototype"></span>
-        </li>
-        <li class="ma-clock__i">
-          <time class="ma-clock__t">18:30</time>
-          <div class="ma-clock__b"><h4 data-i18n="day.t4">"토요일 6명 예약돼요?"</h4><p data-i18n="day.d4">일행 수와 날짜를 알아듣고 답하는 부분까지 만드는 중이고, 예약 확정은 계획입니다.</p></div>
-          <span class="dv-badge" data-status="dev"></span>
-        </li>
-        <li class="ma-clock__i">
-          <time class="ma-clock__t">21:30</time>
-          <div class="ma-clock__b"><h4 data-i18n="day.t5">마감 뒤 주간 브리핑</h4><p data-i18n="day.d5">월 매출 예측과 원가 경고가 올라오고, 가격 변경은 승인 버튼을 눌러야만 실행됩니다.</p></div>
-          <span class="dv-badge" data-status="dev"></span>
-        </li>
-        <li class="ma-clock__i ma-clock__i--far">
-          <time class="ma-clock__t" data-i18n="day.tn">언젠가</time>
-          <div class="ma-clock__b"><h4 data-i18n="day.t6">두 번째 매장을 연다</h4><p data-i18n="day.d6">재고가 바닥나기 전에 발주를 제안하고, 여러 매장을 한 화면에서 비교합니다. 아직 비전입니다.</p></div>
-          <span class="dv-badge" data-status="vision"></span>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 04 기술 -->
-  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">메뉴 조회와 주문 승인</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">가격과 메뉴는 매장 정보에서 읽고 주문 상태는 코드로 관리합니다. 아래 예시는 브라우저 데모를 기준으로 합니다.</p>
-      </header>
-
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T1 · Grounded front desk</p>
-          <h3 class="co-tech__t" data-i18n="tech.t1">가게 정보 카드에서만 답하고, 모르면 넘긴다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t1p">메뉴, 가격, 옵션, 영업시간, 결제수단 같은 가게 사실을 프롬프트에 넣고, 나온 답을 같은 데이터로 다시 채점합니다. 카드에 없는 내용은 지어내지 않고 "직원에게 확인해 드릴게요"로 넘깁니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t1a">가게 정보 카드를 답변의 유일한 사실 출처로 둔다</li>
-            <li data-i18n="tech.t1b">판정기가 답을 카드와 응답 규칙으로 다시 채점하고, 떨어지면 다시 쓴다</li>
-            <li data-i18n="tech.t1c">카드에 근거가 없으면 답 대신 직원 넘김으로 끝낸다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t1w">판정 + 재생성에서 기계 판정 규칙 준수율 83~92% 였고, 이것은 어미 · 금지어 · 길이 같은 규칙이지 브랜드 적합도가 아닙니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">demo.js · answer() · this page</figcaption>
-<pre><code><span class="tk-c">// parking: only answered when the card has it</span>
-<span class="tk-k">if</span> (f.parking) <span class="tk-k">return</span> { text, used: [<span class="tk-s">"parking"</span>] };
-<span class="tk-k">return</span> {
-  text: <span class="tk-s">"That isn't on the store card, so I'll check with staff."</span>,
-  used: [], handoff: <span class="tk-k">true</span>
-};</code></pre>
-        </figure>
-      </article>
-
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T2 · Deterministic orders</p>
-          <h3 class="co-tech__t" data-i18n="tech.t2">주문과 결제 상태는 상태기계가 쥔다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t2p">접수, 수락, 거절, 준비 시간 제안. 주문 상태는 모델이 아니라 결정론적 상태기계가 바꿉니다. 모델은 "주문 받았어요" 같은 문장만 씁니다. 실물 태블릿에서 탭과 음성으로 수락하는 시연까지 했고, 결제는 아직 목업입니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>매장과 상담은 흐름이 다르다.</b> 빵집 · 식당은 준비 완료까지 가고, 의원 · 사무소는 직원 회신 대기에서 멈춥니다. 확정은 사람이 합니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">demo.js · FLOW · this page</figcaption>
-<pre><code><span class="tk-k">const</span> FLOW = {
-  shop:    [<span class="tk-s">"received"</span>, <span class="tk-s">"accepted"</span>, <span class="tk-s">"preparing"</span>, <span class="tk-s">"ready"</span>],
-  service: [<span class="tk-s">"received"</span>, <span class="tk-s">"handoff"</span>]
-};</code></pre>
-        </figure>
-      </article>
-
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T3 · Numbers from code</p>
-          <h3 class="co-tech__t" data-i18n="tech.t3">계산은 언어 모델이 아니라 분석 코드가</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t3p">재구매 주기, RFM, 코호트, 휴면 고객, 구독 퍼널은 결정론적 코드가 계산하고, 모델은 그 숫자를 설명만 합니다. 월 매출은 전년 같은 달에 선형 추세를 곱해 예측하고 80% 구간을 붙입니다.</p>
-          <div class="ma-eq" role="math" aria-label="forecast equals same month last year times linear trend, shown with an 80 percent interval">
-            <span>forecast(m) = sales(m − 12) × trend(m) &ensp;·&ensp; 80% interval</span>
+      <div class="co-xp ma-xp" data-co-xp>
+        <div class="co-xp__stage">
+          <span class="co-xp__badge" data-i18n="xp.badge">시뮬레이션</span>
+          <span class="ma-hud" aria-hidden="true" data-ma="hud" data-i18n="hud.ind.bakery">빵집</span>
+          <div class="co-xp__fallback" aria-hidden="true">
+            <svg class="ma-fb" viewBox="0 0 560 420">
+              <g transform="translate(280 250) scale(0.95)">
+                <path class="ma-fb__floor" d="M0 -120L220 0L0 120L-220 0z"/>
+                <path class="ma-fb__wall" d="M-220 0L0 -120L0 -250L-220 -130z"/>
+                <path class="ma-fb__wall ma-fb__wall--r" d="M0 -120L220 0L220 -130L0 -250z"/>
+                <path class="ma-fb__win" d="M-160 -60L-90 -98L-90 -150L-160 -112z"/>
+                <path class="ma-fb__oven" d="M60 -90L120 -57L120 -120L60 -153z"/>
+                <path class="ma-fb__counter" d="M-40 10L60 -45L100 -23L0 32z"/>
+                <circle class="ma-fb__halo" cx="-10" cy="-40" r="18"/>
+                <path class="ma-fb__ticket" d="M150 -100l16 9v-30l-16 -9z"/>
+                <circle class="ma-fb__guest" cx="-120" cy="40" r="9"/>
+              </g>
+            </svg>
           </div>
-          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>오래된 데이터는 경고한다.</b> 입력이 낡으면 브리핑에 경고를 붙입니다. 지금은 12년치 합성 주문에서만 돌려 봤습니다.</p>
+          <canvas class="co-xp__canvas" role="img" aria-label="손님이 들어와 AI 키오스크에 묻고, 답을 받고, 주문 티켓이 레일로 날아가는 가게를 위에서 본 3D 시뮬레이션" data-i18n-attr="aria-label:xp.aria"></canvas>
         </div>
-      </article>
 
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T4 · Approval gate</p>
-          <h3 class="co-tech__t" data-i18n="tech.t4">돈과 약속이 걸린 행동은 승인 토큰 뒤에</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t4p">판매가가 원가보다 낮아지면 경고하고, 가격 변경 · 외부 발송 · 계약 확정은 승인 토큰 없이는 거부됩니다. 도구 루프는 승인을 기다렸다가 재개합니다. 에이전트는 제안까지만 하고, 결정은 사장님 몫입니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t4a">에이전트가 제안을 만들고 실행을 멈춘다</li>
-            <li data-i18n="tech.t4b">사장님이 승인하면 토큰이 발급되고 실행 기록이 남는다</li>
-            <li data-i18n="tech.t4c">토큰 없는 실행 요청은 거부된다</li>
-          </ol>
+        <form class="co-xp__panel ma-panel" aria-labelledby="xp-panel-t">
+          <h3 id="xp-panel-t" data-i18n="xp.panel">손님 자리</h3>
+          <div class="ma-switch" role="group" aria-label="업종" data-i18n-attr="aria-label:demo.switchAria">
+            <button type="button" data-industry="bakery" aria-pressed="true" data-i18n="ind.bakery">빵집</button>
+            <button type="button" data-industry="cafe" aria-pressed="false" data-i18n="ind.cafe">카페</button>
+            <button type="button" data-industry="dental" aria-pressed="false" data-i18n="ind.dental">치과</button>
+            <button type="button" data-industry="restaurant" aria-pressed="false" data-i18n="ind.restaurant">식당</button>
+            <button type="button" data-industry="tax" aria-pressed="false" data-i18n="ind.tax">세무사무소</button>
+          </div>
+          <div class="ma-chat">
+            <p class="ma-mini" data-i18n="demo.chat">대화</p>
+            <ol class="ma-log" aria-live="polite"></ol>
+            <div class="ma-chips" role="group" aria-label="손님 질문" data-i18n-attr="aria-label:demo.chipsAria"></div>
+          </div>
+        </form>
+
+        <div class="ma-xp__desk">
+          <aside class="ma-card" aria-labelledby="card-title">
+            <h3 class="ma-mini" id="card-title" data-i18n="demo.card">가게 정보 카드</h3>
+            <p class="ma-card__store" data-ma="store"></p>
+            <dl class="ma-facts"></dl>
+          </aside>
+          <div class="ma-orderbox">
+            <h3 class="ma-mini" data-i18n="demo.order">주문 상태기계</h3>
+            <p class="ma-ticket" data-ma="ticket"></p>
+            <ol class="ma-track"></ol>
+            <p class="ma-fine" data-i18n="demo.payNote">결제는 목업입니다. 실제 카드 승인이나 간편결제 연결은 없습니다.</p>
+          </div>
+          <div class="ma-copilot">
+            <h3 class="ma-mini"><span data-i18n="demo.copilot">사장님 코파일럿</span> <span class="dv-badge" data-status="dev"></span></h3>
+            <p class="ma-copilot__msg" data-ma="cop-msg"></p>
+            <div class="ma-copilot__act">
+              <button type="button" class="dv-btn dv-btn--accent" data-ma="approve" data-i18n="demo.approve">승인</button>
+              <button type="button" class="dv-btn" data-ma="hold" data-i18n="demo.hold">보류</button>
+            </div>
+            <p class="ma-copilot__out" data-ma="cop-out" aria-live="polite"></p>
+          </div>
+          
         </div>
-      </article>
+      </div>
     </div>
   </section>
 
-  <!-- 05 아키텍처 -->
   <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
         <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">매장 데이터 연동</h2>
-        <p class="dv-sec__lede" data-i18n="arch.lede">모델이 쥐는 것은 문장뿐입니다. 가게 사실은 카드에서, 주문 상태는 상태기계에서, 숫자는 분석 코드에서 오고, 밖으로 나가는 행동은 승인 게이트를 지납니다.</p>
+        
       </header>
       <div class="co-arch dv-sec__body">
         <figure class="dv-arch">
@@ -410,269 +235,10 @@
               <path d="M144 223H180" class="arch-edge arch-edge--flow"/>
             </svg>
           </div>
-          <figcaption data-i18n="arch.cap">점선 상자는 아직 구현하지 않은 부분입니다. 결제는 목업이고, 실제 POS · 예약 · 재고 · 다점포 연결은 계획입니다.</figcaption>
+          
         </figure>
-        <ul class="co-legend">
-          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">결정론 코어</span><span class="co-legend__d" data-i18n="arch.l1d">답변 생성 · 상태기계 · 승인 게이트</span></li>
-          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">프로토타입</span><span class="co-legend__d" data-i18n="arch.l2d">채팅 · 태블릿 · 분석 · 목업 결제</span></li>
-          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">계획</span><span class="co-legend__d" data-i18n="arch.l3d">전화 · 실제 POS · 예약 · 재고 · 다점포</span></li>
-        </ul>
+        
       </div>
-    </div>
-  </section>
-
-  <!-- 06 체험관 -->
-  <section class="dv-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">매장별 문의 예시</h2>
-        <p class="dv-sec__lede" data-i18n="xp.lede">업종을 고르면 가게가 바뀌고, 프런트 데스크는 그 가게의 정보 카드로만 답합니다. 답에 쓰인 사실은 카드에서 불이 켜지고, 주문을 넣으면 티켓이 레일로 날아갑니다.</p>
-      </header>
-      <div class="co-xp ma-xp" data-co-xp>
-        <div class="co-xp__stage">
-          <span class="co-xp__badge" data-i18n="xp.badge">시뮬레이션</span>
-          <span class="ma-hud" aria-hidden="true" data-ma="hud" data-i18n="hud.ind.bakery">빵집</span>
-          <div class="co-xp__fallback" aria-hidden="true">
-            <svg class="ma-fb" viewBox="0 0 560 420">
-              <g transform="translate(280 250) scale(0.95)">
-                <path class="ma-fb__floor" d="M0 -120L220 0L0 120L-220 0z"/>
-                <path class="ma-fb__wall" d="M-220 0L0 -120L0 -250L-220 -130z"/>
-                <path class="ma-fb__wall ma-fb__wall--r" d="M0 -120L220 0L220 -130L0 -250z"/>
-                <path class="ma-fb__win" d="M-160 -60L-90 -98L-90 -150L-160 -112z"/>
-                <path class="ma-fb__oven" d="M60 -90L120 -57L120 -120L60 -153z"/>
-                <path class="ma-fb__counter" d="M-40 10L60 -45L100 -23L0 32z"/>
-                <circle class="ma-fb__halo" cx="-10" cy="-40" r="18"/>
-                <path class="ma-fb__ticket" d="M150 -100l16 9v-30l-16 -9z"/>
-                <circle class="ma-fb__guest" cx="-120" cy="40" r="9"/>
-              </g>
-            </svg>
-          </div>
-          <canvas class="co-xp__canvas" role="img" aria-label="손님이 들어와 AI 키오스크에 묻고, 답을 받고, 주문 티켓이 레일로 날아가는 가게를 위에서 본 3D 시뮬레이션" data-i18n-attr="aria-label:xp.aria"></canvas>
-        </div>
-
-        <form class="co-xp__panel ma-panel" aria-labelledby="xp-panel-t">
-          <h3 id="xp-panel-t" data-i18n="xp.panel">손님 자리</h3>
-          <div class="ma-switch" role="group" aria-label="업종" data-i18n-attr="aria-label:demo.switchAria">
-            <button type="button" data-industry="bakery" aria-pressed="true" data-i18n="ind.bakery">빵집</button>
-            <button type="button" data-industry="cafe" aria-pressed="false" data-i18n="ind.cafe">카페</button>
-            <button type="button" data-industry="dental" aria-pressed="false" data-i18n="ind.dental">치과</button>
-            <button type="button" data-industry="restaurant" aria-pressed="false" data-i18n="ind.restaurant">식당</button>
-            <button type="button" data-industry="tax" aria-pressed="false" data-i18n="ind.tax">세무사무소</button>
-          </div>
-          <div class="ma-chat">
-            <p class="ma-mini" data-i18n="demo.chat">대화</p>
-            <ol class="ma-log" aria-live="polite"></ol>
-            <div class="ma-chips" role="group" aria-label="손님 질문" data-i18n-attr="aria-label:demo.chipsAria"></div>
-          </div>
-        </form>
-
-        <div class="ma-xp__desk">
-          <aside class="ma-card" aria-labelledby="card-title">
-            <h3 class="ma-mini" id="card-title" data-i18n="demo.card">가게 정보 카드</h3>
-            <p class="ma-card__store" data-ma="store"></p>
-            <dl class="ma-facts"></dl>
-          </aside>
-          <div class="ma-orderbox">
-            <h3 class="ma-mini" data-i18n="demo.order">주문 상태기계</h3>
-            <p class="ma-ticket" data-ma="ticket"></p>
-            <ol class="ma-track"></ol>
-            <p class="ma-fine" data-i18n="demo.payNote">결제는 목업입니다. 실제 카드 승인이나 간편결제 연결은 없습니다.</p>
-          </div>
-          <div class="ma-copilot">
-            <h3 class="ma-mini"><span data-i18n="demo.copilot">사장님 코파일럿</span> <span class="dv-badge" data-status="dev"></span></h3>
-            <p class="ma-copilot__msg" data-ma="cop-msg"></p>
-            <div class="ma-copilot__act">
-              <button type="button" class="dv-btn dv-btn--accent" data-ma="approve" data-i18n="demo.approve">승인</button>
-              <button type="button" class="dv-btn" data-ma="hold" data-i18n="demo.hold">보류</button>
-            </div>
-            <p class="ma-copilot__out" data-ma="cop-out" aria-live="polite"></p>
-          </div>
-          <p class="dv-note" data-illustrative data-i18n="demo.note">예시 화면입니다. 가상의 가게 정보로 동작 방식을 흉내 낸 시뮬레이션이며, 언어 모델이나 실제 POS를 호출하지 않고 결제 · 발송도 일어나지 않습니다. 실제 프로토타입은 같은 원칙(카드 밖 질문은 직원에게, 상태는 상태기계가, 돈은 승인 후에)으로 비공개 저장소에서 돌아갑니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 07 갤러리 -->
-  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실행 화면</h2>
-        <p class="dv-sec__lede" data-i18n="gal.lede">실제 제품 화면만 싣는다는 원칙을 이 페이지에도 그대로 둡니다.</p>
-      </header>
-      <div class="ma-nogal">
-        <p class="ma-nogal__n" aria-hidden="true">0</p>
-        <div>
-          <h3 class="ma-nogal__t" data-i18n="gal.t">공개된 제품 화면이 아직 없습니다</h3>
-          <p class="ma-nogal__d" data-i18n="gal.d">저장소가 모두 비공개이고 실매장 운영 전이라 캡처를 싣지 않았습니다. 태블릿 POS 화면과 챗봇 화면을 그려 내거나 지어내지 않고, 요청하면 실제 화면으로 시연합니다. 그 전에 볼 수 있는 것은 아래 세 곳입니다.</p>
-          <ul class="ma-nogal__alt">
-            <li><a href="#experience"><span class="ma-nogal__k" data-i18n="gal.a1k">데모</span><span data-i18n="gal.a1">같은 원칙을 흉내 낸 프런트 데스크 시뮬레이션</span></a></li>
-            <li><a href="#architecture"><span class="ma-nogal__k" data-i18n="gal.a2k">아키텍처</span><span data-i18n="gal.a2">모델과 코드가 나눠 쥐는 것을 그린 도면</span></a></li>
-            <li><a href="#benchmarks"><span class="ma-nogal__k" data-i18n="gal.a3k">벤치마크</span><span data-i18n="gal.a3">실제로 잰 응답 규칙 준수율과 근거 답변</span></a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 08 벤치마크 -->
-  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
-        <p class="dv-sec__lede" data-i18n="bm.lede">비공개 저장소의 날짜 찍힌 측정 노트에서 옮긴 값만 싣습니다. 모두 합성 · 시험 조건이고, 실매장 성과가 아닙니다.</p>
-      </header>
-      <figure class="ma-bars-fig">
-        <figcaption class="ma-mini" id="bars-cap" data-i18n="bm.bars">기계로 판정되는 응답 규칙 준수율 · 3안 비교 범위</figcaption>
-        <div class="ma-bars" role="img" aria-labelledby="bars-cap" aria-describedby="bars-d">
-          <div class="ma-bar"><span class="ma-bar__k" data-i18n="bm.b1">규칙 없음</span><span class="ma-bar__r" style="--a:.50;--b:.67"><i></i></span><span class="ma-bar__v">50–67%</span></div>
-          <div class="ma-bar"><span class="ma-bar__k" data-i18n="bm.b2">규칙 제시</span><span class="ma-bar__r" style="--a:.75;--b:.92"><i></i></span><span class="ma-bar__v">75–92%</span></div>
-          <div class="ma-bar"><span class="ma-bar__k" data-i18n="bm.b3">판정 + 재생성</span><span class="ma-bar__r" style="--a:.83;--b:.92"><i></i></span><span class="ma-bar__v">83–92%</span></div>
-        </div>
-        <p class="ma-fine" id="bars-d" data-i18n="bm.barsD">서로 다른 질문 12개 × 3회, 폴백도 실패로 셈. 어미, 금지어, 길이, 빈 응답처럼 기계로 판정되는 규칙만 쟀습니다. 브랜드 적합도가 아닙니다.</p>
-      </figure>
-      <div class="co-bench">
-        <table class="co-bench__table">
-          <caption data-i18n="bm.cap">측정 기록 · 출처: 비공개 저장소 3곳의 측정 노트와 테스트 (링크 없음, 요청 시 공개)</caption>
-          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">정의 · 조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
-          <tbody>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r1">응답 규칙 준수 · 규칙 없음</th>
-              <td class="co-bench__v">50–67%</td>
-              <td class="co-bench__cond" data-i18n="bm.r1c">질문 12개 × 3회, 폴백은 실패. 기계 판정 규칙만</td>
-              <td class="co-bench__src" data-i18n="bm.r1s">손님 응대 모듈 · 3안 비교 벤치마크 노트</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r2">응답 규칙 준수 · 규칙 제시</th>
-              <td class="co-bench__v">75–92%</td>
-              <td class="co-bench__cond" data-i18n="bm.r2c">같은 질문 · 같은 판정. 규칙을 프롬프트에 제시</td>
-              <td class="co-bench__src" data-i18n="bm.r1s">손님 응대 모듈 · 3안 비교 벤치마크 노트</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r3">응답 규칙 준수 · 판정 + 재생성</th>
-              <td class="co-bench__v">83–92%</td>
-              <td class="co-bench__cond" data-i18n="bm.r3c">같은 질문 · 같은 판정. 판정기가 떨어뜨린 답을 다시 생성</td>
-              <td class="co-bench__src" data-i18n="bm.r1s">손님 응대 모듈 · 3안 비교 벤치마크 노트</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r4">사실 근거 답변</th>
-              <td class="co-bench__v" data-i18n="bm.r4v">8 / 8 첫 시도 통과</td>
-              <td class="co-bench__cond" data-i18n="bm.r4c">수정 뒤 폴백 0, 코드 보정 0. n = 8 예시 측정, 대조군 비교 없음</td>
-              <td class="co-bench__src" data-i18n="bm.r4s">손님 응대 모듈 · 근거 답변 측정 노트</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r5">처음 보는 주문 스키마 온보딩</th>
-              <td class="co-bench__v" data-i18n="bm.r5v">4,000건 · 코드 수정 0</td>
-              <td class="co-bench__cond" data-i18n="bm.r5c">점검 게이트가 처음 보는 스키마의 주문 4,000건을 코드 수정 없이 읽음. 실제 브랜드 데이터는 동의 대기</td>
-              <td class="co-bench__src" data-i18n="bm.r5s">사장님 운영 챗봇 · 온보딩 점검 게이트</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="simulated">
-              <th scope="row" data-i18n="bm.r6">데모 응답</th>
-              <td class="co-bench__v" data-i18n="bm.r6v">카드 근거 / 직원 넘김</td>
-              <td class="co-bench__cond" data-i18n="bm.r6c">이 페이지의 시뮬레이션. 미리 정한 규칙으로 고를 뿐 모델을 부르지 않으며 성능 수치가 아닙니다</td>
-              <td class="co-bench__src" data-i18n="bm.r6s">이 페이지 demo.js</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 09 연구 -->
-  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
-        <p class="dv-sec__lede" data-i18n="res.lede">논문은 없습니다. 대신 세 비공개 저장소에 무엇을 만들었고 무엇으로 확인했는지가 코드, 테스트, 측정 노트로 남아 있습니다.</p>
-      </header>
-      <ol class="co-research dv-sec__body">
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.k">비공개 저장소 · 측정 노트</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t1">소상공인 문의 응대: 계약 · 게이트 · 시뮬레이터 · 채점기</h3>
-          <p class="co-paper__d" data-i18n="res.d1">사실 고정 답변과 직원 넘김을 계약으로 정의하고, 시뮬레이터와 채점기로 규칙 없음 · 규칙 제시 · 판정 + 재생성 세 안을 비교했습니다. 실제 매장 트래픽은 없습니다.</p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.k">비공개 저장소 · 측정 노트</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t2">사장님 운영 챗봇: 승인 없이는 밖으로 못 나간다</h3>
-          <p class="co-paper__d" data-i18n="res.d2">도구 루프와 승인 대기 · 재개, 승인 토큰 없는 외부 발송과 계약 확정 거부, 모델이 아닌 코드의 계산. 테스트 함수 약 1,900개가 이 경계를 지킵니다.</p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.k">비공개 저장소 · 측정 노트</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t3">관찰형 POS: 기존 POS 사용을 보고 새 화면을 만든다</h3>
-          <p class="co-paper__d" data-i18n="res.d3">가게 브랜드 프로필 하나가 손님 챗봇, 포스터, 캐릭터, 목소리를 함께 이끕니다. 실물 태블릿 두 대에서 시연했고 결제는 목업입니다.</p>
-        </li>
-        <li class="co-paper" data-status="dev">
-          <p class="co-paper__meta"><span data-i18n="res.k2">진행 중</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t4">합성 데이터 밖으로: 실제 브랜드 데이터 온보딩</h3>
-          <p class="co-paper__d" data-i18n="res.d4">처음 보는 주문 스키마를 코드 수정 없이 읽는 게이트는 있고, 실제 브랜드의 동의를 기다리고 있습니다. 그 전까지 분석 결과는 합성 데이터 위의 결과입니다.</p>
-        </li>
-      </ol>
-      <p class="ma-private" data-i18n="res.private">저장소는 모두 비공개라 링크하지 않습니다. 코드와 측정 노트는 요청하시면 보여드립니다.</p>
-    </div>
-  </section>
-
-  <!-- 10 비즈니스 -->
-  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">계산대를 바꾸라고 하지 않습니다. 이미 쓰는 POS와 쇼핑몰 위에서 응대, 주문, 분석, 승인을 맡는 쪽을 노립니다. 가격과 채널은 계획이고, 아직 매출은 없습니다.</p>
-      </header>
-      <div class="co-biz">
-        <ol class="co-biz__flow">
-          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">1~3인 매장, 다음은 작은 프랜차이즈</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f2k">진입</span><span class="co-biz__v" data-i18n="biz.f2">정보 카드만 채우면 되는 손님 챗봇</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.f3">계획 · 매장당 월 구독 + 사용량</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">매장마다 쌓이는 사실 카드와 승인 이력</span></li>
-        </ol>
-        <dl class="co-biz__canvas">
-          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원 (계획)</dt><dd data-i18n="biz.v1">매장당 월 구독에 사용량 기반 추가 과금. 주문과 분석은 매장이 원할 때 켭니다. 매장별 사용량 계측과 월 청구서 골격은 이미 있습니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k2">고객</dt><dd data-i18n="biz.v2">빵집, 카페, 식당, 동네 의원과 사무소처럼 같은 질문을 하루 수십 번 받는 매장</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k3">채널</dt><dd data-i18n="biz.v3">이미 쓰는 POS · 쇼핑몰에 붙는 커넥터. 지금은 테스트 픽스처로만 검증 중</dd></div>
-          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">리스크와 대응</dt><dd data-i18n="biz.v4">실매장 데이터가 아직 없고, 결제는 목업이며, 커넥터는 실계정으로 확인한 적이 없습니다. 그래서 매출 효과는 주장하지 않고, 지금은 응답 규칙 준수율 같은 검증 가능한 축만 공개합니다. 정산 · 환불 · 할인은 코드에서 막아 두었습니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k5">확장</dt><dd data-i18n="biz.v5">업종이 바뀌어도 코드 수정 없이 붙는 데이터 온보딩이 다음 업종으로 가는 길</dd></div>
-        </dl>
-        <aside class="dv-bench" aria-labelledby="ref-title">
-          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.ref">참고 기준점 (맥락용)</h3>
-          <ul class="dv-bench__list">
-            <li><span class="dv-bench__name">Toast</span><span class="dv-bench__why" data-i18n="biz.r1">외식 매장 운영 흐름 전체를 한 제품으로 묶는 방식의 기준점</span></li>
-            <li><span class="dv-bench__name">Square</span><span class="dv-bench__why" data-i18n="biz.r2">소상공인이 설명서 없이 시작하는 온보딩의 기준점</span></li>
-            <li><span class="dv-bench__name">Shopify POS</span><span class="dv-bench__why" data-i18n="biz.r3">온라인 몰과 오프라인 매장의 데이터를 한곳에 모으는 방식의 기준점</span></li>
-          </ul>
-          <p class="dv-bench__caveat"></p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11 로드맵 -->
-  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">태블릿에서 주문을 받는 과정을 시험한 뒤 매장의 동의를 받아 실제 데이터로 검증할 계획입니다.</p>
-      </header>
-      <ol class="co-roadmap dv-sec__body">
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when" data-i18n="road.w1">한 일</span><h3 class="co-mile__t" data-i18n="road.t1">손님 응대 프로토타입과 응답 규칙 측정</h3><p class="co-mile__d" data-i18n="road.d1">카드 근거 답변 · 직원 넘김, 3안 비교로 준수율 83~92%.</p></li>
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when" data-i18n="road.w1">한 일</span><h3 class="co-mile__t" data-i18n="road.t2">사장님 운영 챗봇과 승인 게이트</h3><p class="co-mile__d" data-i18n="road.d2">승인 토큰 없이는 외부 발송 · 가격 변경 거부. 12년치 합성 주문.</p></li>
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when" data-i18n="road.w1">한 일</span><h3 class="co-mile__t" data-i18n="road.t3">실물 태블릿 주문 수락 시연</h3><p class="co-mile__d" data-i18n="road.d3">탭 · 음성 수락과 준비 시간 제안. 결제는 목업.</p></li>
-        <li class="co-mile" data-status="dev" data-co-now><span class="co-mile__when" data-i18n="road.w2">지금</span><h3 class="co-mile__t" data-i18n="road.t4">동의한 첫 매장의 실데이터 연결</h3><p class="co-mile__d" data-i18n="road.d4">온보딩 게이트를 통과한 실제 주문 데이터로 분석과 브리핑을 다시 검증합니다.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when" data-i18n="road.w3">다음</span><h3 class="co-mile__t" data-i18n="road.t5">예약 확정과 전화 응대</h3><p class="co-mile__d" data-i18n="road.d5">문의 응대를 예약 시스템과 전화 채널까지 넓힙니다.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when" data-i18n="road.w4">그다음</span><h3 class="co-mile__t" data-i18n="road.t6">재고와 품목별 수요 예측, 실제 POS · 결제 연동</h3><p class="co-mile__d" data-i18n="road.d6">팔린 만큼 줄어드는 재고, 내일 구울 양 제안, 목업을 걷어낸 결제와 다점포 뷰.</p></li>
-        <li class="co-mile ma-mile--far" data-status="vision"><span class="co-mile__when" data-i18n="road.w5">비전</span><h3 class="co-mile__t" data-i18n="road.t7">매장 운영 자동화 범위 확대</h3><p class="co-mile__d" data-i18n="road.d7">응대, 주문, 발주, 가격 제안이 알아서 돌고, 사람은 승인과 예외만 봅니다.</p></li>
-      </ol>
     </div>
   </section>
 

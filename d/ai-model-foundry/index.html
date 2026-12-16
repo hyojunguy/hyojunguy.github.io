@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Model Foundry · 한효정</title>
-<meta name="description" content="한국어 문장 임베딩 모델을 128차원 4비트로 줄인 뒤 파일 크기와 응답 시간, 검색 결과가 얼마나 달라지는지 측정했습니다. 아래 실험에서는 같은 가중치를 여섯 가지 형식으로 양자화해 오차를 비교할 수 있습니다.">
+<meta name="description" content="사용할 GPU와 모델을 정하면 파인튜닝에 필요한 메모리와 시간을 예상할 수 있습니다. 모델을 더 줄이고 싶다면 같은 가중치를 여섯 가지 형식으로 비교하세요.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#0f0f1a">
 <link rel="canonical" href="https://hyojunguy.github.io/d/ai-model-foundry/">
@@ -16,8 +16,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
-<meta property="og:title" content="AI Model Foundry · 한효정">
-<meta property="og:description" content="한국어 문장 임베딩 모델을 128차원 4비트로 줄인 뒤 파일 크기와 응답 시간, 검색 결과가 얼마나 달라지는지 측정했습니다. 아래 실험에서는 같은 가중치를 여섯 가지 형식으로 양자화해 오차를 비교할 수 있습니다.">
+<meta property="og:title" content="AI Model Foundry · GPU에 맞는 모델과 학습 방식">
+<meta property="og:description" content="사용할 GPU와 모델을 정하면 파인튜닝에 필요한 메모리와 시간을 예상할 수 있습니다. 모델을 더 줄이고 싶다면 같은 가중치를 여섯 가지 형식으로 비교하세요.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/ai-model-foundry/">
 <meta property="og:image" content="https://hyojunguy.github.io/d/ai-model-foundry/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,15 +29,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/division.css">
-<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/assets/css/company.css?v=products2">
 <link rel="stylesheet" href="/d/ai-model-foundry/page.css">
 
 <script type="importmap">
 {
   "imports": {
-    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=3cc84a5",
-    "/d/ai-model-foundry/strings.js": "/d/ai-model-foundry/strings.js?v=3cc84a5",
-    "/assets/js/divisions.js": "/assets/js/divisions.js?v=3cc84a5",
+    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=products2",
+    "/d/ai-model-foundry/strings.js": "/d/ai-model-foundry/strings.js?v=products2",
+    "/assets/js/divisions.js": "/assets/js/divisions.js?v=products2",
     "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
   }
@@ -49,11 +49,9 @@
 <a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
 
 <header class="dv-head"></header>
-<nav class="co-nav" aria-label="회사 섹션" data-i18n-attr="aria-label:nav.aria"></nav>
+<nav class="co-nav" aria-label="페이지 메뉴" data-i18n-attr="aria-label:nav.aria"></nav>
 
 <main id="main">
-
-  <!-- 01 개요: 주조로 — 16장의 비트 평면이 링을 지나 4장의 잉곳이 된다 -->
   <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
     <div class="dv-hero mf-hero">
       <div class="dv-stage" aria-hidden="true">
@@ -82,333 +80,27 @@
           <span data-dv="groupKr">원천 알고리즘 및 산업 기술</span>
         </p>
         <h1 class="dv-title" id="dv-title" data-dv="name">AI Model Foundry</h1>
-        <p class="dv-tag" lang="en" data-dv="tag">Model size, latency and quality after quantization</p>
-        <p class="lede" data-i18n="hero.lede">한국어 문장 임베딩 모델을 128차원 4비트로 줄인 뒤 파일 크기와 응답 시간, 검색 결과가 얼마나 달라지는지 측정했습니다. 아래 실험에서는 같은 가중치를 여섯 가지 형식으로 양자화해 오차를 비교할 수 있습니다.</p>
-        <p class="mf-plate" aria-label="FP16 16 bit to NVFP4 4.5 bit per weight">
-          <span class="mf-plate__from">FP16</span><span class="mf-plate__bits">16</span>
-          <span class="mf-plate__arrow" aria-hidden="true">→</span>
-          <span class="mf-plate__to">NVFP4</span><span class="mf-plate__bits mf-plate__bits--to">4.5</span>
-          <span class="mf-plate__unit">bit / weight</span>
-        </p>
+        <p class="dv-tag" lang="en" data-dv="tag">Model sizing and fine-tuning</p>
+        <p class="lede" data-i18n="hero.lede">사용할 GPU와 모델을 정하면 파인튜닝에 필요한 메모리와 시간을 예상할 수 있습니다. 모델을 더 줄이고 싶다면 같은 가중치를 여섯 가지 형식으로 비교하세요.</p>
         <div class="dv-hero__actions">
-          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">양자화 오차 비교</a>
-          <a class="dv-btn" href="#products" data-i18n="hero.cta2">제품 라인업</a>
+          <a class="dv-btn dv-btn--accent" href="/finetune-method-picker/" data-i18n="hero.cta">학습 비용 계산하기</a>
+          <a class="dv-btn" href="#experience" data-i18n="hero.cta2">양자화 형식 비교</a>
         </div>
       </div>
     </div>
-    <div class="co-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">모델을 줄인 뒤에도 <em>기존 검색 결과</em>가 얼마나 유지되는지 비교합니다.</p>
-      <ol class="mf-gates" aria-label="출하 게이트" data-i18n-attr="aria-label:ov.gatesAria">
-        <li class="mf-gate"><span class="mf-gate__no">G1</span><h2 class="mf-gate__t">Size</h2><p class="mf-gate__d" data-i18n="ov.g1">메모리·앱 용량 예산 안에 들어가는가</p></li>
-        <li class="mf-gate"><span class="mf-gate__no">G2</span><h2 class="mf-gate__t">Latency</h2><p class="mf-gate__d" data-i18n="ov.g2">정한 지연 예산의 p95를 지키는가</p></li>
-        <li class="mf-gate"><span class="mf-gate__no">G3</span><h2 class="mf-gate__t">Parity</h2><p class="mf-gate__d" data-i18n="ov.g3">실행 환경이 바뀌어도 같은 출력을 내는가</p></li>
-        <li class="mf-gate"><span class="mf-gate__no">G4</span><h2 class="mf-gate__t">Quality</h2><p class="mf-gate__d" data-i18n="ov.g4">공개 벤치마크에서 교사 대비 얼마를 지키는가</p></li>
-      </ol>
-      <div data-co-statusmix></div>
-      <dl class="co-facts">
-        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">양자화 · 증류 · 파인튜닝 · 온디바이스 SLM · 평가</dd></div>
-        <div><dt data-i18n="ov.k2">대상 고객</dt><dd data-i18n="ov.v2">자기 하드웨어에서 모델을 돌려야 하는 팀</dd></div>
-        <div><dt data-i18n="ov.k3">배포 형태</dt><dd data-i18n="ov.v3">가중치 파일 + 게이트 원장 · Rust SDK (wasm · 네이티브)</dd></div>
-        <div><dt data-i18n="ov.k4">기반</dt><dd data-i18n="ov.v4">20년 이상의 엔지니어링 · 측정 우선 설계</dd></div>
-      </dl>
-    </div>
+    
   </section>
 
-  <!-- 02 제품 라인업 -->
-  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">학습과 모델 경량화 도구</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">공개 도구로 모델 구성을 확인할 수 있습니다. 30B MoE의 NVFP4 보정과 이미지 생성 모델의 증류는 추가 검증이 필요합니다.</p>
-      </header>
-      <div data-co-lineup>
-        <ul class="co-lineup__list">
-          <li class="co-product" id="p-sdk" data-status="prototype" data-co-tier="flagship">
-            <p class="co-product__k">Flagship · On-device SLM</p>
-            <h3 class="co-product__name">On-device SLM SDK</h3>
-            <p class="co-product__what" data-i18n="prod.p1">한국어 문장 임베딩 교사를 128차원 4비트(행별 스케일) 정적 임베더로 증류해 Rust SDK에 넣었습니다. wasm과 네이티브 출력이 비트 단위로 같고, 크기·지연·전송·동등성 게이트를 엄격 모드로 통과합니다. 연합학습 개인 헤드는 기기 밖으로 나가지 않습니다.</p>
-            <ul class="co-product__specs">
-              <li data-i18n="prod.p1s1">데이터 아티팩트 2.63 MB (gzip)</li>
-              <li data-i18n="prod.p1s2">임베딩 p95 1.49 ms · 데스크톱 Mac 측정</li>
-              <li data-i18n="prod.p1s3">wasm · 네이티브 비트 동일 출력</li>
-            </ul>
-          </li>
-          <li class="co-product" id="p-distill" data-status="prototype">
-            <span class="co-product__no">P2</span>
-            <div><p class="co-product__k">Distill</p><h3 class="co-product__name">Distill Trainer</h3></div>
-            <p class="co-product__what" data-i18n="prod.p2">교사 모델을 정적 임베더나 소수 스텝 생성기로 줄이는 자체 증류 학습기. CPU 스모크 게이트를 먼저 통과해야 본 학습으로 갑니다.</p>
-          </li>
-          <li class="co-product" id="p-tune" data-status="prototype">
-            <span class="co-product__no">P3</span>
-            <div><p class="co-product__k">Fine-tune</p><h3 class="co-product__name">Fine-tune Harness</h3></div>
-            <p class="co-product__what" data-i18n="prod.p3">LoRA 학습을 공용 엔트리포인트 하나로 돌리고, 라벨 마스킹·초소형 bf16 스모크·계보와 유출 감사를 출하 전에 거칩니다.</p>
-          </li>
-          <li class="co-product" id="p-fed" data-status="prototype">
-            <span class="co-product__no">P4</span>
-            <div><p class="co-product__k">Personalize</p><h3 class="co-product__name">Federated Personal Head</h3></div>
-            <p class="co-product__what" data-i18n="prod.p4">기기에 남는 개인 헤드를 둔 연합학습 루프. 차등 프라이버시 예산 회계와 Go 참조 집계기·Rust 클라이언트의 언어 간 동등성까지 있습니다. 실제 동의 패널과 라벨은 아직 없습니다.</p>
-          </li>
-          <li class="co-product" id="p-picker" data-status="shipped">
-            <span class="co-product__no">P5</span>
-            <div><p class="co-product__k">Planner</p><h3 class="co-product__name">Finetune Method Picker</h3></div>
-            <p class="co-product__what"><span data-i18n="prod.p5">GPU와 모델을 넣으면 학습 기법·VRAM·데이터·시간·비용을 계산 공식과 함께 보여 주는 정적 도구. 브라우저에서만 돕니다.</span> <a href="https://hyojunguy.github.io/finetune-method-picker/" data-i18n="prod.open">열기</a> · <a href="https://github.com/hyojunguy/finetune-method-picker">GitHub</a></p>
-          </li>
-          <li class="co-product" id="p-moe" data-status="shipped">
-            <span class="co-product__no">P6</span>
-            <div><p class="co-product__k">Serving analysis</p><h3 class="co-product__name">MoE Offload Bench</h3></div>
-            <p class="co-product__what"><span data-i18n="prod.p6">MoE CPU 오프로드 가속 주장을 GPU 어텐션, AMX 커널, 정수 양자화의 기여로 나눠 재는 재현 벤치. 첫 측정의 정정도 함께 공개했습니다.</span> <a href="https://github.com/hyojunguy/ktransformers-moe-offload-bench">GitHub</a></p>
-          </li>
-          <li class="co-product" id="p-tools" data-status="prototype">
-            <span class="co-product__no">P7</span>
-            <div><p class="co-product__k">Foundry tools</p><h3 class="co-product__name">Arch Lens · Quant Ladder · EP Visualizer</h3></div>
-            <p class="co-product__what" data-i18n="prod.p7">config.json으로 모델 구조를 펼치는 도구, 양자화 단계별 비교 카드 생성기, MoE 전문가 병렬 배치 시각화. 모두 브라우저 안에서 계산합니다.</p>
-          </li>
-          <li class="co-product" id="p-nvfp4" data-status="dev">
-            <span class="co-product__no">P8</span>
-            <div><p class="co-product__k">Quantize</p><h3 class="co-product__name">NVFP4 Pipeline</h3></div>
-            <p class="co-product__what" data-i18n="prod.p8">30B MoE 모델의 NVFP4(W4A4) 파이프라인. 8개 샘플 보정 스모크만 돌았고 전체 보정·품질 벤치·서빙 검증은 아직입니다.</p>
-          </li>
-          <li class="co-product" id="p-fewstep" data-status="dev">
-            <span class="co-product__no">P9</span>
-            <div><p class="co-product__k">Distill · image</p><h3 class="co-product__name">Few-step Adapter</h3></div>
-            <p class="co-product__what" data-i18n="prod.p9">이미지 DiT를 5·8 스텝으로 줄이는 증류 어댑터. 학습기와 CPU 초소형 실모델 스모크는 돌지만 품질 검증 게이트가 끝나지 않아 성능 수치는 싣지 않습니다.</p>
-          </li>
-          <li class="co-product" id="p-tuner" data-status="vision">
-            <span class="co-product__no">P10</span>
-            <div><p class="co-product__k">Serving</p><h3 class="co-product__name">Serving Autotuner</h3></div>
-            <p class="co-product__what" data-i18n="prod.p10">서빙 설정의 파레토 경계를 찾아 측정 증명서로 묶는 도구. 아직 코드가 없습니다.</p>
-          </li>
-          <li class="co-product" id="p-mmq" data-status="vision">
-            <span class="co-product__no">P11</span>
-            <div><p class="co-product__k">Quantize · multimodal</p><h3 class="co-product__name">Multimodal 4-bit Lab</h3></div>
-            <p class="co-product__what" data-i18n="prod.p11">이미지·영상·음성 모델을 4비트로 줄이는 랩. 계획 단계입니다.</p>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 산업별 솔루션: 하드웨어 제약이 곧 주문서 -->
-  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">기기별 메모리와 지연 조건</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">예상 활용 사례입니다. 결과 항목에는 각 기능의 목표를 적었습니다.</p>
-      </header>
-      <div class="co-solutions" data-co-switcher>
-        <section class="co-sol" data-co-industry="device" data-co-default>
-          <h3 class="co-sol__name" data-i18n="sol.a">소비자 기기</h3>
-          <p class="co-sol__problem" data-i18n="sol.ap">앱 용량 몇 MB, 네트워크 없이, 개인 데이터는 기기 밖으로 못 나갑니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">큰 임베딩 모델을 앱 안에 넣을 수 없다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">교사 증류 4비트 정적 임베더 + wasm·네이티브 SDK + 기기 안에 남는 개인 헤드</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">프로토타입은 크기·지연 게이트 통과. 휴대폰 실측은 로드맵</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-sdk">On-device SLM SDK</a></li><li><a href="#p-distill">Distill Trainer</a></li><li><a href="#p-fed">Federated Personal Head</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="factory">
-          <h3 class="co-sol__name" data-i18n="sol.b">공장 엣지</h3>
-          <p class="co-sol__problem" data-i18n="sol.bp">현장 박스 한 대의 GPU, 정해진 지연, 폐쇄망.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">범용 모델 하나로는 작업마다 정확도와 지연을 함께 맞출 수 없다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">작업별 LoRA 전문가 + 저비트 런타임 파일 + 같은 엔트리포인트로 도는 스모크 게이트</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">목표: 현장 안에서 끝나는 추론. 현장 실측 전입니다</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-tune">Fine-tune Harness</a></li><li><a href="#p-picker">Finetune Method Picker</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="gpu">
-          <h3 class="co-sol__name" data-i18n="sol.c">사내 GPU 서빙</h3>
-          <p class="co-sol__problem" data-i18n="sol.cp">사내 GPU 몇 장으로 큰 MoE 모델을 돌려야 합니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">가중치가 GPU 메모리에 다 들어가지 않는다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">FP8 / NVFP4 양자화와 MoE 오프로드 분석</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">개발 중. 품질 벤치와 서빙 검증 전에는 수치를 쓰지 않습니다</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-nvfp4">NVFP4 Pipeline</a></li><li><a href="#p-moe">MoE Offload Bench</a></li><li><a href="#p-tuner">Serving Autotuner</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="creative">
-          <h3 class="co-sol__name" data-i18n="sol.d">크리에이티브 파이프라인</h3>
-          <p class="co-sol__problem" data-i18n="sol.dp">이미지 생성 한 장에 수십 스텝, 대기열이 밀립니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.dc">스텝 수가 곧 대기 시간과 GPU 비용이다</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.dd">소수 스텝 증류 어댑터</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.do">검증 게이트 진행 중. 품질 수치는 게이트 통과 후에 싣습니다</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-fewstep">Few-step Adapter</a></li><li><a href="#p-mmq">Multimodal 4-bit Lab</a></li></ul>
-        </section>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 기술 -->
-  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">보정과 증류 방법</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">가중치의 범위가 크게 다를 때 스케일을 어디까지 공유할지, 증류 후 품질을 어떻게 비교할지 실험했습니다.</p>
-      </header>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T1 · Block-scaled 4-bit</p>
-          <h3 class="co-tech__t" data-i18n="tech.t1">극단값 몇 개가 스케일을 망치지 않게, 16개 블록마다 스케일을 둔다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t1p">텐서 전체에 스케일 하나를 쓰면 극단값 하나가 나머지 가중치의 해상도를 다 가져갑니다. 그래서 가중치 16개마다 FP8(E4M3) 스케일을 두고, 값은 4비트 부동소수점(E2M1)으로 다시 표현합니다. 스케일 몫까지 더하면 가중치 하나에 4.5비트입니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t1a">텐서 전체 최댓값으로 FP32 텐서 스케일을 정한다</li>
-            <li data-i18n="tech.t1b">16개 블록마다 블록 최댓값으로 E4M3 스케일을 정한다</li>
-            <li data-i18n="tech.t1c">블록 스케일로 나눈 값을 E2M1 격자에 반올림한다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>직접 확인.</b> 데모의 양자화 벤치가 바로 이 코드로 가중치 16,384개를 반올림합니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">demo.js · nvfp4 (this page)</figcaption>
-<pre><code><span class="tk-c">// FP32 tensor scale, then one E4M3 scale per 16 weights</span>
-<span class="tk-k">const</span> g = amaxOf(w, 0, NW) / (6 * 448) || 1;
-<span class="tk-k">for</span> (<span class="tk-k">let</span> a = 0; a &lt; NW; a += 16) {
-  <span class="tk-k">const</span> s = (e4m3(amaxOf(w, a, a + 16) / 6 / g) * g) || g;
-  <span class="tk-k">for</span> (<span class="tk-k">let</span> i = a; i &lt; a + 16; i++)
-    o[i] = e2m1(w[i] / s) * s;   <span class="tk-c">// 4-bit E2M1 grid</span>
-}</code></pre>
-        </figure>
-      </article>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T2 · Teacher distillation</p>
-          <h3 class="co-tech__t" data-i18n="tech.t2">교사의 판단만 작은 몸에 옮긴다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t2p">큰 교사 모델의 출력으로 작은 학생을 가르칩니다. 문장 임베딩 교사(421 MB)를 128차원 4비트 정적 임베더로 줄이면 약 197배 작아지고, 손실은 공개 벤치마크로 잽니다. 같은 방식으로 수십 스텝 이미지 생성을 몇 스텝으로 줄이는 어댑터도 만들고 있습니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t2a">교사로 학습 문장의 목표 임베딩을 만든다</li>
-            <li data-i18n="tech.t2b">학생 정적 임베더를 교사 출력에 맞춰 학습한다</li>
-            <li data-i18n="tech.t2c">행별 스케일로 4비트 양자화하고 SDK에 넣는다</li>
-            <li data-i18n="tech.t2d">교사 대비 점수와 크기를 게이트에서 함께 기록한다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>검증.</b> 교사 점수 대비 유지율은 벤치마크 섹션에 조건과 함께 있습니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">distill · pseudocode</figcaption>
-<pre><code><span class="tk-k">for</span> batch <span class="tk-k">in</span> sentences:
-    target = teacher.encode(batch)        <span class="tk-c"># frozen</span>
-    pred   = student.pool(batch)          <span class="tk-c"># static table</span>
-    loss   = 1 - cosine(pred, target)
-    step(loss)
-table4 = quantize_rows(student.table, bits=4)
-gate(size, latency, parity, quality)</code></pre>
-        </figure>
-      </article>
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T3 · Tiny real-model smoke</p>
-          <h3 class="co-tech__t" data-i18n="tech.t3">큰 잡을 돌리기 전에, 같은 코드 경로를 초소형 실모델로 먼저 태운다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t3p">비싼 학습을 디버거로 쓰지 않습니다. 실제 아키텍처 설정을 아주 작은 크기로 줄이고 bf16으로 저장한 모델로, 본 작업과 같은 엔트리포인트를 CPU에서 몇 초 만에 돌립니다. 모킹한 축의 버그는 스모크가 잡지 못하기 때문에 셋 중 어느 것도 가짜로 두지 않습니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t3a">실제 config 클래스를 아주 작은 차원으로 만든다</li>
-            <li data-i18n="tech.t3b">bf16으로 저장해 실제 dtype 경로를 탄다</li>
-            <li data-i18n="tech.t3c">본 작업과 같은 엔트리포인트를 호출한다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t3w">실패해도 결과를 지우지 않습니다. 게이트를 거른 데이터가 학생을 개선하지 않았다는 음성 결과도 그대로 공개했습니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">smoke · pseudocode</figcaption>
-<pre><code>cfg = RealConfig(hidden=8, layers=1, experts=4)
-model = build(cfg).to(bfloat16)
-model.save(tmp, dtype=bfloat16)        <span class="tk-c"># real on-disk dtype</span>
-run_job(entrypoint=<span class="tk-s">"train.main"</span>, model=tmp)
-<span class="tk-k">assert</span> ledger.last().status == <span class="tk-s">"green"</span></code></pre>
-        </figure>
-      </article>
-    </div>
-  </section>
-
-  <!-- 05 아키텍처 -->
-  <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">학습과 배포 전 검사</h2>
-        <p class="dv-sec__lede" data-i18n="arch.lede">모델을 불러와 양자화하거나 증류한 뒤 크기와 지연 시간, 품질을 검사합니다. 각 처리 경로에 같은 배포 기준을 적용합니다.</p>
-      </header>
-      <div class="co-arch dv-sec__body">
-        <figure class="dv-arch">
-          <div class="dv-arch__canvas">
-            <svg viewBox="0 0 760 420" role="img" aria-labelledby="arch-svg-t">
-              <title id="arch-svg-t">Foundry line: inputs, forge processes, gates, ship targets</title>
-              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
-
-              <rect x="8" y="16" width="150" height="388" rx="10" class="arch-zone"/>
-              <text x="22" y="38" class="arch-zone-label">INTAKE</text>
-              <rect x="22" y="60" width="122" height="62" rx="6" class="arch-box"/><text x="34" y="86" class="arch-label">Base model</text><text x="34" y="106" class="arch-sub">checkpoint · arch</text>
-              <rect x="22" y="146" width="122" height="62" rx="6" class="arch-box"/><text x="34" y="172" class="arch-label">Calibration</text><text x="34" y="192" class="arch-sub">real samples</text>
-              <rect x="22" y="232" width="122" height="62" rx="6" class="arch-box"/><text x="34" y="258" class="arch-label">Task data</text><text x="34" y="278" class="arch-sub">labels · teacher</text>
-              <rect x="22" y="318" width="122" height="62" rx="6" class="arch-box"/><text x="34" y="344" class="arch-label">HW budget</text><text x="34" y="364" class="arch-sub">MB · ms · W</text>
-
-              <rect x="186" y="16" width="230" height="388" rx="10" class="arch-zone"/>
-              <text x="200" y="38" class="arch-zone-label">FORGE</text>
-              <rect x="200" y="60" width="202" height="56" rx="6" class="arch-box"/><text x="214" y="84" class="arch-label">Fine-tune</text><text x="214" y="103" class="arch-sub">LoRA · label masking</text>
-              <rect x="200" y="128" width="202" height="56" rx="6" class="arch-box arch-box--accent"/><text x="214" y="152" class="arch-label">Distill</text><text x="214" y="171" class="arch-sub">teacher → static / few-step</text>
-              <rect x="200" y="196" width="202" height="56" rx="6" class="arch-box"/><text x="214" y="220" class="arch-label">Quantize</text><text x="214" y="239" class="arch-sub">FP8 · NVFP4 W4A4 · low-bit</text>
-              <rect x="200" y="264" width="202" height="56" rx="6" class="arch-box"/><text x="214" y="288" class="arch-label">MoE compress</text><text x="214" y="307" class="arch-sub">offload · expert split</text>
-              <rect x="200" y="332" width="202" height="56" rx="6" class="arch-box arch-box--muted"/><text x="214" y="356" class="arch-label">Multimodal quant</text><text x="214" y="375" class="arch-sub">vision</text>
-
-              <rect x="444" y="16" width="140" height="388" rx="10" class="arch-zone"/>
-              <text x="458" y="38" class="arch-zone-label">GATES</text>
-              <rect x="458" y="60" width="112" height="72" rx="6" class="arch-box arch-box--accent"/><text x="470" y="88" class="arch-label">Tiny smoke</text><text x="470" y="106" class="arch-sub">real arch · bf16</text><text x="470" y="121" class="arch-sub">same entrypoint</text>
-              <rect x="458" y="150" width="112" height="72" rx="6" class="arch-box"/><text x="470" y="178" class="arch-label">Size · latency</text><text x="470" y="196" class="arch-sub">budget checks</text><text x="470" y="211" class="arch-sub">parity wasm/native</text>
-              <rect x="458" y="240" width="112" height="72" rx="6" class="arch-box"/><text x="470" y="268" class="arch-label">Quality eval</text><text x="470" y="286" class="arch-sub">public benchmarks</text><text x="470" y="301" class="arch-sub">bootstrap CI</text>
-              <rect x="458" y="330" width="112" height="56" rx="6" class="arch-box"/><text x="470" y="354" class="arch-label">Lineage audit</text><text x="470" y="373" class="arch-sub">leak probe</text>
-
-              <rect x="612" y="16" width="140" height="388" rx="10" class="arch-zone"/>
-              <text x="626" y="38" class="arch-zone-label">SHIP</text>
-              <rect x="626" y="80" width="112" height="62" rx="6" class="arch-box"/><text x="638" y="106" class="arch-label">GPU serving</text><text x="638" y="126" class="arch-sub">vLLM · in dev</text>
-              <rect x="626" y="170" width="112" height="62" rx="6" class="arch-box"/><text x="638" y="196" class="arch-label">Edge runtime</text><text x="638" y="216" class="arch-sub">low-bit files</text>
-              <rect x="626" y="260" width="112" height="62" rx="6" class="arch-box arch-box--accent"/><text x="638" y="286" class="arch-label">On-device</text><text x="638" y="306" class="arch-sub">Rust · wasm</text>
-              <rect x="626" y="340" width="112" height="50" rx="6" class="arch-box arch-box--muted"/><text x="638" y="361" class="arch-label">Autotuner</text><text x="638" y="378" class="arch-sub">vision</text>
-
-              <path d="M144 91H198" class="arch-edge" marker-end="url(#arr)"/>
-              <path d="M144 177H198" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
-              <path d="M144 263C172 263 172 156 198 156" class="arch-edge" marker-end="url(#arr)"/>
-              <path d="M144 349C178 349 178 224 198 224" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
-              <path d="M402 88H430V210H456" class="arch-edge"/>
-              <path d="M402 156H430" class="arch-edge arch-edge--accent"/>
-              <path d="M402 224H430" class="arch-edge"/>
-              <path d="M402 292H430" class="arch-edge"/>
-              <path d="M430 96H456" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
-              <path d="M570 96H598V290H624" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
-              <path d="M598 111H624" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
-              <path d="M598 201H624" class="arch-edge" marker-end="url(#arr)"/>
-              <path d="M598 365H624" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
-              <path d="M514 132V148M514 222V238M514 312V328" class="arch-edge"/>
-            </svg>
-          </div>
-          <figcaption data-i18n="arch.cap">강조선은 지금 끝까지 도는 경로(교사 증류 → 게이트 → 온디바이스)입니다. 점선 상자는 계획, 점선 화살표는 개발 중인 연결입니다.</figcaption>
-        </figure>
-        <ul class="co-legend">
-          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">끝까지 도는 경로</span><span class="co-legend__d" data-i18n="arch.l1d">증류 · 스모크 · 온디바이스</span></li>
-          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">표준 구성 요소</span><span class="co-legend__d" data-i18n="arch.l2d">LoRA · vLLM · 공개 벤치마크 위에</span></li>
-          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">계획</span><span class="co-legend__d" data-i18n="arch.l3d">Vision 단계</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 체험관: 실제 반올림 연산 + 3D 오차 지형 -->
   <section class="dv-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">양자화 형식별 오차 비교</h2>
-        <p class="dv-sec__lede" data-i18n="xp.lede">형식을 바꾸면 이 페이지가 가중치 16,384개를 그 자리에서 실제로 반올림하고, 신호 대 양자화 잡음비(SQNR)와 가중치 메모리를 다시 계산합니다. 3D 지형은 128×128 조각의 반올림 오차입니다. 극단값을 끄고 켜 보면 블록 스케일이 왜 필요한지 보입니다.</p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">저장 크기와 양자화 오차</h2>
+        <p class="dv-sec__lede" data-i18n="xp.lede">숫자 형식을 선택하면 같은 가중치를 저장하는 데 필요한 공간과 값의 차이가 표시됩니다.</p>
       </header>
       <div class="co-xp mf-xp" data-co-xp>
         <div class="co-xp__stage">
-          <span class="co-xp__badge" data-i18n="xp.badge">실연산 · 합성 가중치</span>
+          <span class="co-xp__badge" data-i18n="xp.badge">예시 가중치</span>
           <div class="co-xp__fallback" aria-hidden="true">
             <svg viewBox="0 0 400 300">
               <g class="mf-xpfb">
@@ -483,34 +175,24 @@ run_job(entrypoint=<span class="tk-s">"train.main"</span>, model=tmp)
         </dl>
         <p class="mf-r-note" lang="en"></p>
       </div>
-      <p class="dv-note" data-illustrative data-i18n="bench.note">예시 데모입니다. 반올림과 스케일 계산은 실제 형식 규칙대로 브라우저에서 돌지만, 대상은 합성 가중치 128×128 조각이며 실제 모델이 아닙니다. SQNR은 모델 정확도를 예측하지 않고, 메모리는 가중치만 셉니다(KV 캐시·활성값 제외). 3D 지형은 같은 계산 결과를 높이로 그린 것이고, 3D를 쓸 수 없어도 위 계산은 그대로 동작합니다.</p>
+      
     </div>
   </section>
 
-  <!-- 07 제품 갤러리: 실제 화면만 -->
   <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실행 화면</h2>
-        <p class="dv-sec__lede" data-i18n="gal.lede">실제로 돌아가는 도구의 화면만 씁니다. 화면마다 무엇을 증명하는지 한 줄을 붙입니다.</p>
+        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">제품 화면</h2>
+        
       </header>
       <ul class="co-gallery">
         <li class="co-shot" data-co-size="lead">
           <figure>
             <div class="co-shot__frame"><img src="/d/ai-model-foundry/media/finetune-method-picker.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="파인튜닝 방법 계산기 화면: 입력 패널과 학습 VRAM 막대, 최대 학습 가능 모델, 학습 시간과 비용" data-i18n-attr="alt:gal.a1"></div>
             <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c1">Finetune Method Picker · 공개 도구</span>
-              <span class="co-shot__proves" data-i18n="gal.p1">학습에 필요한 VRAM, 데이터 양, 소요 시간과 계산식입니다.</span>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="co-shot">
-          <figure>
-            <div class="co-shot__frame"><img src="/d/ai-model-foundry/media/gate-vs-data.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="게이트 데이터 실험 화면: 학습 데이터와 시드를 고르면 통과 문항, 폭주 생성, 빈 답 수가 바뀐다" data-i18n-attr="alt:gal.a2"></div>
-            <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c2">게이트 대 데이터 실험 · 공개 데모</span>
-              <span class="co-shot__proves" data-i18n="gal.p2">음성 평가 결과를 SQLite에 저장한 점수 그대로 표시합니다.</span>
+              <span class="co-shot__cap" data-i18n="gal.c1">Finetune Method Picker</span>
+              <span class="co-shot__proves" data-i18n="gal.p1">GPU에 맞는 학습 방식 선택</span>
             </figcaption>
           </figure>
         </li>
@@ -518,8 +200,8 @@ run_job(entrypoint=<span class="tk-s">"train.main"</span>, model=tmp)
           <figure>
             <div class="co-shot__frame"><img src="/d/ai-model-foundry/media/model-arch-lens.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Model Arch Lens 화면: config.json 입력과 레이어·어텐션·전문가·KV 캐시 블록 지도" data-i18n-attr="alt:gal.a3"></div>
             <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c3">Model Arch Lens · 프로토타입</span>
-              <span class="co-shot__proves" data-i18n="gal.p3">브라우저에서 config 파일을 읽어 모델 구조를 판별합니다.</span>
+              <span class="co-shot__cap" data-i18n="gal.c3">Model Arch Lens</span>
+              <span class="co-shot__proves" data-i18n="gal.p3">설정 파일로 보는 모델 구조</span>
             </figcaption>
           </figure>
         </li>
@@ -527,17 +209,17 @@ run_job(entrypoint=<span class="tk-s">"train.main"</span>, model=tmp)
           <figure>
             <div class="co-shot__frame"><img src="/d/ai-model-foundry/media/quant-ladder-cards.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Quant Ladder Cards 화면: 모델 크기와 양자화 레벨 입력, 레벨별 비교 카드" data-i18n-attr="alt:gal.a4"></div>
             <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c4">Quant Ladder Cards · 프로토타입</span>
-              <span class="co-shot__proves" data-i18n="gal.p4">카드에 표시한 수치는 계산식으로 구한 추정치입니다.</span>
+              <span class="co-shot__cap" data-i18n="gal.c4">Quant Ladder Cards</span>
+              <span class="co-shot__proves" data-i18n="gal.p4">정밀도에 따른 모델 크기</span>
             </figcaption>
           </figure>
         </li>
-        <li class="co-shot" data-co-size="wide">
+        <li class="co-shot">
           <figure>
             <div class="co-shot__frame"><img src="/d/ai-model-foundry/media/moe-ep-visualizer.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="MoE EP Visualizer 화면: 전문가 수·top-k·GPU 수 입력과 GPU별 전문가 지도" data-i18n-attr="alt:gal.a5"></div>
             <figcaption>
-              <span class="co-shot__cap" data-i18n="gal.c5">MoE EP Visualizer · 프로토타입</span>
-              <span class="co-shot__proves" data-i18n="gal.p5">설정을 URL로 공유하면 동일한 배치 결과를 재현할 수 있습니다.</span>
+              <span class="co-shot__cap" data-i18n="gal.c5">MoE EP Visualizer</span>
+              <span class="co-shot__proves" data-i18n="gal.p5">GPU 사이의 전문가 배치</span>
             </figcaption>
           </figure>
         </li>
@@ -545,200 +227,69 @@ run_job(entrypoint=<span class="tk-s">"train.main"</span>, model=tmp)
     </div>
   </section>
 
-  <!-- 08 벤치마크 -->
-  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
+  <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
-        <p class="dv-sec__lede" data-i18n="bm.lede">수치는 게이트를 실제로 돌린 결과만 적고, 조건과 출처를 함께 씁니다. 품질 게이트가 끝나지 않은 공정은 수치를 싣지 않습니다.</p>
+        <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">학습과 배포 전 검사</h2>
+        
       </header>
-      <ul class="mf-metrics" aria-label="Measured numbers" data-i18n-attr="aria-label:bm.metricsAria">
-        <li class="mf-metric mf-metric--hero">
-          <p class="mf-metric__v">2.63<span>MB</span></p>
-          <p class="mf-metric__l" data-i18n="bm.m1">온디바이스 데이터 아티팩트 크기 (gzip 2,630,507 B). 라이브러리 코드를 더해도 5 MiB 예산의 51.1%</p>
-        </li>
-        <li class="mf-metric">
-          <p class="mf-metric__v">1.49<span>ms</span></p>
-          <p class="mf-metric__l" data-i18n="bm.m2">임베딩 p95 지연 (128차원 4비트 배포 경로, 50 ms 예산의 3.0%). 데스크톱 Mac 측정이며 휴대폰 수치가 아닙니다</p>
-        </li>
-        <li class="mf-metric">
-          <p class="mf-metric__v">~197<span>×</span></p>
-          <p class="mf-metric__l" data-i18n="bm.m3">교사(421 MB)보다 약 197배 작은 증류 모델의 크기 비율</p>
-        </li>
-        <li class="mf-metric">
-          <p class="mf-metric__v">0.917</p>
-          <p class="mf-metric__l" data-i18n="bm.m4">처음 보는 항목의 L2 상품 카테고리(중분류) top-5 일치율 (95% CI 0.909–0.925, n=4,600)</p>
-        </li>
-      </ul>
-      <div class="co-bench">
-        <table class="co-bench__table">
-          <caption data-i18n="bm.cap">측정 기록</caption>
-          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
-          <tbody>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r1">온디바이스 아티팩트 크기</th>
-              <td class="co-bench__v">2.63 MB</td>
-              <td class="co-bench__cond" data-i18n="bm.r1c">gzip 2,630,507 B · 라이브러리 포함 5 MiB 예산의 51.1%</td>
-              <td class="co-bench__src" data-i18n="bm.srcSdk">온디바이스 SDK 게이트 실행 기록 (프로토타입)</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r2">임베딩 p95 지연</th>
-              <td class="co-bench__v">1.49 ms</td>
-              <td class="co-bench__cond" data-i18n="bm.r2c">128차원 4비트 배포 경로 · 50 ms 예산의 3.0% · 데스크톱 Mac (휴대폰 아님)</td>
-              <td class="co-bench__src" data-i18n="bm.srcSdk">온디바이스 SDK 게이트 실행 기록 (프로토타입)</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r3">KLUE-YNAT 분류</th>
-              <td class="co-bench__v" data-i18n="bm.r3v">0.6873 · 교사의 83.9%</td>
-              <td class="co-bench__cond" data-i18n="bm.r3c">증류 학생 (교사 421 MB 대비 약 197배 작음) · 공개 벤치마크</td>
-              <td class="co-bench__src" data-i18n="bm.srcEval">공개 벤치마크 평가 · 게이트 원장</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r4">NSMC 감성 분류</th>
-              <td class="co-bench__v" data-i18n="bm.r4v">0.7573 · 교사의 89.1%</td>
-              <td class="co-bench__cond" data-i18n="bm.r4c">같은 증류 학생 · 공개 벤치마크</td>
-              <td class="co-bench__src" data-i18n="bm.srcEval">공개 벤치마크 평가 · 게이트 원장</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r5">KLUE-STS 의미 유사도</th>
-              <td class="co-bench__v" data-i18n="bm.r5v">0.6844 · 교사 0.8414의 81.3%</td>
-              <td class="co-bench__cond" data-i18n="bm.r5c">n=519 · 학생 2.14 MB 대 교사 421 MB · 손실도 함께 기록</td>
-              <td class="co-bench__src" data-i18n="bm.srcEval">공개 벤치마크 평가 · 게이트 원장</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r6">L2 카테고리 top-5 일치율</th>
-              <td class="co-bench__v">0.917</td>
-              <td class="co-bench__cond" data-i18n="bm.r6c">처음 보는 항목 · 95% CI 0.909–0.925 · n=4,600 · 128차원 배포 경로</td>
-              <td class="co-bench__src" data-i18n="bm.srcSdk">온디바이스 SDK 게이트 실행 기록 (프로토타입)</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r7">게이트 데이터로 학생 개선</th>
-              <td class="co-bench__v" data-i18n="bm.r7v">개선 없음 (음성)</td>
-              <td class="co-bench__cond" data-i18n="bm.r7c">704개 셀 · 시드 5개 · 실제 SQLite 실행 채점</td>
-              <td class="co-bench__src"><a href="/demos/gate-vs-data/" data-i18n="bm.r7s">공개 데모</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="simulated">
-              <th scope="row" data-i18n="bm.r8">NVFP4 유효 비트 · 압축 배수</th>
-              <td class="co-bench__v" data-i18n="bm.r8v">4.5 비트 · FP16 대비 3.56×</td>
-              <td class="co-bench__cond" data-i18n="bm.r8c">형식 정의에서 계산 (4비트 + 16개당 8비트 스케일) · 가중치만, KV 캐시 제외</td>
-              <td class="co-bench__src"><a href="#experience" data-i18n="bm.r8s">데모 양자화 벤치</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="co-arch dv-sec__body">
+        <figure class="dv-arch">
+          <div class="dv-arch__canvas">
+            <svg viewBox="0 0 760 420" role="img" aria-labelledby="arch-svg-t">
+              <title id="arch-svg-t">Foundry line: inputs, forge processes, gates, ship targets</title>
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arch-arrow"/></marker></defs>
+
+              <rect x="8" y="16" width="150" height="388" rx="10" class="arch-zone"/>
+              <text x="22" y="38" class="arch-zone-label">INTAKE</text>
+              <rect x="22" y="60" width="122" height="62" rx="6" class="arch-box"/><text x="34" y="86" class="arch-label">Base model</text><text x="34" y="106" class="arch-sub">checkpoint · arch</text>
+              <rect x="22" y="146" width="122" height="62" rx="6" class="arch-box"/><text x="34" y="172" class="arch-label">Calibration</text><text x="34" y="192" class="arch-sub">real samples</text>
+              <rect x="22" y="232" width="122" height="62" rx="6" class="arch-box"/><text x="34" y="258" class="arch-label">Task data</text><text x="34" y="278" class="arch-sub">labels · teacher</text>
+              <rect x="22" y="318" width="122" height="62" rx="6" class="arch-box"/><text x="34" y="344" class="arch-label">HW budget</text><text x="34" y="364" class="arch-sub">MB · ms · W</text>
+
+              <rect x="186" y="16" width="230" height="388" rx="10" class="arch-zone"/>
+              <text x="200" y="38" class="arch-zone-label">FORGE</text>
+              <rect x="200" y="60" width="202" height="56" rx="6" class="arch-box"/><text x="214" y="84" class="arch-label">Fine-tune</text><text x="214" y="103" class="arch-sub">LoRA · label masking</text>
+              <rect x="200" y="128" width="202" height="56" rx="6" class="arch-box arch-box--accent"/><text x="214" y="152" class="arch-label">Distill</text><text x="214" y="171" class="arch-sub">teacher → static / few-step</text>
+              <rect x="200" y="196" width="202" height="56" rx="6" class="arch-box"/><text x="214" y="220" class="arch-label">Quantize</text><text x="214" y="239" class="arch-sub">FP8 · NVFP4 W4A4 · low-bit</text>
+              <rect x="200" y="264" width="202" height="56" rx="6" class="arch-box"/><text x="214" y="288" class="arch-label">MoE compress</text><text x="214" y="307" class="arch-sub">offload · expert split</text>
+              <rect x="200" y="332" width="202" height="56" rx="6" class="arch-box arch-box--muted"/><text x="214" y="356" class="arch-label">Multimodal quant</text><text x="214" y="375" class="arch-sub">vision</text>
+
+              <rect x="444" y="16" width="140" height="388" rx="10" class="arch-zone"/>
+              <text x="458" y="38" class="arch-zone-label">GATES</text>
+              <rect x="458" y="60" width="112" height="72" rx="6" class="arch-box arch-box--accent"/><text x="470" y="88" class="arch-label">Tiny smoke</text><text x="470" y="106" class="arch-sub">real arch · bf16</text><text x="470" y="121" class="arch-sub">same entrypoint</text>
+              <rect x="458" y="150" width="112" height="72" rx="6" class="arch-box"/><text x="470" y="178" class="arch-label">Size · latency</text><text x="470" y="196" class="arch-sub">budget checks</text><text x="470" y="211" class="arch-sub">parity wasm/native</text>
+              <rect x="458" y="240" width="112" height="72" rx="6" class="arch-box"/><text x="470" y="268" class="arch-label">Quality eval</text><text x="470" y="286" class="arch-sub">Model outputs</text><text x="470" y="301" class="arch-sub">Quality review</text>
+              <rect x="458" y="330" width="112" height="56" rx="6" class="arch-box"/><text x="470" y="354" class="arch-label">Lineage audit</text><text x="470" y="373" class="arch-sub">leak probe</text>
+
+              <rect x="612" y="16" width="140" height="388" rx="10" class="arch-zone"/>
+              <text x="626" y="38" class="arch-zone-label">SHIP</text>
+              <rect x="626" y="80" width="112" height="62" rx="6" class="arch-box"/><text x="638" y="106" class="arch-label">GPU serving</text><text x="638" y="126" class="arch-sub">vLLM · in dev</text>
+              <rect x="626" y="170" width="112" height="62" rx="6" class="arch-box"/><text x="638" y="196" class="arch-label">Edge runtime</text><text x="638" y="216" class="arch-sub">low-bit files</text>
+              <rect x="626" y="260" width="112" height="62" rx="6" class="arch-box arch-box--accent"/><text x="638" y="286" class="arch-label">On-device</text><text x="638" y="306" class="arch-sub">Rust · wasm</text>
+              <rect x="626" y="340" width="112" height="50" rx="6" class="arch-box arch-box--muted"/><text x="638" y="361" class="arch-label">Autotuner</text><text x="638" y="378" class="arch-sub">vision</text>
+
+              <path d="M144 91H198" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M144 177H198" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M144 263C172 263 172 156 198 156" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M144 349C178 349 178 224 198 224" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+              <path d="M402 88H430V210H456" class="arch-edge"/>
+              <path d="M402 156H430" class="arch-edge arch-edge--accent"/>
+              <path d="M402 224H430" class="arch-edge"/>
+              <path d="M402 292H430" class="arch-edge"/>
+              <path d="M430 96H456" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M570 96H598V290H624" class="arch-edge arch-edge--accent" marker-end="url(#arr)"/>
+              <path d="M598 111H624" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+              <path d="M598 201H624" class="arch-edge" marker-end="url(#arr)"/>
+              <path d="M598 365H624" class="arch-edge arch-edge--flow" marker-end="url(#arr)"/>
+              <path d="M514 132V148M514 222V238M514 312V328" class="arch-edge"/>
+            </svg>
+          </div>
+          
+        </figure>
+        
       </div>
-      <p class="dv-note" data-illustrative data-i18n="bm.note">위 측정은 프로토타입 게이트 실행에서 나온 값입니다. KLUE-STS는 의미 유사도를 재는 지표라 구매 의도 같은 다른 과제의 성능을 뜻하지 않습니다. NVFP4 파이프라인과 소수 스텝 어댑터는 품질 게이트가 끝나지 않아 표에 없습니다.</p>
-    </div>
-  </section>
-
-  <!-- 09 연구 -->
-  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
-        <p class="dv-sec__lede" data-i18n="res.lede">공정을 받치는 프리프린트, 재현 벤치, 실험 기록. 공개된 것만 링크합니다.</p>
-      </header>
-      <ol class="co-research dv-sec__body">
-        <li class="co-paper" data-status="shipped">
-          <p class="co-paper__meta"><time datetime="2026-10">2026.10</time><span>arXiv 2610.27397</span></p>
-          <h3 class="co-paper__t" lang="en">When PTQ Calibration Helps or Hurts</h3>
-          <p class="co-paper__d" data-i18n="res.d1">양자화 보정 데이터가 오히려 임베더를 무너뜨리는 지점을 재고, 검증 게이트로 피합니다.</p>
-          <p class="co-paper__links"><a href="https://arxiv.org/abs/2610.27397">arXiv</a></p>
-        </li>
-        <li class="co-paper" data-status="shipped">
-          <p class="co-paper__meta"><time datetime="2026-10">2026.10</time><span>arXiv 2610.09227</span></p>
-          <h3 class="co-paper__t" lang="en">Quantize by Drift</h3>
-          <p class="co-paper__d" data-i18n="res.d2">라벨 없이 층별 정밀도를 정하는 임베더 혼합 정밀도 양자화입니다.</p>
-          <p class="co-paper__links"><a href="https://arxiv.org/abs/2610.09227">arXiv</a></p>
-        </li>
-        <li class="co-paper" data-status="shipped">
-          <p class="co-paper__meta"><time datetime="2026-09">2026.09</time><span>arXiv 2609.16391</span></p>
-          <h3 class="co-paper__t" lang="en">Where Post-Training Quantization Breaks Text Embedders</h3>
-          <p class="co-paper__d" data-i18n="res.d3">임베더 네 계열에서 양자화가 깨지는 지점을 지도로 그립니다.</p>
-          <p class="co-paper__links"><a href="https://arxiv.org/abs/2609.16391">arXiv</a></p>
-        </li>
-        <li class="co-paper" data-status="shipped">
-          <p class="co-paper__meta"><time datetime="2026-09">2026.09</time><span>arXiv 2610.00170</span></p>
-          <h3 class="co-paper__t" lang="en">On-Device Commercial Intent Retrieval in 3 MiB</h3>
-          <p class="co-paper__d" data-i18n="res.d4">크기·지연·프라이버시 제약 아래 3 MiB 온디바이스 의도 검색 시스템입니다. 수치를 산출 파일까지 추적하는 증거 번들을 함께 공개했습니다(데이터·가중치 제외).</p>
-          <p class="co-paper__links"><a href="https://arxiv.org/abs/2610.00170">arXiv</a> · <a href="https://github.com/hyojunguy/ondevice-intent-evidence" data-i18n="res.l4">증거 번들</a></p>
-        </li>
-        <li class="co-paper" data-status="shipped">
-          <p class="co-paper__meta"><time datetime="2026-10">2026.10</time><span>arXiv 2610.19343</span></p>
-          <h3 class="co-paper__t" lang="en">Counterfactual Gate-Support Decomposition</h3>
-          <p class="co-paper__d" data-i18n="res.d5">학습 데이터 필터의 효과를 '고르는 몫'과 '다시 나누는 몫'으로 분리합니다. 게이트 데이터 실험의 음성 결과가 출발점입니다.</p>
-          <p class="co-paper__links"><a href="https://arxiv.org/abs/2610.19343">arXiv</a> · <a href="/demos/gate-vs-data/" data-i18n="res.l5">공개 데모</a></p>
-        </li>
-        <li class="co-paper" data-status="shipped">
-          <p class="co-paper__meta"><time datetime="2026">2026</time><span>Reproduction bench</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t6">MoE CPU 오프로드 가속 주장의 요인 분해</h3>
-          <p class="co-paper__d" data-i18n="res.d6">GPU 어텐션, AMX 커널, 정수 양자화가 각각 얼마를 기여하는지 나눠 잽니다. 첫 측정이 최적화되지 않은 경로였다는 정정도 스스로 공개했습니다.</p>
-          <p class="co-paper__links"><a href="https://github.com/hyojunguy/ktransformers-moe-offload-bench">GitHub</a></p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 10 비즈니스 모델 -->
-  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">고객 계약과 매출은 아직 없습니다. 다음은 검토 중인 제공 방식입니다.</p>
-      </header>
-      <div class="co-biz">
-        <ol class="co-biz__flow">
-          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">자기 하드웨어에서 모델을 돌려야 하는 팀</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f2k">제공</span><span class="co-biz__v" data-i18n="biz.f2">줄인 모델 + 게이트 원장</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.f3">주조 계약 · SDK 라이선스 · 하네스 구독</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">하드웨어 × 형식마다 쌓이는 측정 기록</span></li>
-        </ol>
-        <dl class="co-biz__canvas">
-          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원 (계획)</dt><dd data-i18n="biz.v1">모델 단위 주조 계약(압축 + 게이트 리포트), 기기·앱 단위 SDK 라이선스, 게이트 하네스 구독.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k2">고객</dt><dd data-i18n="biz.v2">기기 제조, 폐쇄망 현장, 사내 GPU를 가진 기업.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k3">산출물</dt><dd data-i18n="biz.v3">가중치 파일만이 아니라 크기·지연·동등성·품질·계보를 잰 게이트 원장이 같이 나갑니다.</dd></div>
-          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">리스크와 대응</dt><dd data-i18n="biz.v4">지연은 아직 데스크톱 Mac 측정뿐이고 실제 동의 패널도 없습니다. 휴대폰 실측과 패널 검증을 로드맵 맨 앞에 두고, 그 전에는 휴대폰 수치를 주장하지 않습니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k5">채널</dt><dd data-i18n="biz.v5">공개 도구와 재현 벤치, 프리프린트가 첫 접점입니다.</dd></div>
-          <div class="co-biz__cell" data-span="full"><dt data-i18n="biz.k6">해자</dt><dd data-i18n="biz.v6">하드웨어와 형식 조합마다 쌓이는 측정 기록. 실패와 음성 결과까지 남아서 다음 주조의 출발점이 됩니다.</dd></div>
-        </dl>
-        <aside class="dv-bench" aria-labelledby="ref-title">
-          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.ref">Benchmark references</h3>
-          <ul class="dv-bench__list">
-            <li><span class="dv-bench__name">Hugging Face</span><span class="dv-bench__why" data-i18n="biz.r1">모델 카드와 허브 탐색성의 기준점</span></li>
-            <li><span class="dv-bench__name">Red Hat AI (Neural Magic)</span><span class="dv-bench__why" data-i18n="biz.r2">양자화·희소화 레시피를 문서로 재현 가능하게 만드는 방식의 기준점</span></li>
-            <li><span class="dv-bench__name">ONNX Runtime · Olive</span><span class="dv-bench__why" data-i18n="biz.r3">하드웨어 대상별 최적화·배포 경험의 기준점</span></li>
-          </ul>
-          <p class="dv-bench__caveat"></p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11 로드맵 -->
-  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">NVFP4 전체 보정과 저사양 안드로이드 기기에서의 지연 측정이 남아 있습니다.</p>
-      </header>
-      <ol class="co-roadmap dv-sec__body">
-        <li class="co-mile" data-status="shipped"><time class="co-mile__when" datetime="2026">2026</time><h3 class="co-mile__t" data-i18n="road.t1">공개 도구 · 재현 벤치 · 음성 결과 공개</h3><p class="co-mile__d" data-i18n="road.d1">파인튜닝 계산기, MoE 오프로드 재현 벤치, 게이트 데이터 실험.</p></li>
-        <li class="co-mile" data-status="prototype"><time class="co-mile__when" datetime="2026">2026</time><h3 class="co-mile__t" data-i18n="road.t2">온디바이스 SDK 게이트 통과</h3><p class="co-mile__d" data-i18n="road.d2">크기·지연·전송·동등성 게이트 엄격 모드 통과. 연합학습 루프 프로토타입.</p></li>
-        <li class="co-mile" data-status="dev" data-co-now><time class="co-mile__when">Now</time><h3 class="co-mile__t" data-i18n="road.t3">NVFP4 전체 보정 · 소수 스텝 품질 게이트</h3><p class="co-mile__d" data-i18n="road.d3">NVFP4 파이프라인의 전체 보정과 서빙 검증, 소수 스텝 이미지 어댑터의 품질 검증 게이트 완주.</p></li>
-        <li class="co-mile" data-status="vision"><time class="co-mile__when">Next</time><h3 class="co-mile__t" data-i18n="road.t4">실기기 · 실사용자 검증</h3><p class="co-mile__d" data-i18n="road.d4">저사양 안드로이드 실기기에서 SDK 지연 측정, 동의를 받은 실제 사용자 패널로 온디바이스 개인화 검증.</p></li>
-        <li class="co-mile" data-status="vision"><time class="co-mile__when">Later</time><h3 class="co-mile__t" data-i18n="road.t5">서빙 오토튜너 · 멀티모달 4비트 랩</h3><p class="co-mile__d" data-i18n="road.d5">서빙 설정의 측정 증명서, 이미지·영상·음성 모델의 4비트 양자화.</p></li>
-      </ol>
     </div>
   </section>
 

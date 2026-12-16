@@ -1,6 +1,6 @@
 /* 회사형(company) 디비전 페이지 런타임. division-kit 위에 얹는다 (그 파일은 고치지 않는다).
 
-   한 페이지가 하는 일: HTML 에 11개 섹션을 의미 있는 마크업으로 쓰고, initCompany() 를 부른다.
+   한 페이지가 하는 일: HTML에 필요한 섹션을 의미 있는 마크업으로 쓰고, initCompany() 를 부른다.
    키트가 하는 일: 섹션 내비(스크롤 스파이 · 모바일 메뉴), 제품 상태 필터와 구현/비전 비율,
    활용 예시 탭, 코드 콜아웃 접근성, 데모 3D 마운트(지연 로드 · 화면 밖 정지 · 폴백),
    갤러리 라이트박스, 벤치마크 measured/simulated 태그 강제, 로드맵 배지와 "지금" 표식.
@@ -33,7 +33,7 @@ const CO_UI = {
     "co.nav.technology": "기술",
     "co.nav.architecture": "아키텍처",
     "co.nav.experience": "데모",
-    "co.nav.gallery": "화면과 결과",
+    "co.nav.gallery": "갤러리",
     "co.nav.benchmarks": "벤치마크",
     "co.nav.research": "연구",
     "co.nav.business": "사업 계획",
@@ -48,11 +48,11 @@ const CO_UI = {
     "co.mix.aria": "제품 {n}개: 구현됨 {built}, 개발 중 {dev}, 계획 {vision}",
     "co.solTabs": "산업별 솔루션",
     "co.codeAria": "코드 예시, 가로로 스크롤할 수 있습니다",
-    "co.xp.loading": "3D 데모을 불러오는 중입니다.",
+    "co.xp.loading": "3D 데모를 불러오는 중입니다.",
     "co.xp.fallback": "이 기기에서는 3D 를 띄울 수 없어 정적 그림으로 대신합니다.",
     "co.xp.reduced": "모션 줄이기 설정이라 조작할 때만 화면을 다시 그립니다.",
-    "co.xp.simulated": "데모은 동작 방식을 보여 주는 시뮬레이션입니다. 실제 제품 엔진이나 실데이터를 돌리지 않습니다.",
-    "co.proves": "확인 항목",
+    "co.xp.simulated": "예시 데이터를 사용한 데모입니다.",
+    "co.proves": "화면 설명",
     "co.enlarge": "크게 보기: {cap}",
     "co.lb.aria": "갤러리 크게 보기",
     "co.lb.close": "닫기",
@@ -76,7 +76,7 @@ const CO_UI = {
     "co.nav.solutions": "Solutions",
     "co.nav.technology": "Technology",
     "co.nav.architecture": "Architecture",
-    "co.nav.experience": "Experience Center",
+    "co.nav.experience": "Demo",
     "co.nav.gallery": "Product Gallery",
     "co.nav.benchmarks": "Benchmarks",
     "co.nav.research": "Research",
@@ -95,7 +95,7 @@ const CO_UI = {
     "co.xp.loading": "Loading the 3D experience.",
     "co.xp.fallback": "3D is not available on this device, so a static drawing stands in.",
     "co.xp.reduced": "Reduced motion is on, so the view redraws only when you change a control.",
-    "co.xp.simulated": "The experience center is a simulation of how the product behaves. It does not run the real engine or real data.",
+    "co.xp.simulated": "This demo uses sample data.",
     "co.proves": "Details",
     "co.enlarge": "Enlarge: {cap}",
     "co.lb.aria": "Gallery viewer",

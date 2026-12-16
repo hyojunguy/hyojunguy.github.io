@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Video Vision · 영상 관제 · 한효정</title>
-<meta name="description" content="고정 카메라에 같은 장면이 계속 찍힐 때도 매번 영상 모델을 호출해야 할까요? CPU에서 움직임을 먼저 확인하고 해당 구간만 비전 언어 모델에 보내는 프로토타입을 만들었습니다. 같은 이벤트는 한 번만 기록합니다.">
+<meta name="description" content="여섯 대의 카메라에서 움직임이 있는 구간을 시간순으로 모읍니다. 사람이나 차량을 선택하면 해당 장면이 찍힌 카메라와 시간을 바로 찾을 수 있습니다.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#0d1119">
 <link rel="canonical" href="https://hyojunguy.github.io/d/video-vision/">
@@ -16,8 +16,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
-<meta property="og:title" content="Video Vision · 영상 관제 · 한효정">
-<meta property="og:description" content="고정 카메라에 같은 장면이 계속 찍힐 때도 매번 영상 모델을 호출해야 할까요? CPU에서 움직임을 먼저 확인하고 해당 구간만 비전 언어 모델에 보내는 프로토타입을 만들었습니다. 같은 이벤트는 한 번만 기록합니다.">
+<meta property="og:title" content="Video Vision · 사람과 차량이 나타난 영상만 모아보기">
+<meta property="og:description" content="여섯 대의 카메라에서 움직임이 있는 구간을 시간순으로 모읍니다. 사람이나 차량을 선택하면 해당 장면이 찍힌 카메라와 시간을 바로 찾을 수 있습니다.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/video-vision/">
 <meta property="og:image" content="https://hyojunguy.github.io/d/video-vision/og.png">
 <meta property="og:image:width" content="1200">
@@ -32,15 +32,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/division.css">
-<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/assets/css/company.css?v=products2">
 <link rel="stylesheet" href="/d/video-vision/page.css">
 
 <script type="importmap">
 {
   "imports": {
-    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=3cc84a5",
-    "/d/video-vision/content.js": "/d/video-vision/content.js?v=3cc84a5",
-    "/assets/js/divisions.js": "/assets/js/divisions.js?v=3cc84a5",
+    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=products2",
+    "/d/video-vision/content.js": "/d/video-vision/content.js?v=products2",
+    "/assets/js/divisions.js": "/assets/js/divisions.js?v=products2",
     "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
   }
@@ -52,11 +52,9 @@
 <a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
 
 <header class="dv-head"></header>
-<nav class="co-nav" aria-label="회사 섹션" data-i18n-attr="aria-label:nav.aria"></nav>
+<nav class="co-nav" aria-label="페이지 메뉴" data-i18n-attr="aria-label:nav.aria"></nav>
 
 <main id="main">
-
-  <!-- 01 개요: 야간 도시 트윈 위의 뷰파인더 -->
   <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
     <div class="dv-hero vv-hero">
       <div class="dv-stage vv-stage" aria-hidden="true">
@@ -97,236 +95,83 @@
         </p>
         <p class="vv-rec" aria-hidden="true"><span class="vv-rec__dot"></span>REC · CITY-TWIN · CAM ×6</p>
         <h1 class="dv-title" id="dv-title" data-dv="name">Video Vision</h1>
-        <p class="dv-tag" lang="en" data-dv="tag">Motion filtering before video inference</p>
-        <p class="lede" data-i18n="hero.lede">고정 카메라에 같은 장면이 계속 찍힐 때도 매번 영상 모델을 호출해야 할까요? CPU에서 움직임을 먼저 확인하고 해당 구간만 비전 언어 모델에 보내는 프로토타입을 만들었습니다. 같은 이벤트는 한 번만 기록합니다.</p>
+        <p class="dv-tag" lang="en" data-dv="tag">People and vehicles across cameras</p>
+        <p class="lede" data-i18n="hero.lede">여섯 대의 카메라에서 움직임이 있는 구간을 시간순으로 모읍니다. 사람이나 차량을 선택하면 해당 장면이 찍힌 카메라와 시간을 바로 찾을 수 있습니다.</p>
         <div class="dv-hero__actions">
-          <a class="dv-btn dv-btn--accent" href="#technology" data-i18n="hero.cta">동작 방식 보기</a>
-          <a class="dv-btn" href="#experience" data-i18n="hero.cta2">게이트 직접 조절하기</a>
+          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">이벤트 목록 보기</a>
+          <a class="dv-btn" href="#architecture" data-i18n="hero.cta2">구조도 보기</a>
         </div>
-        <dl class="vv-readout">
-          <div class="vv-readout__i"><dt data-i18n="hero.r1k">활동 게이트 AUC</dt><dd><a href="#bm-gate">0.872</a></dd></div>
-          <div class="vv-readout__i"><dt data-i18n="hero.r2k">재현율 0.95에서 건너뛴 구간</dt><dd><a href="#bm-skip">52.6%</a></dd></div>
-          <div class="vv-readout__i"><dt data-i18n="hero.r3k">VLM 사전 필터 정밀도 범위 · 재현율 64~80%</dt><dd><a href="#bm-vlm">57–78%</a></dd></div>
-        </dl>
-        <p class="vv-readout__src"><span class="dv-badge" data-status="prototype"></span> <span data-i18n="hero.rsrc">공개 MEVA 코퍼스에서 잰 연구 실험값입니다. 정밀도는 조건에 따라 57~78% 였습니다. 하한 57%(재현율 80%)는 빈 클립까지 넣은 전수 실행, 상한 78%(재현율 64%)는 활동을 구분할 수 있는 클립만 고른 부분집합의 값입니다.</span></p>
       </div>
     </div>
 
-    <div class="co-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">필터 기준을 높여 모델 호출을 줄였을 때 <em>놓친 이벤트 수</em>가 어떻게 달라지는지 확인합니다.</p>
-      <div data-co-statusmix></div>
-      <dl class="co-facts">
-        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">고정 카메라 활동 감지 · 궤적 · VLM 사전 필터 · 이벤트 원장</dd></div>
-        <div><dt data-i18n="ov.k2">겨냥하는 고객</dt><dd data-i18n="ov.v2">고정 카메라를 수십에서 수천 대 운영하는 시설 · 물류 · 공공 관제 조직</dd></div>
-        <div><dt data-i18n="ov.k3">배포 형태</dt><dd data-i18n="ov.v3">분석 서버 파이프라인. 엣지 배포는 로드맵</dd></div>
-        <div><dt data-i18n="ov.k4">단계</dt><dd data-i18n="ov.v4">연구 프로토타입 · 공개 데이터셋 실험 · 판매 전</dd></div>
-      </dl>
-    </div>
   </section>
 
-  <!-- 02 제품 -->
-  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
+  <section class="dv-sec vv-xp-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">영상 분석 모듈</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">공개 영상 데이터셋으로 움직임 감지와 이벤트 기록을 시험했습니다. 현장 카메라를 대상으로 한 검증은 남아 있습니다.</p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">카메라별 활동 시간표</h2>
+        <p class="dv-sec__lede" data-i18n="xp.lede">예시 데이터에서 감지 기준을 조정하고 사람 또는 차량으로 목록을 좁혀 보세요.</p>
       </header>
-      <div data-co-lineup>
-        <ul class="co-lineup__list">
-          <li class="co-product" id="p-gate" data-status="prototype" data-co-tier="flagship">
-            <p class="co-product__k">Activity Gate</p>
-            <h3 class="co-product__name" data-i18n="prod.n1">CPU 활동 게이트</h3>
-            <p class="co-product__what" data-i18n="prod.p1">구간마다 배경 차분(kNN 전경 비율)으로 움직임 점수를 매겨, 무언가 일어난 구간만 다음 단계로 넘깁니다. 영상 전체를 보는 유일한 단계라 가장 싸야 합니다.</p>
-            <ul class="co-product__specs">
-              <li data-i18n="prod.p1s1">AUC 0.872 · 재현율 0.95에서 구간 52.6% 건너뜀</li>
-              <li data-i18n="prod.p1s2">같은 조건 RT-DETR 0.775 · VideoMAE 0.409</li>
-              <li data-i18n="prod.p1s3">공개 MEVA 코퍼스 · 클립 하나씩 빼는 교차 검증</li>
-            </ul>
-          </li>
-          <li class="co-product" id="p-track" data-status="prototype">
-            <span class="co-product__no">P2</span>
-            <div><p class="co-product__k">Trajectory Signal</p><h3 class="co-product__name" data-i18n="prod.n2">궤적 신호</h3></div>
-            <p class="co-product__what" data-i18n="prod.p2">ByteTrack으로 프레임 사이의 객체를 이어 붙이고, 궤적이 얼마나 움직였는지를 두 번째 활동 신호로 씁니다. AUC 0.824.</p>
-          </li>
-          <li class="co-product" id="p-vlm" data-status="prototype">
-            <span class="co-product__no">P3</span>
-            <div><p class="co-product__k">VLM Prefilter</p><h3 class="co-product__name" data-i18n="prod.n3">VLM 사전 필터</h3></div>
-            <p class="co-product__what" data-i18n="prod.p3">게이트를 통과한 구간만 범용 VLM이 확인합니다. 정밀도 57~78%, 재현율 64~80%. 최종 판정이 아니라 사전 필터 등급이고, 사람 라벨 부분집합에서는 세 건 중 한 건을 놓쳤습니다.</p>
-          </li>
-          <li class="co-product" id="p-ledger" data-status="dev">
-            <span class="co-product__no">P4</span>
-            <div><p class="co-product__k">Event Ledger</p><h3 class="co-product__name" data-i18n="prod.n4">이벤트 원장</h3></div>
-            <p class="co-product__what" data-i18n="prod.p4">콘텐츠마다 한 번 분석해 기록하고, 사용자마다 다시 분석하지 않고 순위만 바꿉니다. 비용이 사용자 수가 아니라 콘텐츠 수를 따르게 하는 설계이며 개발 중입니다.</p>
-          </li>
-          <li class="co-product" id="p-voice" data-status="dev">
-            <span class="co-product__no">P5</span>
-            <div><p class="co-product__k">Voice Alert Gate</p><h3 class="co-product__name" data-i18n="prod.n5">한국어 음성 경보 게이트</h3></div>
-            <p class="co-product__what" data-i18n="prod.p5">현장 음성 경보 문장을 코드로 검사합니다. 개인을 지칭하지 않고, 문장을 끝맺고, 숫자를 말로 풀어 씁니다. 음성 합성까지 잇는 종단 경로는 아직입니다.</p>
-          </li>
-          <li class="co-product" id="p-deep" data-status="dev">
-            <span class="co-product__no">P6</span>
-            <div><p class="co-product__k">Deep Analysis</p><h3 class="co-product__name" data-i18n="prod.n6">심층 분석 · 야간 데이터</h3></div>
-            <p class="co-product__what" data-i18n="prod.p6">자세와 상호작용, 이상 행동을 보는 단계입니다. 공개 코퍼스에 넘어짐이나 다툼 장면이 없어 정상과 이상의 구분은 아직 재지 못했습니다.</p>
-          </li>
-          <li class="co-product" id="p-search" data-status="vision">
-            <span class="co-product__no">P7</span>
-            <div><p class="co-product__k">VLM Event Search</p><h3 class="co-product__name" data-i18n="prod.n7">자연어 이벤트 검색</h3></div>
-            <p class="co-product__what" data-i18n="prod.p7">원장을 자연어로 찾는 제품 화면입니다. 지금은 연구 실험만 있고 제품은 없습니다.</p>
-          </li>
-          <li class="co-product" id="p-edge" data-status="vision">
-            <span class="co-product__no">P8</span>
-            <div><p class="co-product__k">Edge Inference</p><h3 class="co-product__name" data-i18n="prod.n8">엣지 추론</h3></div>
-            <p class="co-product__what" data-i18n="prod.p8">게이트와 추적을 카메라 가까이에서 돌리는 배포 형태입니다. 검토 단계입니다.</p>
-          </li>
-          <li class="co-product" id="p-physical" data-status="vision">
-            <span class="co-product__no">P9</span>
-            <div><p class="co-product__k">Physical AI</p><h3 class="co-product__name" data-i18n="prod.n9">감지에서 동작까지</h3></div>
-            <p class="co-product__what" data-i18n="prod.p9">감지 결과를 설비와 로봇의 동작으로 잇는 단계입니다. 계획만 있습니다.</p>
-          </li>
-        </ul>
+
+      <div class="vv-demo">
+        <div class="vv-demo__console">
+          <div class="vv-ctl">
+            <div class="vv-ctl__range">
+              <label for="vv-th" class="vv-ctl__label"><span data-i18n="demo.th">게이트 임계값</span> <output id="vv-thv" for="vv-th">0.38</output></label>
+              <input id="vv-th" type="range" min="0.05" max="0.95" step="0.01" value="0.38">
+            </div>
+            <div class="vv-seg" role="group" aria-label="시간대" data-i18n-attr="aria-label:demo.time">
+              <button type="button" class="vv-seg__b" data-light="day" aria-pressed="true" data-i18n="demo.day">낮</button>
+              <button type="button" class="vv-seg__b" data-light="night" aria-pressed="false" data-i18n="demo.night">밤</button>
+            </div>
+          </div>
+          <figure class="vv-grid-wrap">
+            <div class="vv-grid-scroll" tabindex="0" role="region" aria-label="게이트 격자, 가로로 스크롤할 수 있습니다" data-i18n-attr="aria-label:demo.gridScroll">
+              <svg class="vv-grid" id="vv-grid" viewBox="0 0 560 196" role="img" aria-labelledby="vv-grid-t">
+                <title id="vv-grid-t" data-i18n="demo.gridTitle">카메라 6대 × 구간 24개의 움직임 점수. 밝을수록 점수가 높고, 테두리는 VLM으로 보낸 구간입니다.</title>
+              </svg>
+            </div>
+            <p class="vv-grid-hint" aria-hidden="true" data-i18n="demo.gridHint">옆으로 밀어 24개 구간을 모두 보기</p>
+            <figcaption class="vv-legend">
+              <span class="vv-legend__i"><i class="vv-sw vv-sw--score" aria-hidden="true"></i><span data-i18n="demo.lgScore">움직임 점수</span></span>
+              <span class="vv-legend__i"><i class="vv-sw vv-sw--pass" aria-hidden="true"></i><span data-i18n="demo.lgPass">VLM으로 보냄</span></span>
+              <span class="vv-legend__i"><i class="vv-sw vv-sw--gt" aria-hidden="true"></i><span data-i18n="demo.lgGt">실제 활동</span></span>
+              <span class="vv-legend__i"><i class="vv-sw vv-sw--miss" aria-hidden="true"></i><span data-i18n="demo.lgMiss">놓친 활동</span></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="vv-demo__read">
+          <dl class="vv-meter" aria-live="polite">
+            <div class="vv-meter__i vv-meter__i--big"><dt data-i18n="demo.mCalls">VLM 호출</dt><dd><span id="vv-calls">0</span><small> / 144</small></dd></div>
+            <div class="vv-meter__i"><dt data-i18n="demo.mSaved">건너뛴 구간</dt><dd id="vv-saved">0%</dd></div>
+            <div class="vv-meter__i"><dt data-i18n="demo.mRecall">포착한 실제 활동</dt><dd id="vv-recall">0 / 0</dd></div>
+            <div class="vv-meter__i"><dt data-i18n="demo.mFalse">헛호출</dt><dd id="vv-false">0</dd></div>
+          </dl>
+          
+          <div class="vv-ledger-head">
+            <h3 class="vv-ledger-head__t" data-i18n="demo.ledger">이벤트 목록</h3>
+            <div class="vv-seg vv-seg--sm" role="group" aria-label="원장 필터" data-i18n-attr="aria-label:demo.filter">
+              <button type="button" class="vv-seg__b" data-kind="all" aria-pressed="true" data-i18n="demo.fAll">전체</button>
+              <button type="button" class="vv-seg__b" data-kind="person" aria-pressed="false" data-i18n="demo.fPerson">사람</button>
+              <button type="button" class="vv-seg__b" data-kind="vehicle" aria-pressed="false" data-i18n="demo.fVehicle">차량</button>
+            </div>
+          </div>
+          <p class="vv-ledger-sum" id="vv-lsum"></p>
+          <ol class="vv-ledger" id="vv-ledger"></ol>
+        </div>
       </div>
+      
     </div>
   </section>
 
-  <!-- 03 솔루션 -->
-  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">촬영 환경과 움직임 빈도</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">예상 활용 사례입니다. 결과 항목에는 각 기능의 목표를 적었습니다.</p>
-      </header>
-      <div class="co-solutions" data-co-switcher>
-        <section class="co-sol" data-co-industry="night" data-co-default>
-          <h3 class="co-sol__name" data-i18n="sol.a">물류센터 · 공장 야간 감시</h3>
-          <p class="co-sol__problem" data-i18n="sol.ap">밤새 카메라 수십 대가 거의 같은 장면을 찍습니다. 그 시간을 전부 사람이나 큰 모델이 보면 비용만 쌓입니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">비어 있는 시간을 걸러 내고 움직임이 있는 몇 분만 남기는 것</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">활동 게이트 + VLM 사전 필터 + 이벤트 원장</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">야간 영상에서도 같은 운영점 유지. 야간 코퍼스 검증은 개발 중</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-gate">Activity Gate</a></li><li><a href="#p-vlm">VLM Prefilter</a></li><li><a href="#p-ledger">Event Ledger</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="city">
-          <h3 class="co-sol__name" data-i18n="sol.b">교차로 · 도시 관제</h3>
-          <p class="co-sol__problem" data-i18n="sol.bp">운영자 한 명이 보는 화면 수에는 한계가 있고, 대부분은 평소와 같은 통행입니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">한 장의 검출이 아니라 어디서 와서 어디로 갔는지를 읽는 것</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">궤적 신호 + 활동 게이트</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">평소와 다른 장면만 운영자 화면에 올리기</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-track">Trajectory Signal</a></li><li><a href="#p-gate">Activity Gate</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="retail">
-          <h3 class="co-sol__name" data-i18n="sol.c">매장 동선 · 혼잡</h3>
-          <p class="co-sol__problem" data-i18n="sol.cp">매장 카메라도 영업시간 밖에는 대부분 빈 장면이고, 영업 중에는 사람 수보다 흐름이 궁금합니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">개인을 지칭하지 않고 흐름과 혼잡만 읽는 것</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">궤적 신호 + 이벤트 원장</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">매장 데이터로는 아직 재지 않은 목표</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-track">Trajectory Signal</a></li><li><a href="#p-ledger">Event Ledger</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="safety">
-          <h3 class="co-sol__name" data-i18n="sol.d">건설 현장 · 위험 구역</h3>
-          <p class="co-sol__problem" data-i18n="sol.dp">넘어짐, 다툼 같은 장면은 드물지만 놓치면 비쌉니다. 현장에서는 화면보다 음성 경보가 빠릅니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.dc">드문 이상 행동을 가려내고 현장 한국어로 바로 알리는 것</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.dd">심층 분석 + 음성 경보 게이트 (둘 다 개발 중)</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.do">공개 데이터에 해당 장면이 없어 아직 재지 못함</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-deep">Deep Analysis</a></li><li><a href="#p-voice">Voice Alert Gate</a></li></ul>
-        </section>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 기술 -->
-  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">움직임 감지와 중복 제거</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">CPU 필터에서 놓친 장면은 이후 단계에서 복구할 수 없습니다. 공개 영상에서 호출량과 누락을 함께 살펴봤습니다.</p>
-      </header>
-
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T1 · Activity gate</p>
-          <h3 class="co-tech__t" data-i18n="tech.t1">가장 가벼운 방식이 가장 잘 가려냈다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t1p">CPU 배경 차분(kNN 전경 비율)이 구간마다 움직임 점수를 매깁니다. RT-DETR, VideoMAE, 마스크와 VideoMAE를 섞은 방식과 같은 조건에서 비교했고, 학습이 필요 없는 가장 싼 방식이 AUC 0.872로 가장 잘 가려냈습니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t1a">고정 카메라 영상을 구간으로 나눈다</li>
-            <li data-i18n="tech.t1b">배경 모델과 다른 화소의 비율을 구간 점수로 쓴다</li>
-            <li data-i18n="tech.t1c">재현율 0.95를 지키는 임계값 위의 구간만 다음 단계로 보낸다</li>
-          </ol>
-          <p class="co-tech__why" data-i18n-html="tech.t1w"><b>운영점을 먼저 정한다.</b> 재현율 0.95에서 구간 52.6% 를 건너뜁니다. 나머지 47% 가량은 여전히 VLM으로 갑니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap" data-i18n="tech.t1cap">gate · 개념 스케치 (연구 코드 아님)</figcaption>
-<pre><code><span class="tk-c"># one cheap score per window, CPU only</span>
-<span class="tk-k">for</span> win <span class="tk-k">in</span> windows(stream):
-    fg = knn_subtractor.apply(win.frames)
-    score = foreground_ratio(fg)
-    <span class="tk-k">if</span> score &gt;= threshold_at(recall=<span class="tk-s">0.95</span>):
-        send_to_vlm(win)   <span class="tk-c"># the rest is skipped</span></code></pre>
-        </figure>
-      </article>
-
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T2 · Trajectories</p>
-          <h3 class="co-tech__t" data-i18n="tech.t2">점이 아니라 궤적</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t2p">ByteTrack으로 프레임 사이의 객체를 이어 붙이고, 궤적 변위를 두 번째 활동 신호로 씁니다(AUC 0.824). VLM의 한국어 장면 서술 프롬프트를 바꾸자 행동 재현율이 0.044에서 0.226으로 올랐고, 게이트 정밀도는 0.893 이었습니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t2w"><b>병목은 프롬프트였다.</b> 프레임을 더 넣는 것보다 서술 방식을 바꾸는 쪽이 재현율을 더 크게 움직였습니다.</p>
-        </div>
-      </article>
-
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T3 · Two-stage VLM prefilter</p>
-          <h3 class="co-tech__t" data-i18n="tech.t3">VLM은 통과한 구간만 본다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t3p">범용 VLM(Qwen3-VL-8B)이 게이트를 통과한 구간만 확인합니다. 움직임 기준 정답과 사람 활동 라벨 두 가지로 대조했고, 정밀도는 조건에 따라 57~78%, 재현율은 64~80% 였습니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>범위로 읽는다.</b> 상한 78% 는 활동을 구분할 수 있는 클립만 고른 부분집합(클립 5개, 구간 75개)의 값이고, 같은 부분집합에서 정확도 92%, 순열 검정 p &lt; 0.00001 이었습니다. 최종 판정이 아니라 사전 필터 등급입니다.</p>
-        </div>
-      </article>
-
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T4 · Event ledger</p>
-          <h3 class="co-tech__t" data-i18n="tech.t4">한 번 분석하고, 사용자마다 순위만 바꾼다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t4p">판정은 이벤트 원장에 한 번 기록되고, 사용자마다 다시 분석하지 않고 순위만 다시 매깁니다. VLM 비용은 활동량을, 원장 비용은 콘텐츠 수를 따르도록 만든 설계입니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t4w"><b>개발 중.</b> 원장 구조와 경보 문장 규칙은 설계·개발 단계이고, 대규모 서빙은 로드맵입니다.</p>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap" data-i18n="tech.t4cap">ledger · 설계 스케치 (개발 중)</figcaption>
-<pre><code><span class="tk-c"># analyse once per event, never per user</span>
-event = ledger.get_or_create(cam, window_span)
-<span class="tk-k">if</span> <span class="tk-k">not</span> event.analysed:
-    event.verdict = vlm_prefilter(event.clip)
-<span class="tk-c"># each user only re-ranks the same rows</span>
-results = rerank(ledger.query(text), user.prefs)</code></pre>
-        </figure>
-      </article>
-    </div>
-  </section>
-
-  <!-- 05 아키텍처 -->
   <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
         <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">영상 입력부터 이벤트 저장까지</h2>
-        <p class="dv-sec__lede" data-i18n="arch.lede">비용이 큰 단계일수록 뒤에 둡니다. 영상 전체를 보는 것은 CPU 게이트뿐이고, VLM은 통과한 구간만, 원장은 콘텐츠마다 한 번만 씁니다.</p>
+        
       </header>
       <div class="co-arch dv-sec__body">
         <figure class="dv-arch">
@@ -374,267 +219,10 @@ results = rerank(ledger.query(text), user.prefs)</code></pre>
               <path d="M560 245H590V305H618" class="arch-edge arch-edge--flow" marker-end="url(#vv-arr)"/>
             </svg>
           </div>
-          <figcaption data-i18n="arch.cap">실선 상자와 화살표는 실험으로 돌려 본 경로, 흐린 상자와 점선은 개발 중(in dev)이거나 비전(vision)인 부분입니다.</figcaption>
+          
         </figure>
-        <ul class="co-legend">
-          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">실험으로 돌린 단계</span><span class="co-legend__d" data-i18n="arch.l1d">활동 게이트 · 추적기 · VLM 사전 필터</span></li>
-          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">입력</span><span class="co-legend__d" data-i18n="arch.l2d">고정 카메라 스트림 · 공개 MEVA 코퍼스</span></li>
-          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">개발 중 · 비전</span><span class="co-legend__d" data-i18n="arch.l3d">원장 · 심층 분석 · 음성 경보 · 검색 · 엣지 · Physical AI</span></li>
-        </ul>
+        
       </div>
-    </div>
-  </section>
-
-  <!-- 06 체험관: 게이트 콘솔 (DOM 시뮬레이션, 두 번째 WebGL 없이) -->
-  <section class="dv-sec vv-xp-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="xp.title">필터 설정에 따른 호출량</h2>
-        <p class="dv-sec__lede" data-i18n="xp.lede">카메라 6대, 구간 24개. 임계값을 올리면 VLM 호출이 줄고, 너무 올리면 실제 활동을 놓칩니다. 낮과 밤을 바꿔 보면 야간 데이터가 왜 아직 개발 중인지 보입니다.</p>
-      </header>
-
-      <div class="vv-demo">
-        <div class="vv-demo__console">
-          <div class="vv-ctl">
-            <div class="vv-ctl__range">
-              <label for="vv-th" class="vv-ctl__label"><span data-i18n="demo.th">게이트 임계값</span> <output id="vv-thv" for="vv-th">0.38</output></label>
-              <input id="vv-th" type="range" min="0.05" max="0.95" step="0.01" value="0.38">
-            </div>
-            <div class="vv-seg" role="group" aria-label="시간대" data-i18n-attr="aria-label:demo.time">
-              <button type="button" class="vv-seg__b" data-light="day" aria-pressed="true" data-i18n="demo.day">낮</button>
-              <button type="button" class="vv-seg__b" data-light="night" aria-pressed="false" data-i18n="demo.night">밤</button>
-            </div>
-          </div>
-          <figure class="vv-grid-wrap">
-            <div class="vv-grid-scroll" tabindex="0" role="region" aria-label="게이트 격자, 가로로 스크롤할 수 있습니다" data-i18n-attr="aria-label:demo.gridScroll">
-              <svg class="vv-grid" id="vv-grid" viewBox="0 0 560 196" role="img" aria-labelledby="vv-grid-t">
-                <title id="vv-grid-t" data-i18n="demo.gridTitle">카메라 6대 × 구간 24개의 움직임 점수. 밝을수록 점수가 높고, 테두리는 VLM으로 보낸 구간입니다.</title>
-              </svg>
-            </div>
-            <p class="vv-grid-hint" aria-hidden="true" data-i18n="demo.gridHint">옆으로 밀어 24개 구간을 모두 보기</p>
-            <figcaption class="vv-legend">
-              <span class="vv-legend__i"><i class="vv-sw vv-sw--score" aria-hidden="true"></i><span data-i18n="demo.lgScore">움직임 점수</span></span>
-              <span class="vv-legend__i"><i class="vv-sw vv-sw--pass" aria-hidden="true"></i><span data-i18n="demo.lgPass">VLM으로 보냄</span></span>
-              <span class="vv-legend__i"><i class="vv-sw vv-sw--gt" aria-hidden="true"></i><span data-i18n="demo.lgGt">실제 활동</span></span>
-              <span class="vv-legend__i"><i class="vv-sw vv-sw--miss" aria-hidden="true"></i><span data-i18n="demo.lgMiss">놓친 활동</span></span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="vv-demo__read">
-          <dl class="vv-meter" aria-live="polite">
-            <div class="vv-meter__i vv-meter__i--big"><dt data-i18n="demo.mCalls">VLM 호출</dt><dd><span id="vv-calls">0</span><small> / 144</small></dd></div>
-            <div class="vv-meter__i"><dt data-i18n="demo.mSaved">건너뛴 구간</dt><dd id="vv-saved">0%</dd></div>
-            <div class="vv-meter__i"><dt data-i18n="demo.mRecall">포착한 실제 활동</dt><dd id="vv-recall">0 / 0</dd></div>
-            <div class="vv-meter__i"><dt data-i18n="demo.mFalse">헛호출</dt><dd id="vv-false">0</dd></div>
-          </dl>
-          <p class="vv-measured"><span class="vv-measured__k" data-i18n="demo.refK">측정 운영점</span> <span data-i18n="demo.ref">재현율 0.95 · 건너뛴 구간 52.6% · MEVA</span></p>
-          <div class="vv-ledger-head">
-            <h3 class="vv-ledger-head__t" data-i18n="demo.ledger">이벤트 원장</h3>
-            <div class="vv-seg vv-seg--sm" role="group" aria-label="원장 필터" data-i18n-attr="aria-label:demo.filter">
-              <button type="button" class="vv-seg__b" data-kind="all" aria-pressed="true" data-i18n="demo.fAll">전체</button>
-              <button type="button" class="vv-seg__b" data-kind="person" aria-pressed="false" data-i18n="demo.fPerson">사람</button>
-              <button type="button" class="vv-seg__b" data-kind="vehicle" aria-pressed="false" data-i18n="demo.fVehicle">차량</button>
-            </div>
-          </div>
-          <p class="vv-ledger-sum" id="vv-lsum"></p>
-          <ol class="vv-ledger" id="vv-ledger"></ol>
-        </div>
-      </div>
-      <p class="dv-note" data-illustrative data-i18n="demo.note">시뮬레이션입니다. 합성 데이터로 게이트의 손익을 보여줄 뿐, 실제 영상이나 모델을 돌리지 않습니다. 낮 모드의 기본 임계값은 측정 운영점보다 좋아 보이지 않게 맞춰 두었습니다(구간 절반이 조금 안 되게 건너뛰고, 실제 활동 하나를 놓칩니다). 측정값은 벤치마크 섹션에 있습니다.</p>
-    </div>
-  </section>
-
-  <!-- 07 제품 갤러리 -->
-  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">실행 화면</h2>
-        <p class="dv-sec__lede" data-i18n="gal.lede">실제 화면만 싣습니다.</p>
-      </header>
-      <div class="vv-empty">
-        <p class="vv-empty__k" aria-hidden="true">NO SIGNAL · 0 CAPTURES</p>
-        <p class="vv-empty__t" data-i18n="gal.empty">아직 공개한 실제 화면 캡처가 없습니다.</p>
-        <p class="vv-empty__d" data-i18n="gal.emptyD">지금 있는 것은 공개 데이터셋 위의 연구 실험과 그 측정값입니다. 위의 게이트 콘솔은 합성 데이터로 만든 시뮬레이션이라 제품 화면으로 싣지 않았습니다. 이벤트 검색 화면이 생기면 이 자리에 캡처를 올립니다.</p>
-        <p class="vv-empty__links"><a class="dv-btn" href="#benchmarks" data-i18n="gal.toBench">측정값 보기</a> <a class="dv-btn" href="#experience" data-i18n="gal.toXp">시뮬레이션 열기</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 08 벤치마크 -->
-  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
-        <p class="dv-sec__lede" data-i18n="bm.lede">모든 수치는 공개 데이터셋에서 잰 연구 실험값입니다. 배포된 제품의 성능이 아니고, 행마다 정의와 조건이 다르니 행끼리 더하지 않습니다.</p>
-      </header>
-      <div class="co-bench">
-        <table class="co-bench__table">
-          <caption data-i18n="bm.cap">연구 실험 원장 · 공개 MEVA 코퍼스</caption>
-          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">정의 · 조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
-          <tbody>
-            <tr data-co-tag="measured" id="bm-gate">
-              <th scope="row" data-i18n="bm.r1">활동 게이트 AUC</th>
-              <td class="co-bench__v">0.872</td>
-              <td class="co-bench__cond" data-i18n="bm.r1c">CPU 배경 차분(kNN 전경 비율). 클립 6개, 구간 222개, 활동 68건, 클립 하나씩 빼는 교차 검증</td>
-              <td class="co-bench__src"><a href="https://mevadata.org/" rel="noopener" data-i18n="bm.srcMeva">연구 실험 · MEVA</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured" id="bm-skip">
-              <th scope="row" data-i18n="bm.r2">재현율 0.95에서 건너뛴 구간</th>
-              <td class="co-bench__v">52.6%</td>
-              <td class="co-bench__cond" data-i18n="bm.r2c">같은 게이트, 같은 교차 검증. 실제 활동의 95% 를 지키는 임계값에서 VLM으로 보내지 않은 구간의 비율</td>
-              <td class="co-bench__src"><a href="https://mevadata.org/" rel="noopener" data-i18n="bm.srcMeva">연구 실험 · MEVA</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r3">같은 조건의 학습 모델</th>
-              <td class="co-bench__v" data-i18n="bm.r3v">RT-DETR 0.775 · VideoMAE 0.409</td>
-              <td class="co-bench__cond" data-i18n="bm.r3c">같은 구간, 같은 라벨, 같은 교차 검증에서 잰 AUC. 비교 기준이며 해당 모델 일반의 성능이 아님</td>
-              <td class="co-bench__src"><a href="https://mevadata.org/" rel="noopener" data-i18n="bm.srcMeva">연구 실험 · MEVA</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r4">궤적 변위 신호 AUC</th>
-              <td class="co-bench__v">0.824</td>
-              <td class="co-bench__cond" data-i18n="bm.r4c">ByteTrack 궤적이 얼마나 움직였는지를 활동 점수로 쓴 경우</td>
-              <td class="co-bench__src"><a href="https://mevadata.org/" rel="noopener" data-i18n="bm.srcMeva">연구 실험 · MEVA</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured" id="bm-vlm">
-              <th scope="row" data-i18n="bm.r5">VLM 사전 필터 정밀도 · 재현율</th>
-              <td class="co-bench__v" data-i18n="bm.r5v">57–78% · 64–80%</td>
-              <td class="co-bench__cond" data-i18n="bm.r5c">Qwen3-VL-8B, 게이트를 통과한 구간만. 57%(재현율 80%)는 빈 클립을 포함한 18클립 전수 실행을 움직임 기준 정답과 대조한 값, 78%(재현율 64%)는 사람 활동 라벨과 대조한 아래 부분집합의 값</td>
-              <td class="co-bench__src"><a href="https://mevadata.org/" rel="noopener" data-i18n="bm.srcMeva">연구 실험 · MEVA</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r6">구분 가능한 클립 부분집합</th>
-              <td class="co-bench__v" data-i18n="bm.r6v">정확도 92%</td>
-              <td class="co-bench__cond" data-i18n="bm.r6c">활동을 구분할 수 있는 클립 5개, 구간 75개. 순열 검정 p &lt; 0.00001. 가장 유리한 조건이라 전체 성능으로 읽지 않음</td>
-              <td class="co-bench__src"><a href="https://mevadata.org/" rel="noopener" data-i18n="bm.srcMeva">연구 실험 · MEVA</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r7">한국어 서술 프롬프트 교체</th>
-              <td class="co-bench__v" data-i18n="bm.r7v">행동 재현율 0.044 → 0.226</td>
-              <td class="co-bench__cond" data-i18n="bm.r7c">장면 서술 프롬프트만 바꾼 비교. 게이트 정밀도 0.893</td>
-              <td class="co-bench__src"><a href="https://mevadata.org/" rel="noopener" data-i18n="bm.srcMeva">연구 실험 · MEVA</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r8">코덱 네이티브 스트리밍 VLM</th>
-              <td class="co-bench__v" data-i18n="bm.r8v">토큰 −88.7~89.3% · 속도 0.04~0.22 배</td>
-              <td class="co-bench__cond" data-i18n="bm.r8c">뉴럴 코덱 경로를 프레임 샘플링과 A/B 비교. 토큰은 줄었지만 종단 속도는 느려져 실시간용에서 제외</td>
-              <td class="co-bench__src" data-i18n="bm.srcAb">연구 실험 · A/B 비교</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="simulated">
-              <th scope="row" data-i18n="bm.r9">게이트 콘솔 기본값</th>
-              <td class="co-bench__v" data-i18n="bm.r9v">건너뜀 49% · 21/22</td>
-              <td class="co-bench__cond" data-i18n="bm.r9c">데모의 합성 데이터, 낮 모드 임계값 0.38. 측정 운영점보다 좋아 보이지 않게 맞춘 시뮬레이션이며 측정값이 아님</td>
-              <td class="co-bench__src"><a href="#experience" data-i18n="bm.srcXp">데모</a></td>
-              <td class="co-bench__tag"></td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="vv-bench__note" data-i18n="bm.note">아직 재지 못한 것: 야간 영상, 넘어짐 · 다툼 같은 이상 행동(공개 코퍼스에 해당 장면이 없음), 실제 현장 운영 지표.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 09 연구 -->
-  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
-        <p class="dv-sec__lede" data-i18n="res.lede">공개한 논문은 아직 없습니다. 아래는 실험 기록이고, 실패한 경로도 함께 적습니다.</p>
-      </header>
-      <ol class="co-research dv-sec__body">
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.k1">실험 · 공개 MEVA 코퍼스</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t1">고정 카메라용 활동 게이트 비교</h3>
-          <p class="co-paper__d" data-i18n="res.d1">CPU 배경 차분, RT-DETR, VideoMAE, 마스크와 VideoMAE 혼합을 같은 구간 · 같은 라벨 · 클립 하나씩 빼는 교차 검증으로 비교했습니다. 가장 가벼운 방식이 AUC 0.872로 가장 높았습니다.</p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.k2">실험 · 움직임 정답 · 사람 라벨 대조</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t2">2단계 VLM 사전 필터</h3>
-          <p class="co-paper__d" data-i18n="res.d2">게이트를 통과한 구간만 범용 VLM에 보냈습니다. 정밀도 57~78%, 재현율 64~80%. 상한은 구분 가능한 클립 부분집합에서만 나왔다는 점을 함께 보고합니다.</p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.k3">실험 · 추적과 프롬프트</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t3">궤적 신호와 한국어 장면 서술</h3>
-          <p class="co-paper__d" data-i18n="res.d3">ByteTrack 궤적 변위 AUC 0.824. 서술 프롬프트 교체로 행동 재현율 0.044 → 0.226. 병목은 프레임 수가 아니라 프롬프트였습니다.</p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.k4">부정적 결과</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t4">코덱 네이티브 스트리밍 VLM은 실시간에 손해였다</h3>
-          <p class="co-paper__d" data-i18n="res.d4">끝까지 돌렸습니다. 토큰은 88.7~89.3% 줄었지만 종단 속도는 0.04~0.22 배로 느려졌고, 이 경로의 게이트는 내용이 아니라 프레임 위치에 반응했습니다. 그래서 실시간 경로에서 뺐습니다.</p>
-        </li>
-        <li class="co-paper" data-status="dev">
-          <p class="co-paper__meta"><span data-i18n="res.k5">진행 중</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t5">심층 분석과 야간 데이터</h3>
-          <p class="co-paper__d" data-i18n="res.d5">자세 · 상호작용 · 이상 행동. 공개 코퍼스에 넘어짐이나 다툼 장면이 없어 정상과 이상의 구분은 재지 못했습니다. 결론이 아니라 질문입니다.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 10 비즈니스 -->
-  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">아래는 기획 단계의 과금 방식과 제공 범위입니다. 실제 판매 실적은 포함하지 않았습니다.</p>
-      </header>
-      <div class="co-biz">
-        <ol class="co-biz__flow">
-          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">시설 · 물류 · 공공 관제</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f2k">제공</span><span class="co-biz__v" data-i18n="biz.f2">게이트 + VLM 사전 필터 + 원장</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.f3">계획 · 스트림 구독 + 통과 구간 사용량</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">비용 구조와 현장별 이벤트 원장</span></li>
-        </ol>
-        <dl class="co-biz__canvas">
-          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">수익원 (계획)</dt><dd data-i18n="biz.v1">카메라 스트림당 구독에, 게이트를 통과한 구간에만 붙는 VLM 분석 사용량을 더하는 구조를 생각합니다. 아직 매출은 없습니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k2">고객</dt><dd data-i18n="biz.v2">고정 카메라를 수십에서 수천 대 운영하는 시설, 물류, 공공 관제 조직</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k3">단위 경제성</dt><dd data-i18n="biz.v3">VLM 비용은 활동량에, 원장 비용은 콘텐츠 수에 비례하도록 설계. 현장 수치는 아직 없음</dd></div>
-          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k4">해자</dt><dd data-i18n="biz.v4">비용 구조 자체. 카메라와 사용자가 늘어도 단가가 무너지지 않게 만드는 것이 목표이고, 현장마다 쌓이는 이벤트 원장이 남습니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k5">리스크</dt><dd data-i18n="biz.v5">VLM은 사람 라벨 부분집합에서 세 건 중 한 건을 놓쳤고, 야간 · 이상 행동은 미검증. 그래서 최종 판정이 아니라 사전 필터로만 팝니다</dd></div>
-        </dl>
-        <aside class="dv-bench" aria-labelledby="ref-title">
-          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.ref">참고 기준점 (맥락용)</h3>
-          <ul class="dv-bench__list">
-            <li><span class="dv-bench__name">Verkada</span><span class="dv-bench__why" data-i18n="biz.b1">클라우드로 관리하는 카메라 운영 경험과 설치 간결함의 기준점</span></li>
-            <li><span class="dv-bench__name">Milestone</span><span class="dv-bench__why" data-i18n="biz.b2">개방형 영상 관리 플랫폼의 연동 폭과 운영자 화면의 기준점</span></li>
-            <li><span class="dv-bench__name">NVIDIA Metropolis</span><span class="dv-bench__why" data-i18n="biz.b3">엣지에서 클라우드까지 이어지는 영상 AI 파이프라인 구성의 기준점</span></li>
-          </ul>
-          <p class="dv-bench__caveat"></p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11 로드맵 -->
-  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">야간 영상에서 놓치는 장면을 분석하고 한국어 음성 경보를 연결하고 있습니다.</p>
-      </header>
-      <ol class="co-roadmap dv-sec__body">
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when" data-i18n="road.w1">완료</span><h3 class="co-mile__t" data-i18n="road.t1">공개 코퍼스 검증</h3><p class="co-mile__d" data-i18n="road.d1">활동 게이트, 궤적 신호, VLM 사전 필터를 공개 MEVA 코퍼스에서 검증.</p></li>
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when" data-i18n="road.w1">완료</span><h3 class="co-mile__t" data-i18n="road.t2">코덱 네이티브 경로 정리</h3><p class="co-mile__d" data-i18n="road.d2">실시간에 손해였던 경로를 실시간용에서 제외.</p></li>
-        <li class="co-mile" data-status="dev" data-co-now><span class="co-mile__when" data-i18n="road.w2">지금</span><h3 class="co-mile__t" data-i18n="road.t3">심층 분석 · 야간 코퍼스</h3><p class="co-mile__d" data-i18n="road.d3">자세와 상호작용을 보는 단계, 야간 데이터 확보와 검증.</p></li>
-        <li class="co-mile" data-status="dev"><span class="co-mile__when" data-i18n="road.w3">다음</span><h3 class="co-mile__t" data-i18n="road.t4">한국어 음성 경보 종단 연결 · 배치 색인 전처리 단축</h3><p class="co-mile__d" data-i18n="road.d4">경보 문장 게이트를 음성 합성까지 잇고, 배치 색인용 코덱 전처리 시간을 줄인다.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when" data-i18n="road.w4">이후</span><h3 class="co-mile__t" data-i18n="road.t5">VLM 이벤트 검색 · 원장 서빙</h3><p class="co-mile__d" data-i18n="road.d5">원장을 자연어로 찾는 제품 화면과 대규모 원장 서빙.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when" data-i18n="road.w4">이후</span><h3 class="co-mile__t" data-i18n="road.t6">엣지 추론 · Physical AI</h3><p class="co-mile__d" data-i18n="road.d6">게이트를 카메라 가까이로 옮기고, 감지를 설비와 로봇의 동작으로 잇는다.</p></li>
-      </ol>
     </div>
   </section>
 

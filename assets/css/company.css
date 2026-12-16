@@ -985,3 +985,11 @@ body.co .dv-cine__stage { top: var(--co-offset); }
   .co-lb[open] .co-lb__in { animation: none; }
   .co-shot:hover .co-shot__frame img { transform: none; }
 }
+
+/* Product previews and responsive demo controls */
+.co .vx-lab, .co .vx-panel, .co .vx-field, .co .vx-say, .co .vx-presets, .co .vx-say input { min-width: 0; }
+.co .vx-lab, .co .vx-panel { grid-template-columns: minmax(0, 1fr); }
+.co .co-shot:only-child { grid-column: 1 / -1; }
+@media (min-width: 761px) {
+  .co .co-gallery:has(> :nth-child(2):last-child) > .co-shot { grid-column: span 6; }
+}

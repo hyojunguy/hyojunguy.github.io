@@ -13,9 +13,9 @@ export const profile = {
   /* tagline 안에서 그라데이션으로 강조할 부분(문자열 지정) */
   grad: "AI Infrastructure",
   sub: "Computer vision · Search · Model serving",
-  lead: "2007년부터 얼굴과 음원을 인식하는 엔진, 검색 시스템을 만들었습니다. 요즘은 모델을 학습하고 여러 GPU에서 서비스하는 플랫폼을 설계합니다. 그동안 만든 도구와 진행 중인 실험을 22개 분야로 나눴습니다.",
+  lead: "얼굴과 음원을 인식하는 엔진을 시작으로 검색 시스템과 AI 플랫폼을 만들어 왔습니다. 여기서는 직접 만든 광고 영상과 문서 앱을 보고, 근무표를 짜거나 GPU 비용을 계산해 볼 수 있습니다.",
   metaTitle: "한효정 · AI Systems Architect — 인식 엔진과 AI 플랫폼",
-  metaDesc: "한효정의 개발 포트폴리오. 2007년부터 만든 인식 엔진, 검색 시스템, AI 플랫폼과 개인 연구를 22개 분야로 정리했습니다.",
+  metaDesc: "한효정의 AI 제품 포트폴리오. NUBO COFFEE 광고 영상, hanji 문서 앱, 근무표 자동 편성, GPU 비용 계산기 등 22개 분야의 도구와 데모를 소개합니다.",
   photo: { webp: "assets/img/profile-480.webp", jpg: "assets/img/profile-480.jpg", alt: "한효정 프로필 사진" },
   location: "서울",
   education: "연세대학교 컴퓨터과학과 석사 · 2007",
@@ -43,31 +43,31 @@ export const hub = {
     fallbackNote: "아래 목록에서도 각 프로젝트를 열 수 있습니다."
   },
   proof: {
-    eyebrow: "Selected projects",
-    h2: "직접 만든 업무 도구",
-    lede: "가족 나들이 예약과 직원 근무표 편성은 자동화할 수 있는 범위가 다릅니다. 네 프로젝트에서 어떤 판단을 코드에 맡기고 어디서 사람의 확인을 받는지 정리했습니다.",
-    note: "각 페이지에 공개 도구와 시험 중인 기능을 구분해 두었습니다.",
-    proves: "설계 포인트",
-    open: "상세 보기"
+    eyebrow: "Featured products",
+    h2: "대표 제품과 영상",
+    lede: "43초 광고 영상과 문서 앱, 근무표 편성 도구, GPU 비용 계산기를 골랐습니다.",
+    note: "근무표와 클러스터 배치 데모에는 예시 데이터가 들어 있습니다.",
+    proves: "바로 보기",
+    open: "열기"
   },
   systems: {
-    eyebrow: "Systems engineering",
-    h2: "대규모 시스템 설계",
-    lede: "영상 분석에서는 모델 호출 횟수, GPU 운영에서는 작업 대기 시간이 비용에 영향을 줍니다. 시스템마다 어떤 값을 측정하고 설계에 반영했는지 살펴볼 수 있습니다.",
-    scope: "구성 요소"
+    eyebrow: "Interactive demos",
+    h2: "직접 조작하는 시스템 데모",
+    lede: "카메라의 감지 기준이나 서버 부하를 바꿔 보세요. 선택한 조건에 따라 화면의 이벤트와 온도 지도가 달라집니다.",
+    scope: "화면 구성"
   },
   divisions: {
-    eyebrow: "Project index",
+    eyebrow: "All products",
     h2: "22개 디비전",
-    lede: "개인용 서비스, 기업과 매장 운영, 인프라와 데이터, 보안과 산업 현장, 모델·문서·미디어 연구의 다섯 그룹입니다.",
-    flagship: "대표 프로젝트",
-    system: "시스템 설계"
+    lede: "분야를 선택하면 관련 앱과 영상, 브라우저에서 실행할 수 있는 데모를 볼 수 있습니다.",
+    flagship: "대표작",
+    system: "데모"
   },
   arch: {
     eyebrow: "Architecture",
-    h2: "프로젝트별 기술 구성",
-    lede: "근무표를 만들 때는 최적화 솔버가 필요하고, 전화 예약에는 음성 인식과 검색이 필요합니다. 여러 프로젝트에서 쓰는 기술을 역할별로 묶었습니다.",
-    caption: "각 프로젝트에서 실제로 사용한 구성은 해당 페이지의 아키텍처에서 확인할 수 있습니다.",
+    h2: "제품별 기술 구성",
+    lede: "전화 예약에는 음성 인식과 검색을, 근무 편성에는 수리 최적화를 사용합니다. 제품별로 쓰이는 기술을 한곳에 모았습니다.",
+    caption: "각 디비전의 구조도에서 처리 과정을 확인할 수 있습니다.",
     tiers: [
       { key: "products", label: "Products", sub: "제품",
         items: ["CompanyOS", "Merchant AI", "Scheduler", "Security", "Voice AI", "GEO", "Revenue AI", "Valuation"] },
@@ -82,40 +82,52 @@ export const hub = {
     ]
   },
   /* 히어로 아래 앞세우는 두 줄. 순서가 곧 화면 순서다. */
-  flagship: ["personal-ai", "agent-companyos", "platAid-geo", "optimization-os"],
-  showcase: ["video-vision", "communication-systems", "autonomous-soc", "armada-cloud"],
+  flagship: ["generative-media-studio","document-knowledge-ai","optimization-os","armada-cloud"],
+  showcase: ["video-vision","2i-storage","industrial-intelligence","resilience-engineering"],
   copy: {
-    "agent-companyos": {
-      d: "급여와 세금은 계산 코드로 처리하고 승인한 사람과 실행 결과를 기록합니다.",
-      proves: "계산과 승인 권한 분리"
+    "generative-media-studio": {
+      "d": "NUBO COFFEE의 아침은 주방에서 시작해 도시와 카페로 이어집니다. 서로 다른 조명과 배경 속에서 같은 인물이 등장하는 광고입니다.",
+      "proves": "43초 광고 영상 · 8개 장면"
     },
-    "platAid-geo": {
-      d: "같은 질문을 여러 AI 검색 서비스에 보내 브랜드가 몇 번 언급됐고 어느 페이지가 인용됐는지 비교합니다.",
-      proves: "질문별 반복 측정과 신뢰구간"
-    },
-    "personal-ai": {
-      d: "나들이 장소를 찾고 예약을 요청하는 과정을 Jarvis가 나눠 처리합니다. 예약 확정 전에는 사용자에게 묻습니다.",
-      proves: "에이전트별 기억 접근 권한과 예약 확인"
+    "document-knowledge-ai": {
+      "d": "한글 문서를 열고 다른 형식으로 저장하거나, 답변에 인용된 원문을 찾아 읽을 수 있습니다.",
+      "proves": "hanji 다운로드 · 문서 검색 데모"
     },
     "optimization-os": {
-      d: "토스에서 2주 걸리던 근무 편성을 5분으로 줄인 경험을 바탕으로, 배차와 경기 일정에도 적용할 수 있게 제약 조건을 분리했습니다.",
-      proves: "솔버와 독립된 제약 조건 검사"
-    },
-    "video-vision": {
-      d: "CPU에서 움직임이 있는 구간을 골라 영상 모델에 보냅니다. 공개 영상으로 모델 호출량과 누락된 이벤트를 비교했습니다.",
-      scope: ["스트림 수집", "엣지 추론", "이벤트 기록", "영상 검색"]
-    },
-    "communication-systems": {
-      d: "송신기와 채널 조건을 바꾸며 수신기 각 단계의 출력을 비교합니다. 주로 합성 신호를 사용했습니다.",
-      scope: ["RF 지문", "채널 모델", "수신 체인", "GPU 신호 처리"]
-    },
-    "autonomous-soc": {
-      d: "관련 경보와 로그를 묶어 분석가가 검토할 수 있게 했습니다. 대응 실행은 시뮬레이션입니다.",
-      scope: ["경보 분류", "조사 에이전트", "승인 대응", "감사 추적"]
+      "d": "휴무일을 지정하고 결근을 반영하면 교대 근무표가 바뀝니다. 다시 배정한 자리와 아직 부족한 인원을 한눈에 볼 수 있습니다.",
+      "proves": "8명 · 14일 근무표 데모"
     },
     "armada-cloud": {
-      d: "GPU 용량과 비용 계산기를 공개했습니다. 여러 클러스터의 여유 자원과 대기열을 고려하는 스케줄러는 개발 중입니다.",
-      scope: ["멀티클러스터 스케줄링", "GPU 큐", "GitOps 배포", "모델 게이트웨이"]
+      "d": "GPU에 모델이 들어가는지, 어느 정도 사용하면 직접 운영하는 편이 저렴한지 계산합니다.",
+      "proves": "GPU 견적 계산기 · 클러스터 배치 데모"
+    },
+    "video-vision": {
+      "d": "카메라 여섯 대의 영상을 시간순으로 모아 사람과 차량이 등장하는 구간을 찾습니다.",
+      "scope": [
+        "카메라별 시간표",
+        "사람·차량 필터"
+      ]
+    },
+    "2i-storage": {
+      "d": "디스크 수와 복제 방식을 바꿔 가며 저장 가능한 용량과 장애 시 영향을 받는 데이터를 확인합니다.",
+      "scope": [
+        "가용 용량",
+        "복제본 배치"
+      ]
+    },
+    "industrial-intelligence": {
+      "d": "열두 개 서버 랙의 온도와 냉각에 필요한 전력을 같은 화면에서 비교합니다.",
+      "scope": [
+        "온도 지도",
+        "펌프 전력"
+      ]
+    },
+    "resilience-engineering": {
+      "d": "데이터센터 연결이 끊겼을 때 요청이 어디로 이동하고 어느 시점에 서비스가 복구되는지 따라갑니다.",
+      "scope": [
+        "서비스 전환",
+        "데이터 복구"
+      ]
     }
   }
 };

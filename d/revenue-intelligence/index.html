@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Revenue Intelligence · 한효정</title>
-<meta name="description" content="쿠폰을 받은 고객 중에는 할인 없이도 구매했을 사람이 섞여 있습니다. 이 프로토타입에서는 고객별 추천 후보를 추리고 예산에 맞춰 혜택을 배분한 뒤, 혜택을 주지 않은 비교군과 매출 차이를 계산합니다.">
+<meta name="description" content="재고가 없는 상품을 빼고 비슷한 상품이 반복되지 않도록 추천 목록을 조정합니다. 쿠폰 예산을 바꾸면 고객군별로 얼마를 배정할지도 볼 수 있습니다.">
 <meta name="author" content="한효정 (Hyojung Han)">
 <meta name="theme-color" content="#0d1119">
 <link rel="canonical" href="https://hyojunguy.github.io/d/revenue-intelligence/">
@@ -16,8 +16,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="HYOJUNGUY · Portfolio 2.0">
-<meta property="og:title" content="Revenue Intelligence · 한효정">
-<meta property="og:description" content="쿠폰을 받은 고객 중에는 할인 없이도 구매했을 사람이 섞여 있습니다. 이 프로토타입에서는 고객별 추천 후보를 추리고 예산에 맞춰 혜택을 배분한 뒤, 혜택을 주지 않은 비교군과 매출 차이를 계산합니다.">
+<meta property="og:title" content="Revenue Intelligence · 한정된 예산으로 상품과 쿠폰 추천">
+<meta property="og:description" content="재고가 없는 상품을 빼고 비슷한 상품이 반복되지 않도록 추천 목록을 조정합니다. 쿠폰 예산을 바꾸면 고객군별로 얼마를 배정할지도 볼 수 있습니다.">
 <meta property="og:url" content="https://hyojunguy.github.io/d/revenue-intelligence/">
 <meta property="og:image" content="https://hyojunguy.github.io/d/revenue-intelligence/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,15 +29,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/400.css">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/division.css">
-<link rel="stylesheet" href="/assets/css/company.css">
+<link rel="stylesheet" href="/assets/css/company.css?v=products2">
 <link rel="stylesheet" href="/d/revenue-intelligence/page.css">
 
 <script type="importmap">
 {
   "imports": {
-    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=3cc84a5",
-    "/d/revenue-intelligence/strings.js": "/d/revenue-intelligence/strings.js?v=3cc84a5",
-    "/assets/js/divisions.js": "/assets/js/divisions.js?v=3cc84a5",
+    "/assets/js/company-kit.js": "/assets/js/company-kit.js?v=products2",
+    "/d/revenue-intelligence/strings.js": "/d/revenue-intelligence/strings.js?v=products2",
+    "/assets/js/divisions.js": "/assets/js/divisions.js?v=products2",
     "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
   }
@@ -49,11 +49,9 @@
 <a class="skip" href="#main" data-i18n="kit.skip">본문으로 건너뛰기</a>
 
 <header class="dv-head"></header>
-<nav class="co-nav" aria-label="회사 섹션" data-i18n-attr="aria-label:nav.aria"></nav>
+<nav class="co-nav" aria-label="페이지 메뉴" data-i18n-attr="aria-label:nav.aria"></nav>
 
 <main id="main">
-
-  <!-- 01 개요 -->
   <section class="co-overview" id="overview" data-co-section="overview" aria-labelledby="dv-title">
     <div class="dv-hero ri-hero">
       <div class="dv-stage" aria-hidden="true">
@@ -67,259 +65,89 @@
           <span data-dv="groupKr">매출과 기업 가치를 만드는 AI</span>
         </p>
         <h1 class="dv-title" id="dv-title" data-dv="name">Revenue Intelligence</h1>
-        <p class="dv-tag" lang="en" data-dv="tag">Offer allocation and incremental sales</p>
-        <p class="lede" data-i18n="hero.lede">쿠폰을 받은 고객 중에는 할인 없이도 구매했을 사람이 섞여 있습니다. 이 프로토타입에서는 고객별 추천 후보를 추리고 예산에 맞춰 혜택을 배분한 뒤, 혜택을 주지 않은 비교군과 매출 차이를 계산합니다.</p>
-        <ul class="ri-legend" aria-label="3D 범례" data-i18n-attr="aria-label:hero.lgAria">
-          <li><span class="ri-dot" aria-hidden="true"></span><span data-i18n="hero.lgUser">고객</span></li>
-          <li><span class="ri-dot ri-dot--prod" aria-hidden="true"></span><span data-i18n="hero.lgProd">상품</span></li>
-          <li><span class="ri-dot ri-dot--budget" aria-hidden="true"></span><span data-i18n="hero.lgBudget">예산</span></li>
-          <li><span class="ri-dot ri-dot--hold" aria-hidden="true"></span><span data-i18n="hero.lgHold">홀드아웃</span></li>
-        </ul>
+        <p class="dv-tag" lang="en" data-dv="tag">Recommendations within budget</p>
+        <p class="lede" data-i18n="hero.lede">재고가 없는 상품을 빼고 비슷한 상품이 반복되지 않도록 추천 목록을 조정합니다. 쿠폰 예산을 바꾸면 고객군별로 얼마를 배정할지도 볼 수 있습니다.</p>
         <div class="dv-hero__actions">
-          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">데모 열기</a>
-          <a class="dv-btn" href="#products" data-i18n="hero.cta2">제품 보기</a>
+          <a class="dv-btn dv-btn--accent" href="#experience" data-i18n="hero.cta">추천 목록 만들기</a>
+          <a class="dv-btn" href="#architecture" data-i18n="hero.cta2">구조도 보기</a>
         </div>
       </div>
     </div>
 
-    <div class="ri-tape" role="group" aria-labelledby="tape-h">
-      <p class="ri-tape__h" id="tape-h" data-i18n="tape.h">추천 엔진 릴리스 게이트 · 내부 합성 골든셋 n=300 · 실제 트래픽 아님</p>
-      <dl class="ri-tape__list">
-        <div><dt>constraint violation</dt><dd class="is-zero">0.0000</dd></div>
-        <div><dt>invalid SKU</dt><dd class="is-zero">0.0000</dd></div>
-        <div><dt>unsupported claim</dt><dd class="is-zero">0.0000</dd></div>
-        <div><dt>nDCG@k</dt><dd>0.9288</dd></div>
-        <div><dt>MRR</dt><dd>0.9907</dd></div>
-        <div><dt>intent F1</dt><dd>0.9854</dd></div>
-      </dl>
-      <a class="ri-tape__src" href="#benchmarks" data-i18n="tape.src">원장 행과 조건 보기</a>
-    </div>
-
-    <div class="co-glance">
-      <p class="co-glance__mission" data-i18n-html="ov.mission">쿠폰의 효과는 <em>대조군과의 매출 차이</em>로 추정합니다.</p>
-      <div data-co-statusmix></div>
-      <dl class="co-facts">
-        <div><dt data-i18n="ov.k1">집중 분야</dt><dd data-i18n="ov.v1">제약 추천 · 오퍼 예산 배분 · 증분 실험</dd></div>
-        <div><dt data-i18n="ov.k2">고객</dt><dd data-i18n="ov.v2">자사몰 브랜드 · 카탈로그가 큰 커머스</dd></div>
-        <div><dt data-i18n="ov.k3">배포 형태</dt><dd data-i18n="ov.v3">판매자 측 엔진 · 이벤트 SDK · 쇼핑몰 어댑터</dd></div>
-        <div><dt data-i18n="ov.k4">단계</dt><dd data-i18n="ov.v4">프로토타입 · 연결된 실제 판매자 0곳</dd></div>
-      </dl>
-    </div>
   </section>
 
-  <!-- 02 제품 -->
-  <section class="dv-sec" id="products" data-co-section="products" aria-labelledby="prod-title">
+  <section class="dv-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="prod-title" data-i18n="prod.title">추천과 실험 도구</h2>
-        <p class="dv-sec__lede" data-i18n="prod.lede">추천과 예산 배분은 테스트 데이터로 검증했습니다. 실제 매장의 주문 트래픽에는 아직 연결하지 않았습니다.</p>
+        <h2 class="dv-sec__title" id="xp-title" data-i18n="demo.title">추천 목록과 쿠폰 예산</h2>
+        <p class="dv-sec__lede" data-i18n="demo.lede">예시 상품의 조건과 전체 예산을 바꿔 보세요. 추천 순위와 고객군별 배분액이 달라집니다.</p>
       </header>
-      <div data-co-lineup>
-        <ul class="co-lineup__list">
-          <li class="co-product" id="p-reco" data-status="prototype" data-co-tier="flagship">
-            <p class="co-product__k">Recommendation Engine</p>
-            <h3 class="co-product__name" data-i18n="prod.n1">제약을 지키는 추천 엔진</h3>
-            <p class="co-product__what" data-i18n="prod.p1">쇼핑 의도를 IR로 컴파일하고, 하드 제약 게이트를 먼저 통과시킨 뒤 하이브리드 후보 수집(RRF)과 MMR 다양화로 순위를 매깁니다. 마지막으로 결정론 검증기가 답변 속 SKU · 가격 · 주장을 카탈로그와 대조합니다.</p>
-            <ul class="co-product__specs">
-              <li data-i18n="prod.p1s1">위반 · 잘못된 SKU · 근거 없는 주장 0.0000 (내부 골든셋 게이트)</li>
-              <li data-i18n="prod.p1s2">설계 결정은 ADR, 테스트 함수 약 2,700개</li>
-              <li data-i18n="prod.p1s3">LLM은 의도 해석과 문장 작성에만 쓴다</li>
-            </ul>
-          </li>
-          <li class="co-product" id="p-customer" data-status="prototype">
-            <span class="co-product__no">R2</span>
-            <div><p class="co-product__k">Customer Intelligence</p><h3 class="co-product__name" data-i18n="prod.n2">고객 인텔리전스</h3></div>
-            <p class="co-product__what" data-i18n="prod.p2">RFM, 구매 주기, 휴면, 코호트, 구독 퍼널과 이탈을 결정론 분석으로 계산합니다. 분석 연산 12종, 테스트 함수 약 1,900개. 가상의 D2C 회사 위에서 돌립니다.</p>
-          </li>
-          <li class="co-product" id="p-offer" data-status="prototype">
-            <span class="co-product__no">R3</span>
-            <div><p class="co-product__k">Offer Optimizer</p><h3 class="co-product__name" data-i18n="prod.n3">오퍼 · 장바구니 최적화</h3></div>
-            <p class="co-product__what" data-i18n="prod.p3">예산 제약 아래 여러 상품 장바구니를 풀고, 홀드아웃이 필수인 선제 개입 정책을 돌립니다.</p>
-          </li>
-          <li class="co-product" id="p-promo" data-status="prototype">
-            <span class="co-product__no">R4</span>
-            <div><p class="co-product__k">Promotion Intelligence</p><h3 class="co-product__name" data-i18n="prod.n4">프로모션 인텔리전스</h3></div>
-            <p class="co-product__what" data-i18n="prod.p4">공동구매 상태 기계(사람 승인 지점 포함), 인플루언서 적합도, CRM 캠페인 설계부터 측정까지.</p>
-          </li>
-          <li class="co-product" id="p-exp" data-status="prototype">
-            <span class="co-product__no">R5</span>
-            <div><p class="co-product__k">Experimentation</p><h3 class="co-product__name" data-i18n="prod.n5">실험과 인과 분석</h3></div>
-            <p class="co-product__what" data-i18n="prod.p5">이벤트 SDK의 결정론적 배정, SRM · 검정력 확인, 1,000세션당 증분 공헌이익(ICM) 인과 분석, 두 대화 엔진을 비교하는 A/B 프로브.</p>
-          </li>
-          <li class="co-product" id="p-merchant" data-status="dev">
-            <span class="co-product__no">R6</span>
-            <div><p class="co-product__k">Merchant Connector</p><h3 class="co-product__name" data-i18n="prod.n6">실제 판매자 연동</h3></div>
-            <p class="co-product__what" data-i18n="prod.p6">국내 쇼핑몰 플랫폼 어댑터 하나가 있지만, 연결된 판매자와 실제 쇼퍼 질의는 아직 0건입니다.</p>
-          </li>
-          <li class="co-product" id="p-search" data-status="vision">
-            <span class="co-product__no">R7</span>
-            <div><p class="co-product__k">Semantic Search</p><h3 class="co-product__name" data-i18n="prod.n7">독립 의미 검색</h3></div>
-            <p class="co-product__what" data-i18n="prod.p7">지금은 추천 엔진 안에 dense 후보 수집 자리만 있고, 그 자리는 해싱 방식이라 의미 일반화를 하지 못합니다. 실제 의미 검색과 별도 검색 제품은 계획입니다.</p>
-          </li>
-          <li class="co-product" id="p-demand" data-status="vision">
-            <span class="co-product__no">R8</span>
-            <div><p class="co-product__k">Demand Intelligence</p><h3 class="co-product__name" data-i18n="prod.n8">재고 보충 수요 예측</h3></div>
-            <p class="co-product__what" data-i18n="prod.p8">SKU 단위 수요 예측을 예산 배분에 연결하는 계획입니다. 아직 구현되지 않았습니다.</p>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 솔루션 -->
-  <section class="dv-sec" id="solutions" data-co-section="solutions" aria-labelledby="sol-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="sol-title" data-i18n="sol.title">추천과 할인 예산 배분</h2>
-        <p class="dv-sec__lede" data-i18n="sol.lede">업무별로 기대하는 효과를 정리했습니다. 현장 측정은 아직 진행하지 않았습니다.</p>
-      </header>
-      <div class="co-solutions" data-co-switcher>
-        <section class="co-sol" data-co-industry="d2c" data-co-default>
-          <h3 class="co-sol__name" data-i18n="sol.a">재구매가 매출인 자사몰</h3>
-          <p class="co-sol__problem" data-i18n="sol.ap">쿠폰을 뿌리면 매출은 오르지만, 쿠폰이 없었어도 샀을 고객에게 쓴 비용과 섞여 무엇이 효과였는지 알 수 없습니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.ac">구매 주기와 휴면 신호로 세그먼트를 나누고, 반응이 큰 곳부터 예산을 쓰는 것</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.ad">고객 인텔리전스 → 오퍼 배분 → ICM 실험</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.ao">홀드아웃 대비 증분 공헌이익으로만 읽는 쿠폰 예산</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-customer">Customer Intelligence</a></li><li><a href="#p-offer">Offer Optimizer</a></li><li><a href="#p-exp">Experimentation</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="conversational">
-          <h3 class="co-sol__name" data-i18n="sol.b">조건이 많은 대화형 쇼핑</h3>
-          <p class="co-sol__problem" data-i18n="sol.bp">"알레르기 없는 것, 3만 원 이하, 내일 도착"처럼 하나라도 어기면 안 되는 조건을 언어 모델 혼자 지키게 두면, 그럴듯하지만 틀린 상품과 가격이 나옵니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.bc">조건을 어긴 후보가 순위에 오르지 못하게 하는 것</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.bd">의도 IR → 하드 게이트(fail-closed) → 검증기</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.bo">답변 속 상품 · 가격 · 주장이 카탈로그와 일치하는 대화</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-reco">Recommendation Engine</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="catalog">
-          <h3 class="co-sol__name" data-i18n="sol.c">상품 수가 많은 카탈로그 커머스</h3>
-          <p class="co-sol__problem" data-i18n="sol.cp">한 가지 검색 방식만 쓰면 같은 상품의 변형이 결과를 줄줄이 채웁니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.cc">키워드 · dense · 패싯 · 행동 후보를 함께 모으고 다양성을 맞추는 것</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.cd">하이브리드 후보 수집(RRF) → MMR</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.co">비슷한 상품이 연달아 나오지 않는 결과 목록</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-reco">Recommendation Engine</a></li><li><a href="#p-search">Semantic Search</a></li></ul>
-        </section>
-        <section class="co-sol" data-co-industry="campaign">
-          <h3 class="co-sol__name" data-i18n="sol.d">공동구매와 캠페인 운영</h3>
-          <p class="co-sol__problem" data-i18n="sol.dp">캠페인은 끝난 뒤에 지표를 고르면 무엇이든 성공으로 보입니다.</p>
-          <dl class="co-sol__grid">
-            <div><dt data-i18n="sol.kc">과제</dt><dd data-i18n="sol.dc">설계 단계에서 측정 지표와 대조군을 먼저 정하는 것</dd></div>
-            <div><dt data-i18n="sol.kd">배치하는 것</dt><dd data-i18n="sol.dd">공동구매 상태 기계 → 사람 승인 → 측정</dd></div>
-            <div><dt data-i18n="sol.ko">목표 결과</dt><dd data-i18n="sol.do">승인 지점이 명시된 운영과 사전에 정한 판정 기준</dd></div>
-          </dl>
-          <ul class="co-sol__uses"><li><a href="#p-promo">Promotion Intelligence</a></li><li><a href="#p-exp">Experimentation</a></li></ul>
-        </section>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 기술 -->
-  <section class="dv-sec" id="technology" data-co-section="technology" aria-labelledby="tech-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="tech-title" data-i18n="tech.title">추천 후보 선정과 효과 측정</h2>
-        <p class="dv-sec__lede" data-i18n="tech.lede">추천 대상에서 제외할 상품을 먼저 걸러야 예산을 쓸 수 있는 후보만 남습니다. 아래에는 데모 코드와 의사코드가 함께 있습니다.</p>
-      </header>
-
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T1 · Embed</p>
-          <h3 class="co-tech__t" data-i18n="tech.t1">고객과 상품이 한 공간에 놓인다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t1p">구매 · 탐색 이력은 고객 점으로, 카탈로그는 상품 점으로 같은 벡터 공간에 올라갑니다. 비슷한 취향의 고객은 세그먼트로 뭉치고, 그 근처에 그들이 실제로 고르는 상품이 모입니다. 세그먼트는 뒤 단계에서 예산을 나누는 단위가 됩니다.</p>
-          <p class="co-tech__why" data-i18n-html="tech.t1w">재구매 성향 모델은 합성 데이터에서 AUC 0.925, 학습 없는 구매 빈도 규칙은 0.880이었습니다. 모델 점수의 상당 부분이 합성 생성기가 미리 정해 둔 상수를 되읽은 것이라 그 차이가 실제 데이터로 옮겨 간다는 근거가 없었고, 그래서 기본 경로는 규칙으로 남겼습니다.</p>
-        </div>
-      </article>
-
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T2 · Gate → Rank</p>
-          <h3 class="co-tech__t" data-i18n="tech.t2">조건을 어긴 후보는 점수를 받지 못한다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t2p">BM25 · dense · 패싯 · 행동 기반 후보를 RRF로 합친 뒤(dense는 지금 해싱 방식이라 의미 일반화는 없습니다), 가격 상한이나 성분 조건을 어긴 후보는 점수 −∞로 탈락합니다. 속성을 모르는 상품도 통과시키지 않습니다(fail-closed). 남은 후보는 MMR로 다양성을 맞춰 순위를 매깁니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t2a">의도를 IR로 컴파일해 하드 조건과 선호를 나눈다</li>
-            <li data-i18n="tech.t2b">하드 조건 위반 또는 속성 미상이면 탈락시킨다</li>
-            <li data-i18n="tech.t2c">(1−λ)·관련도 − λ·이미 고른 것과의 유사도로 하나씩 고른다</li>
-          </ol>
-        </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">demo.js · gate</figcaption>
-<pre><code><span class="tk-c">// violation = -inf; required but unknown = gated too</span>
-<span class="tk-k">for</span> (<span class="tk-k">const</span> it <span class="tk-k">of</span> items) {
-  <span class="tk-k">const</span> why = [];
-  <span class="tk-k">if</span> (it.price &gt; cap) why.push(<span class="tk-s">"price"</span>);
-  <span class="tk-k">for</span> (<span class="tk-k">const</span> f <span class="tk-k">of</span> Object.keys(ATTR)) {
-    <span class="tk-k">if</span> (!flags[f]) <span class="tk-k">continue</span>;
-    <span class="tk-k">if</span> (it[f] === <span class="tk-k">null</span>) why.push(<span class="tk-s">"unknown"</span>);
-    <span class="tk-k">else if</span> (!it[f]) why.push(f);
-  }
-  (why.length ? gated : pass).push({ it, why });
-}</code></pre>
-        </figure>
-      </article>
-
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T3 · Allocate</p>
-          <h3 class="co-tech__t" data-i18n="tech.t3">예산을 한계 효과가 큰 곳부터 채운다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t3p">오퍼 옵티마이저는 세그먼트별 반응 곡선과 상한 제약 아래에서 한계 효과가 가장 큰 곳부터 예산을 채웁니다. 장바구니 단위에서는 예산 제약을 지키는 여러 상품 조합을 풉니다. 홀드아웃 세그먼트는 예산을 받지 않습니다.</p>
-          <div class="ri-eq" role="math" aria-label="r of b equals a times one minus e to the minus b over k">
-            <span>r(b) = a · (1 − e<sup>−b/k</sup>)</span>
+      <div class="ri-demo">
+        <div class="ri-panel" id="ri-rank-panel">
+          <p class="ri-panel__k">A · Constraint gate + MMR</p>
+          <h3 class="ri-panel__t" data-i18n="demo.aT">"부모님 선물로 빵 세트, 3만 원 이하"</h3>
+          <p class="ri-panel__d" data-i18n="demo.aD">빵집의 선물 세트 12개 중에서 가격과 식단 조건에 맞는 상품을 찾습니다. 다양성을 높이면 비슷한 상품이 줄어듭니다.</p>
+          <div class="ri-ctrls">
+            <div class="ri-ctrl">
+              <div class="ri-ctrl__row"><label for="ri-price" data-i18n="demo.price">가격 상한</label><output class="ri-ctrl__val" id="ri-price-v" for="ri-price">30,000</output></div>
+              <input class="ri-range" id="ri-price" type="range" min="10000" max="60000" step="2000" value="30000">
+            </div>
+            <div class="ri-ctrl">
+              <div class="ri-ctrl__row"><label for="ri-mmr" data-i18n="demo.mmr">다양성 가중치 (MMR λ)</label><output class="ri-ctrl__val" id="ri-mmr-v" for="ri-mmr">0.30</output></div>
+              <input class="ri-range" id="ri-mmr" type="range" min="0" max="0.7" step="0.05" value="0.3">
+            </div>
+            <div class="ri-toggles" role="group" aria-label="조건" data-i18n-attr="aria-label:demo.flagsAria">
+              <button type="button" class="ri-toggle" data-flag="gf" aria-pressed="false" data-i18n="demo.gf">글루텐 프리 필수</button>
+              <button type="button" class="ri-toggle" data-flag="vegan" aria-pressed="false" data-i18n="demo.vegan">비건 필수</button>
+              <button type="button" class="ri-toggle" data-flag="gift" aria-pressed="true" data-i18n="demo.gift">선물 포장 가능</button>
+            </div>
           </div>
-          <p class="co-tech__why" data-i18n-html="tech.t3w"><b>왜 탐욕으로 충분한가.</b> 반응 곡선이 오목하면 한계 증분은 줄어들기만 하므로, 한 단위씩 가장 큰 곳에 주는 배분이 합을 최대로 만듭니다.</p>
+          <div class="ri-out">
+            <div>
+              <p class="ri-out__h" data-i18n="demo.ranked">Ranked · top 5 · 관련도</p>
+              <ol class="ri-rank" id="ri-rank" aria-live="polite"></ol>
+            </div>
+            <div>
+              <p class="ri-out__h" data-i18n="demo.gated">Gated · score −∞</p>
+              <ul class="ri-gated" id="ri-gated"></ul>
+            </div>
+          </div>
         </div>
-        <figure class="co-callout">
-          <figcaption class="co-callout__cap">demo.js · allocate</figcaption>
-<pre><code><span class="tk-k">for</span> (<span class="tk-k">let</span> u = <span class="tk-s">0</span>; u &lt; budget; u++) {
-  <span class="tk-k">let</span> best = -<span class="tk-s">1</span>, bi = -<span class="tk-s">1</span>;
-  segments.forEach((s, i) =&gt; {
-    <span class="tk-k">if</span> (s.hold || alloc[i] &gt;= cap) <span class="tk-k">return</span>; <span class="tk-c">// holdout gets nothing</span>
-    <span class="tk-k">const</span> m = r(s, alloc[i] + <span class="tk-s">1</span>) - r(s, alloc[i]);
-    <span class="tk-k">if</span> (m &gt; best) { best = m; bi = i; }
-  });
-  <span class="tk-k">if</span> (bi &lt; <span class="tk-s">0</span>) <span class="tk-k">break</span>;
-  alloc[bi]++;
-}</code></pre>
-        </figure>
-      </article>
 
-      <article class="co-tech">
-        <header class="co-tech__head">
-          <p class="co-tech__k">T4 · Measure</p>
-          <h3 class="co-tech__t" data-i18n="tech.t4">홀드아웃이 증분을 증명한다</h3>
-        </header>
-        <div class="co-tech__body">
-          <p data-i18n="tech.t4p">개입 정책은 반드시 홀드아웃을 남깁니다. 결정론적 배정으로 실험군을 나누고, 표본 비율 불일치(SRM)와 검정력을 먼저 확인한 뒤 1,000세션당 증분 공헌이익(ICM)으로 결과를 읽습니다.</p>
-          <ol class="co-algo">
-            <li data-i18n="tech.t4a">사용자를 결정론적으로 배정한다(같은 사람은 항상 같은 군)</li>
-            <li data-i18n="tech.t4b">SRM과 검정력이 통과하지 않으면 결과를 읽지 않는다</li>
-            <li data-i18n="tech.t4c">매출이 아니라 공헌이익의 차이를 1,000세션 단위로 본다</li>
-          </ol>
+        <div class="ri-panel" id="ri-alloc-panel">
+          <p class="ri-panel__k">B · Offer budget allocator</p>
+          <h3 class="ri-panel__t" data-i18n="demo.bT">예산을 어디에 쓸 것인가</h3>
+          <p class="ri-panel__d" data-i18n="demo.bD">고객군별 상한을 설정해 쿠폰 예산이 한곳에 몰리지 않도록 합니다. 비교군에는 예산을 배정하지 않습니다.</p>
+          <div class="ri-ctrls">
+            <div class="ri-ctrl">
+              <div class="ri-ctrl__row"><label for="ri-budget" data-i18n="demo.budget">총 예산 (단위)</label><output class="ri-ctrl__val" id="ri-budget-v" for="ri-budget">60</output></div>
+              <input class="ri-range" id="ri-budget" type="range" min="10" max="160" step="5" value="60">
+            </div>
+            <div class="ri-ctrl">
+              <div class="ri-ctrl__row"><label for="ri-cap" data-i18n="demo.cap">세그먼트당 상한</label><output class="ri-ctrl__val" id="ri-cap-v" for="ri-cap">40%</output></div>
+              <input class="ri-range" id="ri-cap" type="range" min="25" max="100" step="5" value="40">
+            </div>
+          </div>
+          <ul class="ri-alloc" id="ri-alloc"></ul>
+          <dl class="ri-sum" aria-live="polite">
+            <div><dt data-i18n="demo.spent">배정</dt><dd id="ri-spent">0</dd></div>
+            <div><dt data-i18n="demo.lift">기대 증분 (가상 단위)</dt><dd class="is-acc" id="ri-lift">0</dd></div>
+            <div><dt data-i18n="demo.last">마지막 단위의 한계 증분</dt><dd id="ri-marg">0</dd></div>
+          </dl>
+          <p class="ri-unspent" id="ri-unspent" aria-live="polite" hidden></p>
         </div>
-      </article>
+      </div>
+      
     </div>
   </section>
 
-  <!-- 05 아키텍처 -->
   <section class="dv-sec dv-sec--rail" id="architecture" data-co-section="architecture" aria-labelledby="arch-title">
     <div class="dv-sec__in">
       <header class="dv-sec__head">
         <p class="dv-sec__no" data-co-no></p>
         <h2 class="dv-sec__title" id="arch-title" data-i18n="arch.title">거래 기록과 대조군 비교</h2>
-        <p class="dv-sec__lede" data-i18n="arch.lede">LLM은 의도를 읽고 문장을 쓰는 데만 씁니다. 무엇을 보여줄지, 그 가격과 주장이 맞는지는 결정론 코드가 판정합니다.</p>
+        
       </header>
       <div class="co-arch dv-sec__body">
         <figure class="dv-arch">
@@ -382,260 +210,10 @@
               <path d="M630 336V280H285V238" class="arch-edge arch-edge--flow" marker-end="url(#ri-arr)"/>
             </svg>
           </div>
-          <figcaption data-i18n="arch.cap">실선 화살표는 요청 경로, 점선은 학습 경로입니다. 흐린 상자(실제 판매자 피드)는 아직 개발 중입니다.</figcaption>
+          
         </figure>
-        <ul class="co-legend">
-          <li><span class="co-legend__sw" data-k="accent"></span><span class="co-legend__t" data-i18n="arch.l1">판정하는 코드</span><span class="co-legend__d" data-i18n="arch.l1d">하드 게이트 · 검증기 · 인과 분석</span></li>
-          <li><span class="co-legend__sw"></span><span class="co-legend__t" data-i18n="arch.l2">처리 단계</span><span class="co-legend__d" data-i18n="arch.l2d">의도 IR · 후보 수집 · 랭킹 · 오퍼 · 이벤트 SDK</span></li>
-          <li><span class="co-legend__sw" data-k="muted"></span><span class="co-legend__t" data-i18n="arch.l3">개발 중</span><span class="co-legend__d" data-i18n="arch.l3d">실제 판매자 피드, 연결된 판매자 0곳</span></li>
-        </ul>
+        
       </div>
-    </div>
-  </section>
-
-  <!-- 06 체험관 -->
-  <section class="dv-sec" id="experience" data-co-section="experience" aria-labelledby="xp-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="xp-title" data-i18n="demo.title">예산별 추천 결과</h2>
-        <p class="dv-sec__lede" data-i18n="demo.lede">아래 두 패널은 브라우저 안에서 실제로 계산합니다. 하드 제약 게이트와 MMR 재정렬, 오목한 반응 곡선 위의 탐욕적 예산 배분이 그 자리에서 돌아갑니다.</p>
-      </header>
-      <div class="ri-demo">
-        <div class="ri-panel" id="ri-rank-panel">
-          <p class="ri-panel__k">A · Constraint gate + MMR</p>
-          <h3 class="ri-panel__t" data-i18n="demo.aT">"부모님 선물로 빵 세트, 3만 원 이하"</h3>
-          <p class="ri-panel__d" data-i18n="demo.aD">가상의 베이커리 카탈로그 12개 상품. 조건을 켜고 끄면 게이트를 통과한 후보만 점수를 받고, 다양성 가중치를 올리면 비슷한 상품이 연달아 나오지 않도록 순위가 바뀝니다.</p>
-          <div class="ri-ctrls">
-            <div class="ri-ctrl">
-              <div class="ri-ctrl__row"><label for="ri-price" data-i18n="demo.price">가격 상한</label><output class="ri-ctrl__val" id="ri-price-v" for="ri-price">30,000</output></div>
-              <input class="ri-range" id="ri-price" type="range" min="10000" max="60000" step="2000" value="30000">
-            </div>
-            <div class="ri-ctrl">
-              <div class="ri-ctrl__row"><label for="ri-mmr" data-i18n="demo.mmr">다양성 가중치 (MMR λ)</label><output class="ri-ctrl__val" id="ri-mmr-v" for="ri-mmr">0.30</output></div>
-              <input class="ri-range" id="ri-mmr" type="range" min="0" max="0.7" step="0.05" value="0.3">
-            </div>
-            <div class="ri-toggles" role="group" aria-label="조건" data-i18n-attr="aria-label:demo.flagsAria">
-              <button type="button" class="ri-toggle" data-flag="gf" aria-pressed="false" data-i18n="demo.gf">글루텐 프리 필수</button>
-              <button type="button" class="ri-toggle" data-flag="vegan" aria-pressed="false" data-i18n="demo.vegan">비건 필수</button>
-              <button type="button" class="ri-toggle" data-flag="gift" aria-pressed="true" data-i18n="demo.gift">선물 포장 가능</button>
-            </div>
-          </div>
-          <div class="ri-out">
-            <div>
-              <p class="ri-out__h" data-i18n="demo.ranked">Ranked · top 5 · 관련도</p>
-              <ol class="ri-rank" id="ri-rank" aria-live="polite"></ol>
-            </div>
-            <div>
-              <p class="ri-out__h" data-i18n="demo.gated">Gated · score −∞</p>
-              <ul class="ri-gated" id="ri-gated"></ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="ri-panel" id="ri-alloc-panel">
-          <p class="ri-panel__k">B · Offer budget allocator</p>
-          <h3 class="ri-panel__t" data-i18n="demo.bT">예산을 어디에 쓸 것인가</h3>
-          <p class="ri-panel__d" data-i18n="demo.bD">세그먼트 다섯 개에 오목한 반응 곡선을 두고, 한계 증분이 가장 큰 곳에 한 단위씩 배정합니다. 한 세그먼트는 홀드아웃이라 예산을 받지 않습니다. 세그먼트 상한을 낮추면 한 곳에 몰지 못합니다.</p>
-          <div class="ri-ctrls">
-            <div class="ri-ctrl">
-              <div class="ri-ctrl__row"><label for="ri-budget" data-i18n="demo.budget">총 예산 (단위)</label><output class="ri-ctrl__val" id="ri-budget-v" for="ri-budget">60</output></div>
-              <input class="ri-range" id="ri-budget" type="range" min="10" max="160" step="5" value="60">
-            </div>
-            <div class="ri-ctrl">
-              <div class="ri-ctrl__row"><label for="ri-cap" data-i18n="demo.cap">세그먼트당 상한</label><output class="ri-ctrl__val" id="ri-cap-v" for="ri-cap">40%</output></div>
-              <input class="ri-range" id="ri-cap" type="range" min="25" max="100" step="5" value="40">
-            </div>
-          </div>
-          <ul class="ri-alloc" id="ri-alloc"></ul>
-          <dl class="ri-sum" aria-live="polite">
-            <div><dt data-i18n="demo.spent">배정</dt><dd id="ri-spent">0</dd></div>
-            <div><dt data-i18n="demo.lift">기대 증분 (가상 단위)</dt><dd class="is-acc" id="ri-lift">0</dd></div>
-            <div><dt data-i18n="demo.last">마지막 단위의 한계 증분</dt><dd id="ri-marg">0</dd></div>
-          </dl>
-          <p class="ri-unspent" id="ri-unspent" aria-live="polite" hidden></p>
-        </div>
-      </div>
-      <p class="dv-note" data-illustrative data-i18n="demo.note">예시 데모입니다. 계산 로직(게이트 · MMR · 오목 함수 위 탐욕 배분)은 실제로 돌지만, 카탈로그와 반응 곡선은 설명을 위해 만든 가상 데이터이며 실제 엔진이나 실제 매출 수치가 아닙니다.</p>
-    </div>
-  </section>
-
-  <!-- 07 갤러리 -->
-  <section class="dv-sec" id="gallery" data-co-section="gallery" aria-labelledby="gal-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="gal-title" data-i18n="gal.title">구현 내역</h2>
-        <p class="dv-sec__lede" data-i18n="gal.lede">엔진 코드는 비공개 저장소에 있고 공개할 수 있는 화면 캡처가 아직 없습니다. 없는 화면을 그려 넣지 않고, 무엇이 만들어졌고 무엇이 아닌지를 그대로 적습니다. 직접 만져 볼 수 있는 화면은 위 데모입니다.</p>
-      </header>
-      <ul class="dv-evidence ri-wall">
-        <li class="dv-evidence__item"><span class="dv-badge" data-status="prototype"></span><p class="dv-evidence__claim" data-i18n="ev.c1">의도에서 거래까지 닫힌 루프의 판매자 측 커머스 엔진</p><p class="dv-evidence__proof" data-i18n="ev.p1">쇼핑 의도 IR과 컴파일러, 하드 제약 게이트, 하이브리드 후보 수집(RRF), MMR 랭킹, 결정론 검증기. 설계 결정은 ADR로 남겼고 테스트 함수 약 2,700개와 골든셋 릴리스 게이트가 있습니다.</p></li>
-        <li class="dv-evidence__item"><span class="dv-badge" data-status="prototype"></span><p class="dv-evidence__claim" data-i18n="ev.c2">오퍼 · 장바구니 최적화와 선제 개입 정책</p><p class="dv-evidence__proof" data-i18n="ev.p2">예산 제약 다상품 장바구니 솔버, 홀드아웃이 필수인 개입 정책.</p></li>
-        <li class="dv-evidence__item"><span class="dv-badge" data-status="prototype"></span><p class="dv-evidence__claim" data-i18n="ev.c3">실험과 인과 분석</p><p class="dv-evidence__proof" data-i18n="ev.p3">이벤트 SDK의 결정론적 배정, ICM · SRM · 검정력 분석, 두 대화 엔진을 비교하는 A/B 프로브.</p></li>
-        <li class="dv-evidence__item"><span class="dv-badge" data-status="prototype"></span><p class="dv-evidence__claim" data-i18n="ev.c4">고객 인텔리전스와 프로모션 워크플로</p><p class="dv-evidence__proof" data-i18n="ev.p4">가상의 D2C 회사 위에서 돌립니다. 데이터는 공개 데이터셋 세 개의 분포 파라미터로 합성했습니다. 분석 연산 12종, 테스트 함수 약 1,900개.</p></li>
-        <li class="dv-evidence__item"><span class="dv-badge" data-status="dev"></span><p class="dv-evidence__claim" data-i18n="ev.c6">실제 판매자 연동</p><p class="dv-evidence__proof" data-i18n="ev.p6">국내 쇼핑몰 플랫폼 어댑터 하나가 있지만 연결된 판매자와 실제 쇼퍼 질의는 아직 0건입니다.</p></li>
-        <li class="dv-evidence__item"><span class="dv-badge" data-status="vision"></span><p class="dv-evidence__claim" data-i18n="ev.c7">독립 의미 검색 제품, SKU 재고 보충 수요 예측</p><p class="dv-evidence__proof" data-i18n="ev.p7">아직 구현되지 않았습니다.</p></li>
-      </ul>
-      <p class="ri-private" data-i18n="ev.private">비공개 저장소라 링크하지 않습니다. 데모 카탈로그와 고객 데이터는 전부 합성입니다.</p>
-    </div>
-  </section>
-
-  <!-- 08 벤치마크 -->
-  <section class="dv-sec" id="benchmarks" data-co-section="benchmarks" aria-labelledby="bench-h">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="bench-h" data-i18n="bm.title">시험 결과와 측정 조건</h2>
-        <p class="dv-sec__lede" data-i18n="bm.lede">모두 합성 데이터 위의 내부 측정입니다. 실제 트래픽이나 실제 매출 상승이 아니며, 연결된 실제 판매자는 아직 없습니다.</p>
-      </header>
-      <div class="co-bench">
-        <table class="co-bench__table">
-          <caption data-i18n="bm.cap">추천 엔진 릴리스 게이트와 모델 채택 판단 · 출처는 비공개 저장소의 게이트 출력</caption>
-          <thead><tr><th scope="col" data-i18n="bm.c1">지표</th><th scope="col" data-i18n="bm.c2">결과</th><th scope="col" data-i18n="bm.c3">정의 · 조건</th><th scope="col" data-i18n="bm.c4">출처</th><th scope="col" data-i18n="bm.c5">종류</th></tr></thead>
-          <tbody>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r1">제약 위반율</th>
-              <td class="co-bench__v">0.0000</td>
-              <td class="co-bench__cond" data-i18n="bm.r1c">하드 조건을 어긴 추천의 비율. 0이 아니면 릴리스 실패</td>
-              <td class="co-bench__src" data-i18n="bm.src">릴리스 게이트 · 합성 데모 카탈로그 골든셋 n=300 · seed 0</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r2">잘못된 SKU 비율</th>
-              <td class="co-bench__v">0.0000</td>
-              <td class="co-bench__cond" data-i18n="bm.r2c">카탈로그에 없는 SKU를 답한 비율. 0이 아니면 릴리스 실패</td>
-              <td class="co-bench__src" data-i18n="bm.src">릴리스 게이트 · 합성 데모 카탈로그 골든셋 n=300 · seed 0</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r3">근거 없는 주장 비율</th>
-              <td class="co-bench__v">0.0000</td>
-              <td class="co-bench__cond" data-i18n="bm.r3c">카탈로그로 뒷받침되지 않는 주장의 비율. 0이 아니면 릴리스 실패</td>
-              <td class="co-bench__src" data-i18n="bm.src">릴리스 게이트 · 합성 데모 카탈로그 골든셋 n=300 · seed 0</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row">nDCG@k</th>
-              <td class="co-bench__v">0.9288</td>
-              <td class="co-bench__cond" data-i18n="bm.r4c">랭킹 품질. 같은 골든셋, 실제 쇼퍼 질의 아님</td>
-              <td class="co-bench__src" data-i18n="bm.src">릴리스 게이트 · 합성 데모 카탈로그 골든셋 n=300 · seed 0</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row">MRR</th>
-              <td class="co-bench__v">0.9907</td>
-              <td class="co-bench__cond" data-i18n="bm.r5c">첫 정답 순위의 역수 평균. 같은 골든셋</td>
-              <td class="co-bench__src" data-i18n="bm.src">릴리스 게이트 · 합성 데모 카탈로그 골든셋 n=300 · seed 0</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r6">의도 F1</th>
-              <td class="co-bench__v">0.9854</td>
-              <td class="co-bench__cond" data-i18n="bm.r6c">의도 IR 컴파일 정확도. 같은 골든셋</td>
-              <td class="co-bench__src" data-i18n="bm.src">릴리스 게이트 · 합성 데모 카탈로그 골든셋 n=300 · seed 0</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r7">재구매 성향 · 학습 모델</th>
-              <td class="co-bench__v">AUC 0.925</td>
-              <td class="co-bench__cond" data-i18n="bm.r7c">합성 고객 데이터. 아래 규칙과 같은 데이터에서 비교</td>
-              <td class="co-bench__src" data-i18n="bm.src2">모델 채택 판단 기록 · 합성 D2C 데이터</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-            <tr data-co-tag="measured">
-              <th scope="row" data-i18n="bm.r8">재구매 성향 · 구매 빈도 규칙</th>
-              <td class="co-bench__v">AUC 0.880</td>
-              <td class="co-bench__cond" data-i18n="bm.r8c">학습 없는 규칙. 모델과의 차이가 실제 데이터로 이전된다는 근거가 없어 규칙을 기본 경로로 채택</td>
-              <td class="co-bench__src" data-i18n="bm.src2">모델 채택 판단 기록 · 합성 D2C 데이터</td>
-              <td class="co-bench__tag"></td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="ri-bench__note" data-i18n="bm.note">데모의 기대 증분 숫자는 가상 반응 곡선 위의 계산이라 원장에 싣지 않았습니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 09 연구 -->
-  <section class="dv-sec dv-sec--rail" id="research" data-co-section="research" aria-labelledby="res-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="res-title" data-i18n="res.title">관련 연구와 개발 기록</h2>
-        <p class="dv-sec__lede" data-i18n="res.lede">이 회사 이름으로 낸 논문은 아직 없습니다. 공개된 것은 초기 실험 저장소 하나이고, 나머지는 판단을 바꾼 기록과 열린 질문입니다.</p>
-      </header>
-      <ol class="co-research dv-sec__body">
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.k1">공개 저장소</span></p>
-          <h3 class="co-paper__t" lang="en">DL_based_RecSys</h3>
-          <p class="co-paper__d" data-i18n="res.d1">DeepCTR을 다른 데이터에 적용해 본 초기 CTR 추천 실험. 위 엔진과는 별개의 코드입니다.</p>
-          <p class="co-paper__links"><a href="https://github.com/hyojunguy/DL_based_RecSys" rel="noopener" data-i18n="res.l1">저장소 열기</a></p>
-        </li>
-        <li class="co-paper" data-status="prototype">
-          <p class="co-paper__meta"><span data-i18n="res.k2">판단 기록 · 내보내지 않은 모델</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t2">학습 모델 0.925 대 규칙 0.880, 기본 경로는 규칙</h3>
-          <p class="co-paper__d" data-i18n="res.d2">재구매 성향 모델은 합성 데이터에서 학습 없는 구매 빈도 규칙보다 높았지만, 그 점수는 고객 행동이 아니라 합성 생성기가 데이터를 만들기 전에 정해 둔 숨은 상수를 되읽은 몫이 컸습니다. 그래서 모델은 비권위로 표시해 두고 규칙을 기본 경로로 남겼습니다. 실제 데이터에서 다시 재야 하는 질문입니다.</p>
-        </li>
-        <li class="co-paper" data-status="dev">
-          <p class="co-paper__meta"><span data-i18n="res.k3">열린 질문</span></p>
-          <h3 class="co-paper__t" data-i18n="res.t3">합성 골든셋은 실제 쇼퍼 질의를 대표하는가</h3>
-          <p class="co-paper__d" data-i18n="res.d3">릴리스 게이트의 숫자는 합성 데모 카탈로그에서 만든 질의 위의 값입니다. 첫 판매자 연동 뒤 실제 질의로 골든셋을 다시 만들기 전까지는 결론이 아니라 질문입니다.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 10 비즈니스 -->
-  <section class="dv-sec" id="business" data-co-section="business" aria-labelledby="biz-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="biz-title" data-i18n="biz.title">서비스 제공 계획</h2>
-        <p class="dv-sec__lede" data-i18n="biz.lede">아래는 기획 단계의 과금 방식과 제공 범위입니다. 실제 판매 실적은 포함하지 않았습니다.</p>
-      </header>
-      <div class="co-biz">
-        <ol class="co-biz__flow">
-          <li><span class="co-biz__k" data-i18n="biz.f1k">고객</span><span class="co-biz__v" data-i18n="biz.f1">자사몰 브랜드 · 카탈로그 커머스</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f2k">제공</span><span class="co-biz__v" data-i18n="biz.f2">추천 · 배분 · 실험 엔진</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f3k">과금</span><span class="co-biz__v" data-i18n="biz.f3">계획 · 구독 + 세션 사용량</span></li>
-          <li><span class="co-biz__k" data-i18n="biz.f4k">해자</span><span class="co-biz__v" data-i18n="biz.f4">게이트로 쌓는 신뢰 · 누적 실험 기록</span></li>
-        </ol>
-        <dl class="co-biz__canvas">
-          <div class="co-biz__cell" data-span="lead"><dt data-i18n="biz.k1">고객</dt><dd data-i18n="biz.v1">자사몰을 운영하는 중소 브랜드와 카탈로그가 큰 커머스. 데이터팀 없이 추천 · 쿠폰 · 실험을 돌려야 하는 곳.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k2">과금 (계획)</dt><dd data-i18n="biz.v2">기본 구독 + 세션 사용량. 성과 연동은 홀드아웃으로 측정한 증분 공헌이익에만 걸 수 있게 설계합니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k4">연동</dt><dd data-i18n="biz.v4">쇼핑몰 플랫폼 어댑터부터. 에이전트 커머스 표준 프로토콜 지원은 이후 계획입니다.</dd></div>
-          <div class="co-biz__cell" data-span="wide"><dt data-i18n="biz.k3">해자</dt><dd data-i18n="biz.v3">제약 게이트와 검증기로 쌓는 신뢰, 그리고 판매자마다 누적되는 실험 기록. 무엇이 실제로 증분을 냈는지가 다음 배분의 사전 지식이 됩니다.</dd></div>
-          <div class="co-biz__cell"><dt data-i18n="biz.k5">리스크</dt><dd data-i18n="biz.v5">연결된 실제 판매자가 0곳이고 모든 측정이 합성 데이터 위의 값입니다. 첫 연동 전까지 효과를 주장하지 않습니다.</dd></div>
-        </dl>
-        <aside class="dv-bench" aria-labelledby="ref-title">
-          <h3 class="dv-bench__title" id="ref-title" data-i18n="biz.bench">참고 기준점 (맥락용)</h3>
-          <ul class="dv-bench__list">
-            <li><span class="dv-bench__name">Dynamic Yield</span><span class="dv-bench__why" data-i18n="biz.b1">개인화 실험을 마케터가 직접 운영하는 경험의 기준점</span></li>
-            <li><span class="dv-bench__name">Bloomreach</span><span class="dv-bench__why" data-i18n="biz.b2">고객 데이터와 상품 발견을 한 제품으로 묶는 방식의 기준점</span></li>
-            <li><span class="dv-bench__name">Algolia</span><span class="dv-bench__why" data-i18n="biz.b3">검색 응답 속도와 개발자 연동 경험의 기준점</span></li>
-          </ul>
-          <p class="dv-bench__caveat"></p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11 로드맵 -->
-  <section class="dv-sec dv-sec--rail" id="roadmap" data-co-section="roadmap" aria-labelledby="road-title">
-    <div class="dv-sec__in">
-      <header class="dv-sec__head">
-        <p class="dv-sec__no" data-co-no></p>
-        <h2 class="dv-sec__title" id="road-title" data-i18n="road.title">개발 경과와 남은 과제</h2>
-        <p class="dv-sec__lede" data-i18n="road.lede">실제 주문 기록으로 추천 효과를 검증한 다음 재고와 수요 예측을 연결할 계획입니다.</p>
-      </header>
-      <ol class="co-roadmap dv-sec__body">
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when">Built</span><h3 class="co-mile__t" data-i18n="road.t1">제약을 지키는 추천</h3><p class="co-mile__d" data-i18n="road.d1">게이트 · 랭킹 · 검증기, 골든셋 릴리스 게이트.</p></li>
-        <li class="co-mile" data-status="prototype"><span class="co-mile__when">Built</span><h3 class="co-mile__t" data-i18n="road.t2">예산 배분과 홀드아웃 실험</h3><p class="co-mile__d" data-i18n="road.d2">장바구니 솔버, ICM 인과 분석.</p></li>
-        <li class="co-mile" data-status="dev" data-co-now><span class="co-mile__when">Next</span><h3 class="co-mile__t" data-i18n="road.t3">첫 실제 판매자 연동</h3><p class="co-mile__d" data-i18n="road.d3">실제 쇼퍼 질의로 골든셋을 다시 만들고, 그 위에서 게이트를 다시 잰다.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when">Later</span><h3 class="co-mile__t" data-i18n="road.t4">독립 의미 검색</h3><p class="co-mile__d" data-i18n="road.d4">엔진 안의 후보 수집 단계를 별도 제품으로.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when">Later</span><h3 class="co-mile__t" data-i18n="road.t5">재고 보충 수요 예측</h3><p class="co-mile__d" data-i18n="road.d5">SKU 단위 예측을 예산 배분과 연결.</p></li>
-        <li class="co-mile" data-status="vision"><span class="co-mile__when">Later</span><h3 class="co-mile__t" data-i18n="road.t6">에이전트 커머스 프로토콜</h3><p class="co-mile__d" data-i18n="road.d6">외부 쇼핑 에이전트도 같은 게이트를 거치도록.</p></li>
-      </ol>
     </div>
   </section>
 
